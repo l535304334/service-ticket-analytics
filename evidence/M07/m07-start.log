@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\start.ps1" -RunId m07 -DbPort 13329 -WebPort 13003 -Fresh -ConfirmName m07 -Json
 rc: 0
-seconds: 257.28
+seconds: 193.23
 ----- STDOUT -----
 {
   "command": "start",
@@ -8,14 +8,34 @@ seconds: 257.28
   "run_id": "m07",
   "reused_existing": false,
   "status": "running",
-  "instance_uuid": "72225295-1597-45b4-98f4-aa610a5b9f43",
-  "mysql_server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+  "instance_uuid": "9fe14581-7476-41b8-968e-9e7fe0bccce3",
+  "mysql_server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
   "db_port": 13329,
   "web_port": 13003,
   "pids": {
-    "mysqld": 16304,
-    "metabase": 4844,
-    "mysqld_launcher": 25192
+    "mysqld": 18276,
+    "metabase": 25160,
+    "mysqld_launcher": 26652
+  },
+  "launch": {
+    "mysqld": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "mysqld",
+      "pid": 26652
+    },
+    "metabase": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "metabase",
+      "pid": 25160
+    }
   },
   "versions": {
     "java": "25.0.5.1",
@@ -26,7 +46,7 @@ seconds: 257.28
     "version": "8.4.7",
     "version_comment": "MySQL Community Server - GPL",
     "port": 13329,
-    "server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+    "server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
     "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
     "session_time_zone": "+00:00",
     "global_time_zone": "+00:00",
@@ -47,13 +67,13 @@ seconds: 257.28
   "metabase_url": "http://127.0.0.1:13003",
   "metabase_health": {
     "ok": true,
-    "checked_at_utc": "2026-12-28T08:27:57Z",
-    "startup_seconds": 239.5,
-    "health_attempts": 104,
+    "checked_at_utc": "2026-12-28T12:45:53Z",
+    "startup_seconds": 176.02,
+    "health_attempts": 77,
     "url": "http://127.0.0.1:13003/api/health",
     "http_status": 200,
     "loopback_only": true,
-    "listener_pid": 4844,
+    "listener_pid": 25160,
     "mb_app_table_count": 222,
     "session_properties_ok": true,
     "version_api": {
@@ -63,11 +83,20 @@ seconds: 257.28
     },
     "anon_tracking_enabled": false,
     "check_for_updates": null,
-    "site_name": null
+    "site_name": null,
+    "launch": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "metabase",
+      "pid": 25160
+    }
   },
   "migrations": {
     "applied_migrations": {
-      "count": 2,
+      "count": 3,
       "items": [
         {
           "file": "migrations/001_schema.sql",
@@ -78,6 +107,11 @@ seconds: 257.28
           "file": "migrations/002_snapshot_log.sql",
           "statements": 1,
           "sha256": "640f312d5fefc7e1584fad4eb41e9e403757a501d92ee1a7cfc2ecea2a2e4692"
+        },
+        {
+          "file": "migrations/003_snapshot_batch.sql",
+          "statements": 2,
+          "sha256": "05548ba47e0fda94c72343a65d54095926e701c09cf8e542e1ecf81edef1f6d7"
         }
       ]
     },
@@ -96,7 +130,7 @@ seconds: 257.28
         {
           "file": "views/002_followup_views.sql",
           "statements": 5,
-          "sha256": "e3a1230ea26c94217ef4e7c93715d72a97a440474a7af436012c8ae32718ae6d"
+          "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
         }
       ]
     },
@@ -111,8 +145,18 @@ seconds: 257.28
       ]
     },
     "grants": {
-      "count": 20,
+      "count": 30,
       "items": [
+        "SELECT ON ops_dw.dim_site -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.dim_team -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.import_batch -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.ticket_event -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_version -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.published_snapshot -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.weekly_period -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.weekly_ticket -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_log -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_batch -> ops_view_owner@127.0.0.1",
         "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
         "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
         "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
@@ -156,9 +200,9 @@ seconds: 257.28
     }
   },
   "timings": {
-    "mysql_start_seconds": 2.41,
-    "metabase_start_seconds": 239.5,
-    "total_seconds": 254.63
+    "mysql_start_seconds": 2.22,
+    "metabase_start_seconds": 176.02,
+    "total_seconds": 190.58
   },
   "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
 }

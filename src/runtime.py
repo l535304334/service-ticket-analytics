@@ -47,10 +47,24 @@ HOME = config.home_root()
 config.ensure_pydeps_on_path(HOME)
 
 IS_WINDOWS = os.name == "nt"
+# Job-object breakaway (RISK-02): when the runtime is launched from a process that lives in a
+# Windows Job object (agent shells / CI runners), children created without
+# CREATE_BREAKAWAY_FROM_JOB are killed as soon as that job closes; DETACHED_PROCESS and
+# CREATE_NEW_PROCESS_GROUP alone do not escape the job.  The flags below request breakaway.
+# Some job objects forbid it (CreateProcess fails with ERROR_ACCESS_DENIED); _popen_detached()
+# then retries once with DETACHED_FALLBACK_FLAGS and records the fallback in launch_info,
+# instance.json and runtime.log so the actual launch mode is always traceable.
+CREATE_BREAKAWAY_FROM_JOB = 0x01000000
 DETACHED_FLAGS = (
+    subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS | CREATE_BREAKAWAY_FROM_JOB
+    if IS_WINDOWS
+    else 0
+)
+DETACHED_FALLBACK_FLAGS = (
     subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS if IS_WINDOWS else 0
 )
 JSON_MODE = False
+DEBUG_MODE = bool(os.environ.get("SERVICE_OPS_DEBUG"))
 
 DB_NAMES = ("ops_dw", "ops_report", "mb_app")
 PRIMARY_ACCOUNTS = (
@@ -71,12 +85,32 @@ METABASE_JAR = "metabase.jar"
 # --------------------------------------------------------------------------
 # small utilities
 # --------------------------------------------------------------------------
+def debug(msg: str) -> None:
+    """Diagnostic log for best-effort/cleanup paths; never changes control flow.
+
+    Disabled by default: with SERVICE_OPS_DEBUG unset nothing is printed and no file is touched.
+    With SERVICE_OPS_DEBUG=1 lines are written to stderr and <SERVICE_OPS_HOME>/logs/runtime-debug.log.
+    """
+    if not DEBUG_MODE:
+        return
+    try:
+        line = "[%s] DEBUG %s\n" % (iso(), msg)
+        sys.stderr.write(line)
+        sys.stderr.flush()
+        log_dir = HOME / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        with (log_dir / "runtime-debug.log").open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(line)
+    except (OSError, ValueError):
+        return
+
+
 def _configure_stdio() -> None:
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
-        except Exception:
-            pass
+        except (AttributeError, OSError, ValueError) as exc:
+            debug("stdio reconfigure skipped for %r: %s: %s" % (stream, type(exc).__name__, exc))
 
 
 def say(msg: str = "") -> None:
@@ -108,7 +142,7 @@ def _dec(data: bytes | None) -> str:
     except UnicodeDecodeError:
         try:
             return data.decode("mbcs" if IS_WINDOWS else "latin-1", errors="replace")
-        except Exception:
+        except LookupError:
             return data.decode("utf-8", errors="replace")
 
 
@@ -193,8 +227,8 @@ def append_log(path, msg: str) -> None:
         p.parent.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write("[%s] %s\n" % (iso(), msg))
-    except Exception:
-        pass
+    except (OSError, ValueError) as exc:
+        debug("append_log(%s) failed: %s: %s" % (path, type(exc).__name__, exc))
 
 
 def wait_until(predicate, timeout: float, interval: float = 0.5) -> bool:
@@ -203,12 +237,13 @@ def wait_until(predicate, timeout: float, interval: float = 0.5) -> bool:
         try:
             if predicate():
                 return True
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - predicate probes a process/port/socket that may still be starting
+            debug("wait_until predicate raised %s: %s" % (type(exc).__name__, exc))
         time.sleep(interval)
     try:
         return bool(predicate())
-    except Exception:
+    except Exception as exc:  # noqa: BLE001
+        debug("wait_until final predicate raised %s: %s" % (type(exc).__name__, exc))
         return False
 
 
@@ -248,7 +283,7 @@ def pid_alive(pid) -> bool:
         return False
     try:
         pid = int(pid)
-    except Exception:
+    except (TypeError, ValueError):
         return False
     if pid <= 0:
         return False
@@ -261,7 +296,7 @@ def process_name(pid) -> str | None:
         return None
     try:
         pid = int(pid)
-    except Exception:
+    except (TypeError, ValueError):
         return None
     if pid in _PROC_NAME_CACHE:
         return _PROC_NAME_CACHE[pid]
@@ -380,7 +415,8 @@ def http_request(method: str, url: str, *, body=None, token: str | None = None, 
     except urllib.error.HTTPError as exc:
         try:
             raw = exc.read().decode("utf-8", errors="replace")
-        except Exception:
+        except Exception as rexc:  # noqa: BLE001 - best-effort read of an HTTP error body
+            debug("http: could not read error body for %s: %s: %s" % (url, type(rexc).__name__, rexc))
             raw = ""
         status = exc.code
     except Exception as exc:  # noqa: BLE001
@@ -388,7 +424,8 @@ def http_request(method: str, url: str, *, body=None, token: str | None = None, 
     parsed = None
     try:
         parsed = json.loads(raw) if raw else None
-    except Exception:
+    except (ValueError, TypeError) as exc:
+        debug("http: response body from %s is not JSON (%s: %s)" % (url, type(exc).__name__, exc))
         parsed = None
     return {
         "ok": 200 <= int(status) < 300,
@@ -597,20 +634,71 @@ def render_my_ini(paths: dict, db_port: int, home: Path | None = None, *, bootst
     return "\n".join(lines)
 
 
-def launch_mysqld(paths: dict, my_ini: Path, home: Path | None = None) -> subprocess.Popen:
+def _popen_detached(cmd: list, *, cwd=None, env: dict | None = None, stdin=None,
+                    stdout=None, stderr=None) -> tuple[subprocess.Popen, dict]:
+    """Start a long-lived child that must outlive this CLI process (RISK-02).
+
+    Uses DETACHED_FLAGS (DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB).
+    If Windows refuses the launch (e.g. the surrounding Job object does not allow breakaway, or
+    any other OSError from CreateProcess), retry once with DETACHED_FALLBACK_FLAGS so startup
+    still succeeds; the fallback and the original error are returned in launch_info so callers
+    can persist them in instance.json / runtime.log.
+    """
+    stdin = subprocess.DEVNULL if stdin is None else stdin
+    stdout = subprocess.DEVNULL if stdout is None else stdout
+    stderr = subprocess.DEVNULL if stderr is None else stderr
+    kwargs = dict(cwd=cwd, env=env, stdin=stdin, stdout=stdout, stderr=stderr, close_fds=True)
+    info = {
+        "creationflags": int(DETACHED_FLAGS),
+        "creationflags_hex": "0x%08x" % int(DETACHED_FLAGS),
+        "breakaway_from_job": bool(IS_WINDOWS),
+        "fallback": False,
+        "fallback_reason": None,
+    }
+    try:
+        proc = subprocess.Popen(cmd, creationflags=DETACHED_FLAGS, **kwargs)
+        return proc, info
+    except OSError as exc:
+        if not IS_WINDOWS or DETACHED_FLAGS == DETACHED_FALLBACK_FLAGS:
+            raise
+        info["fallback"] = True
+        info["fallback_reason"] = "%s: %s" % (type(exc).__name__, exc)
+        info["creationflags"] = int(DETACHED_FALLBACK_FLAGS)
+        info["creationflags_hex"] = "0x%08x" % int(DETACHED_FALLBACK_FLAGS)
+        info["breakaway_from_job"] = False
+        debug("CREATE_BREAKAWAY_FROM_JOB launch failed (%s); retrying with plain DETACHED_PROCESS flags" % info["fallback_reason"])
+        try:
+            proc = subprocess.Popen(cmd, creationflags=DETACHED_FALLBACK_FLAGS, **kwargs)
+        except OSError as exc2:
+            info["fallback_error"] = "%s: %s" % (type(exc2).__name__, exc2)
+            raise RuntimeError(
+                "could not launch detached process %s: %s (breakaway attempt failed with: %s)"
+                % (cmd[0], info["fallback_error"], info["fallback_reason"])
+            ) from exc2
+        return proc, info
+
+
+def launch_mysqld(paths: dict, my_ini: Path, home: Path | None = None) -> tuple[subprocess.Popen, dict]:
+    """Launch mysqld detached; returns (Popen, launch_info) where launch_info records breakaway/fallback."""
     home = home or HOME
     mysqld = config.mysql_bin("mysqld.exe", home)
     cmd = [str(mysqld), "--defaults-file=" + str(my_ini)]
-    append_log(paths["runtime_log"], "launch mysqld: " + " ".join(cmd))
-    return subprocess.Popen(
-        cmd,
-        cwd=str(paths["mysql_dir"]),
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        creationflags=DETACHED_FLAGS,
-        close_fds=True,
+    proc, launch_info = _popen_detached(cmd, cwd=str(paths["mysql_dir"]))
+    launch_info["tool"] = "mysqld"
+    launch_info["pid"] = proc.pid
+    append_log(
+        paths["runtime_log"],
+        "launch mysqld: pid=%s flags=%s breakaway=%s fallback=%s%s cmd=%s"
+        % (
+            proc.pid,
+            launch_info["creationflags_hex"],
+            launch_info["breakaway_from_job"],
+            launch_info["fallback"],
+            (" reason=" + str(launch_info["fallback_reason"])) if launch_info["fallback"] else "",
+            " ".join(cmd),
+        ),
     )
+    return proc, launch_info
 
 
 def wait_mysql_ready(inst: dict, paths: dict, port: int, user: str, password: str, *, timeout: float = 90, launched_pid: int | None = None) -> dict:
@@ -642,8 +730,8 @@ def wait_mysql_ready(inst: dict, paths: dict, port: int, user: str, password: st
                 if conn is not None:
                     try:
                         conn.close()
-                    except Exception:
-                        pass
+                    except Exception as exc:  # noqa: BLE001 - best-effort close of a probe connection
+                        debug("wait_mysql_ready: closing probe connection failed: %s: %s" % (type(exc).__name__, exc))
         time.sleep(0.5)
     raise RuntimeError(
         "MySQL on port %d did not become ready within %ss (last error: %s); log tail:\n%s"
@@ -651,28 +739,114 @@ def wait_mysql_ready(inst: dict, paths: dict, port: int, user: str, password: st
     )
 
 
+def _initialize_log_doc(cmd: list, rc, seconds: float, stdout: str, stderr: str, *,
+                        error: str | None = None, cleanup: dict | None = None) -> str:
+    lines = [
+        "command: %s" % " ".join(cmd),
+        "rc: %s" % rc,
+        "seconds: %.2f" % seconds,
+        "at_utc: %s" % iso(),
+    ]
+    if error:
+        lines.append("error: %s" % error)
+    if cleanup is not None:
+        lines.append("cleanup: %s" % json.dumps(cleanup, ensure_ascii=False))
+    lines += ["--- stdout ---", stdout or "", "--- stderr ---", stderr or "", ""]
+    return "\n".join(lines)
+
+
+def _cleanup_failed_init(paths: dict, *, data_dir_preexisted: bool, bootstrap_ini_created: bool) -> dict:
+    """Remove the half-initialized datadir and bootstrap my.ini created by a failed initialize."""
+    result = {
+        "data_dir": str(paths["data_dir"]),
+        "data_dir_removed": False,
+        "data_dir_preexisted": bool(data_dir_preexisted),
+        "bootstrap_ini": str(paths["bootstrap_ini"]),
+        "bootstrap_ini_removed": False,
+        "errors": [],
+    }
+    try:
+        if paths["data_dir"].exists():
+            shutil.rmtree(paths["data_dir"])
+            if data_dir_preexisted:
+                # the caller supplied an empty directory; leave it empty again for a clean retry
+                paths["data_dir"].mkdir(parents=True, exist_ok=True)
+            result["data_dir_removed"] = True
+    except OSError as exc:
+        result["errors"].append("data_dir cleanup failed: %s: %s" % (type(exc).__name__, exc))
+    try:
+        if bootstrap_ini_created and paths["bootstrap_ini"].exists():
+            paths["bootstrap_ini"].unlink()
+            result["bootstrap_ini_removed"] = True
+    except OSError as exc:
+        result["errors"].append("bootstrap_ini cleanup failed: %s: %s" % (type(exc).__name__, exc))
+    result["ok"] = not result["errors"]
+    return result
+
+
 def initialize_mysql_datadir(paths: dict, db_port: int, home: Path | None = None) -> dict:
+    """Create a brand-new MySQL datadir with --initialize-insecure: phase 1 of the two-phase bootstrap.
+
+    Why --initialize-insecure + two-phase bootstrap (see also docs/runtime.md):
+      * MySQL 8.4 refuses to start a normally initialized server with an empty root password, so
+        a secure --initialize cannot be used before the runtime knows the service passwords.
+      * Phase 1 (this function): write the *bootstrap* my.ini, which deliberately omits
+        skip-name-resolve, run `mysqld --initialize-insecure --console` to create the datadir,
+        then let the caller start mysqld so root@localhost (empty password) can connect over
+        127.0.0.1.  src/db.py sets the root password and creates root@127.0.0.1 plus the
+        ops_migrate / ops_view_owner / ops_loader / bi_reader / mb_runtime accounts (@127.0.0.1).
+      * Phase 2: shut the bootstrap server down cleanly and write the formal my.ini WITH
+        skip-name-resolve; mysqld is then started and verified as root@127.0.0.1.
+    On failure the datadir and bootstrap my.ini created by THIS call are removed immediately so a
+    retry starts from a clean state; the error and cleanup result are recorded in the init log
+    and included in the raised RuntimeError.
+    """
     home = home or HOME
     paths["mysql_dir"].mkdir(parents=True, exist_ok=True)
     if paths["data_dir"].exists() and any(paths["data_dir"].iterdir()):
         raise RuntimeError("data directory is not empty: %s" % paths["data_dir"])
-    paths["data_dir"].mkdir(parents=True, exist_ok=True)
-    write_text(paths["bootstrap_ini"], render_my_ini(paths, db_port, home, bootstrap=True))
+    data_dir_preexisted = paths["data_dir"].exists()
+    bootstrap_ini_created = not paths["bootstrap_ini"].exists()
     mysqld = config.mysql_bin("mysqld.exe", home)
     cmd = [str(mysqld), "--defaults-file=" + str(paths["bootstrap_ini"]), "--initialize-insecure", "--console"]
     t0 = time.monotonic()
-    r = run_capture(cmd, timeout=240, cwd=str(paths["mysql_dir"]))
-    write_text(
-        paths["init_log"],
-        "command: %s\nrc: %s\nseconds: %.2f\n--- stdout ---\n%s\n--- stderr ---\n%s\n"
-        % (" ".join(cmd), r["rc"], time.monotonic() - t0, r["stdout"], r["stderr"]),
-    )
-    if r["rc"] != 0:
+    try:
+        paths["data_dir"].mkdir(parents=True, exist_ok=True)
+        write_text(paths["bootstrap_ini"], render_my_ini(paths, db_port, home, bootstrap=True))
+        r = run_capture(cmd, timeout=240, cwd=str(paths["mysql_dir"]))
+    except Exception as exc:  # noqa: BLE001 - any init failure must clean up and be reported
+        error = "%s: %s" % (type(exc).__name__, str(exc)[:800])
+        cleanup = _cleanup_failed_init(paths, data_dir_preexisted=data_dir_preexisted, bootstrap_ini_created=bootstrap_ini_created)
+        doc = _initialize_log_doc(cmd, None, time.monotonic() - t0, "", "", error=error, cleanup=cleanup)
+        try:
+            write_text(paths["init_log"], doc)
+        except OSError as lexc:
+            error += "; could not write init log %s: %s: %s" % (paths["init_log"], type(lexc).__name__, lexc)
         raise RuntimeError(
-            "mysqld --initialize-insecure failed rc=%s; see %s\n%s"
-            % (r["rc"], paths["init_log"], (r["stderr"] or r["stdout"])[-1500:])
+            "mysqld --initialize-insecure failed before completion (%s); cleaned up half-initialized state: %s; init log: %s"
+            % (error, json.dumps(cleanup, ensure_ascii=False), paths["init_log"])
+        ) from exc
+    seconds = round(time.monotonic() - t0, 2)
+    if r["rc"] != 0:
+        tail = (r["stderr"] or r["stdout"] or "").strip()[-1200:]
+        error = "mysqld --initialize-insecure exited rc=%s: %s" % (r["rc"], tail)
+        cleanup = _cleanup_failed_init(paths, data_dir_preexisted=data_dir_preexisted, bootstrap_ini_created=bootstrap_ini_created)
+        doc = _initialize_log_doc(cmd, r["rc"], seconds, r["stdout"], r["stderr"], error=error, cleanup=cleanup)
+        try:
+            write_text(paths["init_log"], doc)
+        except OSError as lexc:
+            error += "; could not write init log %s: %s: %s" % (paths["init_log"], type(lexc).__name__, lexc)
+        raise RuntimeError(
+            "mysqld --initialize-insecure failed rc=%s; half-initialized datadir and bootstrap my.ini removed (%s); see %s\n%s"
+            % (r["rc"], json.dumps(cleanup, ensure_ascii=False), paths["init_log"], tail)
         )
-    return {"seconds": round(time.monotonic() - t0, 2), "rc": 0, "log": str(paths["init_log"])}
+    try:
+        write_text(paths["init_log"], _initialize_log_doc(cmd, r["rc"], seconds, r["stdout"], r["stderr"]))
+        log_path = str(paths["init_log"])
+    except OSError as lexc:
+        warn("initialized datadir but could not write init log %s: %s: %s" % (paths["init_log"], type(lexc).__name__, lexc))
+        log_path = None
+    return {"seconds": seconds, "rc": 0, "log": log_path}
 
 
 def collect_server_info(port: int, creds: dict, home: Path | None = None) -> dict:
@@ -951,6 +1125,7 @@ def write_metabase_env_json(paths: dict, inst: dict, values: dict, cmd: list[str
         "pid": (inst.get("pids") or {}).get("metabase"),
         "started_at_utc": started_at,
         "log_paths": {"stdout": str(paths["metabase_out"]), "stderr": str(paths["metabase_err"])},
+        "launch": inst.get("metabase_launch"),
     }
     config.write_json(paths["metabase_env"], doc)
 
@@ -999,19 +1174,31 @@ def start_metabase(inst: dict, paths: dict, creds: dict, settings: dict, home: P
         ferr.write(banner)
         fout.flush()
         ferr.flush()
-        proc = subprocess.Popen(
+        proc, launch_info = _popen_detached(
             cmd,
             cwd=str(paths["metabase_dir"]),
             env=env,
             stdin=subprocess.DEVNULL,
             stdout=fout,
             stderr=ferr,
-            creationflags=DETACHED_FLAGS,
-            close_fds=True,
         )
     pid = proc.pid
-    append_log(paths["runtime_log"], "launch metabase pid=%s cmd=%s" % (pid, " ".join(cmd)))
+    launch_info["tool"] = "metabase"
+    launch_info["pid"] = pid
+    append_log(
+        paths["runtime_log"],
+        "launch metabase pid=%s flags=%s breakaway=%s fallback=%s%s cmd=%s"
+        % (
+            pid,
+            launch_info["creationflags_hex"],
+            launch_info["breakaway_from_job"],
+            launch_info["fallback"],
+            (" reason=" + str(launch_info["fallback_reason"])) if launch_info["fallback"] else "",
+            " ".join(cmd),
+        ),
+    )
     inst.setdefault("pids", {})["metabase"] = pid
+    inst["metabase_launch"] = launch_info
     inst["status"] = "starting"
     write_instance(inst, home)
     write_metabase_env_json(paths, inst, values, cmd, started_at)
@@ -1099,8 +1286,8 @@ def start_metabase(inst: dict, paths: dict, creds: dict, settings: dict, home: P
             if conn is not None:
                 try:
                     conn.close()
-                except Exception:
-                    pass
+                except Exception as exc:  # noqa: BLE001 - best-effort close of a probe connection
+                    debug("start_metabase: closing mb_app probe connection failed: %s: %s" % (type(exc).__name__, exc))
         time.sleep(1)
     if mb_tables <= 0:
         raise RuntimeError("mb_app has no Metabase metadata tables after health ok (last error: %s)" % last_db_err)
@@ -1124,6 +1311,7 @@ def start_metabase(inst: dict, paths: dict, creds: dict, settings: dict, home: P
         "anon_tracking_enabled": anon,
         "check_for_updates": updates,
         "site_name": pbody.get("site-name"),
+        "launch": launch_info,
     }
     inst["pids"]["metabase"] = pid
     inst["metabase_health"] = health
@@ -1148,6 +1336,9 @@ def stop_metabase(inst: dict, paths: dict, home: Path | None = None, *,
         "graceful_supported": None,
         "method": None,
         "force_used": False,
+        "force_reason": None,
+        "graceful_note": None,
+        "stop_policy": "taskkill /PID (no /F) for up to 15s; if still alive or graceful termination unsupported, taskkill /PID /F for up to 30s; then wait up to 20s for the web port to be released",
         "alive_after": False,
         "port_released": not listeners(web_port),
         "listeners_after": [],
@@ -1167,17 +1358,20 @@ def stop_metabase(inst: dict, paths: dict, home: Path | None = None, *,
         wait_until(lambda: not pid_alive(pid), graceful_wait)
         if not pid_alive(pid):
             result["method"] = "taskkill_graceful"
+            result["graceful_note"] = "taskkill /PID without /F exited rc=0 and the process exited within %ss" % graceful_wait
     else:
         result["graceful_supported"] = not force_hint
         if not force_hint:
             wait_until(lambda: not pid_alive(pid), graceful_wait)
             if not pid_alive(pid):
                 result["method"] = "taskkill_graceful_rc_nonzero"
+                result["graceful_note"] = "taskkill /PID without /F returned rc=%s but the process exited within %ss" % (r["rc"], graceful_wait)
     if pid_alive(pid):
         chk = verify_metabase_owner(inst, pid)
         if not chk["owned"]:
             result["alive_after"] = True
             result["method"] = (result["method"] or "still_running") + "+refused_force"
+            result["force_reason"] = "ownership_check_failed"
             result["error"] = "refusing to force-kill pid %s: %s" % (pid, chk["reason"])
             result["port_released"] = not listeners(web_port)
             return result
@@ -1186,8 +1380,12 @@ def stop_metabase(inst: dict, paths: dict, home: Path | None = None, *,
         result["force_used"] = True
         if result["graceful_supported"]:
             result["method"] = "taskkill_force_after_graceful_timeout"
+            result["force_reason"] = "graceful_timeout"
+            result["graceful_note"] = "taskkill /PID without /F returned rc=0 but the process was still alive after %ss; taskkill /F used" % graceful_wait
         else:
             result["method"] = "taskkill_force_after_graceful_unsupported"
+            result["force_reason"] = "graceful_unsupported"
+            result["graceful_note"] = "taskkill /PID without /F (rc=%s) reported that the process can only be terminated forcefully; taskkill /F used" % r["rc"]
         wait_until(lambda: not pid_alive(pid), force_wait)
     result["alive_after"] = pid_alive(pid)
     result["port_released"] = wait_until(lambda: not listeners(web_port), 20)
@@ -1409,7 +1607,8 @@ def run_start(args) -> dict:
                     raise RuntimeError("instance dir exists but datadir is missing/empty (%s); use -Fresh to rebuild" % paths["data_dir"])
                 say("starting MySQL from existing datadir (formal my.ini, skip-name-resolve) ...")
                 t_mysql = time.monotonic()
-                proc = launch_mysqld(paths, paths["my_ini"], home)
+                proc, launch_info = launch_mysqld(paths, paths["my_ini"], home)
+                inst["mysql_launch"] = launch_info
                 inst["pids"]["mysqld"] = proc.pid
                 inst["pids"]["mysqld_launcher"] = proc.pid
                 inst["status"] = "starting"
@@ -1478,6 +1677,10 @@ def run_start(args) -> dict:
             "db_port": rec_db,
             "web_port": rec_web,
             "pids": inst["pids"],
+            "launch": {
+                "mysqld": inst.get("mysql_launch") or inst.get("bootstrap_launch"),
+                "metabase": inst.get("metabase_launch"),
+            },
             "versions": inst["versions"],
             "metabase_url": inst["metabase_url"],
             "metabase_health": inst.get("metabase_health"),
@@ -1506,7 +1709,8 @@ def run_start(args) -> dict:
         say("      datadir initialized in %.1fs" % init["seconds"])
         write_instance(inst, home)
         say("[2/6] launching bootstrap MySQL (temporary profile WITHOUT skip-name-resolve) ...")
-        boot = launch_mysqld(paths, paths["bootstrap_ini"], home)
+        boot, boot_launch = launch_mysqld(paths, paths["bootstrap_ini"], home)
+        inst["bootstrap_launch"] = boot_launch
         inst["pids"]["mysqld"] = boot.pid
         inst["pids"]["mysqld_launcher"] = boot.pid
         write_instance(inst, home)
@@ -1533,7 +1737,8 @@ def run_start(args) -> dict:
         say("[5/6] writing formal my.ini (skip-name-resolve) and launching MySQL ...")
         write_text(paths["my_ini"], render_my_ini(paths, db_port, home, bootstrap=False))
         t_mysql = time.monotonic()
-        proc = launch_mysqld(paths, paths["my_ini"], home)
+        proc, launch_info = launch_mysqld(paths, paths["my_ini"], home)
+        inst["mysql_launch"] = launch_info
         inst["pids"]["mysqld"] = proc.pid
         inst["pids"]["mysqld_launcher"] = proc.pid
         write_instance(inst, home)
@@ -1605,6 +1810,10 @@ def run_start(args) -> dict:
         "db_port": db_port,
         "web_port": web_port,
         "pids": inst["pids"],
+        "launch": {
+            "mysqld": inst.get("mysql_launch") or inst.get("bootstrap_launch"),
+            "metabase": inst.get("metabase_launch"),
+        },
         "versions": inst["versions"],
         "server_info": inst.get("server_info"),
         "mysql_vars": inst.get("mysql_vars"),
@@ -1734,8 +1943,8 @@ def _status_one(inst: dict, home: Path | None = None) -> dict:
             if conn is not None:
                 try:
                     conn.close()
-                except Exception:
-                    pass
+                except Exception as exc:  # noqa: BLE001 - best-effort close of a probe connection
+                    debug("status: closing MySQL probe connection failed: %s: %s" % (type(exc).__name__, exc))
     live = disc["state"]
     if inst.get("status") == "failed" and live == "stopped":
         live = "failed"
@@ -1912,7 +2121,8 @@ def _repo_secret_scan(home: Path) -> dict:
             result["files_scanned"] += 1
             try:
                 text = p.read_text(encoding="utf-8", errors="ignore")
-            except Exception:
+            except OSError as exc:
+                debug("preflight: could not read repo file %s: %s" % (rel, exc))
                 continue
             for key, value in secrets_to_find:
                 if value and value in text:
@@ -1923,7 +2133,8 @@ def _repo_secret_scan(home: Path) -> dict:
     if gi.is_file():
         try:
             gi_lines = [ln.strip() for ln in gi.read_text(encoding="utf-8", errors="replace").splitlines()]
-        except Exception:
+        except OSError as exc:
+            debug("preflight: could not read .gitignore: %s" % exc)
             gi_lines = []
         for pattern in ("secrets/", "backups/", "instances/"):
             if not any(ln.rstrip("/") == pattern.rstrip("/") for ln in gi_lines):
@@ -1962,8 +2173,8 @@ def run_preflight(args) -> dict:
         try:
             wv = sys.getwindowsversion()
             os_info["windows_build"] = "%s.%s.%s" % (wv.major, wv.minor, wv.build)
-        except Exception:
-            pass
+        except (AttributeError, OSError) as exc:
+            debug("preflight: could not read Windows version: %s: %s" % (type(exc).__name__, exc))
     add("system", "PASS" if os_info["system"] == "Windows" else "FAIL", "OS: %s %s (%s), build=%s, python=%s" % (os_info["system"], os_info["release"], os_info["machine"], os_info.get("windows_build"), os_info["python"]), os_info)
     mem = memory_status()
     if "error" in mem:
@@ -2260,8 +2471,8 @@ def _db_rows(conn, sql: str, params=None) -> list[dict]:
     finally:
         try:
             cur.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+            debug("db_rows: cursor close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _db_scalar(conn, sql: str, params=None):
@@ -2278,8 +2489,8 @@ def _admin_rows(port, creds, home, sql: str, params=None) -> list[dict]:
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("admin_rows: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _admin_scalar(port, creds, home, sql: str, params=None):
@@ -2289,8 +2500,8 @@ def _admin_scalar(port, creds, home, sql: str, params=None):
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("admin_scalar: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _admin_exec(port, creds, home, sql: str, params=None) -> None:
@@ -2302,13 +2513,13 @@ def _admin_exec(port, creds, home, sql: str, params=None) -> None:
         finally:
             try:
                 cur.close()
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+                debug("admin_exec: cursor close failed: %s: %s" % (type(exc).__name__, exc))
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("admin_exec: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _tool_version(path, args=("--version",)) -> dict:
@@ -2367,7 +2578,8 @@ def _mask_paths_in_text(text: str, home=None, repo_root=None) -> str:
         pairs.append((raw.replace("/", "\\"), token))
     try:
         user_home = str(Path.home())
-    except Exception:  # noqa: BLE001
+    except (RuntimeError, OSError) as exc:
+        debug("mask_paths: could not resolve Path.home(): %s: %s" % (type(exc).__name__, exc))
         user_home = ""
     if user_home:
         pairs.append((user_home, "<USER_HOME>"))
@@ -2441,8 +2653,8 @@ def collect_db_inventory(port, creds, home=None) -> dict:
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("collect_db_inventory: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def collect_grants(port, creds, home=None, accounts=PRIMARY_ACCOUNTS) -> dict:
@@ -2463,8 +2675,8 @@ def collect_grants(port, creds, home=None, accounts=PRIMARY_ACCOUNTS) -> dict:
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("collect_grants: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _normalize_grant(stmt: str) -> str:
@@ -2524,7 +2736,8 @@ def _compare_inventory(expected: dict, actual: dict) -> list[dict]:
         for t in sorted(set(et) & set(at)):
             try:
                 e_n, a_n = int(et[t]), int(at[t])
-            except Exception:
+            except (TypeError, ValueError) as exc:
+                debug("compare_inventory: non-integer row count for %s.%s (%s: %s); comparing raw values" % (dbname, t, type(exc).__name__, exc))
                 e_n, a_n = et[t], at[t]
             if e_n != a_n:
                 diffs.append({"db": dbname, "kind": "row_count", "table": t, "expected": e_n, "actual": a_n})
@@ -2900,8 +3113,10 @@ def run_backup(args) -> dict:
         }
         try:
             config.write_json(bdir / "manifest.json", fail_manifest)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as mexc:  # noqa: BLE001 - keep the original backup failure as the raised error
+            msg = "could not write backup failure manifest %s: %s: %s" % (bdir / "manifest.json", type(mexc).__name__, mexc)
+            warnings.append(msg)
+            warn(msg)
         inst["last_backup_failure"] = {"backup_id": backup_id, "backup_dir": str(bdir), "at_utc": iso(), "error": str(exc)[:1000]}
         inst["metabase_stopped_for_backup"] = True
         inst["status"] = "mysql_only"
@@ -3125,8 +3340,8 @@ def _bootstrap_grant_root_definer(port: int, creds: dict, home: Path) -> dict:
                 finally:
                     try:
                         cur.close()
-                    except Exception:
-                        pass
+                    except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+                        debug("bootstrap-root-definer: cursor close failed: %s: %s" % (type(exc).__name__, exc))
                 attempts.append({"statement": stmt, "ok": True})
                 return {"ok": True, "statement": stmt, "attempts": attempts}
             except Exception as exc:  # noqa: BLE001
@@ -3135,8 +3350,8 @@ def _bootstrap_grant_root_definer(port: int, creds: dict, home: Path) -> dict:
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("bootstrap-root-definer: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _root_definer_probe(port: int, creds: dict, home: Path) -> dict:
@@ -3158,18 +3373,63 @@ def _root_definer_probe(port: int, creds: dict, home: Path) -> dict:
         finally:
             try:
                 cur.execute("DROP VIEW IF EXISTS " + _qident("ops_report") + "." + _qident("_restore_definer_probe"))
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001 - probe cleanup is best effort
+                debug("restore: dropping definer probe view failed: %s: %s" % (type(exc).__name__, exc))
             try:
                 cur.close()
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+                debug("restore: closing definer probe cursor failed: %s: %s" % (type(exc).__name__, exc))
         return {"ok": ok, "error": err}
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("restore: closing definer probe connection failed: %s: %s" % (type(exc).__name__, exc))
+
+
+def _pregrant_view_owner_for_restore(port: int, creds: dict, home: Path) -> dict:
+    """Grant ops_view_owner SELECT on the ops_dw tables before importing the ops_report dump (DEF-07).
+
+    After DEF-07 the report view definer account holds per-table SELECT grants on ops_dw
+    (db.OPS_VIEW_OWNER_TABLES) instead of a schema-wide grant.  The ops_report dump recreates
+    the views with DEFINER='ops_view_owner'@'127.0.0.1'; MySQL checks the definer's privileges
+    on the underlying base tables while executing those CREATE VIEW statements, so the table
+    grants must exist before ops_report is imported (ops_dw is imported first).  These grants
+    are exactly the ones migrate.py issues and _replay_grants() re-applies from the backup
+    manifest afterwards, so the final SHOW GRANTS comparison is unchanged.
+    """
+    tables = list(db.OPS_VIEW_OWNER_TABLES)
+    granted: list = []
+    failures: list = []
+    t = time.monotonic()
+    conn = _admin_conn(port, creds, home)
+    try:
+        for table in tables:
+            stmt = "GRANT SELECT ON " + _qident("ops_dw") + "." + _qident(table) + " TO 'ops_view_owner'@'127.0.0.1'"
+            try:
+                cur = conn.cursor()
+                try:
+                    cur.execute(stmt)
+                finally:
+                    try:
+                        cur.close()
+                    except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+                        debug("restore-pregrant: cursor close failed: %s: %s" % (type(exc).__name__, exc))
+                granted.append(table)
+            except Exception as exc:  # noqa: BLE001
+                failures.append({"table": table, "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
+        return {
+            "ok": not failures and len(granted) == len(tables),
+            "tables": tables,
+            "granted": len(granted),
+            "failures": failures,
+            "seconds": round(time.monotonic() - t, 2),
+        }
+    finally:
+        try:
+            conn.close()
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("restore-pregrant: connection close failed: %s: %s" % (type(exc).__name__, exc))
 
 
 def _replay_grants(port: int, creds: dict, backup_grants: dict, home: Path) -> dict:
@@ -3198,8 +3458,8 @@ def _replay_grants(port: int, creds: dict, backup_grants: dict, home: Path) -> d
                     finally:
                         try:
                             cur.close()
-                        except Exception:
-                            pass
+                        except Exception as exc:  # noqa: BLE001 - best-effort cursor close
+                            debug("replay-grants: cursor close failed: %s: %s" % (type(exc).__name__, exc))
                     done += 1
                 except Exception as exc:  # noqa: BLE001
                     failures.append({"account": account, "statement": s[:220], "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
@@ -3207,8 +3467,8 @@ def _replay_grants(port: int, creds: dict, backup_grants: dict, home: Path) -> d
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - best-effort close
+            debug("replay-grants: connection close failed: %s: %s" % (type(exc).__name__, exc))
     return {"replayed": replayed, "failures": failures}
 
 
@@ -3349,15 +3609,17 @@ def _run_python_json(script: Path, args: list, *, timeout: float = 300) -> dict:
     if text:
         try:
             payload = json.loads(text)
-        except Exception:
+        except (ValueError, TypeError):
             for line in reversed(text.splitlines()):
                 line = line.strip()
                 if line.startswith("{") and line.endswith("}"):
                     try:
                         payload = json.loads(line)
                         break
-                    except Exception:
+                    except (ValueError, TypeError):
                         continue
+        if payload is None:
+            debug("%s: could not parse stdout as JSON (rc=%s, tail=%r)" % (script.name, r["rc"], text[-160:]))
     return {"rc": r["rc"], "payload": payload, "stdout_tail": text[-2500:], "stderr_tail": (r["stderr"] or "")[-2500:]}
 
 
@@ -3547,7 +3809,8 @@ def run_restore(args) -> dict:
         # ---- 2. bootstrap accounts ------------------------------------------
         say("[restore 2/9] bootstrapping accounts (root@localhost empty password, temporary profile WITHOUT skip-name-resolve) ...")
         t = time.monotonic()
-        boot = launch_mysqld(paths, paths["bootstrap_ini"], home)
+        boot, boot_launch = launch_mysqld(paths, paths["bootstrap_ini"], home)
+        inst["bootstrap_launch"] = boot_launch
         inst["pids"]["mysqld"] = boot.pid
         inst["pids"]["mysqld_launcher"] = boot.pid
         write_instance(inst, home)
@@ -3585,7 +3848,8 @@ def run_restore(args) -> dict:
         say("[restore 4/9] writing formal my.ini (skip-name-resolve) and launching MySQL on 127.0.0.1:%d ..." % db_port)
         write_text(paths["my_ini"], render_my_ini(paths, db_port, home, bootstrap=False))
         t = time.monotonic()
-        proc = launch_mysqld(paths, paths["my_ini"], home)
+        proc, launch_info = launch_mysqld(paths, paths["my_ini"], home)
+        inst["mysql_launch"] = launch_info
         inst["pids"]["mysqld"] = proc.pid
         inst["pids"]["mysqld_launcher"] = proc.pid
         write_instance(inst, home)
@@ -3619,8 +3883,17 @@ def run_restore(args) -> dict:
         import_results: dict = {}
         import_strategy: dict = {}
         import_seconds: dict = {}
+        pregrant: dict = {}
         for dbname in ("ops_dw", "ops_report", "mb_app"):
             dump_path = bdir / "dumps" / (dbname + ".sql")
+            if dbname == "ops_report":
+                # DEF-07: ops_view_owner holds per-table SELECT on ops_dw (not a schema-wide grant),
+                # so grant those tables before the ops_report dump runs CREATE VIEW ... DEFINER=ops_view_owner.
+                say("  pre-granting SELECT on ops_dw tables to ops_view_owner before the ops_report dump (DEF-07) ...")
+                pregrant = _pregrant_view_owner_for_restore(db_port, creds, home)
+                if not pregrant.get("ok"):
+                    raise RuntimeError("pre-grant SELECT on ops_dw tables to ops_view_owner failed before importing ops_report (DEF-07): " + json.dumps(pregrant, ensure_ascii=False, default=str)[:700])
+                say("  pre-granted SELECT on %d/%d ops_dw tables to ops_view_owner in %.2fs" % (pregrant["granted"], len(db.OPS_VIEW_OWNER_TABLES), pregrant["seconds"]))
             say("  importing %s (%d bytes) ..." % (dbname, dump_path.stat().st_size))
             res = _import_one_dump(db_port, "root", creds["mysql_root"], dump_path, home)
             account_used = "root"
@@ -3642,6 +3915,7 @@ def run_restore(args) -> dict:
             say("    %s imported in %.1fs as %s" % (dbname, res["seconds"], account_used))
         steps["import_seconds"] = round(time.monotonic() - t, 2)
         inst["restore"]["import_strategy"] = import_strategy
+        inst["restore"]["pregrant_view_owner"] = pregrant
         write_instance(inst, home)
         # ---- 6. replay grants + verify data ---------------------------------
         say("[restore 6/9] replaying captured account grants and verifying rows/views/definers/grants against the backup manifest ...")
@@ -3655,6 +3929,7 @@ def run_restore(args) -> dict:
         steps["verify_database_seconds"] = round(time.monotonic() - t, 2)
         db_checks = [
             {"name": "dump_import_rc0", "ok": all(v["rc"] == 0 for v in import_results.values()), "detail": {k: {"rc": v["rc"], "seconds": v["seconds"], "account": v["account"]} for k, v in import_results.items()}},
+            {"name": "view_owner_pregrant", "ok": bool(pregrant.get("ok")), "detail": pregrant},
             {"name": "table_row_counts_and_views_match_manifest", "ok": not inv_diffs, "detail": {"differences": inv_diffs[:40], "expected_totals": {d: (manifest.get("databases") or {}).get(d, {}).get("total_rows") for d in DB_NAMES}, "actual_totals": {d: actual_inv[d]["total_rows"] for d in DB_NAMES}}},
             {"name": "grant_replay", "ok": not replay["failures"], "detail": replay},
             {"name": "service_account_grants_match_backup", "ok": not grant_diffs, "detail": {"differences": grant_diffs}},
@@ -3668,6 +3943,7 @@ def run_restore(args) -> dict:
             "inventory_match": True,
             "grants_match": True,
             "import_strategy": import_strategy,
+            "pregrant_view_owner": pregrant,
             "row_counts_match": True,
             "views_match": True,
             "row_totals": {d: actual_inv[d]["total_rows"] for d in DB_NAMES},
@@ -3825,11 +4101,12 @@ def run_restore(args) -> dict:
                 "source_only_from_backup_package": True,
                 "note": "Restore read only the backup package under backups/%s/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online." % from_run,
             },
-            "import": {
-                "strategy": import_strategy,
-                "root_definer_probe": probe,
-                "databases": {dbname: {"file": "dumps/%s.sql" % dbname, "bytes": import_results[dbname]["bytes"], "rc": import_results[dbname]["rc"], "seconds": import_results[dbname]["seconds"], "account": import_results[dbname]["account"]} for dbname in DB_NAMES},
-                "grants_replayed": replay,
+        "import": {
+            "strategy": import_strategy,
+            "root_definer_probe": probe,
+            "pregrant_view_owner": pregrant,
+            "databases": {dbname: {"file": "dumps/%s.sql" % dbname, "bytes": import_results[dbname]["bytes"], "rc": import_results[dbname]["rc"], "seconds": import_results[dbname]["seconds"], "account": import_results[dbname]["account"]} for dbname in DB_NAMES},
+            "grants_replayed": replay,
             },
             "verification": {
                 "db": {
@@ -3885,19 +4162,42 @@ def run_restore(args) -> dict:
             "admin_note": "Report contains no passwords, keys or connection strings. The backup recovery pack (service account passwords + Metabase encryption key + admin credentials when present) stays under the backup directory in the runtime backups area and is never copied into the repo. MySQL root passwords are not stored in the backup pack.",
         }
         report = _sanitize_report(report)
-        config.write_json(evidence_path, report)
-        repo_copy = None
-        if not getattr(args, "no_repo_evidence", False):
+        repo_wanted = bool(getattr(args, "write_repo_evidence", False))
+        repo_ev = REPO_ROOT / "evidence"
+        repo_copy = (repo_ev / ("restore-%s.json" % to_run)) if repo_wanted else None
+        if repo_copy is not None:
             try:
-                repo_ev = REPO_ROOT / "evidence"
                 repo_ev.mkdir(parents=True, exist_ok=True)
-                repo_copy = repo_ev / ("restore-%s.json" % to_run)
+            except OSError as exc:
+                warnings.append("could not create repo evidence/ dir: %s: %s" % (type(exc).__name__, exc))
+                repo_copy = None
+        if repo_copy is not None:
+            repo_note = "Repository evidence copy written to <repo>/evidence/restore-%s.json (paths masked, no secrets)." % to_run
+        else:
+            repo_note = (
+                "Repository evidence copy not written%s; pass --write-repo-evidence / -WriteRepoEvidence to also write "
+                "<repo>/evidence/restore-%s.json. The full report stays under <SERVICE_OPS_HOME>/evidence/restore-%s.json."
+                % (" (write failed)" if repo_wanted else " (default)", to_run, to_run)
+            )
+        report["warnings"] = warnings
+        report["repo_evidence"] = {"requested": repo_wanted, "written": bool(repo_copy), "path": str(repo_copy) if repo_copy else None, "note": repo_note}
+        if repo_copy is not None:
+            try:
                 config.write_json(repo_copy, _repo_evidence_copy(report, home, to_run))
             except Exception as exc:  # noqa: BLE001
-                warnings.append("could not write sanitized repo summary into repo evidence/: %s: %s" % (type(exc).__name__, exc))
+                warnings.append("could not write sanitized repo copy into repo evidence/: %s: %s" % (type(exc).__name__, exc))
                 repo_copy = None
+                report["warnings"] = warnings
+                report["repo_evidence"]["written"] = False
+                report["repo_evidence"]["path"] = None
+                report["repo_evidence"]["note"] = "Repository evidence copy write failed: %s: %s" % (type(exc).__name__, exc)
+        config.write_json(evidence_path, _sanitize_report(report))
         say("restore complete: %s (%.1fs total; -From %s -> -To %s; db=%d web=%d)" % (status, total_seconds, from_run, to_run, db_port, web_port))
-        say("  report: %s%s" % (evidence_path, (" (sanitized copy: %s)" % repo_copy) if repo_copy else ""))
+        say("  report: %s" % evidence_path)
+        if repo_copy is not None:
+            say("  sanitized repo copy: %s" % repo_copy)
+        else:
+            say("  repo evidence copy: not written (%s; pass --write-repo-evidence to also write <repo>/evidence/restore-%s.json)" % ("default" if not repo_wanted else "write failed", to_run))
         return {
             "command": "restore",
             "ok": True,
@@ -3918,6 +4218,10 @@ def run_restore(args) -> dict:
             "source_mysql_server_uuid": manifest.get("mysql_server_uuid"),
             "versions": inst.get("versions"),
             "pids": inst.get("pids"),
+            "launch": {
+                "mysqld": inst.get("mysql_launch") or inst.get("bootstrap_launch"),
+                "metabase": inst.get("metabase_launch"),
+            },
             "metabase_url": inst["metabase_url"],
             "row_totals": {d: actual_inv[d]["total_rows"] for d in DB_NAMES},
             "table_counts": {d: actual_inv[d]["table_count"] for d in DB_NAMES},
@@ -3934,6 +4238,8 @@ def run_restore(args) -> dict:
             "instance_json": str(paths["instance_json"]),
             "report": str(evidence_path),
             "report_copy": str(repo_copy) if repo_copy else None,
+            "repo_evidence_requested": repo_wanted,
+            "repo_evidence_written": bool(repo_copy),
             "warnings": warnings,
         }
     except Exception as exc:
@@ -3951,8 +4257,8 @@ def run_restore(args) -> dict:
             inst["pids"]["metabase"] = None
             try:
                 write_instance(inst, home)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as wexc:  # noqa: BLE001
+                warn("restore failure: could not update instance.json: %s: %s" % (type(wexc).__name__, wexc))
         fail_report = {
             "report_schema": "service-ops-bi.restore-report.v1",
             "ok": False,
@@ -3974,14 +4280,36 @@ def run_restore(args) -> dict:
             "warnings": warnings,
             "sanitized": True,
         }
+        fail_repo_wanted = bool(getattr(args, "write_repo_evidence", False))
+        fail_evidence_path = REPO_ROOT / "evidence" / ("restore-%s.json" % to_run)
+        fail_repo_copy = fail_evidence_path if fail_repo_wanted else None
+        if fail_repo_copy is not None:
+            try:
+                (REPO_ROOT / "evidence").mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                warnings.append("could not create repo evidence/ dir: %s: %s" % (type(exc).__name__, exc))
+                fail_repo_copy = None
+        fail_report["warnings"] = warnings
+        fail_report["repo_evidence"] = {
+            "requested": fail_repo_wanted,
+            "written": bool(fail_repo_copy),
+            "path": str(fail_repo_copy) if fail_repo_copy else None,
+            "note": (
+                "Repository evidence copy written to <repo>/evidence/restore-%s.json (paths masked, no secrets)." % to_run
+                if fail_repo_copy
+                else "Repository evidence copy not written%s; pass --write-repo-evidence / -WriteRepoEvidence to also write <repo>/evidence/restore-%s.json."
+                % (" (write failed)" if fail_repo_wanted else " (default)", to_run)
+            ),
+        }
         try:
             config.write_json(evidence_path, _sanitize_report(fail_report))
-            if not getattr(args, "no_repo_evidence", False):
-                repo_ev = REPO_ROOT / "evidence"
-                repo_ev.mkdir(parents=True, exist_ok=True)
-                config.write_json(repo_ev / ("restore-%s.json" % to_run), _repo_evidence_copy(fail_report, home, to_run))
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            warn("restore failed and the failure evidence could not be written to %s: %s: %s" % (evidence_path, type(exc).__name__, exc))
+        if fail_repo_copy is not None:
+            try:
+                config.write_json(fail_repo_copy, _repo_evidence_copy(fail_report, home, to_run))
+            except Exception as exc:  # noqa: BLE001
+                warn("restore failed and the sanitized repo copy could not be written to %s: %s: %s" % (fail_repo_copy, type(exc).__name__, exc))
         raise RuntimeError(
             "restore failed: %s (target instance dir kept for inspection: %s; cleanup: %s; evidence: %s)"
             % (exc, paths["instance_dir"], json.dumps({k: (v or {}).get("method") if isinstance(v, dict) else v for k, v in cleanup.items()}, ensure_ascii=False, default=str), evidence_path)
@@ -4029,7 +4357,8 @@ def run_rollback(args) -> dict:
     text = (r["stdout"] or "").strip()
     try:
         payload = json.loads(text)
-    except Exception:
+    except (ValueError, TypeError) as exc:
+        debug("rollback: snapshot.py stdout is not a JSON document (%s: %s); trying the report file" % (type(exc).__name__, exc))
         payload = None
     if payload is None and report_path is not None and report_path.is_file():
         payload = config.read_json(report_path)
@@ -4037,8 +4366,8 @@ def run_rollback(args) -> dict:
         inst["last_rollback"] = {"at_utc": iso(), "to_version": int(args.to_version), "actor": actor, "reason": args.reason or "", "db_port": port, "report": str(report_path) if report_path else None}
         try:
             write_instance(inst, home)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as wexc:  # noqa: BLE001
+            warn("rollback: could not update instance.json: %s: %s" % (type(wexc).__name__, wexc))
         instance_log(inst, "rollback: " + json.dumps({"to_version": int(args.to_version), "actor": actor, "reason": args.reason or ""}, ensure_ascii=False))
     say("rollback complete: " + json.dumps({"to_version": int(args.to_version), "actor": actor, "port": port}, ensure_ascii=False))
     return {
@@ -4092,7 +4421,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--web-port", type=int, required=True)
     p.add_argument("--backup-dir", default=None, help="explicit backup directory (default: latest under backups/<from>/")
     p.add_argument("--skip-metabase-rebind", action="store_true", help="skip Metabase admin API rebind/verification")
-    p.add_argument("--no-repo-evidence", action="store_true", help="do not copy the sanitized report into <repo>/evidence/")
+    p.add_argument("--write-repo-evidence", action="store_true", default=False, help="also write the masked report copy into <repo>/evidence/restore-<to>.json (default: only <home>/evidence/restore-<to>.json)")
     p.add_argument("--verify-expect", default=None, help="expected fixture name for src/verify_metabase.py (e.g. golden, late, big; default: auto-detect, else omitted)")
 
     p = sub.add_parser("rollback", parents=[common], help="rollback the published snapshot via src/snapshot.py rollback")

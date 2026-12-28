@@ -1,7 +1,7 @@
 {
   "run_id": "m07",
   "db_port": 13329,
-  "captured_at_utc": "2026-12-28T08:32:08Z",
+  "captured_at_utc": "2026-12-28T12:49:52Z",
   "note": "complete snapshot_log after the rollback chain and v4; ROLLBACK rows carry actor/reason and batch_id NULL; PUBLISH rows carry the publishing batch_id",
   "snapshot_log": [
     {
@@ -13,7 +13,7 @@
       "actor": "service-ops-bi-import",
       "reason": "import batch #2 (golden)",
       "batch_id": 2,
-      "created_at_utc": "2026-12-28 08:28:20.246020"
+      "created_at_utc": "2026-12-28 12:46:13.344293"
     },
     {
       "log_id": 2,
@@ -24,7 +24,7 @@
       "actor": "service-ops-bi-import",
       "reason": "import batch #3 (late)",
       "batch_id": 3,
-      "created_at_utc": "2026-12-28 08:28:43.421225"
+      "created_at_utc": "2026-12-28 12:46:33.620108"
     },
     {
       "log_id": 4,
@@ -35,7 +35,7 @@
       "actor": "service-ops-bi-import",
       "reason": "import batch #5 (big)",
       "batch_id": 5,
-      "created_at_utc": "2026-12-28 08:29:49.055062"
+      "created_at_utc": "2026-12-28 12:47:32.756449"
     },
     {
       "log_id": 5,
@@ -44,9 +44,9 @@
       "from_version": 3,
       "to_version": 2,
       "actor": "m07-drill",
-      "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+      "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
       "batch_id": null,
-      "created_at_utc": "2026-12-28 08:31:08.095407"
+      "created_at_utc": "2026-12-28 12:49:08.061247"
     },
     {
       "log_id": 6,
@@ -55,9 +55,9 @@
       "from_version": 2,
       "to_version": 1,
       "actor": "m07-drill",
-      "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+      "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
       "batch_id": null,
-      "created_at_utc": "2026-12-28 08:31:27.391896"
+      "created_at_utc": "2026-12-28 12:49:26.867744"
     },
     {
       "log_id": 7,
@@ -68,13 +68,13 @@
       "actor": "service-ops-bi-import",
       "reason": "import batch #9 (extra)",
       "batch_id": 9,
-      "created_at_utc": "2026-12-28 08:32:01.691299"
+      "created_at_utc": "2026-12-28 12:49:47.615359"
     }
   ],
   "published": {
     "singleton_id": 1,
     "snapshot_version": 4,
-    "published_at_utc": "2026-12-28 08:32:01.691299",
+    "published_at_utc": "2026-12-28 12:49:47.615359",
     "published_by_batch": 9
   },
   "snapshot_versions": [
@@ -86,8 +86,8 @@
       "ticket_count": 6,
       "week_count": 3,
       "status": "superseded",
-      "created_at_utc": "2026-12-28 08:28:20.246020",
-      "superseded_at_utc": "2026-12-28 08:32:01.691299"
+      "created_at_utc": "2026-12-28 12:46:13.344293",
+      "superseded_at_utc": "2026-12-28 12:49:47.615359"
     },
     {
       "snapshot_version": 2,
@@ -97,8 +97,8 @@
       "ticket_count": 6,
       "week_count": 3,
       "status": "superseded",
-      "created_at_utc": "2026-12-28 08:28:43.421225",
-      "superseded_at_utc": "2026-12-28 08:31:27.391896"
+      "created_at_utc": "2026-12-28 12:46:33.620108",
+      "superseded_at_utc": "2026-12-28 12:49:26.867744"
     },
     {
       "snapshot_version": 3,
@@ -108,19 +108,198 @@
       "ticket_count": 10507,
       "week_count": 9,
       "status": "superseded",
-      "created_at_utc": "2026-12-28 08:29:49.055062",
-      "superseded_at_utc": "2026-12-28 08:31:08.095407"
+      "created_at_utc": "2026-12-28 12:47:32.756449",
+      "superseded_at_utc": "2026-12-28 12:49:08.061247"
     },
     {
       "snapshot_version": 4,
-      "data_cutoff_utc": "2026-07-19 16:00:00",
+      "data_cutoff_utc": "2026-06-08 01:00:00",
       "batch_id": 9,
-      "event_count": 29827,
-      "ticket_count": 10508,
-      "week_count": 9,
+      "event_count": 12,
+      "ticket_count": 7,
+      "week_count": 3,
       "status": "published",
-      "created_at_utc": "2026-12-28 08:32:01.691299",
+      "created_at_utc": "2026-12-28 12:49:47.615359",
       "superseded_at_utc": null
     }
-  ]
+  ],
+  "snapshot_batch": [
+    {
+      "snapshot_version": 1,
+      "batch_id": 2
+    },
+    {
+      "snapshot_version": 2,
+      "batch_id": 2
+    },
+    {
+      "snapshot_version": 2,
+      "batch_id": 3
+    },
+    {
+      "snapshot_version": 3,
+      "batch_id": 2
+    },
+    {
+      "snapshot_version": 3,
+      "batch_id": 3
+    },
+    {
+      "snapshot_version": 3,
+      "batch_id": 5
+    },
+    {
+      "snapshot_version": 4,
+      "batch_id": 2
+    },
+    {
+      "snapshot_version": 4,
+      "batch_id": 9
+    }
+  ],
+  "version_member_events": [
+    {
+      "snapshot_version": 1,
+      "n": 11
+    },
+    {
+      "snapshot_version": 2,
+      "n": 12
+    },
+    {
+      "snapshot_version": 3,
+      "n": 29826
+    },
+    {
+      "snapshot_version": 4,
+      "n": 12
+    }
+  ],
+  "log_row_count": 6,
+  "log_id_sequence": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+  ],
+  "rollback_row_count": 2,
+  "view_isolation_v4": {
+    "timeline_summary": {
+      "n": 12,
+      "batch_count": 2,
+      "ticket_keys": 7,
+      "v_min": 4,
+      "v_max": 4
+    },
+    "timeline_by_batch": [
+      {
+        "batch_id": 2,
+        "n": 11,
+        "introduced_version": 1
+      },
+      {
+        "batch_id": 9,
+        "n": 1,
+        "introduced_version": 4
+      }
+    ],
+    "timeline_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01",
+      "EXTRA-CREATE-1"
+    ],
+    "event_detail_summary": {
+      "n": 12,
+      "batch_count": 2,
+      "ticket_keys": 7,
+      "v_min": 4,
+      "v_max": 4,
+      "first_week": "2026-05-25",
+      "last_week": "2026-06-08"
+    },
+    "event_detail_by_batch": [
+      {
+        "batch_id": 2,
+        "n": 11
+      },
+      {
+        "batch_id": 9,
+        "n": 1
+      }
+    ],
+    "event_detail_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01",
+      "EXTRA-CREATE-1"
+    ],
+    "event_detail_0601_resolve_reopen": [
+      {
+        "week_start_text": "2026-06-01",
+        "ticket_code": "helpdesk:B",
+        "event_id": "EVT-HELPDESK-B-03",
+        "event_type": "RESOLVE",
+        "batch_id": 2,
+        "introduced_version": 1,
+        "occurred_local": "2026-06-01 02:00:00"
+      },
+      {
+        "week_start_text": "2026-06-01",
+        "ticket_code": "helpdesk:C",
+        "event_id": "EVT-HELPDESK-C-03",
+        "event_type": "RESOLVE",
+        "batch_id": 2,
+        "introduced_version": 1,
+        "occurred_local": "2026-06-02 12:00:00"
+      },
+      {
+        "week_start_text": "2026-06-01",
+        "ticket_code": "helpdesk:C",
+        "event_id": "EVT-HELPDESK-C-04",
+        "event_type": "REOPEN",
+        "batch_id": 2,
+        "introduced_version": 1,
+        "occurred_local": "2026-06-03 09:00:00"
+      }
+    ],
+    "event_detail_week_0608_rows": [
+      {
+        "week_start_text": "2026-06-08",
+        "ticket_code": "helpdesk:F",
+        "event_id": "EVT-HELPDESK-F-01",
+        "event_type": "CREATE",
+        "batch_id": 2,
+        "introduced_version": 1,
+        "occurred_local": "2026-06-08 00:00:00"
+      },
+      {
+        "week_start_text": "2026-06-08",
+        "ticket_code": "helpdesk:EXTRA-1",
+        "event_id": "EXTRA-CREATE-1",
+        "event_type": "CREATE",
+        "batch_id": 9,
+        "introduced_version": 4,
+        "occurred_local": "2026-06-08 09:00:00"
+      }
+    ]
+  }
 }

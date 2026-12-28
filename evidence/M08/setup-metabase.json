@@ -1,6 +1,6 @@
 {
-  "run_id": "review01",
-  "started_at": "2026-12-28T06:33:35+00:00",
+  "run_id": "review02",
+  "started_at": "2026-12-28T11:17:02+00:00",
   "web_port": 13000,
   "db_port": 13326,
   "base_url": "http://127.0.0.1:13000",
@@ -256,9 +256,9 @@
   "dashboards": [
     {
       "key": "weekly",
-      "id": 12,
+      "id": 6,
       "name": "主管周报",
-      "url": "/dashboard/12",
+      "url": "/dashboard/6",
       "parameters": [
         [
           "week",
@@ -277,9 +277,9 @@
         ]
       ],
       "parameter_ids": {
-        "week": "8f47eed5-8597-4684-94f1-bca406d7785a",
-        "site": "bea8d7b4-f13f-4273-ba92-566dbb00b44e",
-        "team": "31e3858a-b9fd-495f-a411-3c2a0f656925"
+        "week": "132c670c-a419-4dec-9427-3de8f860c016",
+        "site": "d14b5bd4-4e2e-4383-9d1c-7a42abfac528",
+        "team": "676a7248-ed69-4ea9-97aa-656df8f6757a"
       },
       "dashcard_count": 12,
       "mapping_count": 34,
@@ -313,7 +313,7 @@
       ],
       "links": {
         "followup": {
-          "target_dashboard": 13,
+          "target_dashboard": 7,
           "target_name": "跟进清单",
           "cards": [
             "K1",
@@ -346,9 +346,9 @@
     },
     {
       "key": "followup",
-      "id": 13,
+      "id": 7,
       "name": "跟进清单",
-      "url": "/dashboard/13",
+      "url": "/dashboard/7",
       "parameters": [
         [
           "week",
@@ -367,9 +367,9 @@
         ]
       ],
       "parameter_ids": {
-        "week": "2bac0925-ee55-475c-8042-74668351bc31",
-        "site": "1a8cc444-595f-43e8-8cf0-db0392a44421",
-        "team": "4d7cc8bf-2fd9-401f-aced-b6f6e473105e"
+        "week": "0eff5dc3-029d-4f0b-9737-73ebb43405b3",
+        "site": "1dc43f22-06a9-4920-9548-9471cb278fb6",
+        "team": "972fb48b-b73e-4a7d-abe1-e256a0f32b2a"
       },
       "dashcard_count": 9,
       "mapping_count": 22,
@@ -461,7 +461,7 @@
           "5": "read"
         }
       },
-      "revision": 6,
+      "revision": 3,
       "readback": {
         "2": {
           "root": "write",
@@ -678,6 +678,6 @@
     "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
     "ok": true
   },
-  "finished_at": "2026-12-28T06:33:39+00:00",
+  "finished_at": "2026-12-28T11:17:08+00:00",
   "ok": true
 }

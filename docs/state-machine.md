@@ -1,18 +1,18 @@
 # 工单事件状态机、合法转换与隔离规则
 
 > 本文定义工单事件（`CREATE` / `REPLY` / `RESOLVE` / `REOPEN`）的聚合状态、合法与非法转换、同一时刻的定序、首响规则与坏批次隔离，并给出批次/快照版本的状态流转。
-> 本文已按当前实现（`src/rules.py`、`src/load.py`、`src/snapshot.py`、`sql/migrations/`）对齐；实现细节与错误码以代码为准。阶段 2 收尾已回填离线测试（109 项，约 9–11 s，最近一次 9.268 s）、夹具矩阵/对账、M03/M06 实测、M10 备份/恢复演练、M09 双视口浏览器验收、M04 补录/重放、M05 待定/边界/零分母/空态，以及 M07 独立实例演练（`m07`，13329/13003，1187/1187、0 失败、610.31 s；覆盖 `-CrashStage started`/`before_commit` 中断重放、`rollback 3→2` 与 `2→1`、重放/冲突与 v4）；回滚后无独立 UI 截图，回滚状态由 `validate` 438/0、`verify` 343/343 与 352/352、`snapshot_log`/`v_published_status` API 断言验证（`evidence/M07/` 68 文件）；`M01–M10` 结论由 lead 在 `REVIEW.md` 登记（全部 PASS）。
+> 本文已按当前实现（`src/rules.py`、`src/load.py`、`src/snapshot.py`、`sql/migrations/`）对齐；实现细节与错误码以代码为准。**独立验收整改（阶段 3，2026-12-28）已完成并终验**：新增 `snapshot_batch` 版本成员隔离（发布继承父版本批次集，回滚后新版本只基于目标版本批次集，不复活被回滚事件）与 `ticket_event` 唯一键 `(batch_id, source, event_id)`；回滚后再导入 v4=golden+EXTRA-1=12 事件/7 工单/3 周。**终版实测**：M07 `m07`（13329/13003）attempt10 通过：1403/1403、0 失败 0 警告、518.26 s、8 条偏差、68 文件；回滚 3→2→1、`snapshot_log` 6 行 `log_id [1,2,4,5,6,7]`（#3 空号）、v4 06-08 期初4/新增2/解决0/重开0/期末6/首响 `0/1 = 0.00%`/待定1（EXTRA-1）/超时4（A,D,E,F）、06-01 保持 `1/3 = 33.33%`、D 不复活；`validate`/`verify`：golden 391/0/0 与 352/352、late 409/0/0 与 343/343、big 1090/0/0 与 291/291、rollback→v2 488/0/0 与 343/343、rollback→v1 488/0/0 与 352/352、改名 1101/0/0、conflict 1125/0/0、late-again 1136/0/0；矩阵 13 组全过（`evidence/qa/fixture-matrix.json`）。恢复 `restore01` 终跑 `-WriteRepoEvidence` 127.50 s（默认首跑 120.81 s 不写仓库）、full verify 291/291、`validate` 1175/0/0、`verify_permissions` 126/0、`restore-ui` 370/370（22 图）；`M01–M10` 验收结论见 `REVIEW.md`（PASS 10 / FAIL 0 / BLOCKED 0 / NOT_RUN 0）与 `docs/uat.md`。
 > 指标定义与边界见 [metrics.md](metrics.md)，周报解释见 [../weekly-review.md](../weekly-review.md)。
-> **实现状态**：`snapshot_log` 由 `sql/migrations/002_snapshot_log.sql` 创建（`PUBLISH`/`ROLLBACK`）；`snapshot_version.status` 仅 `published`/`superseded`（无 `rolled_back`）；`rollback.ps1` → `src/snapshot.py` 已实现，只切换指针与状态并记录 `ROLLBACK`，不删事件、不重写 `weekly_ticket`。
+> **实现状态**：`snapshot_log` 由 `sql/migrations/002_snapshot_log.sql` 创建（`PUBLISH`/`ROLLBACK`）；版本成员由 `sql/migrations/003_snapshot_batch.sql` 的 `snapshot_batch(snapshot_version, batch_id)` 定义；`snapshot_version.status` 仅 `published`/`superseded`（无 `rolled_back`）；`rollback.ps1` → `src/snapshot.py` 只切换指针与状态并记录 `ROLLBACK`，**不删事件、不改 `snapshot_batch`、不重写历史版本的 `weekly_ticket`**；回滚后的下一次导入以目标版本的批次集合为基（`_load_existing` 按 `snapshot_batch` 读取），不会复活被回滚版本的事件。
 
 ## 1. 聚合身份与事件键
 
 | 概念 | 键 | 说明 |
 |---|---|---|
 | 工单（聚合根） | `(source, ticket_id)` | **跨来源同号独立**：来源 A 的 T-1 与来源 B 的 T-1 是两张不同工单，分别建状态、分别计新增/积压 |
-| 事件唯一键 | `(source, event_id)` | `ticket_event` 唯一约束；重复处理按哈希判定跳过或冲突 |
+| 事件唯一键 | 物理 `(batch_id, source, event_id)`；业务 `(source, event_id)` | 物理唯一约束允许同一事件在回滚后重导时跨批保留（审计）；同一发布版本内的 `(source, event_id)` 唯一由导入计划保证；重复/冲突按当前发布版本的批次集合与哈希判定 |
 | 周期归属 | 事件 `occurred_at` 所在北京时间周 | 按发生时间，不按接收时间；周界左闭右开 |
-| 版本归属 | 接收批次所在的快照版本 | `weekly_ticket` 按 `(snapshot_version, week, source, ticket_id)` 保留；`published_snapshot` 指向当前发布版本 |
+| 版本归属 | 快照版本 = `snapshot_batch` 中的批次集合 | 发布 vN 时 `snapshot_batch` 继承父版本批次集合并加入本批；`weekly_ticket` 按 `(snapshot_version, week, source, ticket_id)` 保留；`published_snapshot` 指向当前发布版本 |
 
 事件携带字段：`source, event_id, ticket_id, site, team, priority, event_type, occurred_at, ingested_at`。
 
@@ -102,8 +102,9 @@
 ## 6. 重复、冲突与哈希
 
 - 事件内容哈希（`payload_sha256`）基于规范化业务字段：`source, event_id, ticket_id, site_code, team_code, priority, event_type, occurred_at_utc`（UTC 微秒格式），**不含 `ingested_at`、批次、行号与原始站点/团队中文名**。
-- **同键同内容**：`(source, event_id)` 已存在且哈希一致 → **跳过**（计入重复数），不报错、不产生新事件。
-- **同键异内容**：`(source, event_id)` 已存在但哈希不同 → **冲突**，整批拒绝（隔离），旧事件保持不变。
+- **比较基线**：重复/冲突比较的是**当前发布版本批次集合**（`published_snapshot` → `snapshot_batch`）中的事件，不是 `ticket_event` 全表；被回滚版本批次中的事件仍保留在 `ticket_event` 物理表中作审计，但不参与比较。
+- **同键同内容**：当前版本中 `(source, event_id)` 已存在且哈希一致 → **跳过**（计入重复数），不报错、不产生新事件。
+- **同键异内容**：当前版本中 `(source, event_id)` 已存在但哈希不同 → **冲突**，整批拒绝（隔离），旧事件保持不变。
 - **批内重复**：同一文件内同键同内容 → 后出现行计重复跳过；同键异内容 → 后出现行以 `CONFLICT_KEY_CONTENT` 拒绝并整批拒绝。
 - **跨来源同号**：不同 `source` 的事件互不冲突；`(source, ticket_id)` 相同也按不同工单独立计算。
 - 重复文件、换文件名重放：若文件内事件与已发布内容一致，新增为 0、不产生新版本；文件名不参与去重。
@@ -114,7 +115,7 @@
 
 1. **格式/字段校验**：UTF-8、列齐全、必填字段非空、`priority` 合法、`event_type` 合法。
 2. **时间校验**：`occurred_at`/`ingested_at` 可解析且带时区偏移；无时区、非法日期、缺字段 → 拒绝。
-3. **重复/冲突校验**：按 `(source, event_id)` 与已发布事件及批内事件比对哈希；同内容跳过，异内容冲突。
+3. **重复/冲突校验**：按 `(source, event_id)` 与当前发布版本批次集合中的事件及批内事件比对哈希；同内容跳过，异内容冲突。
 4. **状态机校验**：将“已发布历史 + 本批新增”按工单合并、按 `occurred_at` 重排，验证每条事件在当时的合法性与定序；非法转换/无法定序 → 拒绝。
 5. **候选重算与对账**：生成候选版本，校验守恒、首响/待定/超时口径与样本对账；失败则整批不发布（见 §9）。
 
@@ -216,9 +217,11 @@ stateDiagram-v2
 ```
 
 - 所有版本（候选成功发布或历史版本）都按 `snapshot_version` 保留；`weekly_ticket` 不覆盖旧版本。
-- `published_snapshot` 是唯一“当前对外可见”指针；报表视图只按当前指针过滤。
+- **版本成员（`snapshot_batch`）**：`snapshot_batch(snapshot_version, batch_id)` 记录组成该版本的导入批次（主键 `(snapshot_version, batch_id)`，外键指向 `snapshot_version` 与 `import_batch`）；发布 vN 时在同一事务中插入 `(N, 本批 batch_id)` 并继承 `before_version` 的批次集合；回滚不修改 `snapshot_batch`，因此切回旧版本时可见事件与 `weekly_ticket` 回到旧版本成员。
+- `published_snapshot` 是唯一“当前对外可见”指针；报表视图按当前指针与 `snapshot_batch` 过滤版本成员（`v_ticket_timeline`/`v_event_detail` 为 `JOIN snapshot_batch sb ON sb.snapshot_version=ps.snapshot_version AND sb.batch_id=e.batch_id`；`introduced_version` 仍取事件批对应的版本）。
 - `snapshot_log`（`log_id, snapshot_version, action ENUM('PUBLISH','ROLLBACK'), from_version, to_version, actor, reason, batch_id, created_at_utc`）记录每次发布与回滚；`snapshot_version.status` 仅 `published`/`superseded`，**没有** `rolled_back` 状态。
-- 回滚（`rollback.ps1 -RunId <id> -ToVersion <n> [-Actor <name>] [-Reason <text>]` → `src/snapshot.py`）：在导入锁内锁定当前指针与目标版本；当前版本置 `superseded` 并记 `superseded_at_utc`，目标版本置 `published`、清空 `superseded_at_utc`；`published_snapshot` 的 `snapshot_version`/`published_at_utc`（=回滚时刻）/`published_by_batch`（=目标版本原批次）随之更新；`snapshot_log` 追加 `ROLLBACK`（`from_version`→`to_version`，`batch_id=NULL`）。不删除事件、不重写 `weekly_ticket`、不重新计算；目标版本原始 `PUBLISH` 时刻保留在 `snapshot_log`。目标版本不存在、等于当前版本或指针缺失时报错且不改状态。
+- 回滚（`rollback.ps1 -RunId <id> -ToVersion <n> [-Actor <name>] [-Reason <text>]` → `src/snapshot.py`）：在导入锁内锁定当前指针与目标版本；当前版本置 `superseded` 并记 `superseded_at_utc`，目标版本置 `published`、清空 `superseded_at_utc`；`published_snapshot` 的 `snapshot_version`/`published_at_utc`（=回滚时刻）/`published_by_batch`（=目标版本原批次）随之更新；`snapshot_log` 追加 `ROLLBACK`（`from_version`→`to_version`，`batch_id=NULL`）。不删除事件、不改 `snapshot_batch`、不重写 `weekly_ticket`、不重新计算；目标版本原始 `PUBLISH` 时刻保留在 `snapshot_log`。目标版本不存在、等于当前版本或指针缺失时报错且不改状态。
+- **回滚后再导入**：以当前指针版本（即被切回的旧版）的批次集合为基，加上本批新增事件生成新版本（版本号 = 当前最大版本 + 1；`snapshot_batch` 继承目标版本批次集合并加入本批）；被回滚的 `superseded` 批次不参与计算，因此其事件不会复活（`m07` 实测：回滚 `v3→v1` 后导入 `rollback_extra` 1 行新单生成 `v4`，成员仅 `v1` 的 11 条 + 新批 1 条 = 12 条事件、7 张工单、3 个物化周（05-25、06-01、06-08，cutoff `2026-06-08 09:00` 北京）；`ticket_event` 物理总行仍保留 29827 行旧批审计（batch 2/3/5/9），但 `v4.event_count=12`、`weekly_ticket` 按 v4 事件集重物化；`v_ticket_timeline`/`v_event_detail` 06-08 周仅 2 行：F（`EVT-HELPDESK-F-01`，batch2，`introduced_version=1`，06-08 00:00）与 EXTRA-1（`EXTRA-CREATE-1`，batch9，`introduced_version=4`，06-08 09:00））。**`v4` 下 06-08 周**（cutoff 09:00）：期初 4（A,C,D,E）、新增 2（F、EXTRA-1）、解决 0、重开 0、期末 6、首响达标 `0/1 = 0.00%`（F 进分母：06-08 00:00 创建、due 01:00、未回复）、待定 1（EXTRA-1，due 06-08 13:00）、超时未响应 4（A,D,E,F）；F 已到期未回复（overdue=1、pending=0、`last_status=开放`），E 在 cutoff 09:00 已到期仍开放无回复进入超时（非本周新增，不进分母/待定）；`v_followup_list` 06-08 共 6 行（A,C,D,E,EXTRA-1,F），`v_pending_list` 仅 `helpdesk:EXTRA-1`；05-25、06-01 与 golden v1 完全一致（06-01 `1/3 = 33.33%`、超时 [A,D]、待定 1（E），D 回复不复活）。`snapshot_log` 最终 6 行 `log_id [1,2,4,5,6,7]`（#1 PUBLISH None→1 batch2；#2 PUBLISH 1→2 batch3；#4 PUBLISH 2→3 batch5；#5 ROLLBACK 3→2 v2；#6 ROLLBACK 2→1 v1；#7 PUBLISH 1→4 batch9；#3 为空号，`before_commit` 崩溃事务自增消耗后回滚）；回滚后读数：3→2（late v2）06-01 `2/3 = 66.67%`、超时 [A]、F1 1 行 A；2→1（golden v1）06-01 `1/3 = 33.33%`、超时 [A,D] 2 行、F1 A,D、期初1/新增4/解决2/重开1/期末4/待定1（E）。
 - 回滚后看板显示所选历史版本，数据截至中的版本号与“快照发布时间”随当前指针变化（回滚时刻）；旧版本原始发布时间可在 `v_snapshot_log` 查到。
 - 发布失败/候选未切换：`published_snapshot` 不动，用户仍见旧版；候选记录与失败批次可在运维侧核对。
 
@@ -265,4 +268,4 @@ stateDiagram-v2
 3. **非 CREATE 事件携带的 site/team/priority 与创建不一致**：实际以 `ATTRIBUTE_CHANGE` 拒绝并整批拒绝（代码比较 `site_code/team_code/priority`）。
 4. **跨周边界**：只处理 `occurred_at < 周末边界` 的事件；周末后才发生的 `REPLY` 不回写旧周，旧周保持原判（更早到期则不达标，更晚到期则待定）。但发生时间仍在旧周内的迟到 `REPLY` 会随新版本重算旧周（如 `late` 的 D），见 `metrics.md` §5。
 5. **批次/快照枚举与错误码**：已按实际代码固定（§7.2、§9）；`snapshot_version.status` 无 `rolled_back`，回滚语义见 §9.2。
-6. **回填状态**：离线测试（109 项，约 9–11 s，最近一次 9.268 s）、夹具矩阵（13 组 0 失败）、M03/M06 实测、M10 备份/恢复演练、M09 终轮 `review01` 双视口浏览器验收（640/640、48 图）、M04 补录/重放（`review01` v1→v2、06-01 2/3=66.67%、超时仅 A、重放 duplicate）、M05 待定/边界/零分母/空态（13 组矩阵）与 **M07 独立实例演练**（`m07`，1187/1187、0 失败、610.31 s）均已回填（`docs/uat.md` §4、§5，`evidence/M07/` 68 文件）。M07 中的回滚实跑证据：`rollback 3→2`（08:31:08Z）、`rollback 2→1`（08:31:27Z），actor `m07-drill`、`batch_id=null`；`snapshot_log` 6 行含 #5/#6 `ROLLBACK`、#7 `PUBLISH 1→4`（v4）；`validate` 438/0（late 与 golden 各一次）、`verify` 343/343 与 352/352；`review01` 保持 v3 未回滚。回滚后未单独截看板画面，由上述视图/接口断言与 `snapshot_log` 覆盖；`M01–M10` 结论由 lead 在 `REVIEW.md` 登记（全部 PASS）。
+6. **回填状态**：独立验收报告记录的旧版结论（旧 M07 1187/1187、`review01` 640/640、旧恢复 120.92 s、旧 `INDEX.json` 124 文件等）仅作整改前后对照归档；**阶段 3 整改终版**：回滚后增量导入按 `snapshot_batch` 版本成员隔离（回滚后再导入不复活旧版本事件，v4 的成员 = 目标版本批次集 + 本批）。M07 `m07`（13329/13003）最终通过轮次 attempt10（`evidence/M07/m07-summary.json`：1403/1403、0 失败 0 警告、518.26 s、8 条偏差、68 文件；attempt1–9 为演练脚本自身断言口径修正，归档 `<home>/logs/qa-m07/attemptN/`，不改产品语义）；v4 新语义与回滚读数见 §9.2（12 事件/7 工单/3 周、06-08 期初4/新增2/解决0/重开0/期末6/首响达标 `0/1 = 0.00%`/待定1（EXTRA-1）/超时4（A,D,E,F）、06-01 保持 33.33% 不复活 D 回复）。恢复 `restore01`（`review02` 备份）终跑 127.50 s（默认首跑 120.81 s 不写仓库）：`validate` 1175/0/0 含 7 批次、`verify_metabase` full 291/291 与 `--access-only` 110/110、`verify_permissions` 126/0、精简 `restore-ui` 370/370（22 图）；DEF-07 回归首次导入 `ops_report` 报 `ERROR 1356`，以 `_pregrant_view_owner_for_restore` 预授 10 表修复后重跑成功（详见 [runbook.md](runbook.md) §8.2.2）。最终验收结论以 `REVIEW.md` 与 `evidence/` 为准。

@@ -1,12 +1,12 @@
 {
   "manifest_schema": "service-ops-bi.backup.v1",
   "ok": true,
-  "run_id": "review01",
-  "backup_id": "20261228T072342Z",
-  "created_at_utc": "2026-12-28T07:23:42Z",
-  "completed_at_utc": "2026-12-28T07:23:48Z",
-  "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
-  "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+  "run_id": "review02",
+  "backup_id": "20261228T114246Z",
+  "created_at_utc": "2026-12-28T11:42:46Z",
+  "completed_at_utc": "2026-12-28T11:42:53Z",
+  "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
+  "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
   "host": "127.0.0.1",
   "ports": {
     "db_port": 13326,
@@ -31,25 +31,25 @@
       "path": "dumps/ops_dw.sql",
       "role": "dump",
       "database": "ops_dw",
-      "bytes": 27111209,
-      "sha256": "fadfafb747d19693ff928599d3ee099423b71cceeb3dffd28aa743d7daae9ba4",
-      "seconds": 0.45
+      "bytes": 27112457,
+      "sha256": "4cbf64fa0cc93caf7b9e67b5e99b9b288813d8616815412eb1f6c619b22c0f21",
+      "seconds": 0.53
     },
     {
       "path": "dumps/ops_report.sql",
       "role": "dump",
       "database": "ops_report",
-      "bytes": 37642,
-      "sha256": "2b8d932ace0ed9a1acf40ac2f45d14d32d8a19df175ec19981542c1efb0f1124",
-      "seconds": 0.11
+      "bytes": 37794,
+      "sha256": "c59b7a7d93b0c422b44fb2fac56b25baf33ef37ef0177099300cb5f6bd8fd997",
+      "seconds": 0.13
     },
     {
       "path": "dumps/mb_app.sql",
       "role": "dump",
       "database": "mb_app",
-      "bytes": 5496804,
-      "sha256": "208fceb599ca31ba83055e2c4e23b0a34d602a1db42c4167121e6393f8642097",
-      "seconds": 1.79
+      "bytes": 4177345,
+      "sha256": "aa9c86b781f21306bdcd4a7ceb02b98367b8fe7d7d73f563dde3cdf2fcdb9132",
+      "seconds": 2.09
     },
     {
       "path": "grants/root_127.0.0.1.txt",
@@ -79,9 +79,9 @@
       "path": "grants/ops_view_owner_127.0.0.1.txt",
       "role": "grants",
       "account": "ops_view_owner@127.0.0.1",
-      "statements": 12,
-      "bytes": 911,
-      "sha256": "34e5839bf6859c84ae3d64c94ffdf72160ca18485bdce44ccd63667948e0ae7e"
+      "statements": 21,
+      "bytes": 1587,
+      "sha256": "a4fc6eb08a17e7b3093383c43cb8a01712e93c9c3d2088521e3393ac7e2505cf"
     },
     {
       "path": "grants/ops_loader_127.0.0.1.txt",
@@ -111,20 +111,20 @@
       "path": "grants/grants.sql",
       "role": "grants_index",
       "accounts": 7,
-      "bytes": 5188,
-      "sha256": "6b827f52fc873a6775fabe5b01dccb89edf114e14b04bde2e7a88c8bac98169c"
+      "bytes": 5864,
+      "sha256": "6c1fc4a20424853ee80c29e96c7b5ed1eab7246389618688f543d77be667fd75"
     },
     {
       "path": "recovery/credentials.backup.json",
       "role": "recovery_credentials",
       "bytes": 861,
-      "sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1"
+      "sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a"
     },
     {
       "path": "recovery/account_rebuild.md",
       "role": "recovery_account_rebuild",
-      "bytes": 7006,
-      "sha256": "10b59e7bf4e6f1560a6525b3c19c5ad7be229500e52155e5fab5ccd5fd436c64"
+      "bytes": 7718,
+      "sha256": "0d8412122acf8d6d60f66fc885cb8ddb56c622da710dc599d6cdd67540cde940"
     },
     {
       "path": "recovery/metabase_admin.backup.json",
@@ -142,14 +142,15 @@
         "published_snapshot": 1,
         "raw_event": 29881,
         "reject_row": 23,
-        "schema_migration": 5,
+        "schema_migration": 6,
+        "snapshot_batch": 6,
         "snapshot_log": 3,
         "snapshot_version": 3,
         "ticket_event": 29826,
         "weekly_period": 15,
         "weekly_ticket": 47241
       },
-      "table_count": 12,
+      "table_count": 13,
       "views": {
         "q_batch_summary": {
           "definer": null,
@@ -173,7 +174,7 @@
         }
       },
       "view_count": 5,
-      "total_rows": 107011
+      "total_rows": 107018
     },
     "ops_report": {
       "tables": {},
@@ -248,13 +249,13 @@
         "cloud_migration": 0,
         "collection": 7,
         "collection_bookmark": 0,
-        "collection_permission_graph_revision": 8,
+        "collection_permission_graph_revision": 6,
         "comment": 0,
         "comment_reaction": 0,
         "connection_impersonations": 0,
         "content_diagnostics_finding": 0,
         "content_translation": 0,
-        "core_session": 124,
+        "core_session": 60,
         "core_user": 4,
         "custom_viz_plugin": 0,
         "dashboard_bookmark": 0,
@@ -268,7 +269,7 @@
         "data_test_run": 0,
         "databasechangelog": 2366,
         "databasechangelog_first_run": 0,
-        "databasechangelog_version": 2,
+        "databasechangelog_version": 1,
         "db_router": 0,
         "dependency": 0,
         "dependency_status": 40,
@@ -290,7 +291,7 @@
         "impersonation_query_cache": 0,
         "implicit_action": 0,
         "label": 0,
-        "login_history": 124,
+        "login_history": 60,
         "mcp_feedback": 0,
         "mcp_group_permission": 3,
         "mcp_query_handle": 0,
@@ -358,14 +359,14 @@
         "qrtz_simple_triggers": 2,
         "qrtz_simprop_triggers": 6,
         "qrtz_triggers": 31,
-        "query": 758,
+        "query": 372,
         "query_action": 0,
         "query_cache": 0,
-        "query_execution": 2901,
+        "query_execution": 1905,
         "query_field": 0,
         "query_table": 0,
         "queue_message_outbox": 0,
-        "recent_views": 42,
+        "recent_views": 39,
         "remote_sync_object": 0,
         "remote_sync_object_for_downgrade": 0,
         "remote_sync_task": 0,
@@ -378,9 +379,9 @@
         "result_metadata_status": 0,
         "revision": 44,
         "sandboxes": 0,
-        "search_index__6tctjuywath41ezwbg2se": 89,
-        "search_index__pv1eowfhgpgfxnf2mmks5": 89,
-        "search_index__zua5v8ebq4b66ns76fzrx": 52,
+        "search_index__2a2va6ft5ajqu_5oavd3m": 89,
+        "search_index__bxmx1rayujht7f7z5fokn": 89,
+        "search_index__r0gnodzeraf1467q0uion": 52,
         "search_index_metadata": 3,
         "secret": 0,
         "security_advisory": 0,
@@ -523,7 +524,7 @@
         }
       },
       "view_count": 23,
-      "total_rows": 7495
+      "total_rows": 5979
     }
   },
   "row_counts": {
@@ -535,14 +536,15 @@
         "published_snapshot": 1,
         "raw_event": 29881,
         "reject_row": 23,
-        "schema_migration": 5,
+        "schema_migration": 6,
+        "snapshot_batch": 6,
         "snapshot_log": 3,
         "snapshot_version": 3,
         "ticket_event": 29826,
         "weekly_period": 15,
         "weekly_ticket": 47241
       },
-      "total_rows": 107011
+      "total_rows": 107018
     },
     "ops_report": {
       "tables": {},
@@ -573,13 +575,13 @@
         "cloud_migration": 0,
         "collection": 7,
         "collection_bookmark": 0,
-        "collection_permission_graph_revision": 8,
+        "collection_permission_graph_revision": 6,
         "comment": 0,
         "comment_reaction": 0,
         "connection_impersonations": 0,
         "content_diagnostics_finding": 0,
         "content_translation": 0,
-        "core_session": 124,
+        "core_session": 60,
         "core_user": 4,
         "custom_viz_plugin": 0,
         "dashboard_bookmark": 0,
@@ -593,7 +595,7 @@
         "data_test_run": 0,
         "databasechangelog": 2366,
         "databasechangelog_first_run": 0,
-        "databasechangelog_version": 2,
+        "databasechangelog_version": 1,
         "db_router": 0,
         "dependency": 0,
         "dependency_status": 40,
@@ -615,7 +617,7 @@
         "impersonation_query_cache": 0,
         "implicit_action": 0,
         "label": 0,
-        "login_history": 124,
+        "login_history": 60,
         "mcp_feedback": 0,
         "mcp_group_permission": 3,
         "mcp_query_handle": 0,
@@ -683,14 +685,14 @@
         "qrtz_simple_triggers": 2,
         "qrtz_simprop_triggers": 6,
         "qrtz_triggers": 31,
-        "query": 758,
+        "query": 372,
         "query_action": 0,
         "query_cache": 0,
-        "query_execution": 2901,
+        "query_execution": 1905,
         "query_field": 0,
         "query_table": 0,
         "queue_message_outbox": 0,
-        "recent_views": 42,
+        "recent_views": 39,
         "remote_sync_object": 0,
         "remote_sync_object_for_downgrade": 0,
         "remote_sync_task": 0,
@@ -703,9 +705,9 @@
         "result_metadata_status": 0,
         "revision": 44,
         "sandboxes": 0,
-        "search_index__6tctjuywath41ezwbg2se": 89,
-        "search_index__pv1eowfhgpgfxnf2mmks5": 89,
-        "search_index__zua5v8ebq4b66ns76fzrx": 52,
+        "search_index__2a2va6ft5ajqu_5oavd3m": 89,
+        "search_index__bxmx1rayujht7f7z5fokn": 89,
+        "search_index__r0gnodzeraf1467q0uion": 52,
         "search_index_metadata": 3,
         "secret": 0,
         "security_advisory": 0,
@@ -752,7 +754,7 @@
         "workspace": 0,
         "workspace_database": 0
       },
-      "total_rows": 7495
+      "total_rows": 5979
     }
   },
   "grants": {
@@ -774,7 +776,16 @@
       ],
       "ops_view_owner@127.0.0.1": [
         "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1`",
-        "GRANT SELECT ON `ops_dw`.* TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`dim_site` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`dim_team` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`import_batch` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`published_snapshot` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`snapshot_batch` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`snapshot_log` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`snapshot_version` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`ticket_event` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`weekly_period` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.`weekly_ticket` TO `ops_view_owner`@`127.0.0.1`",
         "GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1`",
         "GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1`",
         "GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1`",
@@ -820,14 +831,14 @@
     ]
   },
   "quiesce": {
-    "at_utc": "2026-12-28T07:23:45Z",
+    "at_utc": "2026-12-28T11:42:50Z",
     "active_imports_before": 0,
     "metabase_stopped": true,
     "read_only_on": true,
     "read_only_verified": true,
     "active_imports_after_quiesce": 0,
     "read_only_released": true,
-    "read_only_released_at_utc": "2026-12-28T07:23:48Z"
+    "read_only_released_at_utc": "2026-12-28T11:42:53Z"
   },
   "metabase": {
     "stopped_for_backup": true,
@@ -839,12 +850,12 @@
       "graceful_supported": false,
       "alive_after": false,
       "port_released": true,
-      "pid": 11884
+      "pid": 20628
     }
   },
   "recovery": {
     "credentials_backup": "recovery/credentials.backup.json",
-    "credentials_backup_sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1",
+    "credentials_backup_sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a",
     "account_rebuild": "recovery/account_rebuild.md",
     "root_password_included": false,
     "metabase_encryption_key_present": true,
@@ -852,10 +863,10 @@
     "metabase_admin_backup_present": true,
     "metabase_admin_backup": "recovery/metabase_admin.backup.json",
     "metabase_admin_backup_sha256": "094cdb93cb0347995fb2a4bd36c6088e3ed2081423505007fcadd9afaaa08b36",
-    "account_rebuild_sha256": "10b59e7bf4e6f1560a6525b3c19c5ad7be229500e52155e5fab5ccd5fd436c64"
+    "account_rebuild_sha256": "0d8412122acf8d6d60f66fc885cb8ddb56c622da710dc599d6cdd67540cde940"
   },
   "metabase_encryption_key_present": true,
   "metabase_encryption_key_sha256": "a941aca04a8c890fa9fd4acac680fcd1e387552df306529a2b1912b958d43ffe",
-  "admin_note": "Backup taken while writes were quiesced (Metabase stopped, @@global.read_only=1 verified, 0 imports in status='started'); Metabase is left stopped after the backup by default. MySQL stays running. Start it again with scripts/start.ps1 -RunId review01 (or re-run backup.ps1 with -RestartMetabase).",
+  "admin_note": "Backup taken while writes were quiesced (Metabase stopped, @@global.read_only=1 verified, 0 imports in status='started'); Metabase is left stopped after the backup by default. MySQL stays running. Start it again with scripts/start.ps1 -RunId review02 (or re-run backup.ps1 with -RestartMetabase).",
   "warnings": []
 }

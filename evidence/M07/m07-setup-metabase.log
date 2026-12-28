@@ -1,6 +1,6 @@
 argv: "<USERPROFILE>\Programs\Python\Python313\python.exe" -X utf8 "<REPO_ROOT>\src\setup_metabase.py" --run-id m07 --db-port 13329 --web-port 13003 --timeout 300 --report "<SERVICE_OPS_HOME>\logs\qa-m07\setup-metabase-report.json"
 rc: 0
-seconds: 10.5
+seconds: 8.18
 ----- STDOUT -----
 {
   "ok": true,

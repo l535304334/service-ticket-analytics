@@ -1,12 +1,13 @@
-command: python -m unittest discover -s tests
-cwd: <REPO_ROOT>
-captured_at_local: 2026-12-28 16:40:26
-exit_code: 0
----
-generated 2 fixture(s) -> <TEMP>/sobi_cli_k1ku0qui/golden, <TEMP>/sobi_cli_k1ku0qui/scenarios/pending_only
+# Offline unit tests (no database, no network)
+# Captured (UTC): 2026-12-28T12:57:03Z
+# Command: python -m unittest discover -s tests
+# Exit code: 0
+
+generated 2 fixture(s) -> <USERPROFILE>/Temp/sobi_cli_nnz2dpkq/golden, <USERPROFILE>/Temp/sobi_cli_nnz2dpkq/scenarios/pending_only
   self_check: PASS
-.............................................................................................................
+................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 109 tests in 9.268s
+Ran 144 tests in 8.698s
 
 OK
+

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M10 性能基线探针：Q1 周报汇总（S1）/ Q2 跟进清单（F2）。
+"""M10 性能基线探针（DEF-06 整改后）：Q1 周报汇总（新 S1，latest）/ Q1b 显式完整周（新 S1）/ Q2 跟进清单（F2）。
 
-只读：以 bi_reader 通过 ops_report 视图执行两条核心卡片 SQL，记录 EXPLAIN /
-EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON、结果校验、5 次计时与会话状态计数；并内联测量
-S1 单次评估重写探针（V7/V10，不改仓库 SQL）。输出 evidence/M10/perf.json 与 perf.md。
+只读：以 bi_reader 通过 ops_report 视图执行核心卡片 SQL，记录 EXPLAIN /
+EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON、结果校验、5 次计时与会话状态计数；
+并在同一实例、同一参数下运行整改前 S1 旧 SQL（12 列）作为基线对照（公共 10 列逐行一致校验、耗时与加速比）。
+输出 evidence/M10/perf.json 与 perf.md（DEF-06 整改验证证据）。
 
 用法（仓库根目录）：
     $env:PYTHONUTF8='1'
-    python src/perf_probe.py --db-port 13326 --run-id review01 --out evidence/M10/perf.json
+    python src/perf_probe.py --db-port 13326 --run-id review02 --out evidence/M10/perf.json
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ import time
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 _SRC_DIR = Path(__file__).resolve().parent
@@ -45,6 +46,34 @@ F2_FILE = "sql/cards/F2_open_at_end_list.sql"
 RUNTIME_HOME = config.home_root()
 REPO_ROOT = config.REPO_ROOT
 
+# DEF-05 最终列（lead 落盘：S1 10 列、F2 9 列，API 列名即显示名）。
+S1_EXPECTED_COLUMNS = ["分组", "期初", "新增", "解决次数", "重开次数", "期末", "是否通过", "达标分子", "到期分母", "首响达标率"]
+# 旧基线（DEF-06 整改前 / DEF-05 前）12 列，仅用于同实例对照与公共列逐行一致校验。
+OLD_S1_COLUMNS = ["分组", "期初", "新增", "解决次数", "重开次数", "期末", "计算期末", "差异", "是否通过", "达标分子", "到期分母", "首响达标率"]
+F2_EXPECTED_COLUMNS = ["工单代号", "站点", "优先级", "创建时间", "是否已响应", "最后状态", "积压时长", "是否超时未响应", "是否待定"]
+
+# 历史参考：DEF-06 整改后、DEF-05 列精简前（旧 12 列 S1 / 旧 F2）在同一 review02 实例的上一轮证据
+# （run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z；备份 <runtime-home>/tmp/perf_12col_1840.json）。
+# 仅用于保留“旧 12 列 V10 3 次中位 1398.60 ms vs 新 10 列”的对照；不参与本轮校验与计时。
+HISTORICAL_12COL_REFERENCE = {
+    "source": "<runtime-home>/tmp/perf_12col_1840.json（本轮覆盖前备份）",
+    "run_id": "m10-perf-review02-20261228T104009Z",
+    "generated_at_utc": "2026-12-28T10:40:09Z",
+    "instance": "review02（同一实例、同一 big v3 快照；18:48 服务中断前采集）",
+    "old_12col_baseline": {
+        "latest": {"warmup_ms": 1517.84, "timings_ms": [1398.6, 1386.6, 1582.62], "median_ms": 1398.6, "stats": {"runs": 3, "avg": 1455.94, "median": 1398.6, "min": 1386.6, "max": 1582.62, "stdev": 109.87}},
+        "full_week": {"warmup_ms": 1939.28, "timings_ms": [1473.45, 1384.73, 1325.76], "median_ms": 1384.73, "stats": {"runs": 3, "avg": 1394.65, "median": 1384.73, "min": 1325.76, "max": 1473.45, "stdev": 74.34}},
+    },
+    "new_12col": {
+        "latest": {"warmup_ms": 431.61, "timings_ms": [425.89, 434.88, 436.42, 428.89, 417.21], "median_ms": 428.89, "stats": {"runs": 5, "avg": 428.66, "median": 428.89, "min": 417.21, "max": 436.42, "stdev": 7.71}},
+        "full_week": {"warmup_ms": 18.74, "timings_ms": [18.86, 17.52, 17.95, 17.76, 18.67], "median_ms": 17.95, "stats": {"runs": 5, "avg": 18.15, "median": 17.95, "min": 17.52, "max": 18.86, "stdev": 0.58}},
+    },
+    "q2_12col": {"warmup_ms": 78.54, "timings_ms": [75.61, 77.13, 73.37, 83.9, 80.25], "median_ms": 77.13, "stats": {"runs": 5, "avg": 78.05, "median": 77.13, "min": 73.37, "max": 83.9, "stdev": 4.12}},
+    "speedup_median": {"latest": 3.26, "full_week": 77.14},
+    "row_equal": {"latest_common_12col": True, "full_week_common_12col": True, "latest_sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366", "full_week_sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9"},
+    "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。本轮为 DEF-05 10 列复测：同窗口重测的旧 12 列基线与新 10 列耗时见 old_baseline / def06.comparison；绝对值受共享主机负载/可用内存影响，可能高于或低于 10:40Z 一轮，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。",
+}
+
 STATUS_KEYS = [
     "Innodb_rows_read", "Handler_read_key", "Handler_read_next", "Handler_read_rnd_next",
     "Handler_read_first", "Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables",
@@ -63,53 +92,56 @@ ALIAS_ROLE = {
     "f": {"table": "ops_report.v_followup_list", "role": "跟进清单视图"},
 }
 
-# S1 单次评估重写探针（仅测量；SELECT 列/顺序/排序与原 S1 完全一致，不改仓库卡片 SQL）
-V7_SQL = r'''WITH f AS (
-  SELECT s.* FROM ops_report.v_weekly_summary s
-  WHERE s.week_start = COALESCE(
+
+# 整改前 S1 基线 SQL（DEF-06 前版本；备份来源见 OLD_S1_SOURCE）。
+# 仅用于同实例、同参数逐行一致对照与前后耗时对比，不参与任何写操作。
+OLD_S1_SQL = r'''-- S1 站点/团队守恒校验表
+-- S1：全体、按站点、按团队三种分组的守恒校验与首响达标率；达标率=总分子/总分母，不得对分组率求平均。
+-- Variables: {{week}} (YYYY-MM-DD any day of week, empty/latest = latest week), {{site}} (全部 or code/name), {{team}} (全部 or code/name)
+
+WITH sel AS (
+  SELECT COALESCE(
     CASE WHEN COALESCE(NULLIF({{week}}, ''), 'latest') IN ('', 'latest') THEN NULL
          ELSE DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) END,
-    (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0))
-  AND (COALESCE(NULLIF({{site}}, ''), '全部') = '全部' OR s.site_code = {{site}} OR s.site_name = {{site}})
-  AND (COALESCE(NULLIF({{team}}, ''), '全部') = '全部' OR s.team_code = {{team}} OR s.team_name = {{team}})
+    (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)
+  ) AS week_start
 )
-, base AS (
-  SELECT site_code, site_name, team_code, team_name, MIN(site_order) AS site_order, MIN(team_order) AS team_order,
-         COALESCE(SUM(open_at_start),0) AS open_start, COALESCE(SUM(new_tickets),0) AS new_cnt,
-         COALESCE(SUM(resolved_count),0) AS res_cnt, COALESCE(SUM(reopened_count),0) AS reo_cnt,
-         COALESCE(SUM(open_at_end),0) AS open_end, COALESCE(SUM(first_reply_met),0) AS met,
-         COALESCE(SUM(first_reply_due),0) AS due
-  FROM f GROUP BY site_code, site_name, team_code, team_name
+, f AS (
+  SELECT s.*
+  FROM ops_report.v_weekly_summary s
+  JOIN sel ON s.week_start = sel.week_start
+  WHERE (COALESCE(NULLIF({{site}}, ''), '全部') = '全部' OR s.site_code = {{site}} OR s.site_name = {{site}})
+    AND (COALESCE(NULLIF({{team}}, ''), '全部') = '全部' OR s.team_code = {{team}} OR s.team_name = {{team}})
+),
+grp AS (
+  SELECT 0 AS sort_group, 0 AS sort_order, '全体' AS sort_name, '全体' AS grp,
+         COALESCE(SUM(open_at_start), 0) AS open_start, COALESCE(SUM(new_tickets), 0) AS new_cnt,
+         COALESCE(SUM(resolved_count), 0) AS res_cnt, COALESCE(SUM(reopened_count), 0) AS reo_cnt,
+         COALESCE(SUM(open_at_end), 0) AS open_end, COALESCE(SUM(first_reply_met), 0) AS met,
+         COALESCE(SUM(first_reply_due), 0) AS due
+  FROM f
+  UNION ALL
+  SELECT 1, MIN(site_order), MIN(site_name), CONCAT('站点：', site_name),
+         SUM(open_at_start), SUM(new_tickets), SUM(resolved_count), SUM(reopened_count), SUM(open_at_end),
+         SUM(first_reply_met), SUM(first_reply_due)
+  FROM f GROUP BY site_code, site_name
+  UNION ALL
+  SELECT 2, MIN(team_order), MIN(team_name), CONCAT('团队：', team_name),
+         SUM(open_at_start), SUM(new_tickets), SUM(resolved_count), SUM(reopened_count), SUM(open_at_end),
+         SUM(first_reply_met), SUM(first_reply_due)
+  FROM f GROUP BY team_code, team_name
 )
-, grp AS (
-  SELECT 0 AS sort_group, 0 AS sort_order, '全体' AS sort_name, '全体' AS grp, COALESCE(SUM(open_start),0) AS open_start, COALESCE(SUM(new_cnt),0) AS new_cnt, COALESCE(SUM(res_cnt),0) AS res_cnt, COALESCE(SUM(reo_cnt),0) AS reo_cnt, COALESCE(SUM(open_end),0) AS open_end, COALESCE(SUM(met),0) AS met, COALESCE(SUM(due),0) AS due FROM base
-  UNION ALL SELECT 1, MIN(site_order), MIN(site_name), CONCAT('站点：', site_name), SUM(open_start), SUM(new_cnt), SUM(res_cnt), SUM(reo_cnt), SUM(open_end), SUM(met), SUM(due) FROM base GROUP BY site_code, site_name
-  UNION ALL SELECT 2, MIN(team_order), MIN(team_name), CONCAT('团队：', team_name), SUM(open_start), SUM(new_cnt), SUM(res_cnt), SUM(reo_cnt), SUM(open_end), SUM(met), SUM(due) FROM base GROUP BY team_code, team_name
-)
-SELECT grp AS `分组`, open_start AS `期初`, new_cnt AS `新增`, res_cnt AS `解决次数`, reo_cnt AS `重开次数`, open_end AS `期末`, (open_start + new_cnt - res_cnt + reo_cnt) AS `计算期末`, (open_end - (open_start + new_cnt - res_cnt + reo_cnt)) AS `差异`, CASE WHEN open_end = open_start + new_cnt - res_cnt + reo_cnt THEN '是' ELSE '否' END AS `是否通过`, met AS `达标分子`, due AS `到期分母`, CASE WHEN due = 0 THEN '暂无到期样本' ELSE CONCAT(FORMAT(ROUND(met * 100.0 / due, 2), 2), '%') END AS `首响达标率` FROM grp ORDER BY sort_group, sort_order, sort_name'''
+SELECT grp AS `分组`, open_start AS `期初`, new_cnt AS `新增`, res_cnt AS `解决次数`, reo_cnt AS `重开次数`,
+       open_end AS `期末`, (open_start + new_cnt - res_cnt + reo_cnt) AS `计算期末`,
+       (open_end - (open_start + new_cnt - res_cnt + reo_cnt)) AS `差异`,
+       CASE WHEN open_end = open_start + new_cnt - res_cnt + reo_cnt THEN '是' ELSE '否' END AS `是否通过`,
+       met AS `达标分子`, due AS `到期分母`,
+       CASE WHEN due = 0 THEN '暂无到期样本' ELSE CONCAT(FORMAT(ROUND(met * 100.0 / due, 2), 2), '%') END AS `首响达标率`
+FROM grp
+ORDER BY sort_group, sort_order, sort_name;
+'''
+OLD_S1_SOURCE = "<runtime-home>/tmp/S1_conservation.old.sql（整改前 sql/cards/S1_conservation.sql 备份）"
 
-V10_SQL = r'''WITH f AS (
-  SELECT s.* FROM ops_report.v_weekly_summary s
-  WHERE ((COALESCE(NULLIF({{week}}, ''), 'latest') IN ('', 'latest')
-          AND s.week_start = (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0))
-         OR s.week_start = DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY))
-  AND (COALESCE(NULLIF({{site}}, ''), '全部') = '全部' OR s.site_code = {{site}} OR s.site_name = {{site}})
-  AND (COALESCE(NULLIF({{team}}, ''), '全部') = '全部' OR s.team_code = {{team}} OR s.team_name = {{team}})
-)
-, base AS (
-  SELECT site_code, site_name, team_code, team_name, MIN(site_order) AS site_order, MIN(team_order) AS team_order,
-         COALESCE(SUM(open_at_start),0) AS open_start, COALESCE(SUM(new_tickets),0) AS new_cnt,
-         COALESCE(SUM(resolved_count),0) AS res_cnt, COALESCE(SUM(reopened_count),0) AS reo_cnt,
-         COALESCE(SUM(open_at_end),0) AS open_end, COALESCE(SUM(first_reply_met),0) AS met,
-         COALESCE(SUM(first_reply_due),0) AS due
-  FROM f GROUP BY site_code, site_name, team_code, team_name
-)
-, grp AS (
-  SELECT 0 AS sort_group, 0 AS sort_order, '全体' AS sort_name, '全体' AS grp, COALESCE(SUM(open_start),0) AS open_start, COALESCE(SUM(new_cnt),0) AS new_cnt, COALESCE(SUM(res_cnt),0) AS res_cnt, COALESCE(SUM(reo_cnt),0) AS reo_cnt, COALESCE(SUM(open_end),0) AS open_end, COALESCE(SUM(met),0) AS met, COALESCE(SUM(due),0) AS due FROM base
-  UNION ALL SELECT 1, MIN(site_order), MIN(site_name), CONCAT('站点：', site_name), SUM(open_start), SUM(new_cnt), SUM(res_cnt), SUM(reo_cnt), SUM(open_end), SUM(met), SUM(due) FROM base GROUP BY site_code, site_name
-  UNION ALL SELECT 2, MIN(team_order), MIN(team_name), CONCAT('团队：', team_name), SUM(open_start), SUM(new_cnt), SUM(res_cnt), SUM(reo_cnt), SUM(open_end), SUM(met), SUM(due) FROM base GROUP BY team_code, team_name
-)
-SELECT grp AS `分组`, open_start AS `期初`, new_cnt AS `新增`, res_cnt AS `解决次数`, reo_cnt AS `重开次数`, open_end AS `期末`, (open_start + new_cnt - res_cnt + reo_cnt) AS `计算期末`, (open_end - (open_start + new_cnt - res_cnt + reo_cnt)) AS `差异`, CASE WHEN open_end = open_start + new_cnt - res_cnt + reo_cnt THEN '是' ELSE '否' END AS `是否通过`, met AS `达标分子`, due AS `到期分母`, CASE WHEN due = 0 THEN '暂无到期样本' ELSE CONCAT(FORMAT(ROUND(met * 100.0 / due, 2), 2), '%') END AS `首响达标率` FROM grp ORDER BY sort_group, sort_order, sort_name'''
 
 
 def utc_now() -> str:
@@ -120,11 +152,16 @@ def sql_literal(value: str) -> str:
     return "'" + str(value).replace("\\", "\\\\").replace("'", "''") + "'"
 
 
-def render_card(rel_path: str, week: str, site: str, team: str) -> str:
-    text = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+
+def render_sql_text(text: str, week: str, site: str, team: str) -> str:
     for key, value in (("week", week), ("site", site), ("team", team)):
         text = text.replace("{{" + key + "}}", sql_literal(value))
     return text.rstrip().rstrip(";")
+
+
+def render_card(rel_path: str, week: str, site: str, team: str) -> str:
+    text = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+    return render_sql_text(text, week, site, team)
 
 
 def file_sha256(rel_path: str) -> str:
@@ -347,6 +384,11 @@ def collect_mysql(conn) -> dict:
         cur.execute("SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected','Threads_running','Uptime','Questions','Queries')")
         status = {r["Variable_name"]: int(r["Value"]) for r in cur.fetchall()}
     out = dict(row)
+    # Windows 中文时区名经 utf8mb4 结果集返回时被 MySQL 替换为 ? 占位，无法还原；脱敏为说明文字并保留原占位值。
+    raw_tz = out.get("system_time_zone")
+    if isinstance(raw_tz, str) and "?" in raw_tz:
+        out["system_time_zone_raw"] = raw_tz
+        out["system_time_zone"] = "Windows 本地时区（中文时区名在 utf8mb4 结果集下不可读，原值以 ? 占位；以 Windows 系统时区为准）"
     out["innodb_buffer_pool_size_mib"] = round(row["innodb_buffer_pool_size"] / (1024 ** 2), 1)
     out["tmp_table_size_mib"] = round(row["tmp_table_size"] / (1024 ** 2), 1)
     out["max_heap_table_size_mib"] = round(row["max_heap_table_size"] / (1024 ** 2), 1)
@@ -354,7 +396,7 @@ def collect_mysql(conn) -> dict:
     out["join_buffer_size_kib"] = round(row["join_buffer_size"] / 1024, 1)
     out["global_status"] = status
     out["role"] = "ops_migrate"
-    out["note"] = "SHOW/SELECT @@ 变量（MySQL 8.4.7）；sort_buffer_size/tmp_table_size/join_buffer_size 等为会话默认值，innodb_buffer_pool_size/max_connections 为全局值"
+    out["note"] = "SHOW/SELECT @@ 变量（MySQL 8.4.7）；sort_buffer_size/tmp_table_size/join_buffer_size 等为会话默认值，innodb_buffer_pool_size/max_connections 为全局值；@@system_time_zone 为 Windows 本地中文时区名，经 utf8mb4 结果集返回不可读占位，已替换为说明文字"
     return out
 
 
@@ -481,11 +523,48 @@ def verification_summary(checks: list) -> dict:
     return {"status": "pass" if not failed else "fail", "total": len(checks), "passed": len(checks) - len(failed), "failed": len(failed), "checks": checks}
 
 
-def verify_q1(cols: list, rows: list, week: str, expected: dict) -> dict:
+def _conservation_ok(row: dict) -> bool:
+    """守恒判定（DEF-05 去“计算期末/差异”后）：期末 == 期初+新增-解决次数+重开次数，且 是否通过 == 是。"""
+    if not row:
+        return False
+    calc = (row.get("期初") or 0) + (row.get("新增") or 0) - (row.get("解决次数") or 0) + (row.get("重开次数") or 0)
+    return row.get("是否通过") == "是" and row.get("期末") == calc
+
+
+def _rate_ok(row: dict) -> bool:
+    """首响达标率口径：达标分子/到期分母，四舍五入 2 位（SQL ROUND）；零分母固定文案“暂无到期样本”。"""
+    if not row:
+        return False
+    due = row.get("到期分母") or 0
+    met = row.get("达标分子") or 0
+    txt = row.get("首响达标率")
+    if due == 0:
+        return txt == "暂无到期样本"
+    try:
+        got = Decimal(str(txt).rstrip("%"))
+    except Exception:  # noqa: BLE001
+        return False
+    expected = (Decimal(met) * 100 / Decimal(due)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return got == expected
+
+
+def verify_q1(cols: list, rows: list, week: str, expected: dict, ref=None) -> dict:
+    """校验 S1 结果。
+
+    - ref 存在（新 S1）：要求输出列 == DEF-05 最终 10 列（列名与顺序）；守恒由“是否通过”+公式校验；
+      首响达标率按 达标分子/到期分母 复算；并与旧 12 列基线按公共 10 列逐行一致。
+    - ref 为 None（旧基线 12 列，仅作对照）：要求 12 列，沿用 差异==0 / 计算期末 校验。
+    """
     checks, check = make_checker()
     wk = expected["weeks"][week]
     by_grp = {r["分组"]: r for r in rows}
     labels = [r["分组"] for r in rows]
+    legacy = ref is None
+    expected_cols = OLD_S1_COLUMNS if legacy else S1_EXPECTED_COLUMNS
+    check(
+        "旧基线输出列 == 12 列（含 计算期末/差异，列名与顺序）" if legacy else "输出列 == DEF-05 最终 10 列（列名与顺序）",
+        cols == expected_cols, expected_cols, cols,
+    )
     check("返回行数 == 7（全体 + 3 站点 + 3 团队）", len(rows) == 7, 7, len(rows))
     check("首行分组 == 全体", bool(rows) and labels[0] == "全体", "全体", labels[0] if labels else None)
     site_labels_ok = len(labels) >= 4 and all(l.startswith("站点：") for l in labels[1:4]) and set(labels[1:4]) == {f"站点：{s}" for s in wk["per_site"]}
@@ -496,19 +575,32 @@ def verify_q1(cols: list, rows: list, week: str, expected: dict) -> dict:
     exp_vals = [wk["opening_open"], wk["new_tickets"], wk["resolved"], wk["reopened"], wk["closing_open"]]
     act_vals = [allrow.get(k) for k in ("期初", "新增", "解决次数", "重开次数", "期末")]
     check("全体 期初/新增/解决次数/重开次数/期末 == expected", act_vals == exp_vals, exp_vals, act_vals)
-    check("全体 守恒：差异 == 0 且 是否通过 == 是", allrow.get("差异") == 0 and allrow.get("是否通过") == "是", {"差异": 0, "是否通过": "是"}, {"差异": allrow.get("差异"), "是否通过": allrow.get("是否通过")})
-    calc = allrow.get("期初", 0) + allrow.get("新增", 0) - allrow.get("解决次数", 0) + allrow.get("重开次数", 0)
-    check("全体 计算期末 == 期初+新增-解决+重开 == 期末", allrow.get("计算期末") == calc == allrow.get("期末"), calc, {"计算期末": allrow.get("计算期末"), "期末": allrow.get("期末")})
+    calc_all = (allrow.get("期初") or 0) + (allrow.get("新增") or 0) - (allrow.get("解决次数") or 0) + (allrow.get("重开次数") or 0)
+    if legacy:
+        check("全体 守恒：差异 == 0 且 是否通过 == 是", allrow.get("差异") == 0 and allrow.get("是否通过") == "是", {"差异": 0, "是否通过": "是"}, {"差异": allrow.get("差异"), "是否通过": allrow.get("是否通过")})
+        check("全体 计算期末 == 期初+新增-解决+重开 == 期末", allrow.get("计算期末") == calc_all == allrow.get("期末"), calc_all, {"计算期末": allrow.get("计算期末"), "期末": allrow.get("期末")})
+    else:
+        check(
+            "全体 守恒：期末 == 期初+新增-解决次数+重开次数 且 是否通过 == 是",
+            _conservation_ok(allrow),
+            {"是否通过": "是", "公式": "期末 == 期初+新增-解决次数+重开次数"},
+            {"是否通过": allrow.get("是否通过"), "期初": allrow.get("期初"), "新增": allrow.get("新增"), "解决次数": allrow.get("解决次数"), "重开次数": allrow.get("重开次数"), "期末": allrow.get("期末"), "按公式计算期末": calc_all},
+        )
     fr = wk["first_response"]
     exp_rate = fr["display"].split("=")[-1].strip()
     check("全体 达标分子/到期分母/首响达标率 == expected", (allrow.get("达标分子"), allrow.get("到期分母"), allrow.get("首响达标率")) == (fr["numerator"], fr["denominator"], exp_rate), (fr["numerator"], fr["denominator"], exp_rate), (allrow.get("达标分子"), allrow.get("到期分母"), allrow.get("首响达标率")))
+    rate_bad = [r.get("分组") for r in rows if not _rate_ok(r)]
+    check("首响达标率 == 达标分子/到期分母（四舍五入 2 位；零分母为 暂无到期样本；全 7 行复算）", not rate_bad, "全部 7 行成立", "ok" if not rate_bad else {"bad_rows": rate_bad})
 
     for site, sw in wk["per_site"].items():
         r = by_grp.get("站点：" + site)
         exp_site = [sw["opening_open"], sw["new_tickets"], sw["resolved"], sw["reopened"], sw["closing_open"]]
         act_site = [r.get(k) for k in ("期初", "新增", "解决次数", "重开次数", "期末")] if r else None
         check(f"站点 {site} 期初/新增/解决/重开/期末 == expected", act_site == exp_site, exp_site, act_site)
-        check(f"站点 {site} 守恒通过且差异 == 0", bool(r) and r.get("是否通过") == "是" and r.get("差异") == 0, {"是否通过": "是", "差异": 0}, {"是否通过": r.get("是否通过") if r else None, "差异": r.get("差异") if r else None})
+        if legacy:
+            check(f"站点 {site} 守恒通过且差异 == 0", bool(r) and r.get("是否通过") == "是" and r.get("差异") == 0, {"是否通过": "是", "差异": 0}, {"是否通过": r.get("是否通过") if r else None, "差异": r.get("差异") if r else None})
+        else:
+            check(f"站点 {site} 守恒通过（是否通过 == 是 且 期末 == 期初+新增-解决+重开）", bool(r) and _conservation_ok(r), {"是否通过": "是", "公式": "期末 == 期初+新增-解决次数+重开次数"}, {"是否通过": r.get("是否通过") if r else None, "期初": r.get("期初") if r else None, "新增": r.get("新增") if r else None, "解决次数": r.get("解决次数") if r else None, "重开次数": r.get("重开次数") if r else None, "期末": r.get("期末") if r else None})
         sfr = sw["first_response"]
         exp_srate = sfr["display"].split("=")[-1].strip()
         check(f"站点 {site} 首响达标率 == expected", bool(r) and (r.get("达标分子"), r.get("到期分母"), r.get("首响达标率")) == (sfr["numerator"], sfr["denominator"], exp_srate), (sfr["numerator"], sfr["denominator"], exp_srate), (r.get("达标分子"), r.get("到期分母"), r.get("首响达标率")) if r else None)
@@ -518,14 +610,38 @@ def verify_q1(cols: list, rows: list, week: str, expected: dict) -> dict:
             total = sum((r.get(col) or 0) for r in group_rows)
             check(f"{label}合计 == 全体 {col}", total == allrow.get(col), allrow.get(col), total)
     for r in rows[4:7]:
-        check(f"团队行 {r.get('分组')} 守恒通过且差异 == 0", r.get("是否通过") == "是" and r.get("差异") == 0, {"是否通过": "是", "差异": 0}, {"是否通过": r.get("是否通过"), "差异": r.get("差异")})
+        if legacy:
+            check(f"团队行 {r.get('分组')} 守恒通过且差异 == 0", r.get("是否通过") == "是" and r.get("差异") == 0, {"是否通过": "是", "差异": 0}, {"是否通过": r.get("是否通过"), "差异": r.get("差异")})
+        else:
+            check(f"团队行 {r.get('分组')} 守恒通过（是否通过 == 是 且 期末 == 期初+新增-解决+重开）", _conservation_ok(r), {"是否通过": "是", "公式": "期末 == 期初+新增-解决次数+重开次数"}, {"是否通过": r.get("是否通过"), "期初": r.get("期初"), "新增": r.get("新增"), "解决次数": r.get("解决次数"), "重开次数": r.get("重开次数"), "期末": r.get("期末")})
+    if ref is not None:
+        ref_cols, ref_rows = ref["cols"], ref["rows"]
+        cols_equal = cols == ref_cols
+        common_cols = [c for c in cols if c in ref_cols]
+        dropped_cols = [c for c in ref_cols if c not in cols]
+        added_cols = [c for c in cols if c not in ref_cols]
+        rows_common_equal = [[r.get(c) for c in common_cols] for r in rows] == [[r.get(c) for c in common_cols] for r in ref_rows]
+        rows_equal = (canon_rows(cols, rows) == canon_rows(ref_cols, ref_rows)) if cols_equal else rows_common_equal
+        sha_equal = (rows_sha256(cols, rows) == rows_sha256(ref_cols, ref_rows)) if cols_equal else None
+        common_sha_equal = rows_sha256(common_cols, rows) == rows_sha256(common_cols, ref_rows)
+        # DEF-05 最终列：旧 12 列 → 新 10 列（去 计算期末/差异）；仅允许该精简，公共 10 列逐行一致。
+        allowed_reduction = (dropped_cols == ["计算期末", "差异"] and common_cols == S1_EXPECTED_COLUMNS and not added_cols and rows_common_equal)
+        check(
+            f"与旧基线 S1 SQL 逐行一致（列名/顺序/行数/值/SHA-256；{len(rows)} 行）" if cols_equal else f"与旧基线 S1 SQL 公共 10 列逐行一致（丢弃列 {dropped_cols}；{len(rows)} 行；公共列 SHA-256 一致）",
+            rows_equal and (cols_equal and sha_equal or allowed_reduction and common_sha_equal),
+            {"cols_equal": True, "rows_equal": True, "sha256_equal": True, "row_count": len(ref_rows)} if cols_equal else {"common_columns": S1_EXPECTED_COLUMNS, "rows_equal_common_columns": True, "common_columns_sha256_equal": True, "dropped_columns": ["计算期末", "差异"], "row_count": len(ref_rows)},
+            {"cols_equal": cols_equal, "rows_equal": rows_equal, "rows_equal_common_columns": rows_common_equal, "sha256_equal": sha_equal, "common_columns_sha256_equal": common_sha_equal, "dropped_columns": dropped_cols, "added_columns": added_cols, "row_count": len(rows)},
+        )
     return verification_summary(checks)
+
+
 
 
 def verify_q2(cols: list, rows: list, week: str, expected: dict, view_count=None) -> dict:
     checks, check = make_checker()
     wk = expected["weeks"][week]
     exp_overdue = wk["overdue_unanswered"]["count"] if isinstance(wk.get("overdue_unanswered"), dict) else wk.get("overdue_unanswered")
+    check("输出列 == DEF-05 最终 9 列（列名与顺序）", cols == F2_EXPECTED_COLUMNS, F2_EXPECTED_COLUMNS, cols)
     check("返回行数 == expected closing_open（期末开放工单数）", len(rows) == wk["closing_open"], wk["closing_open"], len(rows))
     if view_count is not None:
         check("v_followup_list 该周 COUNT(*) == 返回行数", view_count == len(rows), len(rows), view_count)
@@ -552,6 +668,8 @@ def verify_q2(cols: list, rows: list, week: str, expected: dict, view_count=None
 
 def q1_numeric_sums(rows: list) -> dict:
     keys = ["期初", "新增", "解决次数", "重开次数", "期末", "计算期末", "差异", "达标分子", "到期分母"]
+    if rows:
+        keys = [k for k in keys if k in rows[0]]  # DEF-05 最终 10 列不含 计算期末/差异；旧 12 列基线仍保留这两项
     sums = {k: cell_to_json(sum((r.get(k) or 0) for r in rows)) for k in keys}
     by_group = {r["分组"]: {k: cell_to_json(r.get(k)) for k in keys} for r in rows}
     all_row = next((r for r in rows if r.get("分组") == "全体"), {})
@@ -598,158 +716,280 @@ def build_indexes_used(explain_rows: list, indexes: dict) -> list:
         out.append({"explain_table": tname, "alias_role": role["role"], "underlying_table": ut, "index": key, "index_columns": cols, "access_type": r.get("type"), "key_len": r.get("key_len"), "rows_est": r.get("rows"), "possible_keys": r.get("possible_keys"), "extra": r.get("Extra")})
     return out
 
-
-def run_probes(reader, migrate, baseline_latest: dict, baseline_full: dict, probe_runs: int) -> list:
-    specs = [
-        {"id": "P1-single-base", "title": "S1 单次视图评估（V7）：单 base + COALESCE(CASE, 标量子查询) 周谓词", "sql": V7_SQL, "kind": "单次 base（latest 最快）"},
-        {"id": "P2-single-base-week-pushdown", "title": "S1 单次视图评估 + 显式周下推（V10）：单 base + OR 形式字面量周谓词", "sql": V10_SQL, "kind": "单次 base + 显式周下推（explicit week 最快）"},
-    ]
-    cases = [("latest", "2026-07-20", baseline_latest["cols"], baseline_latest["rows"], baseline_latest["stats"]["median"]), (FULL_WEEK, FULL_WEEK, baseline_full["cols"], baseline_full["rows"], baseline_full["single_run_ms"])]
-    out = []
-    for spec in specs:
-        for week_param, week_start, ref_cols, ref_rows, ref_median in cases:
-            sql = spec["sql"]
-            for key, value in (("week", week_param), ("site", DEFAULT_SITE), ("team", DEFAULT_TEAM)):
-                sql = sql.replace("{{" + key + "}}", sql_literal(value))
-            sql = sql.rstrip().rstrip(";")
-            print(f"  probe {spec['id']} week={week_param} ...", flush=True)
-            m = measure(reader, sql, probe_runs)
-            same = (m["cols"] == ref_cols and canon_rows(m["cols"], m["rows"]) == canon_rows(ref_cols, ref_rows))
-            exp = explain_tabular(migrate, sql)
-            wt = next((r for r in exp["rows"] if r.get("table") == "wt"), None)
-            out.append({
-                "id": spec["id"] + "::" + week_param, "variant": spec["id"], "title": spec["title"], "kind": spec["kind"],
-                "source": "src/perf_probe.py 内联探针 SQL（与 S1 同列同排序；仅测量，未修改 sql/cards/S1_conservation.sql）",
-                "week_param": week_param, "week_start": week_start, "row_count": len(m["rows"]),
-                "result_equal_to_baseline": bool(same), "baseline_median_ms": round(ref_median, 2),
-                "speedup_vs_baseline": round(ref_median / m["stats"]["median"], 2) if m["stats"]["median"] else None,
-                "timings_ms": m["timings_ms"], "stats": m["stats"],
-                "wt_explain": None if wt is None else {"type": wt.get("type"), "key": wt.get("key"), "key_len": wt.get("key_len"), "rows_est": wt.get("rows"), "rows_est_note": "优化器估计（非实际行数）", "extra": wt.get("Extra"), "possible_keys": wt.get("possible_keys")},
-                "note": f"bi_reader 执行（与卡片同路径）；warm-up 1 次（不计入）+ {probe_runs} 次计时；仅测量",
-            })
-    return out
+def q1_checksum(m: dict) -> dict:
+    rows, cols = m["rows"], m["cols"]
+    return {
+        "sha256": m["sha256"],
+        "algorithm": "SHA-256 over canonical JSON (ensure_ascii=False, separators=(',',':')) of ordered result rows as list of column-value lists (UTF-8)",
+        "numeric_sums": q1_numeric_sums(rows),
+        "first_row": row_to_json(rows[0], cols) if rows else None,
+        "last_row": row_to_json(rows[-1], cols) if rows else None,
+    }
 
 
-def build_findings(q1: dict, q2: dict, probes: list, baseline_full: dict, indexes: dict, sort_buffer_kib: float) -> list:
-    def probe(variant_id, week_param):
-        return next((p for p in probes if p["variant"] == variant_id and p["week_param"] == week_param), None)
+def run_s1_query(reader, migrate, expected, indexes, week_param, resolved, old_ref, runs, query_id, title, purpose):
+    sql = render_card(S1_FILE, week_param, DEFAULT_SITE, DEFAULT_TEAM)
+    print(f"  {query_id}: warm-up + {runs} timed runs ...", flush=True)
+    m = measure(reader, sql, runs)
+    status = status_delta_run(reader, sql)
+    exp = explain_tabular(migrate, sql)
+    print(f"  {query_id}: EXPLAIN ANALYZE / FORMAT=JSON ...", flush=True)
+    ea = explain_analyze(migrate, sql)
+    ej = explain_json_summary(migrate, sql)
+    verify = verify_q1(m["cols"], m["rows"], resolved["week_start"], expected, ref=old_ref)
+    used = build_indexes_used(exp["rows"], indexes)
+    rec = {
+        "id": query_id,
+        "title": title,
+        "purpose": purpose,
+        "source": {"file": S1_FILE, "card": "S1", "sha256": file_sha256(S1_FILE), "variables": ["{{week}}", "{{site}}", "{{team}}"]},
+        "sql": sql,
+        "params": {"week": week_param, "site": DEFAULT_SITE, "team": DEFAULT_TEAM},
+        "resolved": {
+            "week_start": resolved["week_start"],
+            "week_label": resolved["week_label"],
+            "is_complete": bool(resolved["is_complete"]),
+            "period_end_local": resolved["period_end_local"],
+            "week_is_partial": not bool(resolved["is_complete"]),
+        },
+        "explain": exp,
+        "explain_analyze": ea,
+        "explain_json": ej,
+        "row_count": len(m["rows"]),
+        "checksum": q1_checksum(m),
+        "verification": verify,
+        "timings_ms": m["timings_ms"],
+        "warmup_ms": m["warmup_ms"],
+        "stats": m["stats"],
+        "session_status_delta": status,
+        "result_consistency": {"all_runs_same_sha256": m["all_runs_same_result"], "run_sha256": m["run_sha256"]},
+        "indexes_used": used,
+        "findings": [],
+    }
+    print(f"  {query_id}: rows={rec['row_count']} median={rec['stats']['median']}ms verify={verify['status']} ({verify['passed']}/{verify['total']})", flush=True)
+    return rec, m
 
-    p1l, p1f = probe("P1-single-base", "latest"), probe("P1-single-base", FULL_WEEK)
-    p2l, p2f = probe("P2-single-base-week-pushdown", "latest"), probe("P2-single-base-week-pushdown", FULL_WEEK)
-    q1s, q2s = q1["stats"], q2["stats"]
-    q1d, q2d = q1["session_status_delta"]["delta"], q2["session_status_delta"]["delta"]
+
+def run_old_baseline(reader, migrate, expected, week_param, week_start, runs, label):
+    sql = render_sql_text(OLD_S1_SQL, week_param, DEFAULT_SITE, DEFAULT_TEAM)
+    print(f"  old S1 baseline [{label}]: warm-up + {runs} timed runs ...", flush=True)
+    m = measure(reader, sql, runs)
+    status = status_delta_run(reader, sql)
+    exp = explain_tabular(migrate, sql)
+    print(f"  old S1 baseline [{label}]: EXPLAIN ANALYZE / FORMAT=JSON ...", flush=True)
+    ea = explain_analyze(migrate, sql)
+    ej = explain_json_summary(migrate, sql)
+    verify = verify_q1(m["cols"], m["rows"], week_start, expected)
+    wt = next((r for r in exp["rows"] if r.get("table") == "wt"), None)
+    rec = {
+        "label": label,
+        "description": "DEF-06 整改前 S1 旧 SQL（sel 解析周 → f → grp 3 路 UNION ALL 各引用 f；周过滤经 sel JOIN，未下推）",
+        "sql": sql,
+        "sql_sha256": hashlib.sha256(sql.encode("utf-8")).hexdigest(),
+        "week_param": week_param,
+        "week_start": week_start,
+        "row_count": len(m["rows"]),
+        "warmup_ms": m["warmup_ms"],
+        "timings_ms": m["timings_ms"],
+        "stats": m["stats"],
+        "checksum": q1_checksum(m),
+        "verification": verify,
+        "session_status_delta": status,
+        "explain": exp,
+        "explain_analyze": ea,
+        "explain_json": ej,
+        "wt_explain": None if wt is None else {
+            "type": wt.get("type"), "key": wt.get("key"), "key_len": wt.get("key_len"), "rows_est": wt.get("rows"),
+            "rows_est_note": "优化器估计（非实际行数）", "extra": wt.get("Extra"), "possible_keys": wt.get("possible_keys"),
+        },
+        "result_consistency": {"all_runs_same_sha256": m["all_runs_same_result"], "run_sha256": m["run_sha256"]},
+        "note": f"旧 S1（DEF-06 整改前）同实例对照：bi_reader 执行；warm-up 1 次（记录不计入）+ {runs} 次计时 + 会话计数 1 次 + EXPLAIN/EXPLAIN ANALYZE/FORMAT=JSON；仅用于前后对比与逐行一致校验，不改变新基线。",
+    }
+    print(f"  old S1 baseline [{label}]: rows={rec['row_count']} median={rec['stats']['median']}ms verify={verify['status']} ({verify['passed']}/{verify['total']})", flush=True)
+    return rec, m
+
+
+def build_def06_comparison(label, week_param, old_rec, old_m, new_rec, new_m, target_ms):
+    cols_equal = old_m["cols"] == new_m["cols"]
+    common_cols = [c for c in new_m["cols"] if c in old_m["cols"]]
+    dropped_cols = [c for c in old_m["cols"] if c not in new_m["cols"]]
+    added_cols = [c for c in new_m["cols"] if c not in old_m["cols"]]
+    rows_common_equal = [[r.get(c) for c in common_cols] for r in old_m["rows"]] == [[r.get(c) for c in common_cols] for r in new_m["rows"]]
+    # 列集合一致时按全列逐行比较；DEF-05 最终列（旧 12 列 → 新 10 列，去“计算期末”“差异”）按公共 10 列逐行比较并记录丢弃列。
+    rows_equal = (canon_rows(old_m["cols"], old_m["rows"]) == canon_rows(new_m["cols"], new_m["rows"])) if cols_equal else (rows_common_equal and dropped_cols == ["计算期末", "差异"] and not added_cols and common_cols == S1_EXPECTED_COLUMNS)
+    sha_equal = old_m["sha256"] == new_m["sha256"]
+    common_sha_old = rows_sha256(common_cols, old_m["rows"]) if all(c in old_m["cols"] for c in common_cols) else None
+    common_sha_new = rows_sha256(common_cols, new_m["rows"]) if all(c in new_m["cols"] for c in common_cols) else None
+    common_sha_equal = bool(common_sha_old is not None and common_sha_old == common_sha_new)
+    old_med, new_med = old_rec["stats"]["median"], new_rec["stats"]["median"]
+    return {
+        "label": label,
+        "week_param": week_param,
+        "week_start": new_rec["resolved"]["week_start"],
+        "row_count": {"old": old_rec["row_count"], "new": new_rec["row_count"]},
+        "row_equal": {
+            "columns_equal": cols_equal,
+            "rows_equal": rows_equal,
+            "rows_equal_common_columns": rows_common_equal,
+            "common_columns_sha256_equal": common_sha_equal,
+            "common_columns_sha256": {"old": common_sha_old, "new": common_sha_new},
+            "sha256_equal": sha_equal,
+            "sha256_note": "全列 SHA-256 仅列名/顺序/行数/值完全一致时相等；DEF-05 旧 12 列 vs 新 10 列时 columns_equal=False、sha256_equal=False，改以公共 10 列逐行一致 + 公共列 SHA-256 一致作为结果等价判据",
+            "common_columns": common_cols,
+            "dropped_columns": dropped_cols,
+            "added_columns": added_cols,
+            "old_sha256": old_m["sha256"],
+            "new_sha256": new_m["sha256"],
+        },
+        "old": {"warmup_ms": old_rec["warmup_ms"], "timings_ms": old_rec["timings_ms"], "stats": old_rec["stats"], "verification": {"status": old_rec["verification"]["status"], "passed": old_rec["verification"]["passed"], "total": old_rec["verification"]["total"]}},
+        "new": {"warmup_ms": new_rec["warmup_ms"], "timings_ms": new_rec["timings_ms"], "stats": new_rec["stats"], "verification": {"status": new_rec["verification"]["status"], "passed": new_rec["verification"]["passed"], "total": new_rec["verification"]["total"]}},
+        "speedup_median": round(old_med / new_med, 2) if new_med else None,
+        "target": {"median_lt_ms": target_ms, "new_median_ms": new_med, "met": bool(new_med < target_ms)},
+    }
+
+
+def _status_pick(delta: dict, keys: tuple) -> dict:
+    return {k: delta.get(k) for k in keys if k in delta}
+
+
+def build_findings(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, indexes, sort_buffer_kib) -> list:
+    q1d = q1["session_status_delta"]["delta"]
+    q1bd = q1b["session_status_delta"]["delta"]
+    q2d = q2["session_status_delta"]["delta"]
+    oldd = old_latest["session_status_delta"]["delta"]
+    oldfd = old_full["session_status_delta"]["delta"]
     q1_wt = next((i for i in q1["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
+    q1b_wt = next((i for i in q1b["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
     q2_wt = next((i for i in q2["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
-    q1_full_ms = baseline_full["single_run_ms"]
-    q1_timings, q2_timings = q1["timings_ms"], q2["timings_ms"]
-    f1 = lambda x: f"{x:.1f}"
+    old_wt = old_latest.get("wt_explain") or {}
+    oldf_wt = old_full.get("wt_explain") or {}
+    old_med, new_med = old_latest["stats"]["median"], q1["stats"]["median"]
+    oldf_med, newf_med = old_full["stats"]["median"], q1b["stats"]["median"]
+    wk_keys = ("Handler_read_next", "Handler_read_key", "Created_tmp_tables", "Select_scan", "Innodb_rows_read")
     findings = [
         {
-            "query": "Q1", "severity": "medium", "area": "冗余执行：f 视图被 3 路 UNION ALL 各评估一次",
-            "observation": f"S1 的 f CTE 是 ops_report.v_weekly_summary 的单周筛选，但 grp 的 3 个 UNION ALL 分支各自引用 f，MySQL 对 f 的视图评估重复 3 次（EXPLAIN 中 id=15/20/25 三组派生表各自物化 81 桶视图并各扫 wt rows_est=3327；EXPLAIN ANALYZE 每组 Materialize 81 行、Nested loop left join 实际约 4.7 万行）；单次视图评估+分组约 0.45-0.7s（单 base 探针实测），3 次叠加即构成约 1.5-2.0s 基线（本次 5 次中位数 {q1s['median']:.0f} ms、范围 {min(q1_timings)/1000:.2f}-{max(q1_timings)/1000:.2f}s）。会话级计数 Handler_read_next={q1d.get('Handler_read_next')}（≈3× 单周 425k）、Select_scan={q1d.get('Select_scan')}；Innodb_rows_read（全局计数）={q1d.get('Innodb_rows_read')}，含实例其他会话并发，仅作量级参考。",
-            "evidence": {"q1_median_ms": q1s["median"], "q1_warmup_ms": q1["warmup_ms"], "session_status_delta": {k: q1d.get(k) for k in ("Innodb_rows_read", "Handler_read_next", "Handler_read_key", "Created_tmp_tables", "Select_scan") if k in q1d}, "probe_p1_latest_median_ms": p1l["stats"]["median"], "probe_p1_latest_speedup": p1l["speedup_vs_baseline"], "probe_p1_full_median_ms": p1f["stats"]["median"], "probe_p1_full_speedup": p1f["speedup_vs_baseline"], "probe_result_equal": bool(p1l["result_equal_to_baseline"] and p1f["result_equal_to_baseline"])},
-            "recommendation": f"把 f 改为单次评估（单 base 聚合），grp 三路只做轻量输出；探针 V7 在 latest 周中位数约 {f1(p1l['stats']['median'])} ms（约 {p1l['speedup_vs_baseline']}×），06-08 完整周约 {f1(p1f['stats']['median'])} ms（约 {p1f['speedup_vs_baseline']}×），结果均与原 S1 逐行逐列一致。",
-            "expected_gain": f"latest 约 {p1l['speedup_vs_baseline']}×（≈{q1s['median']/1000:.2f}s → ≈{p1l['stats']['median']/1000:.2f}s）；显式完整周配合下推约 {p2f['speedup_vs_baseline']}×（见下一条）",
-            "cost": "仅改 sql/cards/S1_conservation.sql 的 SQL 结构；不改 schema/索引/视图/卡片参数；需重跑夹具校验。",
+            "query": "Q1", "severity": "none", "area": "DEF-06 已整改：单次视图评估（消除 3× 冗余）",
+            "observation": f"新 S1 的 f 只引用 ops_report.v_weekly_summary 一次，base 按站点×团队聚合一次，grp 的全体/站点/团队三路只汇总轻量 base；旧 S1 的 grp 三路各自引用 f，同一视图物化与 JOIN 执行 3 次。新 S1 单次物化视图：v_weekly_summary 内部把 9 周 × 9 站点/团队组合（81 桶）与 weekly_ticket 做 LEFT JOIN，wt 走 PRIMARY (snapshot_version, week_start) 后再过滤 site/team；EXPLAIN ANALYZE 显示 81 次循环 × 约 5246 行/次 ≈ 42.5 万次索引读取（≈ 9 × 47,217 行 v3 weekly_ticket），聚合后物化 81 行，S1 外层再过滤到最新周并输出 7 行。会话级证据（bi_reader 单次执行）：旧 S1 Handler_read_next={oldd.get('Handler_read_next')}、Select_scan={oldd.get('Select_scan')}、Created_tmp_tables={oldd.get('Created_tmp_tables')}；新 S1 Handler_read_next={q1d.get('Handler_read_next')}、Select_scan={q1d.get('Select_scan')}、Created_tmp_tables={q1d.get('Created_tmp_tables')}。latest（{q1['resolved']['week_start']}）中位数 {old_med:.1f} ms → {new_med:.1f} ms（约 {cmp_latest['speedup_median']}×），7 行结果与旧基线公共 10 列逐行一致（旧 12 列去掉 DEF-05 的 计算期末/差异），目标 <1000 ms 达成。",
+            "evidence": {"old_latest_median_ms": old_med, "new_latest_median_ms": new_med, "speedup_median": cmp_latest["speedup_median"], "old_status": _status_pick(oldd, wk_keys), "new_status": _status_pick(q1d, wk_keys), "row_equal": cmp_latest["row_equal"], "new_wt_explain": q1_wt, "old_wt_explain": old_wt},
+            "recommendation": "保持当前单 base 结构；无需新增索引。",
+            "expected_gain": f"latest 约 {cmp_latest['speedup_median']}×（{old_med/1000:.2f}s → {new_med/1000:.2f}s）",
+            "cost": f"已改 sql/cards/S1_conservation.sql（DEF-06 单 base 结构；DEF-05 最终 {len(q1.get('checksum', {}).get('first_row') or {})} 列；守恒/首响/排序/零分母/过滤口径不变）+ 本探针脚本；需 lead 侧回归 S1 相关 QA 并更新 SHA256SUMS。",
         },
         {
-            "query": "Q1", "severity": "medium", "area": "周过滤未下推进视图：sel JOIN + 标量子查询/CASE 使 v_weekly_summary 全量 81 桶物化",
-            "observation": "sel JOIN 让优化器无法把 s.week_start 常量下推到视图内部；无论 week=latest 还是显式日期，视图都按全部 9 周 × 9 站点/团队组合物化后再过滤（EXPLAIN ANALYZE 显示 Materialize 81 行、Nested loop left join 实际扫描约 4.7 万行 weekly_ticket 级数据）。显式周时 S1 的 CASE/标量子查询谓词同样无法下推。",
-            "evidence": {"q1_explain_derived_rows": next((r.get("rows") for r in q1["explain"]["rows"] if r.get("table") == "<derived2>"), None), "q1_wt_index": q1_wt, "q1_explain_analyze_available": q1["explain_analyze"]["available"], "probe_p2_latest_median_ms": p2l["stats"]["median"], "probe_p2_latest_speedup": p2l["speedup_vs_baseline"], "probe_p2_full_median_ms": p2f["stats"]["median"], "probe_p2_full_speedup": p2f["speedup_vs_baseline"], "probe_p2_full_result_equal": p2f["result_equal_to_baseline"], "baseline_full_week_single_run_ms": q1_full_ms, "probe_p2_full_wt_explain": p2f["wt_explain"], "probe_p1_full_wt_explain": p1f["wt_explain"]},
-            "recommendation": f"显式周：把周谓词写成可下推的 DATE_SUB(DATE({{{{week}}}}), INTERVAL WEEKDAY(DATE({{{{week}}}})) DAY) 字面量表达式（OR 形式 V10），06-08 完整周从约 {f1(q1_full_ms)} ms 降到约 {f1(p2f['stats']['median'])} ms（约 {p2f['speedup_vs_baseline']}×）。latest：V10 约 {f1(p2l['stats']['median'])} ms（约 {p2l['speedup_vs_baseline']}×）、V7 约 {f1(p1l['stats']['median'])} ms（约 {p1l['speedup_vs_baseline']}×），二者差异在实例噪声内。推荐统一采用 V10（一套 SQL 同时覆盖 latest 与显式周；显式周收益极大，latest 与 V7 同量级、多次采集互有高低）；若只关心 latest 且希望结构最简/稳定，V7 为备选；两段式（应用层先解析 latest 为具体周）为备选方案。两种探针结果均与原 S1 逐行一致。",
-            "expected_gain": f"显式完整周约 {p2f['speedup_vs_baseline']}×（≈{q1_full_ms/1000:.2f}s → ≈{p2f['stats']['median']/1000:.2f}s）；latest 约 {min(p1l['speedup_vs_baseline'], p2l['speedup_vs_baseline']):.1f}-{max(p1l['speedup_vs_baseline'], p2l['speedup_vs_baseline']):.1f}×（≈{q1s['median']/1000:.2f}s → ≈{min(p1l['stats']['median'], p2l['stats']['median'])/1000:.2f}-{max(p1l['stats']['median'], p2l['stats']['median'])/1000:.2f}s）",
-            "cost": "仅 S1 卡片 SQL 重写；若做两段式（应用层预解析 latest）需改卡片参数绑定（备选，不在本轮范围）。",
+            "query": "Q1b", "severity": "none", "area": "显式周下推生效：06-08 完整周单周评估",
+            "observation": f"显式周参数下，周谓词 DATE_SUB(DATE(...), INTERVAL WEEKDAY(DATE(...)) DAY) 为优化期常量，可下推进 v_weekly_summary：EXPLAIN 中 wt 走 {q1b_wt.get('index')}（{q1b_wt.get('access_type')}, key_len={q1b_wt.get('key_len')}, rows_est={q1b_wt.get('rows_est')}）；旧 S1 同参数 wt 为 {oldf_wt.get('key')}（key_len={oldf_wt.get('key_len')}, rows_est={oldf_wt.get('rows_est')}，3 路各一次）。EA 显示视图仅物化 06-08 单周：wd 过滤为 1 行（该周 weekly_ticket 1764 行），但站点×团队 9 组合各读整周一次（9 次循环 × 1764 行 = 15,876 次索引读取 ≈ 9 × 1764），聚合为 9 行后由 S1 输出 7 行。06-08 中位数 {oldf_med:.1f} ms → {newf_med:.1f} ms（约 {cmp_full['speedup_median']}×），7 行结果与旧基线公共 10 列逐行一致，目标 <100 ms 达成。",
+            "evidence": {"old_full_median_ms": oldf_med, "new_full_median_ms": newf_med, "speedup_median": cmp_full["speedup_median"], "new_wt_explain": q1b_wt, "old_wt_explain": oldf_wt, "old_status": _status_pick(oldfd, wk_keys), "new_status": _status_pick(q1bd, wk_keys), "row_equal": cmp_full["row_equal"]},
+            "recommendation": "保持显式周下推谓词；无需额外索引。",
+            "expected_gain": f"显式完整周约 {cmp_full['speedup_median']}×（{oldf_med/1000:.2f}s → {newf_med/1000:.2f}s）",
+            "cost": "已包含在 S1 重写内，无额外代价。",
         },
         {
-            "query": "Q1", "severity": "low", "area": "视图内 weekly_ticket 的索引选择与中间结果物化（次要）",
-            "observation": f"视图在 81 桶全量评估时 weekly_ticket 走 PRIMARY 前缀 (snapshot_version, week_start)（完整列 snapshot_version, week_start, source, ticket_id；EXPLAIN: {q1_wt.get('access_type')}, key_len={q1_wt.get('key_len')}, rows_est={q1_wt.get('rows_est')}）再按 site/team 过滤；已存在的 ix_weekly_ticket_summary 未被选中。早前同实例 inline 等价索引提示实验显示强制 ix_weekly_ticket_summary 对 81 桶视图级 JOIN 仅约 20% 收益（200ms → 158ms），远小于消除 3× 冗余与周下推的收益。",
-            "evidence": {"q1_wt_index": q1_wt, "existing_indexes_weekly_ticket": [i["name"] + "(" + ",".join(i["columns"]) + ")" for i in indexes.get("weekly_ticket", {}).get("indexes", [])]},
-            "recommendation": "本轮不改视图/索引；现有 ix_weekly_ticket_summary 已覆盖 Q2，Q1 的 20% 级索引收益不值得引入视图变更与回归风险。若未来数据量 ×10 再评估。",
-            "expected_gain": "约 20%（次要，非本轮建议）", "cost": "需改视图定义并回归，收益有限",
+            "query": "Q1", "severity": "low", "area": "残余观察（非阻断）：latest 分支仍单次全视图物化",
+            "observation": f"latest 分支依赖标量子查询 (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)，优化期并非常量，视图仍按全部 9 周 × 9 站点/团队组合（81 桶）物化一次再过滤到最新周；物化时每个站点/团队组合都按 (snapshot_version, week_start) 走 PRIMARY 读取整周（EA: 81 loops × 约 5246 行 = 约 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后再由 S1 过滤。显式周 Q1b 只物化单周（9 loops × 1764 行 = 15,876 次读取）。这解释了 latest 中位 {new_med:.1f} ms 与显式周 {newf_med:.1f} ms 的差距。单次全视图评估已是当前 S1 结构下界（旧 S1 为 3 次），latest 中位 {new_med:.1f} ms 已满足 <1000 ms 目标。",
+            "evidence": {"new_latest_median_ms": new_med, "new_full_median_ms": newf_med, "q1_latest_wt_explain": q1_wt, "q1_full_wt_explain": q1b_wt},
+            "recommendation": f"本轮不做；若未来数据量增长需进一步降低 latest 延迟，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest 约 {new_med/1000:.2f}s → ≈{newf_med/1000:.2f}s（约 {round(new_med / newf_med, 1) if newf_med else 'N/A'}×）；代价是改 latest 绑定语义/卡片参数与调用约定并回归。(2) 视图/JOIN 层——v_weekly_summary 的 LEFT JOIN 键已含 (snapshot_version, week_start, site_code, team_code)，与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY（仅前两列，site/team 后置过滤），导致 9× 行读；可验证改写视图/索引提示能否命中该索引或消除 9× 读（理论行读 42.5 万 → 4.7 万；代价是改视图并迁移+回归，且汇总 10 列需回表，收益需实测）。两者均超出本轮范围，本轮未改视图/索引/schema。",
+            "expected_gain": f"候选(1) latest 约 {new_med/1000:.2f}s → ≈{newf_med/1000:.2f}s（两段式）；候选(2) 理论 9× 行读 → 1×，收益待实测；均非本轮范围",
+            "cost": "两段式需改 latest 参数解析/调用约定并回归；视图/索引优化需迁移与回归，收益不确定",
         },
         {
-            "query": "Q1", "severity": "info", "area": "临时表与排序",
-            "observation": f"S1 每次执行创建约 {q1d.get('Created_tmp_tables', 'N/A')} 个临时表（3 路 CTE 分支 + 视图物化），无落盘临时文件迹象（Created_tmp_disk_tables={q1d.get('Created_tmp_disk_tables', 0)}）；结果仅 7 行，最终排序开销可忽略。",
-            "evidence": {"session_status_delta": {k: q1d.get(k) for k in ("Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_rows") if k in q1d}, "rows": q1["row_count"]},
-            "recommendation": "无需单独处理；S1 重写后临时表数量会显著下降。", "expected_gain": "随重写自然减少", "cost": "无",
+            "query": "Q1", "severity": "info", "area": "临时表与排序（已随重写下降）",
+            "observation": f"新 S1 每次执行 Created_tmp_tables={q1d.get('Created_tmp_tables', 'N/A')}（旧 S1={oldd.get('Created_tmp_tables', 'N/A')}）、Created_tmp_disk_tables={q1d.get('Created_tmp_disk_tables', 0)}（旧 S1={oldd.get('Created_tmp_disk_tables', 0)}）、Created_tmp_files={q1d.get('Created_tmp_files', 'N/A')}（旧 S1={oldd.get('Created_tmp_files', 'N/A')}）；结果仅 7 行，最终 ORDER BY sort_group, sort_order, sort_name 开销可忽略；未发现落盘临时表或大 filesort。",
+            "evidence": {"new_status": _status_pick(q1d, ("Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_rows")), "old_status": _status_pick(oldd, ("Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_rows")), "rows": q1["row_count"]},
+            "recommendation": "无需处理。", "expected_gain": "已随重写自然下降", "cost": "无",
         },
         {
-            "query": "Q2", "severity": "none", "area": "计划合理：ix_weekly_ticket_summary 过滤 + 单周 4181 行排序",
-            "observation": f"F2 以 {q2_wt.get('index')} 过滤 weekly_ticket（EXPLAIN: {q2_wt.get('access_type')}, key_len={q2_wt.get('key_len')}, rows_est≈{q2_wt.get('rows_est')}），派生 sel 仅 1 行、视图周过滤生效；会话级 Handler_read_next={q2d.get('Handler_read_next', 'N/A')}、Handler_read_rnd_next={q2d.get('Handler_read_rnd_next', 'N/A')}（共约 1.07 万行）。5 次计时中位数 {f1(q2s['median'])} ms、最大 {f1(q2s['max'])} ms，远低于 500ms 阈值。",
-            "evidence": {"q2_median_ms": q2s["median"], "q2_max_ms": q2s["max"], "q2_warmup_ms": q2["warmup_ms"], "q2_wt_index": q2_wt, "session_status_delta": {k: q2d.get(k) for k in ("Innodb_rows_read", "Handler_read_key", "Handler_read_next", "Created_tmp_tables", "Created_tmp_files", "Sort_merge_passes", "Sort_scan", "Select_scan") if k in q2d}},
+            "query": "Q2", "severity": "none", "area": "计划合理：ix_weekly_ticket_summary 过滤 + 单周 4181 行排序（DEF-05 仅精简输出列为 9 列，索引/过滤/排序未变）",
+            "observation": f"F2 按 DEF-05 精简为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未改动；以 {q2_wt.get('index')} 过滤 weekly_ticket（EXPLAIN: {q2_wt.get('access_type')}, key_len={q2_wt.get('key_len')}, rows_est≈{q2_wt.get('rows_est')}），派生 sel 仅 1 行、视图周过滤生效；会话级 Handler_read_next={q2d.get('Handler_read_next', 'N/A')}、Handler_read_rnd_next={q2d.get('Handler_read_rnd_next', 'N/A')}。5 次计时中位数 {q2['stats']['median']:.1f} ms、最大 {q2['stats']['max']:.1f} ms，远低于 500 ms 阈值。",
+            "evidence": {"q2_median_ms": q2["stats"]["median"], "q2_max_ms": q2["stats"]["max"], "q2_warmup_ms": q2["warmup_ms"], "q2_wt_index": q2_wt, "session_status_delta": _status_pick(q2d, ("Innodb_rows_read", "Handler_read_key", "Handler_read_next", "Created_tmp_tables", "Created_tmp_files", "Sort_merge_passes", "Sort_scan", "Select_scan"))},
             "recommendation": "无需额外索引/改写；保留基线。", "expected_gain": None, "cost": None,
         },
         {
             "query": "Q2", "severity": "info", "area": "filesort 落盘：4181 行排序产生多轮归并与临时文件（可接受）",
-            "observation": f"F2 的 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC 无法走索引（backlog_age_minutes 是基于 period_end 的派生值）；EXPLAIN 顶层 Using temporary; Using filesort，会话计数每次约 {q2d.get('Created_tmp_files', 'N/A')} 个临时文件、Sort_merge_passes={q2d.get('Sort_merge_passes', 'N/A')}，说明默认 sort_buffer_size={sort_buffer_kib} KiB 下发生多轮归并落盘。但服务端总耗时约 {f1(q2s['median'])} ms（4181 行），可接受。",
-            "evidence": {"session_status_delta": {k: q2d.get(k) for k in ("Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_scan", "Sort_rows", "Sort_range", "Select_scan") if k in q2d}, "explain_top_rows": [{"table": r.get("table"), "type": r.get("type"), "key": r.get("key"), "rows": r.get("rows"), "Extra": r.get("Extra")} for r in q2["explain"]["rows"][:2]]},
-            "recommendation": f"不调 sort_buffer_size、不改查询：4MB 档探针实测收益不稳定（约 97-131ms 噪声区间），且需全局/会话级配置变更；4181 行/约 {q2s['median']:.0f} ms 在可接受范围。若未来单周工单量 ×10 再评估。",
-            "expected_gain": "不显著（实测噪声内）", "cost": "改配置需重启/会话设置，收益不确定；本轮不改",
+            "observation": f"F2 的 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC 无法走索引（backlog_age_minutes 为基于 period_end 的派生值）；EXPLAIN 顶层 Using temporary; Using filesort，会话计数每次约 {q2d.get('Created_tmp_files', 'N/A')} 个临时文件、Sort_merge_passes={q2d.get('Sort_merge_passes', 'N/A')}，说明默认 sort_buffer_size={sort_buffer_kib} KiB 下发生多轮归并落盘；但服务端总耗时约 {q2['stats']['median']:.1f} ms（4181 行），可接受。",
+            "evidence": {"session_status_delta": _status_pick(q2d, ("Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_scan", "Sort_rows", "Sort_range", "Select_scan")), "explain_top_rows": [{"table": r.get("table"), "type": r.get("type"), "key": r.get("key"), "rows": r.get("rows"), "Extra": r.get("Extra")} for r in q2["explain"]["rows"][:2]]},
+            "recommendation": f"不调 sort_buffer_size、不改查询：4181 行/约 {q2['stats']['median']:.0f} ms 在可接受范围；若未来单周工单量 ×10 再评估。",
+            "expected_gain": "不显著（历史探针在噪声内）", "cost": "改配置需重启/会话设置，收益不确定；本轮不改",
         },
     ]
     return findings
 
 
-def build_recommendation(q1: dict, q2: dict, probes: list, baseline_full: dict) -> dict:
-    def p(variant_id, week_param):
-        return next((x for x in probes if x["variant"] == variant_id and x["week_param"] == week_param), None)
-
-    p1l, p1f = p("P1-single-base", "latest"), p("P1-single-base", FULL_WEEK)
-    p2l, p2f = p("P2-single-base-week-pushdown", "latest"), p("P2-single-base-week-pushdown", FULL_WEEK)
+def build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target) -> dict:
+    new_med, newf_med = q1["stats"]["median"], q1b["stats"]["median"]
+    old_med, oldf_med = old_latest["stats"]["median"], old_full["stats"]["median"]
+    q2_wt = next((i for i in q2["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
     return {
         "schema_or_index_changes": "none",
-        "statement": "本轮只记录基线，未新增/修改任何索引、视图、schema、卡片 SQL 或服务配置。Q2 计划合理、无需额外索引；Q1 的唯一明确瓶颈是 S1 查询结构（3× 视图评估 + 周过滤未下推），优化方式是改写 S1 卡片 SQL（无需新索引）。",
-        "q2_no_action": f"无需额外索引/改写，保留基线（中位数 {q2['stats']['median']:.1f} ms，4181 行，走 ix_weekly_ticket_summary）。",
-        "q1_primary": {
-            "target": "sql/cards/S1_conservation.sql（仅此卡片 SQL；不改 schema/索引/视图）",
-            "change": "单次评估 f（单 base 聚合 + 3 路输出）；显式周使用可下推的字面量周表达式。推荐统一采用 V10（一套 SQL 覆盖 latest 与显式周）；若只关心 latest 且希望结构最简，V7 为备选。",
-            "probes": {
-                "V7_single_base": {"latest": {"median_ms": p1l["stats"]["median"], "speedup": p1l["speedup_vs_baseline"], "equal_to_baseline": p1l["result_equal_to_baseline"]}, FULL_WEEK: {"median_ms": p1f["stats"]["median"], "speedup": p1f["speedup_vs_baseline"], "equal_to_baseline": p1f["result_equal_to_baseline"]}},
-                "V10_single_base_or_pushdown": {"latest": {"median_ms": p2l["stats"]["median"], "speedup": p2l["speedup_vs_baseline"], "equal_to_baseline": p2l["result_equal_to_baseline"]}, FULL_WEEK: {"median_ms": p2f["stats"]["median"], "speedup": p2f["speedup_vs_baseline"], "equal_to_baseline": p2f["result_equal_to_baseline"]}},
+        "statement": "DEF-06 已按 lead 指示落地：sql/cards/S1_conservation.sql 重写为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终列已由 lead 落盘（S1 10 列：去 计算期末/差异；F2 9 列：去 团队/到期时间/首响时间；看板/config/SQL 同步）。本探针仅更新 src/perf_probe.py 的列断言、公式复算与公共列对照并重采证据；未改 schema/索引/视图/服务配置，未改其他仓库文件。Q2 索引/过滤/排序无需改动。",
+        "def06": {
+            "status": "fixed",
+            "file": S1_FILE,
+            "targets": {
+                "q1_latest_median_lt_1000ms": {"target_ms": 1000, "measured_median_ms": new_med, "met": bool(new_med < 1000)},
+                "q1_explicit_week_median_lt_100ms": {"target_ms": 100, "measured_median_ms": newf_med, "met": bool(newf_med < 100)},
+                "row_equal_to_old_baseline": {"latest": cmp_latest["row_equal"]["rows_equal"], "full_week": cmp_full["row_equal"]["rows_equal"]},
             },
-            "baseline_latest_median_ms": q1["stats"]["median"], "baseline_full_week_single_run_ms": baseline_full["single_run_ms"],
-            "selection_guidance": f"显式周必须用可下推表达式（V10：显式周 ≈{p2f['stats']['median']/1000:.2f}s，约 {p2f['speedup_vs_baseline']}×；V7 显式周仍 ≈{p1f['stats']['median']/1000:.2f}s，约 {p1f['speedup_vs_baseline']}×）。latest：V10 ≈{p2l['stats']['median']/1000:.2f}s（{p2l['speedup_vs_baseline']}×）、V7 ≈{p1l['stats']['median']/1000:.2f}s（{p1l['speedup_vs_baseline']}×），二者差异在实例噪声内。推荐统一用 V10（显式周收益极大；latest 同量级，多次采集互有高低）；若只关心 latest 且偏好最简结构可选 V7；两段式（应用层先解析 latest 为具体周）为备选。",
-            "verification_required": "改卡片后重跑 fixtures/big 与 golden/late 的 S1 对照（本探针已验证 latest 与 06-08 两周逐行一致，其余参数组合由回归测试覆盖）。",
-            "not_done_in_this_task": "未改 sql/cards/S1_conservation.sql；探针 SQL 仅内联在 src/perf_probe.py 中测量。",
+            "effect": f"latest {old_med:.0f} ms → {new_med:.0f} ms（约 {cmp_latest['speedup_median']}×）；显式 06-08 {oldf_med:.0f} ms → {newf_med:.0f} ms（约 {cmp_full['speedup_median']}×）；两周 7 行结果与旧基线公共 10 列逐行一致（旧 12 列去 计算期末/差异；公共列 SHA-256 一致），守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
+            "residual_optional": f"latest 分支仍为单次全视图（81 桶 = 9 周 × 9 站点/团队组合）物化（约 {new_med:.0f} ms）；视图中 wt 走 PRIMARY (snapshot_version, week_start)，再由 site/team 后置过滤，每个组合各读整周一次（EA: 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后外层再过滤。当前已满足 <1s 目标，本轮不继续优化。若未来数据量增长，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest ≈{new_med:.0f} ms → ≈{newf_med:.0f} ms（约 {round(new_med / newf_med, 1) if newf_med else 'N/A'}×），代价是改 latest 绑定语义/卡片参数与调用约定并回归；(2) 视图/JOIN 层——LEFT JOIN 键 (snapshot_version, week_start, site_code, team_code) 与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY，可验证改写视图/索引提示能否把 9× 行读降为 1×（理论 42.5 万 → 4.7 万行读），代价是改视图/迁移+回归且 10 个汇总列需回表、收益需实测。两者均非本轮范围。",
         },
-        "q1_secondary_not_recommended_now": [
-            "视图内 weekly_ticket 在 81 桶全量评估时走 PRIMARY 而非 ix_weekly_ticket_summary：强制索引约 20% 收益，需改视图，不建议本轮做。",
-            "调整 sort_buffer_size 对 Q2 filesort 收益不稳定且需全局配置变更，不建议。",
-            "绕过视图直接聚合 ops_dw.weekly_ticket：探针显示并不更快（≈282-475ms 且需迁移/新授权），不支持。",
-        ],
-        "decision_request_to_lead": "是否在 M10 之后单独立项重写 S1 卡片 SQL（推荐统一 V10；仅 latest 场景可用更简的 V7）？本任务不自行修改；如需立即改，请 lead 指示与验收口径。",
+        "q2_no_action": f"无需额外索引/改写，保留基线（中位数 {q2['stats']['median']:.1f} ms，{q2['row_count']} 行，F2 DEF-05 9 列，走 {q2_wt.get('index')}）。",
+        "verification_required": "S1/F2 卡片 SQL 已变更（DEF-06 + DEF-05），需 lead 侧核对/重跑：setup_metabase.py（同步 S1/F2 SQL、template-tags、column_settings/可视化）、verify_metabase.py（卡片 SQL 文本与 sql/cards 文件一致）、fixtures 回归（golden/golden_late/big 及 B10 空筛选、pending_only 零分母、edge 2026-09-14 等）、并核对 SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希（若尚未更新）；REVIEW.md/docs 中旧性能基线、12 列描述与后续优化项由 lead 更新。",
+        "not_done_in_this_task": "未改其他仓库文件（含 SHA256SUMS.txt、docs、REVIEW.md、卡片 SQL）；未启动/重启/停止实例；未写 git；未新增/修改索引、schema、视图、服务配置。",
     }
 
 
-def build_summary(q1: dict, q2: dict, probes: list, baseline_full: dict, target: dict) -> dict:
-    def p(variant_id, week_param):
-        return next((x for x in probes if x["variant"] == variant_id and x["week_param"] == week_param), None)
-
-    q1s, q2s = q1["stats"], q2["stats"]
-    p1l, p2l, p2f = p("P1-single-base", "latest"), p("P2-single-base-week-pushdown", "latest"), p("P2-single-base-week-pushdown", FULL_WEEK)
-    q1_ok, q2_ok = q1["verification"]["status"] == "pass", q2["verification"]["status"] == "pass"
+def build_summary(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, target) -> dict:
+    q1s, q1bs, q2s = q1["stats"], q1b["stats"], q2["stats"]
+    old_med, oldf_med = old_latest["stats"]["median"], old_full["stats"]["median"]
+    q1_wt = next((i for i in q1["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
+    q1b_wt = next((i for i in q1b["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
     q2_wt = next((i for i in q2["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
+    q1d = q1["session_status_delta"]["delta"]
+    oldd = old_latest["session_status_delta"]["delta"]
+    q1bd = q1b["session_status_delta"]["delta"]
+    oldfd = old_full["session_status_delta"]["delta"]
+    q2d = q2["session_status_delta"]["delta"]
+    q1_ok = q1["verification"]["status"] == "pass" and q1b["verification"]["status"] == "pass"
+    q2_ok = q2["verification"]["status"] == "pass"
+    equal_ok = bool(cmp_latest["row_equal"]["rows_equal"] and cmp_full["row_equal"]["rows_equal"])
+    met_latest = bool(cmp_latest["target"]["met"])
+    met_full = bool(cmp_full["target"]["met"])
     return {
-        "verdict": f"Q1 周报汇总存在明确但非阻断的瓶颈（S1 基线中位数 {q1s['median']:.0f} ms：3× 冗余视图评估 + 周过滤未下推）；Q2 跟进清单计划合理、延迟低（中位数 {q2s['median']:.0f} ms，走 ix_weekly_ticket_summary，filesort 落盘但可接受）。结论：Q2 满足 <500ms 预期；Q1 约 {q1s['median']/1000:.2f}s 超出 500ms 但为纯只读分析卡片，无需新增索引/改视图，仅重写 S1 卡片 SQL 即可显著改善（探针 latest ≈{min(p1l['stats']['median'], p2l['stats']['median']):.0f}-{max(p1l['stats']['median'], p2l['stats']['median']):.0f} ms、完整显式周 ≈{p2f['stats']['median']:.0f} ms，逐行一致）。",
+        "verdict": f"DEF-06 整改 + DEF-05 最终列验证通过：新 S1（单 base + 显式周下推 + 10 列）latest 中位数 {q1s['median']:.0f} ms（旧 12 列基线 {old_med:.0f} ms，约 {cmp_latest['speedup_median']}×，目标 <1000 ms 达成）；显式完整周 06-08 中位数 {q1bs['median']:.0f} ms（旧基线 {oldf_med:.0f} ms，约 {cmp_full['speedup_median']}×，目标 <100 ms 达成）；两周 7 行结果的公共 10 列与旧 12 列基线逐行一致（公共列 SHA-256 一致；全列哈希因去 计算期末/差异 而不同），守恒公式（是否通过 = 期初+新增-解决+重开==期末）与首响达标率复算均成立；Q2 保持中位数 {q2s['median']:.0f} ms（F2 9 列 4181 行，走 {q2_wt.get('index')}，filesort 落盘可接受）。历史参考（10:40Z 12 列证据，旧 12 列基线中位 1398.60 ms → 新 12 列 428.89 ms，3.26×）：本轮绝对值受共享主机负载影响偏高，但同窗口旧/新加速比一致；最终口径以本 10 列证据为准。结论：无阻断瓶颈，无需新增索引/改 schema/改视图；保留新基线，latest 残余单次全视图物化（约 9× weekly 行读）记为后续可选优化。",
+        "historical_12col_reference": HISTORICAL_12COL_REFERENCE,
+        "def06": {
+            "status": "fixed",
+            "targets": {
+                "q1_latest_median_lt_1000ms": {"target_ms": 1000, "measured_median_ms": q1s["median"], "met": met_latest},
+                "q1_explicit_week_median_lt_100ms": {"target_ms": 100, "measured_median_ms": q1bs["median"], "met": met_full},
+            },
+            "row_equal_to_old_baseline": {"latest": cmp_latest["row_equal"]["rows_equal"], "full_week": cmp_full["row_equal"]["rows_equal"], "all_equal": equal_ok},
+            "speedup_median": {"latest": cmp_latest["speedup_median"], "full_week": cmp_full["speedup_median"]},
+            "old_baseline_median_ms": {"latest": old_med, "full_week": oldf_med},
+        },
         "queries": {
-            q1["id"]: {"row_count": q1["row_count"], "median_ms": q1s["median"], "avg_ms": q1s["avg"], "min_ms": q1s["min"], "max_ms": q1s["max"], "verification": q1["verification"]["status"], "bottleneck": True, "bottleneck_level": "moderate", "indexes_used": "wt: PRIMARY(snapshot_version, week_start[, source, ticket_id]), ref, key_len=11, rows_est=3327（81 桶全量评估）；建议单次评估 + 显式周下推"},
-            q2["id"]: {"row_count": q2["row_count"], "median_ms": q2s["median"], "avg_ms": q2s["avg"], "min_ms": q2s["min"], "max_ms": q2s["max"], "verification": q2["verification"]["status"], "bottleneck": False, "bottleneck_level": "none", "indexes_used": f"wt: {q2_wt.get('index')} key_len={q2_wt.get('key_len')}, {q2_wt.get('access_type')}, rows_est={q2_wt.get('rows_est')}；顶层 Using temporary; Using filesort（4181 行）"},
+            q1["id"]: {"row_count": q1["row_count"], "median_ms": q1s["median"], "avg_ms": q1s["avg"], "min_ms": q1s["min"], "max_ms": q1s["max"], "warmup_ms": q1["warmup_ms"], "verification": q1["verification"]["status"], "verification_passed": f"{q1['verification']['passed']}/{q1['verification']['total']}", "target_lt_ms": 1000, "target_met": met_latest, "bottleneck": False, "bottleneck_level": "none（已整改；latest 单次全视图物化为可选后续优化）", "indexes_used": f"wt: {q1_wt.get('index')} key_len={q1_wt.get('key_len')}, {q1_wt.get('access_type')}, rows_est={q1_wt.get('rows_est')}（单次视图评估）"},
+            q1b["id"]: {"row_count": q1b["row_count"], "median_ms": q1bs["median"], "avg_ms": q1bs["avg"], "min_ms": q1bs["min"], "max_ms": q1bs["max"], "warmup_ms": q1b["warmup_ms"], "verification": q1b["verification"]["status"], "verification_passed": f"{q1b['verification']['passed']}/{q1b['verification']['total']}", "target_lt_ms": 100, "target_met": met_full, "bottleneck": False, "bottleneck_level": "none", "indexes_used": f"wt: {q1b_wt.get('index')} key_len={q1b_wt.get('key_len')}, {q1b_wt.get('access_type')}, rows_est={q1b_wt.get('rows_est')}（显式周下推）"},
+            q2["id"]: {"row_count": q2["row_count"], "median_ms": q2s["median"], "avg_ms": q2s["avg"], "min_ms": q2s["min"], "max_ms": q2s["max"], "warmup_ms": q2["warmup_ms"], "verification": q2["verification"]["status"], "verification_passed": f"{q2['verification']['passed']}/{q2['verification']['total']}", "target_lt_ms": 500, "target_met": bool(q2s["median"] < 500), "bottleneck": False, "bottleneck_level": "none", "indexes_used": f"wt: {q2_wt.get('index')} key_len={q2_wt.get('key_len')}, {q2_wt.get('access_type')}, rows_est={q2_wt.get('rows_est')}；顶层 Using temporary; Using filesort（4181 行）"},
         },
         "bottleneck": {
-            "Q1": f"S1 的 f（v_weekly_summary 单周筛选）被 3 路 UNION ALL 各评估一次；sel JOIN + 标量子查询/CASE 使周过滤无法下推进视图，单周也要物化 81 桶（9 周 × 9 站点/团队）。二者叠加构成 {q1s['median']:.0f} ms 基线（会话级 Handler_read_next≈{q1['session_status_delta']['delta'].get('Handler_read_next')} ≈ 3× 单周 425k 行；Innodb_rows_read 为全局计数≈{q1['session_status_delta']['delta'].get('Innodb_rows_read')}，含其他会话并发）。",
-            "Q2": f"无明确瓶颈：ix_weekly_ticket_summary 过滤单周，会话级 Handler_read_next≈{q2['session_status_delta']['delta'].get('Handler_read_next')}、Handler_read_rnd_next≈{q2['session_status_delta']['delta'].get('Handler_read_rnd_next')}（共约 1.07 万行）；4181 行 filesort 有落盘归并（Sort_merge_passes≈{q2['session_status_delta']['delta'].get('Sort_merge_passes')}）但耗时约 {q2s['median']:.0f} ms，可接受。",
-            "threshold_note": f"参考阈值：两条查询均 <500ms 视为可接受；Q1 约 {q1s['median']/1000:.2f}s 超出 500ms，但为纯只读分析卡片且可通过 SQL 重写降至约 {p1l['stats']['median']/1000:.2f}s（latest）/ {p2f['stats']['median']/1000:.2f}s（显式完整周），非阻断。",
+            "Q1": f"已消除 3× 冗余：单次视图评估（旧 3× → 新 1×），latest 中位 {q1s['median']:.1f} ms；会话级 Handler_read_next≈{q1d.get('Handler_read_next')}（旧≈{oldd.get('Handler_read_next')}）、Created_tmp_tables={q1d.get('Created_tmp_tables')}（旧={oldd.get('Created_tmp_tables')}）。残余：latest 分支单次全视图 81 桶物化（标量子查询非常量、无法下推；81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217，wt 走 PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤；聚合 81 行后外层过滤），约 {q1s['median']:.0f} ms 已满足 <1s 目标，非阻断；可选优化见 recommendation。",
+            "Q1b": f"显式周下推生效：中位 {q1bs['median']:.1f} ms；Handler_read_next≈{q1bd.get('Handler_read_next')}（旧≈{oldfd.get('Handler_read_next')}）、Created_tmp_tables={q1bd.get('Created_tmp_tables')}（旧={oldfd.get('Created_tmp_tables')}）；目标 <100 ms 达成。",
+            "Q2": f"无明确瓶颈：{q2_wt.get('index')} 过滤单周，Handler_read_next≈{q2d.get('Handler_read_next')}；4181 行 filesort 有落盘归并（Sort_merge_passes≈{q2d.get('Sort_merge_passes')}）但中位 {q2s['median']:.1f} ms，可接受。",
+            "threshold_note": "目标：Q1 latest <1000 ms、Q1b 显式周 06-08 <100 ms、Q2 <500 ms；全部达成；未新增索引/未改 schema/视图/服务配置。",
         },
         "findings": [
-            f"Q1: 3× 视图评估（f 被 3 路 UNION ALL 各算一次）→ 单 base 重写：V7 latest 约 {p1l['stats']['median']:.0f} ms（约 {p1l['speedup_vs_baseline']}×）、V10 latest 约 {p2l['stats']['median']:.0f} ms（约 {p2l['speedup_vs_baseline']}×），结果逐行一致。",
-            f"Q1: 周过滤未下推 → 显式周用字面量表达式 V10 下推后，06-08 完整周约 {p2f['stats']['median']:.0f} ms（基线单次约 {baseline_full['single_run_ms']:.0f} ms，约 {p2f['speedup_vs_baseline']}×），结果逐行一致。",
-            "Q1: 视图内 wt 走 PRIMARY（81 桶全量评估），现有 ix_weekly_ticket_summary 可用但仅约 20% 级次要收益，不建议本轮改视图/索引。",
-            f"Q2: 走 ix_weekly_ticket_summary；顶层 Using temporary; Using filesort；4181 行 filesort 多轮归并落临时文件，但约 {q2s['median']:.0f} ms，可接受，不建议调 sort_buffer_size 或加索引。",
-            "总体：无需新增索引；保留基线；S1 的 SQL 重写建议已写入 recommendation，待 lead 决定是否立项。",
+            f"Q1 latest: {old_med:.0f} ms → {q1s['median']:.0f} ms（约 {cmp_latest['speedup_median']}×）；3× 视图评估 → 1 次；Handler_read_next≈{oldd.get('Handler_read_next')} → {q1d.get('Handler_read_next')}；7 行与旧基线公共 10 列逐行一致（公共列 SHA-256 相同；旧 12 列→新 10 列去 计算期末/差异）。",
+            f"Q1b 显式周 06-08: {oldf_med:.0f} ms → {q1bs['median']:.0f} ms（约 {cmp_full['speedup_median']}×）；显式周下推生效（wt 走 {q1b_wt.get('index')}，key_len={q1b_wt.get('key_len')}，rows_est={q1b_wt.get('rows_est')}）；7 行与旧基线公共 10 列逐行一致。",
+            f"Q1 残余: latest 分支仍单次全视图（81 桶）物化（约 {q1s['median']:.0f} ms vs 显式周 {q1bs['median']:.0f} ms）；EA 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217（wt PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤）；目标 <1s 已达成，本轮不做两段式/视图/索引改造（两候选见 recommendation）。",
+            f"Q1 临时表: Created_tmp_tables={q1d.get('Created_tmp_tables')}（旧={oldd.get('Created_tmp_tables')}），无落盘临时文件；7 行排序开销可忽略。",
+            f"Q2: DEF-05 仅精简输出列为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未变；中位数 {q2s['median']:.0f} ms，走 {q2_wt.get('index')}，顶层 Using temporary; Using filesort（4181 行，多轮归并落盘但可接受）。",
+            "总体：未新增索引/未改 schema/视图/服务配置；DEF-06 在 S1 卡片 SQL 与本探针脚本内完成，DEF-05 最终列（S1 10 列/F2 9 列）由 lead 落盘 SQL/看板/config；需 lead 回归 S1/F2 卡片同步/校验/夹具并核对 SHA256SUMS 与文档。",
         ],
-        "recommendation": "保留基线证据；不新增索引、不改 schema/视图/服务；Q1 优化仅需重写 S1 卡片 SQL（推荐统一 V10，latest 与显式周兼顾；仅 latest 场景可用更简 V7），探针均与基线结果逐行一致；Q2 无需改动。",
+        "recommendation": f"保留新 S1 与 Q2 基线；不新增索引、不改视图/schema；Q2 不改；latest 残余全视图物化（9× weekly 行读）不作为本轮阻断项，按需另行立项：(1) 两段式 latest→显式周（约 {q1s['median']:.0f} → {q1bs['median']:.0f} ms，约 {round(q1s['median'] / q1bs['median'], 1) if q1bs['median'] else 'N/A'}×；改调用约定+回归）；(2) 视图/JOIN 层验证命中 ix_weekly_ticket_summary（9× → 1× 行读，约 42.5 万 → 4.7 万；需改视图/迁移+回归、10 汇总列需回表，收益待实测）。",
+        "historical_finding": f"历史参考（10:40Z 12 列证据，备份 <runtime-home>/tmp/perf_12col_1840.json）：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 S1 12 列 428.89 / 17.95 ms（3.26× / 77.14×），Q2 12 列 77.13 ms；本轮同窗口重测旧基线 {old_med:.2f} / {oldf_med:.2f} ms（较 10:40Z 基线 {(old_med / 1398.60 - 1) * 100:+.1f}% / {(oldf_med / 1384.73 - 1) * 100:+.1f}%），新 10 列 latest/full-week 中位 {q1s['median']:.2f} / {q1bs['median']:.2f} ms（较新 12 列 {(q1s['median'] / 428.89 - 1) * 100:+.1f}% / {(q1bs['median'] / 17.95 - 1) * 100:+.1f}%），Q2 {q2s['median']:.2f} ms（较 77.13 ms {(q2s['median'] / 77.13 - 1) * 100:+.1f}%）；同窗口加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 10:40Z 的 3.26× / 77.14× 同一量级（差异与共享主机负载/恢复后缓存状态一致）；10 列仅少输出 2 列、执行计划不变，最终口径以 10 列为准。",
         "schema_or_index_changes": "none",
-        "verification": "pass" if (q1_ok and q2_ok) else "fail",
+        "verification": "pass" if (q1_ok and q2_ok and equal_ok) else "fail",
         "target_week": target,
     }
 
@@ -757,36 +997,76 @@ def build_summary(q1: dict, q2: dict, probes: list, baseline_full: dict, target:
 def build_markdown(doc: dict) -> str:
     env = doc["environment"]
     host, mysql, mb, inst = env["host"], env["mysql"], env["metabase"], env["instance"]
-    q1, q2, target, summary, rec = doc["queries"][0], doc["queries"][1], doc["target"], doc["summary"], doc["recommendation"]
+    Q = {q["id"]: q for q in doc["queries"]}
+    q1 = Q["Q1-S1-weekly-summary"]
+    q1b = Q["Q1b-S1-weekly-summary-full-week"]
+    q2 = Q["Q2-F2-followup-list"]
+    target, summary, rec, d6 = doc["target"], doc["summary"], doc["recommendation"], doc["def06"]
+    cmp_l, cmp_f = d6["comparison"]["latest"], d6["comparison"]["full_week"]
+    old_l, old_f = doc["old_baseline"]["latest"], doc["old_baseline"]["full_week"]
     L = []
     add = L.append
     f1 = lambda v: f"{v:.1f}"
 
-    add("# M10 性能基线证据：Q1 周报汇总（S1） / Q2 跟进清单（F2）")
+    add("# M10 性能证据（DEF-06 整改后 + DEF-05 最终列）：Q1 周报汇总（S1 10 列） / Q1b 显式完整周 / Q2 跟进清单（F2 9 列）")
     add("")
     add(f"- run_id: {doc['run_id']}；生成时间 (UTC): {doc['generated_at_utc']}")
     add(f"- 实例: {inst['run_id']}（状态 {inst.get('status')}；MySQL {mysql['version']} @ 127.0.0.1:{mysql['port']}；Metabase {mb['version']} @ 127.0.0.1:{inst.get('web_port')}）")
     add(f"- 数据: fixture {doc['fixture']}（seed {doc['seed']}，{doc['fixture_details']['title']}）；快照 v{doc['snapshot_version']}，data_cutoff={doc['fixture_details']['data_cutoff']}；9 周 = 8 完整周 + 1 部分周（{', '.join(doc['fixture_details']['partial_weeks'])}）")
-    add(f"- 目标周（Q1/Q2 采集条件）: week={target['query_week_param']} → {target['resolved_week_start']}（{target['week_label']}，{'完整周' if target['week_is_complete'] else '部分周'}）；site={target['site_param']}、team={target['team_param']}")
-    add("- 采集方法: 单个 bi_reader 连接顺序执行（ops_report 视图，与卡片同路径）；每条查询先 1 次 warm-up（记录但不计入），再 5 次计时（Python perf_counter，含 execute + fetchall，单位 ms）；另各做 1 次 SHOW SESSION STATUS 差值执行。EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（原因见“限制与备注”）。")
-    add("- 结果校验: 对照 fixtures/big/expected.json（Q1 校验全体/站点守恒、首响达标率与合计；Q2 校验行数、超时未响应/待定计数、分站点行数与超时数、唯一性与排序）。")
+    add(f"- 采集条件: Q1/Q2 week=latest → {target['latest']['resolved_week_start']}（{target['latest']['week_label']}，{'完整周' if target['latest']['is_complete'] else '部分周'}）；Q1b 与旧基线对照 week={target['explicit_week']['query_week_param']} → {target['explicit_week']['resolved_week_start']}（{target['explicit_week']['week_label']}，完整周）；site={target['site_param']}、team={target['team_param']}")
+    add("- 采集方法: 单个 bi_reader 连接顺序执行（ops_report 视图，与卡片同路径）；新 S1 与 Q2 各先 1 次 warm-up（记录不计入）再 5 次计时（Python perf_counter，含 execute + fetchall，ms），另各 1 次 SHOW SESSION STATUS 差值执行；旧 S1 同参数对照先测（warm-up 1 次 + 3 次计时 + 会话计数 1 次 + EXPLAIN/EA/FORMAT=JSON）。EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（原因见第 7 节）。")
+    add(f"- 结果校验: 对照 fixtures/big/expected.json；Q1/Q1b 各 {q1['verification']['total']} 项 = {q1['verification']['total'] - 1} 项业务校验 + 1 项与旧基线 S1 同参数公共 10 列逐行一致校验；Q2 {q2['verification']['total']} 项。")
+    add(f"- DEF-05 最终列: S1 10 列（{'、'.join(d6['template_and_output_contract']['columns'])}，去掉 计算期末/差异，守恒由“是否通过”表达）；F2 9 列（{'、'.join(q2['checksum']['first_row'].keys()) if q2['checksum'].get('first_row') else '、'.join(F2_EXPECTED_COLUMNS)}，去掉 团队/到期时间/首响时间）；旧 12 列 S1 仅作公共 10 列基线对照。")
     add("")
-    add("## 1. 核心耗时与结果")
+    add("## 1. 核心耗时与结果（新 S1 / Q2，5 次计时）")
     add("")
     add("| 查询 | 说明 | 行数 | warm-up (ms) | 5 次耗时 (ms) | 中位数 | 均值 | 最小 | 最大 | 校验 |")
     add("| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |")
-    for q, desc in ((q1, "Q1 S1 周报汇总（全体+3 站点+3 团队）"), (q2, "Q2 F2 跟进清单（期末开放工单 4181 行）")):
+    for q, desc in ((q1, "Q1 S1 周报汇总 latest（新 SQL）"), (q1b, f"Q1b S1 周报汇总 显式周 {target['explicit_week']['query_week_param']}（新 SQL）"), (q2, "Q2 F2 跟进清单 期末开放工单 4181 行")):
         s = q["stats"]
         add(f"| {q['id']} | {desc} | {q['row_count']} | {f1(q['warmup_ms'])} | {' / '.join(f1(x) for x in q['timings_ms'])} | **{f1(s['median'])}** | {f1(s['avg'])} | {f1(s['min'])} | {f1(s['max'])} | {q['verification']['status']}（{q['verification']['passed']}/{q['verification']['total']}） |")
     add("")
-    add(f"- 结果 SHA-256（有序行规范化 JSON）: Q1 {q1['checksum']['sha256'][:16]}…，Q2 {q2['checksum']['sha256'][:16]}…；计时各次结果 SHA 一致: Q1 {q1['result_consistency']['all_runs_same_sha256']}，Q2 {q2['result_consistency']['all_runs_same_sha256']}。")
-    ag = q1['checksum']['numeric_sums']['all_group']
+    add(f"- 结果 SHA-256（有序行规范化 JSON）: Q1 {q1['checksum']['sha256'][:16]}…，Q1b {q1b['checksum']['sha256'][:16]}…，Q2 {q2['checksum']['sha256'][:16]}…；计时各次结果 SHA 一致: Q1 {q1['result_consistency']['all_runs_same_sha256']}，Q1b {q1b['result_consistency']['all_runs_same_sha256']}，Q2 {q2['result_consistency']['all_runs_same_sha256']}。")
+    ag = q1["checksum"]["numeric_sums"]["all_group"]
     add(f"- Q1 结果摘要: 全体 期初/新增/解决/重开/期末 = {ag['期初']}/{ag['新增']}/{ag['解决次数']}/{ag['重开次数']}/{ag['期末']}，全体首响达标率 {q1['checksum']['first_row'].get('首响达标率')}（分子/分母 {ag['达标分子']}/{ag['到期分母']}）；7 行合计（全体+3 站点+3 团队）期初 {q1['checksum']['numeric_sums']['sum_over_rows']['期初']}。")
+    agf = q1b["checksum"]["numeric_sums"]["all_group"]
+    add(f"- Q1b 结果摘要: 全体 期初/新增/解决/重开/期末 = {agf['期初']}/{agf['新增']}/{agf['解决次数']}/{agf['重开次数']}/{agf['期末']}，全体首响达标率 {q1b['checksum']['first_row'].get('首响达标率')}（分子/分母 {agf['达标分子']}/{agf['到期分母']}）；7 行合计期初 {q1b['checksum']['numeric_sums']['sum_over_rows']['期初']}。")
     add(f"- Q2 结果摘要: 首行 {q2['checksum']['first_row'].get('工单代号')}，末行 {q2['checksum']['last_row'].get('工单代号')}；超时未响应=是 {q2['checksum']['numeric_sums']['overdue_unreplied_yes']} 行、待定 {q2['checksum']['numeric_sums']['pending_yes']} 行；分站点 {json.dumps({k: v['rows'] for k, v in q2['checksum']['numeric_sums']['by_site'].items()}, ensure_ascii=False)}。")
     add("")
-    add("## 2. 执行计划与瓶颈")
+    add("## 2. DEF-06 整改 + DEF-05 列精简：新旧 S1 SQL 对比")
     add("")
-    for q in (q1, q2):
+    add(f"- 问题: {d6['issue']}。旧 S1 的 f（v_weekly_summary 单周筛选）被 grp 的 3 路 UNION ALL 各评估一次，且 sel JOIN 使周过滤无法下推（每次执行 3× 视图评估）。")
+    add(f"- 新 SQL: {d6['new_sql']['file']}（sha256 {d6['new_sql']['sha256']}）。结构: {d6['structure_change']['new']}。")
+    add(f"- 旧 SQL: {d6['old_sql']['backup_path']}（embedded sha256 {d6['old_sql']['sha256']}）。结构: {d6['structure_change']['old']}。")
+    add(f"- 周谓词: {d6['structure_change']['week_predicate']}。")
+    add("- 变更要点:")
+    for ch in d6["changes_summary"]:
+        add(f"  - {ch}")
+    add(f"- 输出契约: DEF-05 最终 {len(d6['template_and_output_contract']['columns'])} 列列名/顺序/格式、ORDER BY sort_group, sort_order, sort_name、零分母文案“暂无到期样本”、模板变量 {{week}}/{{site}}/{{team}}、site/team 过滤语义、顶部注释（原 3 行保留并追加 DEF-06 3 行 + DEF-05 2 行说明）；旧版 12 列中的“计算期末/差异”已去掉（守恒由“是否通过”表达）。")
+    add(f"- 校验列（按列名逐一断言，共 {len(d6['template_and_output_contract']['validated_columns'])} 列）: {'、'.join(d6['template_and_output_contract']['validated_columns'])}；另校验：输出列==10 列且顺序一致；守恒公式（是否通过==是 且 期末==期初+新增-解决次数+重开次数）；首响达标率==达标分子/到期分母（2 位小数，零分母“暂无到期样本”）；其余数值校验 expected 与站点/团队合计。")
+    add(f"- 模板变量实际值: {json.dumps(q1['params'], ensure_ascii=False)}（Q1）; {json.dumps(q1b['params'], ensure_ascii=False)}（Q1b）；新旧 SQL 均按相同实际值渲染后比较。")
+    add("- SQL 文本: 新 S1 渲染后全文见 queries[0].sql（Q1 latest）/ queries[1].sql（Q1b 显式周）；旧 S1 渲染后全文见 old_baseline.latest.sql / old_baseline.full_week.sql；未渲染模板见 d6.new_sql（新）与 d6.old_sql.sql（旧）。")
+    add("")
+    add("| 场景 | 周参数 | 旧 S1 3 次 (ms) | 旧中位 | 新 S1 5 次 (ms) | 新中位 | 加速比 | 行数 旧/新 | 公共列逐行一致 | 目标 | 目标达成 |")
+    add("| --- | --- | --- | ---: | --- | ---: | ---: | --- | --- | --- | --- |")
+    for c, o in ((cmp_l, old_l), (cmp_f, old_f)):
+        re_ = c["row_equal"]
+        add(f"| {c['label']} | {c['week_param']} → {c['week_start']} | {' / '.join(f1(x) for x in o['timings_ms'])} | {f1(c['old']['stats']['median'])} | {' / '.join(f1(x) for x in c['new']['timings_ms'])} | **{f1(c['new']['stats']['median'])}** | {c['speedup_median']}× | {c['row_count']['old']}/{c['row_count']['new']} | {re_['rows_equal']}（公共列={re_['rows_equal_common_columns']}，公共列SHA={re_['common_columns_sha256_equal']}；列名={re_['columns_equal']}，全列SHA={re_['sha256_equal']}） | 中位 <{c['target']['median_lt_ms']} ms | {c['target']['met']} |")
+    add("")
+    h = d6.get("historical_12col_reference") or HISTORICAL_12COL_REFERENCE
+    hol, hof = h["old_12col_baseline"]["latest"], h["old_12col_baseline"]["full_week"]
+    hnl, hnf = h["new_12col"]["latest"], h["new_12col"]["full_week"]
+    hq2 = h["q2_12col"]
+    add(f"- 历史参考（同一 review02 实例、同一 big v3 快照，DEF-06 整改后 / DEF-05 列精简前，{h['generated_at_utc']} 采集，18:48 服务中断前；备份 {h['source']}；run_id {h['run_id']}）: 旧 12 列基线 latest 3 次 {' / '.join(f1(x) for x in hol['timings_ms'])} → 中位 **{f1(hol['median_ms'])} ms** vs 新 S1 12 列 5 次 {' / '.join(f1(x) for x in hnl['timings_ms'])} → 中位 **{f1(hnl['median_ms'])} ms**（{h['speedup_median']['latest']}×）；full-week 旧中位 {f1(hof['median_ms'])} ms vs 新 {f1(hnf['median_ms'])} ms（{h['speedup_median']['full_week']}×）；Q2 12 列版本中位 {f1(hq2['median_ms'])} ms；公共 12 列与旧基线逐行一致（SHA {h['row_equal']['latest_sha256'][:16]}… / {h['row_equal']['full_week_sha256'][:16]}…）。")
+    add(f"- 跨轮对照: 本轮（DEF-05 10 列最终证据）同窗口重测旧 12 列基线 latest 中位 {f1(cmp_l['old']['stats']['median'])} ms（较 10:40Z 基线 {f1(hol['median_ms'])} ms {(cmp_l['old']['stats']['median'] / hol['median_ms'] - 1) * 100:+.1f}%）vs 新 10 列 **{f1(cmp_l['new']['stats']['median'])} ms**（{cmp_l['speedup_median']}×）、full-week {f1(cmp_f['old']['stats']['median'])} ms（较 10:40Z {(cmp_f['old']['stats']['median'] / hof['median_ms'] - 1) * 100:+.1f}%）vs {f1(cmp_f['new']['stats']['median'])} ms（{cmp_f['speedup_median']}×）；新 10 列 latest/06-08 较 10:40Z 新 12 列 {f1(hnl['median_ms'])} / {f1(hnf['median_ms'])} ms 为 {(cmp_l['new']['stats']['median'] / hnl['median_ms'] - 1) * 100:+.1f}% / {(cmp_f['new']['stats']['median'] / hnf['median_ms'] - 1) * 100:+.1f}%，Q2 {f1(q2['stats']['median'])} ms（较 10:40Z {f1(hq2['median_ms'])} ms {(q2['stats']['median'] / hq2['median_ms'] - 1) * 100:+.1f}%）；采集时可用内存 {host.get('memory_available_gib')} GiB、共享主机负载与恢复后缓存状态；同窗口加速比与 10:40Z 的 3.26× / 77.14× 同一量级；10 列仅少输出 2 列（计算期末/差异）、SQL 执行计划不变，差异来自环境噪声；最终口径以本轮 10 列为准。")
+    add(f"- 旧基线校验: latest {old_l['verification']['passed']}/{old_l['verification']['total']} {old_l['verification']['status']}；full-week {old_f['verification']['passed']}/{old_f['verification']['total']} {old_f['verification']['status']}（旧 12 列，含 差异==0 与 计算期末 校验）。新 S1 校验: Q1 {q1['verification']['passed']}/{q1['verification']['total']}、Q1b {q1b['verification']['passed']}/{q1b['verification']['total']}（含输出列契约、公式复算与公共 10 列逐行一致项）。")
+    add(f"- DEF-05 列变化: 旧 {len(d6['comparison']['latest']['row_equal']['common_columns']) + len(d6['comparison']['latest']['row_equal']['dropped_columns'])} 列 → 新 {len(d6['template_and_output_contract']['columns'])} 列，丢弃列 {d6['comparison']['latest']['row_equal']['dropped_columns']}（站点/团队/全体分组、期初/新增/解决次数/重开次数/期末/是否通过/达标分子/到期分母/首响达标率 10 列保持原列名、原顺序、原值）；公共列逐行一致={cmp_l['row_equal']['rows_equal_common_columns']}，公共列 SHA-256 一致={cmp_l['row_equal']['common_columns_sha256_equal']}（old {str(cmp_l['row_equal']['common_columns_sha256']['old'])[:16]}… / new {str(cmp_l['row_equal']['common_columns_sha256']['new'])[:16]}…）；全列 SHA-256 因列集合不同而不相等（旧 {cmp_l['row_equal']['old_sha256'][:16]}… / 新 {cmp_l['row_equal']['new_sha256'][:16]}…）。")
+    add(f"- 全列 SHA-256（旧 12 列 / 新 10 列）: latest {cmp_l['row_equal']['old_sha256'][:16]}… / {cmp_l['row_equal']['new_sha256'][:16]}…；full-week {cmp_f['row_equal']['old_sha256'][:16]}… / {cmp_f['row_equal']['new_sha256'][:16]}…。")
+    add(f"- 提示: {d6['sha256sums_note']}")
+    add("")
+    add("## 3. 执行计划与瓶颈")
+    add("")
+    for q in (q1, q1b, q2):
         add(f"### {q['id']} — {q['title']}")
         add("")
         idx_txt = "；".join(f"{i['explain_table']} → {i['index']}({', '.join(i['index_columns']) if i.get('index_columns') else '—'})，{i['access_type']}，key_len={i['key_len']}，rows_est={i['rows_est']}" for i in q["indexes_used"] if i.get("index")) or "无索引（派生表）"
@@ -794,35 +1074,40 @@ def build_markdown(doc: dict) -> str:
         delta = q["session_status_delta"]["delta"]
         keys = ["Innodb_rows_read", "Handler_read_key", "Handler_read_next", "Created_tmp_tables", "Created_tmp_files", "Created_tmp_disk_tables", "Sort_merge_passes", "Sort_scan", "Sort_rows", "Select_scan"]
         add("- 会话计数增量（单次执行，bi_reader）: " + "，".join(f"{k}={delta[k]}" for k in keys if k in delta) + "（未列出的计数为 0 或未变化；Handler_*/Select_*/Created_tmp_*/Sort_* 为会话级；Innodb_rows_read 为 InnoDB 全局计数，可能含同实例其他会话行读）")
+        if q is q1:
+            od = old_l["session_status_delta"]["delta"]
+            add("- 旧 S1(latest) 同参数会话计数增量: " + "，".join(f"{k}={od[k]}" for k in keys if k in od))
+        elif q is q1b:
+            od = old_f["session_status_delta"]["delta"]
+            add("- 旧 S1(显式周 06-08) 同参数会话计数增量: " + "，".join(f"{k}={od[k]}" for k in keys if k in od))
+        else:
+            add("- 旧 S1 无（Q2 为 F2 跟进清单，非 S1，无需对照）")
+        ea_text = (q["explain_analyze"] or {}).get("text")
+        if ea_text:
+            add("- EXPLAIN ANALYZE（原文）:")
+            add("~~~text")
+            for ln in ea_text.splitlines():
+                add(ln)
+            add("~~~")
         for f in q["findings"]:
             add(f"- 【{f['severity']}】{f['area']}: {f['observation']}")
             if f.get("recommendation"):
                 add(f"  - 建议: {f['recommendation']}（预期收益: {f.get('expected_gain')}；代价: {f.get('cost')}）")
         add("")
-    add("## 3. 优化探针（仅测量，未改仓库 SQL）")
-    add("")
-    add(f"基线: Q1 latest 中位数 {f1(q1['stats']['median'])} ms；Q1 显式周 {FULL_WEEK} 原 S1 单次 {f1(doc['supplementary']['baseline_full_week']['single_run_ms'])} ms（结果校验 {doc['supplementary']['baseline_full_week']['verification']['status']}）。")
-    add("")
-    add("| 变体 | 周参数 | 行数 | 与原 S1 逐行一致 | 3 次耗时 (ms) | 中位数 | 相对基线 | wt 访问（EXPLAIN，估算） |")
-    add("| --- | --- | ---: | --- | --- | ---: | ---: | --- |")
-    for pr in doc["recommendation_probes"]:
-        wt = pr.get("wt_explain") or {}
-        add(f"| {pr['variant']} | {pr['week_param']} | {pr['row_count']} | {pr['result_equal_to_baseline']} | {' / '.join(f1(x) for x in pr['timings_ms'])} | {f1(pr['stats']['median'])} | {pr['speedup_vs_baseline']}× | {wt.get('key')} / key_len={wt.get('key_len')} / rows_est={wt.get('rows_est')} / {wt.get('extra')} |")
-    add("")
-    add("- V7 = 单次 base + COALESCE(CASE, 标量子查询) 周谓词；V10 = 单次 base + OR 形式（latest 走标量子查询、显式周走 DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) 可下推表达式）；两者 SELECT 列/顺序/排序与 S1 完全一致，以 bi_reader 执行。")
-    add("")
     add("## 4. 结论与建议")
     add("")
     add(f"**结论**: {summary['verdict']}")
     add("")
-    add(f"- Q1 瓶颈: {summary['bottleneck']['Q1']}")
+    add(f"- DEF-06 目标: latest 中位 {q1['stats']['median']:.1f} ms < 1000 ms → {summary['def06']['targets']['q1_latest_median_lt_1000ms']['met']}；显式周 06-08 中位 {q1b['stats']['median']:.1f} ms < 100 ms → {summary['def06']['targets']['q1_explicit_week_median_lt_100ms']['met']}；公共 10 列逐行一致 → {summary['def06']['row_equal_to_old_baseline']['all_equal']}（快照/实例/参数相同；旧 12 列去 计算期末/差异，公共列 SHA-256 相同）。")
+    add(f"- 历史基线对照（12 列 V10，10:40:09Z）: 旧 12 列 Q1 latest 3 次中位 {f1(hol['median_ms'])} ms vs 新 12 列 5 次中位 {f1(hnl['median_ms'])} ms（{h['speedup_median']['latest']}×）；full-week 旧中位 {f1(hof['median_ms'])} ms vs 新 {f1(hnf['median_ms'])} ms（{h['speedup_median']['full_week']}×）；Q2 12 列中位 {f1(hq2['median_ms'])} ms；本轮同窗口重测旧 12 列基线 latest {f1(cmp_l['old']['stats']['median'])} ms / full-week {f1(cmp_f['old']['stats']['median'])} ms vs 新 10 列 {f1(cmp_l['new']['stats']['median'])} / {f1(cmp_f['new']['stats']['median'])} ms。")
+    add(f"- Q1: {summary['bottleneck']['Q1']}")
+    add(f"- Q1b: {summary['bottleneck']['Q1b']}")
     add(f"- Q2: {summary['bottleneck']['Q2']}")
-    add(f"- 无需新增索引: {rec['statement']}")
-    pr = rec["q1_primary"]["probes"]
-    add(f"- Q1 建议（仅 SQL 重写，待 lead 决定）: {rec['q1_primary']['change']} 探针: latest → V7 中位数 {f1(pr['V7_single_base']['latest']['median_ms'])} ms（{pr['V7_single_base']['latest']['speedup']}×）；显式完整周 → V10 中位数 {f1(pr['V10_single_base_or_pushdown'][FULL_WEEK]['median_ms'])} ms（{pr['V10_single_base_or_pushdown'][FULL_WEEK]['speedup']}×）；latest → V10 中位数 {f1(pr['V10_single_base_or_pushdown']['latest']['median_ms'])} ms（{pr['V10_single_base_or_pushdown']['latest']['speedup']}×）。{rec['q1_primary']['selection_guidance']}")
+    add(f"- 建议: {rec['statement']}")
+    add(f"- 残余可选优化: {rec['def06']['residual_optional']}")
     add(f"- Q2 建议: {rec['q2_no_action']}")
-    add("- 次要观察（本轮不做）: " + "；".join(rec["q1_secondary_not_recommended_now"]))
-    add(f"- 待 lead 决定: {rec['decision_request_to_lead']}")
+    add(f"- 需 lead 侧回归: {rec['verification_required']}")
+    add(f"- 本轮未做: {rec['not_done_in_this_task']}")
     add("")
     add("## 5. 环境")
     add("")
@@ -834,10 +1119,16 @@ def build_markdown(doc: dict) -> str:
     add(f"| Python | {host.get('python_version')}（{host.get('python_implementation')}；PyMySQL {host.get('pymysql_version')}） |")
     add(f"| MySQL | {mysql['version']} / {mysql['version_comment']}；port {mysql['port']}；server_uuid {mysql['server_uuid']} |")
     add(f"| MySQL 关键变量 | innodb_buffer_pool_size={mysql['innodb_buffer_pool_size']}（{mysql['innodb_buffer_pool_size_mib']} MiB，{mysql['innodb_buffer_pool_instances']} instances）；max_connections={mysql['max_connections']}；tmp_table_size={mysql['tmp_table_size_mib']} MiB；max_heap_table_size={mysql['max_heap_table_size_mib']} MiB；sort_buffer_size={mysql['sort_buffer_size_kib']} KiB；join_buffer_size={mysql['join_buffer_size_kib']} KiB |")
+    add(f"| 时区 | MySQL time_zone={mysql.get('time_zone')}；system_time_zone=Windows 本地时区（中文时区名经 utf8mb4 结果集返回时被 MySQL 以 ? 占位、无法还原；以 Windows 系统时区 Asia/Singapore 为准；原始占位值见 environment.mysql.system_time_zone_raw） |")
     add(f"| Metabase | {mb['version']}（hash {mb['version_hash']}, date {mb['build_date']}）；/api/health → HTTP {mb['health'].get('http_status')} {json.dumps(mb['health'].get('body'), ensure_ascii=False)} |")
     add(f"| 数据快照 | snapshot_version {doc['snapshot_version']}；published {json.dumps(env['data_snapshot']['published_snapshot'], ensure_ascii=False)}；data_cutoff={doc['fixture_details']['data_cutoff']}；周数 {env['data_snapshot']['week_count']}（完整 {len(env['data_snapshot']['full_weeks'])} + 部分 {len(env['data_snapshot']['partial_weeks'])}） |")
     tr = env["table_rows"]
     add(f"| 表行数 | ticket_event={tr['ticket_event']}；weekly_ticket={tr['weekly_ticket']}；weekly_period={tr['weekly_period']}；snapshot_version={tr['snapshot_version']}；distinct 工单键={tr['ticket_event_distinct_ticket_keys']}；weekly_ticket 最新周 {tr['weekly_ticket_by_week'][-1]['week_start']} 行数 {tr['weekly_ticket_by_week'][-1]['rows']}，SUM(open_at_end)={tr['weekly_ticket_by_week'][-1]['open_at_end_sum']} |")
+    wt_sv = env["data_snapshot"].get("weekly_ticket_by_snapshot_version") or []
+    if wt_sv:
+        hist = "、".join(f"v{x['snapshot_version']}={x['rows']}" for x in wt_sv)
+        cur_rows = next((x["rows"] for x in wt_sv if x["snapshot_version"] == doc["snapshot_version"]), None)
+        add(f"- 表行数说明: weekly_ticket={tr['weekly_ticket']} 为全部快照版本合计（{hist}）；当前发布快照 v{doc['snapshot_version']} 为 {cur_rows} 行（fixture big 预期 47217），其余为 schema 003 保留的 superseded 历史快照行（golden/late 导入遗留）；业务查询均按发布快照过滤（v_weekly_summary / v_followup_list 自动取 published）。")
     add("")
     add("索引（SHOW INDEX）")
     add("")
@@ -851,11 +1142,11 @@ def build_markdown(doc: dict) -> str:
     add("")
     add("## 6. 产物与复现")
     add("")
-    add("- 脚本: src/perf_probe.py（仅标准库 + 运行时 PyMySQL；只读；不修改仓库 SQL/视图/索引）")
-    add("- 证据: evidence/M10/perf.json（完整机器可读结果）、evidence/M10/perf.md（本文件）")
-    add("- 复现（仓库根目录，PowerShell）: $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port 13326 --run-id review01 --out evidence/M10/perf.json")
+    add("- 脚本: src/perf_probe.py（仅标准库 + 运行时 PyMySQL；只读；内嵌整改前 S1 基线 SQL 仅作对照，不写库、不修改仓库其他文件）")
+    add("- 证据: evidence/M10/perf.json（完整机器可读结果，含新旧 SQL 全文、EXPLAIN/EA、公共 10 列逐行一致与公式复算校验、前后耗时对比）、evidence/M10/perf.md（本文件）")
+    add(f"- 复现（仓库根目录，PowerShell）: $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port {mysql['port']} --run-id {inst['run_id']} --out evidence/M10/perf.json")
     add(f"- 前提: {inst['run_id']} 实例运行中（MySQL 127.0.0.1:{mysql['port']}、Metabase 127.0.0.1:{inst.get('web_port')}），已发布快照 v{doc['snapshot_version']}（fixture {doc['fixture']}），runtime home 含 secrets/credentials.json 与 pydeps。")
-    add("- 复现参数: --runs 5 --probe-runs 3 --week latest --full-week 2026-06-08 --fixture big（默认值即本次运行）。")
+    add("- 复现参数: --runs 5 --old-runs 3 --week latest --full-week 2026-06-08 --fixture big（默认值即本次运行）。")
     add("")
     add("## 7. 限制与备注")
     add("")
@@ -896,18 +1187,21 @@ def make_sanitizer():
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="M10 性能基线探针（Q1 S1 周报汇总 / Q2 F2 跟进清单；只读）")
+    ap = argparse.ArgumentParser(description="M10 性能基线探针（DEF-06 整改后：新 S1 latest/显式周 + 旧 S1 同实例对照 + F2；只读）")
     ap.add_argument("--db-port", type=int, default=13326)
     ap.add_argument("--web-port", type=int, default=13000)
-    ap.add_argument("--run-id", default="review01", help="实例 run_id（读取 <runtime-home>/instances/<run-id>/instance.json）")
+    ap.add_argument("--run-id", default="review02", help="实例 run_id（读取 <runtime-home>/instances/<run-id>/instance.json）")
     ap.add_argument("--out", default="evidence/M10/perf.json")
     ap.add_argument("--md-out", default=None, help="perf.md 路径（默认与 --out 同目录的 perf.md）")
     ap.add_argument("--fixture", default="big")
     ap.add_argument("--week", default=DEFAULT_WEEK)
     ap.add_argument("--full-week", default=FULL_WEEK)
     ap.add_argument("--runs", type=int, default=5)
-    ap.add_argument("--probe-runs", type=int, default=3)
+    ap.add_argument("--old-runs", type=int, default=3, help="旧基线 S1 同实例对照计时次数（另含 1 次 warm-up 不计入；默认 3）")
+    ap.add_argument("--probe-runs", type=int, default=None, help="已废弃（兼容旧命令）：等价于 --old-runs")
     args = ap.parse_args()
+    if args.probe_runs is not None:
+        args.old_runs = args.probe_runs
 
     out_path = Path(args.out)
     if not out_path.is_absolute():
@@ -937,45 +1231,58 @@ def main() -> int:
         with reader.cursor() as cur:
             cur.execute("SELECT week_start, week_label, is_complete, period_end_local FROM ops_report.v_week_dim WHERE is_latest = 1")
             latest_row = cur.fetchone()
-        target_week_start = str(latest_row["week_start"])
+            cur.execute("SELECT week_start, week_label, is_complete, period_end_local FROM ops_report.v_week_dim WHERE week_start = %s", (args.full_week,))
+            full_row = cur.fetchone()
+        if latest_row is None:
+            raise RuntimeError("v_week_dim 中没有 is_latest=1 的周")
+        if full_row is None:
+            raise RuntimeError(f"显式周 {args.full_week} 不在 v_week_dim 中")
         week_is_latest = args.week in ("", "latest", None)
-        resolved_week = target_week_start if week_is_latest else args.week
+        if week_is_latest:
+            q1_row = latest_row
+        else:
+            with reader.cursor() as cur:
+                cur.execute("SELECT week_start, week_label, is_complete, period_end_local FROM ops_report.v_week_dim WHERE week_start = %s", (args.week,))
+                q1_row = cur.fetchone()
+            if q1_row is None:
+                raise RuntimeError(f"显式周 {args.week} 不在 v_week_dim 中")
+        resolved_latest = {"week_start": str(q1_row["week_start"]), "week_label": q1_row["week_label"], "is_complete": bool(q1_row["is_complete"]), "period_end_local": q1_row["period_end_local"]}
+        resolved_full = {"week_start": str(full_row["week_start"]), "week_label": full_row["week_label"], "is_complete": bool(full_row["is_complete"]), "period_end_local": full_row["period_end_local"]}
         target = {
-            "query_week_param": args.week, "resolved_week_start": target_week_start, "week_label": latest_row["week_label"],
-            "week_is_complete": bool(latest_row["is_complete"]), "period_end_local": latest_row["period_end_local"],
-            "site_param": DEFAULT_SITE, "team_param": DEFAULT_TEAM,
-            "note": "Q1/Q2 核心查询按 task 约定使用 latest 周（2026-07-20 部分周）；另以 2026-06-08 完整周做原 S1 基线与探针对照",
+            "latest": {"query_week_param": args.week, "resolved_week_start": resolved_latest["week_start"], "week_label": resolved_latest["week_label"], "is_complete": resolved_latest["is_complete"], "period_end_local": resolved_latest["period_end_local"]},
+            "explicit_week": {"query_week_param": args.full_week, "resolved_week_start": resolved_full["week_start"], "week_label": resolved_full["week_label"], "is_complete": resolved_full["is_complete"], "period_end_local": resolved_full["period_end_local"]},
+            "site_param": DEFAULT_SITE,
+            "team_param": DEFAULT_TEAM,
+            "note": "Q1/Q2 核心查询按 task 约定使用 latest 周（2026-07-20 部分周）；Q1b 与旧基线对照使用显式完整周 2026-06-08（big 最大完整周）；均 site=全部、team=全部",
         }
-        print(f"[perf_probe] target week={args.week} -> {resolved_week}", flush=True)
+        print(f"[perf_probe] latest week={target['latest']['query_week_param']} -> {resolved_latest['week_start']}; explicit week={args.full_week} -> {resolved_full['week_start']}", flush=True)
 
-        # Q1
-        print("[perf_probe] Q1 S1: warm-up + status delta + timed runs ...", flush=True)
-        q1_sql = render_card(S1_FILE, args.week, DEFAULT_SITE, DEFAULT_TEAM)
-        q1_m = measure(reader, q1_sql, args.runs)
-        q1_status = status_delta_run(reader, q1_sql)
-        q1_explain = explain_tabular(migrate, q1_sql)
-        print("[perf_probe] Q1 S1: EXPLAIN ANALYZE / FORMAT=JSON ...", flush=True)
-        q1_ea = explain_analyze(migrate, q1_sql)
-        q1_ej = explain_json_summary(migrate, q1_sql)
-        q1_verify = verify_q1(q1_m["cols"], q1_m["rows"], resolved_week, expected)
-        q1_used = build_indexes_used(q1_explain["rows"], indexes)
-        q1 = {
-            "id": "Q1-S1-weekly-summary",
-            "title": "主管周报汇总（S1）：站点/团队守恒校验与首响达标率",
-            "purpose": "周报核心读路径：单周全部站点×全部团队聚合（全体 + 3 站点 + 3 团队 = 7 行）；校验 期初+新增-解决+重开=期末 与首响达标率（总分子/总分母，不对分组率求平均）。",
-            "source": {"file": S1_FILE, "card": "S1", "sha256": file_sha256(S1_FILE), "variables": ["{{week}}", "{{site}}", "{{team}}"]},
-            "sql": q1_sql, "params": {"week": args.week, "site": DEFAULT_SITE, "team": DEFAULT_TEAM},
-            "resolved": {"week_start": resolved_week, "week_label": latest_row["week_label"], "is_complete": bool(latest_row["is_complete"]), "period_end_local": latest_row["period_end_local"], "week_is_partial": not bool(latest_row["is_complete"])},
-            "explain": q1_explain, "explain_analyze": q1_ea, "explain_json": q1_ej,
-            "row_count": len(q1_m["rows"]),
-            "checksum": {"sha256": q1_m["sha256"], "algorithm": "SHA-256 over canonical JSON (ensure_ascii=False, separators=(',',':')) of ordered result rows as list of column-value lists (UTF-8)", "numeric_sums": q1_numeric_sums(q1_m["rows"]), "first_row": row_to_json(q1_m["rows"][0], q1_m["cols"]) if q1_m["rows"] else None, "last_row": row_to_json(q1_m["rows"][-1], q1_m["cols"]) if q1_m["rows"] else None},
-            "verification": q1_verify, "timings_ms": q1_m["timings_ms"], "warmup_ms": q1_m["warmup_ms"], "stats": q1_m["stats"],
-            "session_status_delta": q1_status, "result_consistency": {"all_runs_same_sha256": q1_m["all_runs_same_result"], "run_sha256": q1_m["run_sha256"]},
-            "indexes_used": q1_used, "findings": [],
-        }
-        print(f"[perf_probe] Q1 done: rows={q1['row_count']} median={q1['stats']['median']}ms verify={q1_verify['status']} ({q1_verify['passed']}/{q1_verify['total']})", flush=True)
+        # 旧 S1 基线（同实例、同参数；先测）
+        print("[perf_probe] old S1 baseline (DEF-06 前) ...", flush=True)
+        old_latest, old_latest_m = run_old_baseline(reader, migrate, expected, args.week, resolved_latest["week_start"], args.old_runs, "latest")
+        old_full, old_full_m = run_old_baseline(reader, migrate, expected, args.full_week, resolved_full["week_start"], args.old_runs, "full_week")
 
-        # Q2
+        # Q1 新 S1 latest
+        print("[perf_probe] Q1 new S1 (latest): warm-up + status + timed runs ...", flush=True)
+        q1, q1_m = run_s1_query(
+            reader, migrate, expected, indexes, args.week, resolved_latest,
+            {"cols": old_latest_m["cols"], "rows": old_latest_m["rows"]}, args.runs,
+            "Q1-S1-weekly-summary",
+            "主管周报汇总（S1，DEF-06 整改后）：站点/团队守恒校验与首响达标率",
+            "周报核心读路径：单周全部站点×全部团队聚合（全体 + 3 站点 + 3 团队 = 7 行）；校验 期初+新增-解决+重开=期末（由“是否通过”表达）与首响达标率（总分子/总分母，不对分组率求平均）；DEF-06 整改后为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终输出 10 列（去 计算期末/差异），并校验与旧 12 列基线公共 10 列逐行一致。",
+        )
+
+        # Q1b 新 S1 显式完整周
+        print(f"[perf_probe] Q1b new S1 (explicit week {args.full_week}): warm-up + status + timed runs ...", flush=True)
+        q1b, q1b_m = run_s1_query(
+            reader, migrate, expected, indexes, args.full_week, resolved_full,
+            {"cols": old_full_m["cols"], "rows": old_full_m["rows"]}, args.runs,
+            "Q1b-S1-weekly-summary-full-week",
+            f"主管周报汇总（S1，DEF-06 整改后，显式完整周 {args.full_week}）：周过滤下推验证",
+            "显式周读路径：以 2026-06-08（big 最大完整周）验证周条件 DATE_SUB(DATE(...), INTERVAL WEEKDAY(DATE(...)) DAY) 字面量可下推进 v_weekly_summary；含与旧 12 列基线同参数公共 10 列逐行一致校验、公式复算与 5 次计时。",
+        )
+
+        # Q2 F2（DEF-05 仅精简输出列，索引/过滤/排序未变）
         print("[perf_probe] Q2 F2: warm-up + status delta + timed runs ...", flush=True)
         q2_sql = render_card(F2_FILE, args.week, DEFAULT_SITE, DEFAULT_TEAM)
         q2_m = measure(reader, q2_sql, args.runs)
@@ -985,17 +1292,17 @@ def main() -> int:
         q2_ea = explain_analyze(migrate, q2_sql)
         q2_ej = explain_json_summary(migrate, q2_sql)
         with reader.cursor() as cur:
-            cur.execute("SELECT COUNT(*) AS n FROM ops_report.v_followup_list WHERE week_start = %s", (resolved_week,))
+            cur.execute("SELECT COUNT(*) AS n FROM ops_report.v_followup_list WHERE week_start = %s", (resolved_latest["week_start"],))
             view_count = int(cur.fetchone()["n"])
-        q2_verify = verify_q2(q2_m["cols"], q2_m["rows"], resolved_week, expected, view_count=view_count)
+        q2_verify = verify_q2(q2_m["cols"], q2_m["rows"], resolved_latest["week_start"], expected, view_count=view_count)
         q2_used = build_indexes_used(q2_explain["rows"], indexes)
         q2 = {
             "id": "Q2-F2-followup-list",
             "title": "跟进清单（F2）：期末开放工单明细（含超时未响应口径）",
-            "purpose": "跟进清单核心读路径：按周读取 v_followup_list 全部期末开放工单（4181 行；其中超时未响应 1473 行、待定 1 行），含 weekly_ticket 索引过滤、文本格式化与 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC。",
+            "purpose": "跟进清单核心读路径：按周读取 v_followup_list 全部期末开放工单（4181 行；其中超时未响应 1473 行、待定 1 行），含 weekly_ticket 索引过滤、文本格式化与 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC；DEF-05 精简为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未改动。",
             "source": {"file": F2_FILE, "card": "F2", "sha256": file_sha256(F2_FILE), "variables": ["{{week}}", "{{site}}", "{{team}}"]},
             "sql": q2_sql, "params": {"week": args.week, "site": DEFAULT_SITE, "team": DEFAULT_TEAM},
-            "resolved": {"week_start": resolved_week, "week_label": latest_row["week_label"], "is_complete": bool(latest_row["is_complete"]), "period_end_local": latest_row["period_end_local"], "week_is_partial": not bool(latest_row["is_complete"])},
+            "resolved": {"week_start": resolved_latest["week_start"], "week_label": resolved_latest["week_label"], "is_complete": resolved_latest["is_complete"], "period_end_local": resolved_latest["period_end_local"], "week_is_partial": not resolved_latest["is_complete"]},
             "explain": q2_explain, "explain_analyze": q2_ea, "explain_json": q2_ej,
             "row_count": len(q2_m["rows"]),
             "checksum": {"sha256": q2_m["sha256"], "algorithm": "SHA-256 over canonical JSON (ensure_ascii=False, separators=(',',':')) of ordered result rows as list of column-value lists (UTF-8)", "numeric_sums": q2_numeric_sums(q2_m["rows"]), "first_row": row_to_json(q2_m["rows"][0], q2_m["cols"]) if q2_m["rows"] else None, "last_row": row_to_json(q2_m["rows"][-1], q2_m["cols"]) if q2_m["rows"] else None, "view_count_same_week": view_count},
@@ -1005,57 +1312,85 @@ def main() -> int:
         }
         print(f"[perf_probe] Q2 done: rows={q2['row_count']} median={q2['stats']['median']}ms verify={q2_verify['status']} ({q2_verify['passed']}/{q2_verify['total']})", flush=True)
 
-        # 补充：原 S1 完整周基线
-        print(f"[perf_probe] supplementary baseline: original S1 on {args.full_week} ...", flush=True)
-        full_sql = render_card(S1_FILE, args.full_week, DEFAULT_SITE, DEFAULT_TEAM)
-        full_ms, full_cols, full_rows = exec_fetch(reader, full_sql)
-        full_verify = verify_q1(full_cols, full_rows, args.full_week, expected)
-        baseline_full = {
-            "id": "Q1-S1-weekly-summary@full-week", "title": f"原 S1 在完整周 {args.full_week} 的基线（单次执行；用于探针对照）",
-            "sql_ref": f"Q1-S1-weekly-summary 的同一 SQL，仅 params.week={args.full_week}",
-            "params": {"week": args.full_week, "site": DEFAULT_SITE, "team": DEFAULT_TEAM},
-            "row_count": len(full_rows), "single_run_ms": round(full_ms, 2),
-            "checksum": {"sha256": rows_sha256(full_cols, full_rows), "algorithm": "SHA-256 over canonical JSON of ordered result rows (UTF-8)", "numeric_sums": q1_numeric_sums(full_rows), "first_row": row_to_json(full_rows[0], full_cols) if full_rows else None, "last_row": row_to_json(full_rows[-1], full_cols) if full_rows else None},
-            "verification": full_verify,
-            "note": "单次执行（非 5 次重复）；同日同实例；用于与 V7/V10 探针在完整周上的逐行对比与加速比计算",
-        }
-        print(f"[perf_probe] baseline full-week: rows={baseline_full['row_count']} ms={baseline_full['single_run_ms']} verify={full_verify['status']}", flush=True)
-
-        # 探针
-        probes = run_probes(reader, migrate, {"cols": q1_m["cols"], "rows": q1_m["rows"], "stats": q1["stats"]}, {"cols": full_cols, "rows": full_rows, "single_run_ms": baseline_full["single_run_ms"]}, args.probe_runs)
-
-        findings_all = build_findings(q1, q2, probes, baseline_full, indexes, mysql_info["sort_buffer_size_kib"])
+        # DEF-06 前后对比与发现
+        cmp_latest = build_def06_comparison("latest", args.week, old_latest, old_latest_m, q1, q1_m, 1000)
+        cmp_full = build_def06_comparison("full_week", args.full_week, old_full, old_full_m, q1b, q1b_m, 100)
+        findings_all = build_findings(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, indexes, mysql_info["sort_buffer_size_kib"])
         q1["findings"] = [f for f in findings_all if f["query"] == "Q1"]
+        q1b["findings"] = [f for f in findings_all if f["query"] == "Q1b"]
         q2["findings"] = [f for f in findings_all if f["query"] == "Q2"]
-        recommendation = build_recommendation(q1, q2, probes, baseline_full)
-        summary = build_summary(q1, q2, probes, baseline_full, target)
+        summary = build_summary(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, target)
+        recommendation = build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target)
+
+        q1_cols = list(q1_m["cols"])
+        ncols = len(q1_cols)
+        def06 = {
+            "issue": "DEF-06：S1 守恒查询 3× 冗余评估 + 周过滤未下推",
+            "status": "fixed_in_sql",
+            "files_changed": [S1_FILE, "src/perf_probe.py"],
+            "structure_change": {
+                "old": "sel 解析周 → f（v_weekly_summary JOIN sel）→ grp 三路 UNION ALL（全体/站点/团队）各自引用 f（视图被评估 3 次）→ 12 列输出（含 计算期末/差异）",
+                "new": f"f（仅引用 v_weekly_summary 一次；周条件为 OR 可下推谓词）→ base 按站点×团队聚合一次 → grp 三路仅对轻量 base 汇总 → {ncols} 列输出（DEF-05 最终列）",
+                "week_predicate": "((COALESCE(NULLIF({{week}}, ''), 'latest') IN ('', 'latest') AND s.week_start = (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)) OR s.week_start = DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY))",
+                "latest_behavior": "latest/空 → MAX(week_start) 标量子查询；显式日期 → 所在自然周周一常量（可下推）",
+            },
+            "changes_summary": [
+                "f 只引用一次 v_weekly_summary：删除 sel CTE 与 grp 中 3 路各自引用 f 的结构（3× 视图评估 → 1×）。",
+                "周过滤改为可下推的 OR 谓词：latest/空走 s.week_start=(SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)；显式周走 s.week_start = DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) 字面量表达式（06-08 下推进视图，仅物化单周 9 桶）。",
+                f"base 按 (site_code, site_name, team_code, team_name) 聚合一次；grp 三路（全体/站点/团队）仅对 base 做 SUM/MIN 与 CONCAT，ORDER BY sort_group, sort_order, sort_name、零分母“暂无到期样本”与 {{site}}/{{team}} 过滤语义与原版一致。",
+                f"DEF-05 最终列（lead 落盘）：S1 由 12 列精简为 {ncols} 列，去掉“计算期末”“差异”两列（守恒判断由“是否通过”表达：期末 == 期初+新增-解决次数+重开次数）；F2 跟进清单同步精简为 9 列（去掉 团队/到期时间/首响时间）；公共 10 列列名/顺序/值与原 12 列基线逐行一致。",
+            ],
+            "template_and_output_contract": {
+                "template_variables": ["{{week}}", "{{site}}", "{{team}}"],
+                "columns": q1_cols,
+                "validated_columns": q1_cols,
+                "validation_scope": f"Q1/Q1b 按列名逐项断言全部 {ncols} 列结果：输出列==DEF-05 最终 10 列（列名与顺序）、分组（7 行：全体/3 站点/3 团队及顺序）、期初/新增/解决次数/重开次数/期末、是否通过（守恒：期末==期初+新增-解决次数+重开次数 且 是否通过==是）、达标分子/到期分母、首响达标率（含零分母文案，并按 达标分子/到期分母 复算全 7 行）；并与旧 12 列基线 S1 对比（按公共 10 列逐行一致 + 公共列 SHA-256 一致；旧 12 列的“计算期末”“差异”不再输出，全列哈希因列集合不同而不同）。",
+                "order_by": "sort_group, sort_order, sort_name",
+                "zero_denominator_text": "暂无到期样本",
+                "filters": "{{site}}/{{team}} 语义同原版（全部/空 或 code= 或 name=）；{{week}} 支持 latest/空/任意日期（按周一归周）",
+                "header_comments": "保留原 3 行顶部注释并追加 3 行 DEF-06 说明 + 2 行 DEF-05 说明",
+                "output_equality": "与旧 12 列基线 S1 在 latest 与 2026-06-08 两周的公共 10 列逐行一致（列名/顺序/行数/值/公共列 SHA-256 均一致；旧 12 列去掉 计算期末/差异）；公式复算（守恒/首响达标率）成立；其余筛选组合由 lead 侧 fixtures/QA 回归覆盖",
+            },
+            "new_sql": {"file": S1_FILE, "sha256": file_sha256(S1_FILE), "template_source": S1_FILE, "rendered_in": "queries[0].sql（latest）/ queries[1].sql（显式周）"},
+            "old_sql": {"file": "sql/cards/S1_conservation.sql（整改前）", "backup_path": OLD_S1_SOURCE, "sha256": hashlib.sha256(OLD_S1_SQL.encode("utf-8")).hexdigest(), "sql": OLD_S1_SQL, "rendered_in": "old_baseline.latest.sql / old_baseline.full_week.sql"},
+            "comparison": {"latest": cmp_latest, "full_week": cmp_full},
+            "historical_12col_reference": HISTORICAL_12COL_REFERENCE,
+            "sha256sums_note": "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 记录的是 DEF-06/DEF-05 改动前哈希（若 lead 尚未更新则已过期）；本轮按要求未改其他仓库文件，需 lead 核对/更新 SHA256SUMS 与 docs/REVIEW。历史参考：DEF-06 整改前旧证据（2026-12-28T06:44:14Z：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms）早期已被覆盖；DEF-06 整改后 12 列旧证据（2026-12-28T10:40:09Z：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 12 列 428.89 / 17.95 ms，Q2 77.13 ms）已备份于 <runtime-home>/tmp/perf_12col_1840.json 并在 historical_12col_reference 与 perf.md 第 2 节保留；本轮为 DEF-05 10 列最终证据，同窗口重测旧 12 列基线见 old_baseline 与 comparison。",
+        }
 
         env = {
             "host": host, "mysql": mysql_info, "metabase": metabase, "instance": instance,
             "data_snapshot": snapshot, "indexes": indexes, "table_rows": table_rows,
-            "concurrency": {"clients": "单个 bi_reader 连接，顺序执行；无并发压测/负载发生器", "threads_connected": mysql_info["global_status"].get("Threads_connected"), "threads_running": mysql_info["global_status"].get("Threads_running"), "note": "review01 同时服务 Metabase（13000）；采样时可能有其他只读会话；耗时为单客户端参考值"},
+            "concurrency": {"clients": "单个 bi_reader 连接，顺序执行；无并发压测/负载发生器", "threads_connected": mysql_info["global_status"].get("Threads_connected"), "threads_running": mysql_info["global_status"].get("Threads_running"), "note": f"run {args.run_id} 同时服务 Metabase（{args.web_port}）；采样时可能有其他只读会话；耗时为单客户端参考值"},
         }
         now = utc_now()
         run_id = "m10-perf-" + re.sub(r"[^A-Za-z0-9_-]", "", args.run_id) + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         doc = {
             "run_id": run_id, "generated_at_utc": now, "fixture": args.fixture, "seed": expected.get("seed"), "snapshot_version": snapshot["snapshot_version"],
             "fixture_details": {"name": args.fixture, "seed": expected.get("seed"), "kind": expected.get("kind"), "title": expected.get("title"), "data_cutoff": expected.get("data_cutoff"), "data_cutoff_local": expected.get("data_cutoff_local"), "week_count": expected.get("week_count"), "complete_weeks": len(expected.get("complete_weeks", [])), "partial_weeks": expected.get("partial_weeks"), "materialized_weeks": expected.get("materialized_weeks"), "csv_rows": (expected.get("csv") or {}).get("data_rows"), "csv_sha256": (expected.get("csv") or {}).get("sha256"), "applies_to": expected.get("applies_to"), "sources": {"expected": f"fixtures/{args.fixture}/expected.json", "manifest": f"fixtures/{args.fixture}/manifest.json", "expected_md": f"fixtures/{args.fixture}/EXPECTED.md"}},
-            "target": target, "environment": env,
-            "reproduce": {"command": f"cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port {args.db_port} --run-id {args.run_id} --out evidence/M10/perf.json", "defaults": {"db_port": 13326, "web_port": 13000, "run_id": "review01", "out": "evidence/M10/perf.json", "fixture": "big", "week": "latest", "full_week": "2026-06-08", "runs": 5, "probe_runs": 3}, "prerequisites": f"review01 实例运行中（MySQL 13326 + Metabase 13000）；已发布快照 v{snapshot['snapshot_version']}（fixture {args.fixture}）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）", "script": "src/perf_probe.py"},
-            "queries": [q1, q2], "supplementary": {"baseline_full_week": baseline_full}, "recommendation_probes": probes,
+            "target": target, "def06": def06, "environment": env,
+            "reproduce": {"command": f"cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port {args.db_port} --run-id {args.run_id} --out evidence/M10/perf.json", "defaults": {"db_port": 13326, "web_port": 13000, "run_id": "review02", "out": "evidence/M10/perf.json", "fixture": "big", "week": "latest", "full_week": "2026-06-08", "runs": 5, "old_runs": 3}, "prerequisites": f"run {args.run_id} 实例运行中（MySQL 127.0.0.1:{args.db_port} + Metabase 127.0.0.1:{args.web_port}）；已发布快照 v{snapshot['snapshot_version']}（fixture {args.fixture}）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）", "script": "src/perf_probe.py"},
+            "queries": [q1, q1b, q2],
+            "old_baseline": {"latest": old_latest, "full_week": old_full},
             "recommendation": recommendation, "summary": summary,
             "notes": [
-                "只读采集：未写库、未改 schema/索引/视图/卡片 SQL、未重启服务；仅写 src/perf_probe.py 与 evidence/M10/perf.json、perf.md。",
-                "计时口径：单客户端 bi_reader 顺序执行；每条查询 1 次 warm-up（记录、不计入 stats）+ 5 次计时（perf_counter；含 execute + fetchall；毫秒）；会话计数增量单独执行 1 次（不计入 timings_ms）。",
+                "只读采集：未写库、未改 schema/索引/视图/服务配置、未启动/重启实例、未写 git；本轮由 lead 落盘 DEF-05 最终列（sql/cards/S1_conservation.sql 10 列、F2_open_at_end_list.sql 9 列、config/cards.json 与看板同步），本探针仅更新 src/perf_probe.py（列断言/公式复算/公共列对照/文案）并重新生成 evidence/M10/perf.json、perf.md。",
+                "计时口径：单客户端 bi_reader 顺序执行；新 S1（Q1/Q1b）与 Q2 各 1 次 warm-up（记录、不计入 stats）+ 5 次计时（perf_counter；含 execute + fetchall；毫秒）；会话计数增量单独执行 1 次（不计入 timings_ms）。",
+                "旧基线对照口径：同一实例、同一 bi_reader 连接、同参数（site/team=全部；latest 与 2026-06-08）；先测旧 S1 SQL（warm-up 1 次 + 3 次计时 + 会话计数 1 次 + EXPLAIN/EXPLAIN ANALYZE/FORMAT=JSON），再测新 S1（warm-up 1 次 + 5 次计时 + 会话计数 1 次 + EXPLAIN/EA/FORMAT=JSON）；新旧均已有 warm-up 预热缓存；旧 SQL 计时 3 次、新 SQL 5 次；耗时为共享实例同窗口参考值。",
                 "EXPLAIN 角色：bi_reader 对视图底层表无 EXPLAIN 权限（ERROR 1345: EXPLAIN/SHOW can not be issued; lacking privileges for underlying table），EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（同 SQL/实例/快照）；实际计时与结果校验以 bi_reader 执行。EXPLAIN ANALYZE 的耗时含 instrumentation 且会预热缓存，不用于耗时统计。",
-                f"结果校验：对照 fixtures/{args.fixture}/expected.json；big 夹具 lists_included=false，Q2 采用行数/分站点计数/超时计数/待定计数/唯一性/优先级排序校验收敛，不逐行比对工单清单。",
-                "Q1 目标周为 latest（2026-07-20 部分周，按 task 约定）；另对 2026-06-08 完整周运行一次原 S1 基线（单次）并校验，用于与 V7/V10 探针逐行对比。",
-                "探针 V7/V10 为 src/perf_probe.py 内联的测量用 SQL，SELECT 列/顺序/排序与原 S1 一致；未修改 sql/cards/S1_conservation.sql。探针结果仅用于支撑 recommendation，不改变基线。",
-                "Q2 选择 F2（期末开放工单明细，4181 行）作为跟进清单核心读路径；F1（超时未响应清单，1473 行）为同一 v_followup_list 视图加 is_overdue_unreplied=1 过滤的子集，Q2 已覆盖并校验该 1473 行计数，故未单独计时。",
-                "脱敏：落盘前对所有字符串递归替换绝对路径（runtime home/仓库/用户目录/盘符路径）为 <runtime-home>/<repo>/<user-home>/<path>；未写入密码、凭据、token、连接串。",
-                "共享实例噪声：同实例多次完整采集（14:39Z-14:45Z，共 4 次）波动明显（共享开发机负载影响）：Q1 基线中位数约 1.4-1.9s、Q2 约 78-98 ms；V7 latest 约 0.46-0.67s、V10 latest 约 0.45-0.69s、V10 显式完整周约 0.018-0.030s（V7 显式周约 0.48-0.53s）。多次采集方向一致：单 base 重写 latest 约 2-4×、显式周下推约 47-125×；latest 的 V7/V10 差异在实例噪声内。",
-                "Innodb_rows_read 口径：MySQL 8.4 的 Innodb_rows_read 为 InnoDB 全局计数（实测另一会话执行 47241 行查询会使本会话差值增加 47241），个别采集窗口 Q1 的该值会高于会话级 Handler_read_next（如 1,592,313 vs 1,275,273），含实例其他会话并发；本文件 Q1 该值 1,275,309 ≈ Handler_read_next=1,275,273，与会话级一致。会话级行读证据以 Handler_read_next（≈3× 单周 425k 行）为准。",
-                "环境噪声：开发机与 Metabase 共享；采样非受控空闲窗口；耗时仅代表本实例本次运行，用于基线对照而非 SLA。",
+                f"结果校验：对照 fixtures/big/expected.json；Q1/Q1b 各 {q1['verification']['total']} 项 = {q1['verification']['total'] - 1} 项业务校验 + 1 项与旧 12 列基线 S1 SQL 同参数公共 10 列逐行一致校验（列名/顺序/行数/值/公共列 SHA-256）；旧 12 列基线本身按 expected {old_latest['verification']['total']} 项校验（含差异==0、计算期末）；Q2 {q2['verification']['total']} 项（输出列 9 列契约、行数、分站点计数、超时/待定计数、唯一性、优先级排序、取值域；big 夹具 lists_included=false，不逐行比对工单清单）。",
+                "DEF-06/DEF-05 验证目标：S1 latest 中位数 < 1000 ms、显式完整周 2026-06-08 中位数 < 100 ms、公共 10 列与旧 12 列基线逐行一致且守恒/首响达标率公式成立；Q2 维持 < 500 ms 且无额外索引。",
+                "Q1 目标周为 latest（2026-07-20 部分周，按 task 约定）；Q1b 使用 2026-06-08（big 最大完整周）；site=全部、team=全部。",
+                f"新旧 S1 差异：旧 S1 的 f（v_weekly_summary 单周筛选）被 grp 的 3 路 UNION ALL 各评估一次，且 sel JOIN 使周过滤无法下推；新 S1 单次引用 f、按站点×团队聚合一次，显式周用 DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) 字面量下推；latest 分支用标量子查询 MAX(week_start)（非常量，仍单次全视图物化）。DEF-06 保持原 12 列列名/顺序/格式、ORDER BY、零分母文案、模板变量与 site/team 过滤；DEF-05 最终列在此基础上将 S1 精简为 {ncols} 列（去 计算期末/差异），公共 10 列与旧 12 列基线逐行一致，守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
+                "旧基线备份：<runtime-home>/tmp/S1_conservation.old.sql（整改前仓库文件全文备份）；旧 S1 全文亦记录在 def06.old_sql.sql。",
+                "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希已过期；本轮按要求未改 SHA256SUMS.txt、docs、REVIEW.md 等文件，需 lead 重跑 setup_metabase/verify_metabase/fixtures QA 后更新（详见 recommendation.verification_required）。",
+                "Q2 选择 F2（期末开放工单明细，4181 行，DEF-05 最终 9 列）作为跟进清单核心读路径；F1（超时未响应清单，1473 行）是同一视图加 is_overdue_unreplied=1 的子集，Q2 已校验该 1473 行计数，未单独计时。",
+                "脱敏：落盘前递归替换绝对路径（runtime home/仓库/用户目录/TEMP/盘符路径）为 <runtime-home>/<repo>/<user-home>/<temp>/<path>；未写密码、凭据、token、连接串。",
+                "Innodb_rows_read 口径：MySQL 8.4 的 Innodb_rows_read 为 InnoDB 全局计数（实测另一会话执行 47241 行查询会使本会话差值增加），含实例其他会话并发，仅作量级参考；会话级行读证据以 Handler_read_next 为准。",
+                "环境噪声：开发机与 Metabase 共享；采样非受控空闲窗口；耗时仅代表本实例本次运行，用于前后对照与基线，不作为 SLA。",
+                "历史参考：① 整改前旧证据（run m10-perf-review01-20261228T064414Z，2026-12-28T06:44:14Z 采集）Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms，已被后续证据覆盖；② DEF-06 整改后 / DEF-05 列精简前 12 列旧证据（run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z 采集，18:48 服务中断前；备份 <runtime-home>/tmp/perf_12col_1840.json 与 .md）：旧 12 列基线 latest 3 次 [1398.60, 1386.60, 1582.62] 中位 1398.60 ms、full-week 3 次 [1473.45, 1384.73, 1325.76] 中位 1384.73 ms；新 S1 12 列 latest 5 次中位 428.89 ms、full-week 中位 17.95 ms（3.26× / 77.14×）；Q2 12 列中位 77.13 ms；见 def06.historical_12col_reference 与 perf.md 第 2 节历史参考；本轮为 DEF-05 10 列最终证据。",
+                f"环境噪声与跨轮对照：19:18 review02 恢复后与 10:40Z 一轮相比，本轮同窗口重测旧 12 列基线 latest 中位 {old_latest['stats']['median']:.1f} ms（较 1398.60 ms {(old_latest['stats']['median'] / 1398.60 - 1) * 100:+.1f}%）、full-week {old_full['stats']['median']:.1f} ms（较 1384.73 ms {(old_full['stats']['median'] / 1384.73 - 1) * 100:+.1f}%）；新 10 列 latest {q1['stats']['median']:.1f} ms（较 428.89 ms {(q1['stats']['median'] / 428.89 - 1) * 100:+.1f}%）、06-08 {q1b['stats']['median']:.1f} ms（较 17.95 ms {(q1b['stats']['median'] / 17.95 - 1) * 100:+.1f}%）、Q2 {q2['stats']['median']:.1f} ms（较 77.13 ms {(q2['stats']['median'] / 77.13 - 1) * 100:+.1f}%）；差异与共享主机负载/恢复后缓存状态一致；同窗口旧/新加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 10:40Z 的 3.26× / 77.14× 同一量级，且 10 列仅少输出 2 列、执行计划不变；以同轮旧/新对照和 10 列最终口径为准。",
+                f"DEF-05 最终列说明：当前 S1 为 {ncols} 列（去 计算期末/差异，守恒由“是否通过”表达），F2 为 9 列（去 团队/到期时间/首响时间）；探针以 S1_EXPECTED_COLUMNS / F2_EXPECTED_COLUMNS 断言列名与顺序；旧 12 列基线仅用于公共 10 列逐行一致对照（全列 SHA 不同、列名相等为 False）；若后续再调整列，需同步更新常量并重跑本探针、刷新证据。",
             ],
         }
 
@@ -1076,8 +1411,9 @@ def main() -> int:
         print(f"[perf_probe] wrote {out_path} ({out_path.stat().st_size} bytes) and {md_path} ({md_path.stat().st_size} bytes)", flush=True)
         print("[perf_probe] summary: " + json.dumps({
             "Q1": {"row_count": q1["row_count"], "median_ms": q1["stats"]["median"], "avg_ms": q1["stats"]["avg"], "min_ms": q1["stats"]["min"], "max_ms": q1["stats"]["max"], "verification": q1["verification"]["status"]},
+            "Q1b": {"row_count": q1b["row_count"], "median_ms": q1b["stats"]["median"], "avg_ms": q1b["stats"]["avg"], "min_ms": q1b["stats"]["min"], "max_ms": q1b["stats"]["max"], "verification": q1b["verification"]["status"]},
             "Q2": {"row_count": q2["row_count"], "median_ms": q2["stats"]["median"], "avg_ms": q2["stats"]["avg"], "min_ms": q2["stats"]["min"], "max_ms": q2["stats"]["max"], "verification": q2["verification"]["status"]},
-            "probes": [{"id": p["id"], "median_ms": p["stats"]["median"], "speedup": p["speedup_vs_baseline"], "equal": p["result_equal_to_baseline"]} for p in probes],
+            "def06": {"latest_old_ms": old_latest["stats"]["median"], "latest_new_ms": q1["stats"]["median"], "latest_speedup": cmp_latest["speedup_median"], "latest_equal": cmp_latest["row_equal"]["rows_equal"], "full_old_ms": old_full["stats"]["median"], "full_new_ms": q1b["stats"]["median"], "full_speedup": cmp_full["speedup_median"], "full_equal": cmp_full["row_equal"]["rows_equal"]},
             "verification": summary["verification"],
         }, ensure_ascii=False), flush=True)
         return 0

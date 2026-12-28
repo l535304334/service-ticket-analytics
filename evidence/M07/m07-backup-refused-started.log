@@ -1,13 +1,13 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\backup.ps1" -RunId m07 -Json
 rc: 1
-seconds: 2.12
+seconds: 2.06
 ----- STDOUT -----
 {
   "command": "backup",
   "ok": false,
-  "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 08:28:13.481139\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
+  "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:06.447197\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
 }
 
 ----- STDERR -----
-ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{"batch_id": 1, "fixture_name": "golden", "actor": "service-ops-bi-import", "started_at_utc": "2026-12-28 08:28:13.481139"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.
+ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{"batch_id": 1, "fixture_name": "golden", "actor": "service-ops-bi-import", "started_at_utc": "2026-12-28 12:46:06.447197"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.
 

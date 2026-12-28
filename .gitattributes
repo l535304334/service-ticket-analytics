@@ -1,0 +1,62 @@
+# Line-ending policy for service-ops-bi (DEF-02).
+#
+# A fresh clone must be byte-stable regardless of the contributor's
+# core.autocrlf setting (Windows core.autocrlf=true is expected here):
+#   * PowerShell / batch scripts -> CRLF in the working tree
+#   * all other text files       -> LF
+#   * binary assets              -> never converted or diffed as text
+#
+# The index is always normalized (LF for text), so a checkout under
+# core.autocrlf=true gives the same working-tree bytes as one with
+# core.autocrlf=false.  scripts/*.ps1 keep their UTF-8 BOM (where present)
+# because git never strips a BOM; the three ASCII-only scripts have no BOM.
+#
+# NOTE on evidence/*.log: 29 captured PowerShell logs contain CRCRLF (double
+# CR) line endings, so git auto-detects them as binary.  Do NOT add
+# "*.log text": forcing text would rewrite those audit-evidence files and
+# invalidate evidence/manifest/manifest.json + SHA256SUMS.txt.  Left to
+# text=auto, the binary logs stay untouched and the 8 plain text logs
+# normalize to LF.
+
+* text=auto eol=lf
+
+# Windows scripts: CRLF working tree, LF index.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Text sources, data, SQL, docs and config: always LF.
+*.csv text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.lock text eol=lf
+*.ini text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+
+# Binary assets: never normalize, diff or merge as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.bmp binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.xlsx binary
+*.xls binary
+*.docx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

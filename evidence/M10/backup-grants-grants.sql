@@ -1,5 +1,5 @@
 -- ServiceOpsBI grants snapshot (SHOW GRANTS output; password hashes are never included)
--- run_id=review01 backup_id=20261228T072342Z generated_at_utc=2026-12-28T07:23:48Z
+-- run_id=review02 backup_id=20261228T114246Z generated_at_utc=2026-12-28T11:42:53Z
 
 -- account: root@127.0.0.1
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`127.0.0.1` WITH GRANT OPTION;
@@ -18,7 +18,16 @@ GRANT ALL PRIVILEGES ON `ops_report`.* TO `ops_migrate`@`127.0.0.1` WITH GRANT O
 
 -- account: ops_view_owner@127.0.0.1
 GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1`;
-GRANT SELECT ON `ops_dw`.* TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`dim_site` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`dim_team` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`import_batch` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`published_snapshot` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`snapshot_batch` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`snapshot_log` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`snapshot_version` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`ticket_event` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`weekly_period` TO `ops_view_owner`@`127.0.0.1`;
+GRANT SELECT ON `ops_dw`.`weekly_ticket` TO `ops_view_owner`@`127.0.0.1`;
 GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1`;
 GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1`;
 GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1`;

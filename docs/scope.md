@@ -1,9 +1,9 @@
 # 范围与验收边界（Scope）
 
 > 本文定义 **service-ops-bi** 首版“做什么、给谁用、做到什么算验收通过、明确不做什么”。
-> 文中所有数字与结论为目标/口径或实测项；阶段 2 收尾的实测结果已回填 `docs/uat.md` 并以 `evidence/` 为准；`M01–M10` 验收结论由 lead 在 `REVIEW.md` 登记（全部 PASS），独立验收由验收人另行复现；无独立截图/画面的三项（`pending` 周、golden-only v1、M07 回滚后 UI）由等价证据覆盖（见 `docs/uat.md` §9）。
+> 文中所有数字与结论为目标/口径或实测项。**独立验收整改（阶段 3，2026-12-28）已完成并终验**：`snapshot_batch` 版本成员隔离（回滚后再导入不复活旧事件）、`ops_view_owner` 按 10 表白名单授权、`S1` 采用 V10 并精简为 10 列、脚本默认不写仓库证据（显式 `-WriteRepoEvidence`）、`.gitattributes`、`LICENSE`、`config/requirements.txt`（四包按锁定 wheel SHA256 安装实测退出 0，`evidence/tests/requirements-hash-install.txt`）、看板布局与列精简（S1 10 列、F1–F6 9/9/9/7/9/9 列，去团队列）、截图 `fromSurface`+非白断言、`validate` 对外部 CSV 只做自洽 warning 等。**终版实测（2026-12-28）**：离线 unittest 144 项 / 8.698 s OK（`core.autocrlf=true` 新 clone 144 项 / 12.814 s OK，`evidence/tests/autocrlf-clone.txt`）；夹具矩阵 13 组 0 失败；`validate` golden 376 / late 394 / big 1060（3 批）→ batch 4–7 后 1175/0/0；`verify_permissions` 126/0、`--access-only` 110/110；浏览器 M09 `review02` 808/808（48 图非白 48/48、`layout_health` 110 项）；M10 备份 `review02` `20261228T114246Z` 7.35 s、恢复 `restore01` 默认首跑 120.81 s（不写仓库）与 `-WriteRepoEvidence` 终跑 127.50 s（入仓 `evidence/restore-restore01.json` 19,552 B）、full verify 291/291、`validate` 1175/0/0、`verify_permissions` 126/0、精简 `restore-ui` 370/370（22 图）；M07 新语义 `m07`（13329/13003）attempt10 通过：1403/1403、518.26 s、8 条偏差、回滚 3→2→1、`snapshot_log` 6 行 `log_id [1,2,4,5,6,7]`、回滚后再导入 v4=golden+EXTRA-1=12 事件/7 工单/3 周、06-08 首响 `0/1 = 0.00%`/待定1（EXTRA-1）/超时4（A,D,E,F）；`evidence/` 终版 193 文件（INDEX 收录 121 个非图片文件；`INDEX.json` `2026-12-28T13:38:29Z`）；`REVIEW.md` 登记 M01–M10 PASS 10 / FAIL 0 / BLOCKED 0 / NOT_RUN 0。独立验收由验收人另行复现。
 > 口径细节见 [metrics.md](metrics.md)，事件规则见 [state-machine.md](state-machine.md)，操作步骤见 [runbook.md](runbook.md)。
-> **文档状态（阶段 2 收尾，2026-12-28，已对齐当前实现）**：三库统一 `utf8mb4_unicode_ci`；`sql/migrations/{001_schema,002_snapshot_log}.sql`、`ops_report` 10 个报表视图（全部 `SQL SECURITY DEFINER`，DEFINER=`ops_view_owner`）、`ops_dw` 5 个质量视图、20 张卡片 SQL（`sql/cards/`）、`config/cards.json`、`scripts/*.ps1` 均已落地；发布记录由 `snapshot_log` 承载，`rollback.ps1` 已实现。**第一至第三批已回填**：离线测试、夹具矩阵/对账、M02/M03/M06/M08、M10 性能基线/备份/恢复演练 `restore01`、M09 终轮浏览器验收（两视口 640/640、48 图）；**第四批已回填**：M04 乱序补录/重放（`review01` v1→v2、06-01 2/3=66.67%、超时仅 A）与 M05 待定/边界/零分母/空态（13 组夹具矩阵 0 失败）。**收尾批已回填**：M07 独立实例演练（`m07`，13329/13003，1187/1187、0 失败、610.31 s；中断注入、回滚链 `3→2→1`、重放/冲突、v4、8 次 validate 与矩阵）与 B10 无匹配筛选（`evidence/M05/m05-b10-filter-empty.json`）；`evidence/INDEX.json` 2026-12-28T08:56:02Z 版收录 124 个文件；`M01–M10` 结论见 `REVIEW.md`（全部 PASS），独立验收由验收人复现。回滚后无独立 UI 截图（由 `validate` 438/0、`verify` 343/343 与 352/352、`snapshot_log`/API 断言覆盖）；`m07`（08:33Z 后）、`restore01`（2026-12-28 07:31:42Z，`residual:[]`）、`review01`（07:40:05Z）均已停止、无残留监听。
+> **文档状态（阶段 3 整改终版，2026-12-28，已对齐当前实现与终版证据）**：三库统一 `utf8mb4_unicode_ci`；`sql/migrations/{001_schema,002_snapshot_log,003_snapshot_batch}.sql`、`ops_report` 10 个报表视图（全部 `SQL SECURITY DEFINER`，DEFINER=`ops_view_owner`）、`ops_dw` 5 个质量视图、20 张卡片 SQL（`sql/cards/`）、`config/cards.json`、`scripts/*.ps1` 均已落地；发布记录由 `snapshot_log` 承载，版本成员由 `snapshot_batch` 承载，`rollback.ps1` 已实现。**终版实现要点**：回滚后增量导入以目标版本批次集合为基；`ops_view_owner` 无 `ops_dw.*` 通配、仅授 10 表白名单 SELECT；`S1_conservation.sql` 用 V10（单 `base` 聚合 + 周条件下推）并精简为 10 列；`setup-metabase.ps1`/`verify-permissions.ps1`/`restore.ps1` 默认只写 `<home>`、显式 `-WriteRepoEvidence` 才写仓库；`qa_browser` 普通截图 `fromSurface` 并加主区非白断言；followup 布局调整与列精简（S1 10 列、F1/F2/F3/F5/F6 各 9 列、F4 7 列，去团队列、以站点为主维度；F2/F5 省列交叉查看、F5 省周初状态；目标 1366×768 免横向滚动；团队筛选仍生效）。独立验收报告归档的整改前结果（旧 M07 1187/1187、`review01` 640/640、旧恢复 120.92 s、旧 `INDEX.json` 124 文件等）仅作追溯；当前结论一律以本节与 `docs/uat.md`、`REVIEW.md`、`evidence/` 终版为准。`review02`、`restore01`、`m07` 等实例均已停止，端口释放、无残留。
 
 ## 1. 项目定位与交付物
 
@@ -47,7 +47,7 @@
 | `ops_migrate` | `ops_dw`、`ops_report` 全部对象（`ALL ... WITH GRANT OPTION`）与 `SET_ANY_DEFINER ON *.*`，用于迁移、定义视图（`DEFINER=ops_view_owner`）与授权 | 日常运行不使用；不写业务数据；无 `mb_app` 权限 | 版本表与脚本摘要一致；视图 DEFINER 正确 |
 | `ops_loader` | `ops_dw` 必需表的读写；无 DDL | 不能建/删/改表结构、不能访问 `mb_app`、不能写 `ops_report` | 导入成功；DDL 与越库访问被拒 |
 | `bi_reader` | 仅 `ops_report` 的 10 个报表视图逐个 `GRANT SELECT`（无库级权限、无其它权限） | 不能读 `ops_dw` 原始表与质量视图、不能写报表库 | 看板查询成功；读原始表、写库被拒 |
-| `ops_view_owner`（定义者） | 仅所需底表的 `SELECT`；视图 `SQL SECURITY DEFINER` | 不用于登录/日常操作 | `SHOW GRANTS` 与视图定义核对；恢复时先重建再导入 |
+| `ops_view_owner`（定义者） | **无 `ops_dw.*` 通配**；仅按表 `SELECT` 白名单 10 表：`dim_site`、`dim_team`、`import_batch`、`ticket_event`、`snapshot_version`、`published_snapshot`、`weekly_period`、`weekly_ticket`、`snapshot_log`、`snapshot_batch`；另保留对 10 个 `ops_report` 视图的 `SELECT`（嵌套 definer 视图所需）；视图 `SQL SECURITY DEFINER` | 不用于登录/日常操作；不能读 `raw_event`、`reject_row`、`schema_migration` 与 `q_*` 质量视图 | `SHOW GRANTS`、白名单矩阵与负向用例核对；恢复时先重建再导入 |
 
 Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_access.py` 固化；实际行为以 `verify-permissions.ps1` 与 M08 的 `evidence/` 记录为准）：
 
@@ -73,7 +73,7 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 - 组织：**单一服务团队**（周会使用），覆盖 **3 个虚构站点**与多个团队/小组维度；看板支持“站点”“团队”两个筛选，默认“全部”。
 - 数据格式：UTF-8 CSV，列为 `source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at`；文件名不参与业务去重；无正文、姓名、联系方式或客户资料。
 - 事件类型：`CREATE`（创建）、`REPLY`（人工回复）、`RESOLVE`（解决）、`REOPEN`（重开）；`priority` 仅 `P1`/`P2`。
-- 工单身份：`(source, ticket_id)`；**跨来源同号独立**。事件唯一键：`(source, event_id)`。
+- 工单身份：`(source, ticket_id)`；**跨来源同号独立**。事件物理唯一键：`(batch_id, source, event_id)`（允许回滚后重导旧事件跨批保留作审计）；同一发布版本内 `(source, event_id)` 唯一由导入计划保证。
 - 属性：`site`、`team`、`priority` 由创建事件确定，首版禁止中途变更。
 - 时效目标：P1 首次人工响应 60 分钟、P2 240 分钟；达标条件为“首次响应时间 ≤ 到期时间”（恰好等于达标）。
 - 规模目标：首版合成数据覆盖 **8 个完整周**、**至少 1 万张不同工单**、**3 个站点**；固定随机种子与时间基准，记录摘要。
@@ -83,8 +83,8 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 
 - 工单聚合状态仅 `OPEN`（开放）与 `RESOLVED`（已解决）；`CREATE` 进入开放，`OPEN→RESOLVE→RESOLVED`，`RESOLVED→REOPEN→OPEN`；`REPLY` 不改变状态。
 - 首次响应 = 最早的一条合法 `REPLY`；**重开不重置首响**；仅解决不代表已人工回复。
-- 每个发布版本 `weekly_ticket` 按 `(snapshot_version, week, source, ticket_id)` 保留一行；`published_snapshot` 指向当前发布版本；`snapshot_log`（`002_snapshot_log.sql`）记录 `PUBLISH` / `ROLLBACK`（`from_version`、`to_version`、`actor`、`reason`、`batch_id`、`created_at_utc`）。`snapshot_version.status` 仅 `published`/`superseded`；回滚把目标旧版本置 `published`、原当前版本置 `superseded`，`published_at_utc` 更新为回滚时刻，旧版本原始 PUBLISH 时刻保留在 `snapshot_log`。
-- 报表视图默认只展示**当前发布版本**（`ops_report` 10 个视图均按 `published_snapshot` 过滤）；旧版本可经 `v_snapshot_log` 发布记录、版本成员过滤视图（`v_ticket_timeline`/`v_event_detail` 按批次所属 `snapshot_version<=当前指针` 且 `occurred_at<=cutoff`）、`ops_dw.q_*` 运维对账（不授 `bi_reader`）或 `rollback.ps1` 切回查看；回滚只切换指针，不删除事件、不重写 `weekly_ticket`。
+- 每个发布版本 `weekly_ticket` 按 `(snapshot_version, week, source, ticket_id)` 保留一行；`published_snapshot` 指向当前发布版本；`snapshot_log`（`002_snapshot_log.sql`）记录 `PUBLISH` / `ROLLBACK`（`from_version`、`to_version`、`actor`、`reason`、`batch_id`、`created_at_utc`）；`snapshot_batch`（`003_snapshot_batch.sql`）记录版本由哪些导入批次组成：发布 vN 时继承父版本批次集合并加入本批，回滚不改 `snapshot_batch`。`snapshot_version.status` 仅 `published`/`superseded`；回滚把目标旧版本置 `published`、原当前版本置 `superseded`，`published_at_utc` 更新为回滚时刻，旧版本原始 PUBLISH 时刻保留在 `snapshot_log`。
+- 报表视图默认只展示**当前发布版本**（`ops_report` 10 个视图均按 `published_snapshot` 过滤；`v_ticket_timeline`/`v_event_detail` 通过 `JOIN snapshot_batch` 取当前版本批次集合的事件并限定 `occurred_at<=cutoff`）；旧版本可经 `v_snapshot_log` 发布记录、`ops_dw.q_*` 运维对账（不授 `bi_reader`）或 `rollback.ps1` 切回查看；回滚只切换指针与状态，不删除事件、不改 `snapshot_batch`、不重写历史 `weekly_ticket`。**回滚后再导入**：以当前指针版本的 `snapshot_batch` 批次集合为基生成新版本（版本号 = 当前最大版本 + 1），被回滚批次事件不参与、不复活。
 
 ## 4. 要回答的验收问题
 
@@ -104,12 +104,12 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 ## 5. 范围内（首版交付）
 
 1. **环境与部署**：预检、独立 MySQL 8.4 实例与三库、独立 JDK 25 运行 Metabase OSS JAR、回环绑定、健康检查、启停与归属校验；运行数据、日志、备份、密钥全部位于仓库外受保护目录 `%LOCALAPPDATA%\ServiceOpsBI`（具体子目录以 `README.md` 为准）。
-2. **数据接入**：合成数据生成器、校验器、导入器、质量规则、坏批次与拒绝原因、原子发布、候选版本、重放幂等、中断恢复。
+2. **数据接入**：合成数据生成器、校验器、导入器、质量规则、坏批次与拒绝原因、原子发布、候选版本、重放幂等、中断恢复、回滚后再导入的版本成员隔离（`snapshot_batch`）；外部 CSV（`-CsvPath`）按外部数据对账（不套官方夹具 expected）。
 3. **指标与版本**：`weekly_ticket` 周快照、`published_snapshot` 指针、`snapshot_log`、守恒校验、首响/待定/超时未响应/积压龄口径、迟到数据全量重算与旧版保留、回滚。
 4. **两张看板**：主管周报、跟进清单；周/站点/团队筛选联动、空态、版本与数据截至展示、明细可追溯、只读与维护者权限。
 5. **行动交付**：`weekly-review.md` 周报模板与 2026-06-01 周示例（含补录后对比）、优先工单、责任角色、下周复查指标。
 6. **运维与恢复**：备份（三库一致性逻辑备份）、新实例恢复、重新绑定数据源、权限与版本核对、回滚、清理与故障排查。
-7. **文档与证据**：`docs/` 下范围、口径、状态机、看板、运行、面试笔记、第三方；`docs/uat.md` 验收表；`evidence/` 脱敏证据；`versions.lock`；`README.md`、`REVIEW.md`（由 lead 维护）。
+7. **文档与证据**：`docs/` 下范围、口径、状态机、看板、运行、面试笔记、第三方；`docs/uat.md` 验收表；`evidence/` 脱敏证据；`versions.lock`、`LICENSE`（MIT，service-ops-bi contributors，2026）、`.gitattributes`（文本文件 LF 规则）、`config/requirements.txt`（固定版本+hash）；`README.md`、`REVIEW.md`（由 lead 维护）。证据入仓默认不写仓库，需显式 `-WriteRepoEvidence` 并由 `python -m src.collect_evidence` 统一收集。
 
 ## 6. 范围外（明确不做）
 
@@ -134,11 +134,11 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 | M01 | 新环境启动、重启 | 回环监听、健康响应、账户与卡片仍在 | 启动/健康/进程/端口记录、重启前后截图 | `docs/uat.md` |
 | M02 | 导入 A～F（golden） | CSV、SQL、两张看板与人工答案一致：新增 4、期初 1、解决 2、重开 1、期末 4（A,C,D,E）、首响 1/3=33.33%、待定 1、超时未响应 A,D | 导入计数、查询结果、看板截图、人工复算 | `docs/uat.md`、`weekly-review.md` |
 | M03 | 重复文件、换文件名、同键异内容 | 前两者无新增；冲突批整批拒绝；旧版本稳定 | 导入计数、拒绝原因、版本指针 | `docs/uat.md` |
-| M04 | 乱序补录 D 并重放 | 新版本首响 2/3=66.67%、超时清单仅 A、积压仍 4；重放不再发布 | `evidence/M02/`（`import-late`、`validate-late` 391/0）、`evidence/M09/` 06-01 画面（`2/3`、F1 仅 `helpdesk:A`、F2 4 行；S1 华南/三组 1/1）；回滚实跑由 M07 覆盖（`validate` 438/0、`verify` 343/343 与 352/352、`m07-snapshot-log.json`；无回滚后 UI 截图） | `docs/uat.md`、`weekly-review.md` |
-| M05 | 只有待定、无数据、跨周边界 | 零分母显示“暂无到期样本”不显示 100%；F 不进本周；空态/零值 | 13 组夹具矩阵与 `validate` 输出、M09 两视口空态/零分母画面（`pending` 周以矩阵与界面覆盖，未单独截图） | `docs/uat.md` |
-| M06 | 未创建先解决、错误时区、缺字段 | 拒绝行号与原因准确，合法同行未发布 | 拒绝行表、批次记录 | `docs/uat.md` |
-| M07 | 候选生成后、切换前中断 | 用户仍见旧版；重跑仅发布一次 | 中断现场、批次状态、版本记录 | `docs/uat.md` |
-| M08 | 查看者与维护者分别登录 | 允许项可用；修改/底表访问受限；记录实际权限 | 独立会话截图、拒绝记录、权限测试 | `docs/uat.md` |
+| M04 | 乱序补录 D 并重放；回滚后增量导入 | 新版本首响 2/3=66.67%、超时清单仅 A、积压仍 4；重放不再发布；回滚后再导入不复活被回滚事件 | `evidence/M02/`（`validate-late.json` 394/0、`import-*.json`，v1→v2）、`evidence/M09/`（`review02` 06-01 周 `2/3 = 66.67%`、F1 仅 `helpdesk:A`、F2 4 行）；M07 回滚验证：回滚 3→2 后 `validate` 488/0/0、`verify` 343/343，回滚 2→1 后 `validate` 488/0/0、`verify` 352/352；v3→v1 后导 `rollback_extra` 的 v4=golden+EXTRA-1=12 事件/7 工单/3 周、06-01 保持 `1/3 = 33.33%`、不复活 D、06-08 期初4/新增2/解决0/重开0/期末6/首响 `0/1 = 0.00%`/待定1（EXTRA-1）/超时4（A,D,E,F）；`restore01` 恢复后 `validate` 1175/0/0 与 `verify` 291/291 覆盖 7 批次与 v3 版本成员，DEF-07 回归修复见 [runbook.md](runbook.md) §8.2.2 | `docs/uat.md`、`weekly-review.md` |
+| M05 | 只有待定、无数据、跨周边界 | 零分母显示“暂无到期样本”不显示 100%；F 不进本周；空态/零值 | 夹具矩阵 13 组 0 失败（`evidence/qa/fixture-matrix.json`：golden 376、golden_late 394、duplicate_reimport 387、pending_only 146、boundary 256、custom_week 261、conflict_after_golden 401、conflict_standalone、bad_mixed_empty 88、pending 146、edge 263、big_standalone 1024、golden_late_big 1060）；`pending_only`/`pending` 2025-12-01 新增 2/待定 2/超时 0/暂无到期样本；`edge` 09-07 `3/5 = 60.00%`；M09 `review02` 两视口空态/零分母（07-20 显示“暂无到期样本”、03-04 空态）；`pending` 周以矩阵与 07-20 界面/03-04 空态等价覆盖（未单独截图）；B10 空态筛选 `review02` 34/34（`evidence/M05/m05-b10-filter-empty.json`） | `docs/uat.md` |
+| M06 | 未创建先解决、错误时区、缺字段 | 拒绝行号与原因准确，合法同行未发布 | `evidence/M06/m06-bad-mixed-rejected.json`（batch 7：input 18/new 0/rej 9/blk 9、0 行入库、指针保持 v3、物理 CSV 行号含 r0 `BATCH_REJECTED`）；`evidence/M03/`（batch 4–5 duplicate 11/11、batch 6 conflict in3/new0/rej2/blk1）；退出码口径：业务拒绝 0、运行/参数错误 1、注入中断 3 | `docs/uat.md` |
+| M07 | 候选生成后、切换前中断；回滚链与回滚后再导入 | 用户仍见旧版；重跑仅发布一次；回滚后增量导入基于目标版本批次集合 | `m07`（13329/13003，最终通过轮次 attempt10；`evidence/M07/m07-summary.json`：1403/1403、0 失败 0 警告、518.26 s、8 条偏差、68 文件；attempt1–9 为演练脚本断言口径修正归档 `<home>/logs/qa-m07/attemptN/`，不改产品语义）：`-CrashStage started` 遗留 started 批被下一次导入恢复为 rejected/`INTERRUPTED_BEFORE_COMMIT` + `reject_row row_no=0`、backup 拒绝、重跑仅发布 v1 一次；`before_commit` 持锁期间旧指针/旧版本仍可见、崩溃后无未提交行、backup 拒绝、重跑发布 v3；回滚 3→2→1 与 `snapshot_log` 6 行 `log_id [1,2,4,5,6,7]`（#3 空号）；回滚后再导入 v4=golden+EXTRA-1=12 事件/7 工单/3 周（05-25、06-01、06-08，cutoff `2026-06-08 09:00` 北京）、06-01 33.33%、D 不复活、06-08 期初4/新增2/解决0/重开0/期末6/首响 `0/1 = 0.00%`/待定1（EXTRA-1）/超时4（A,D,E,F）；`v_followup_list` 06-08 6 行、`v_pending_list` 仅 EXTRA-1；物理 `ticket_event` 29827 行保留审计；`validate`/`verify`：golden 391/0/0 与 352/352、late 409/0/0 与 343/343、big 1090/0/0 与 291/291、rollback→v2 488/0/0 与 343/343、rollback→v1 488/0/0 与 352/352、改名 1101/0/0、conflict 1125/0/0、late-again 1136/0/0；矩阵 13 组全过；回滚后无独立 UI 截图，由 `validate`/`verify`/`v_published_status`/`snapshot_log` API 断言覆盖 | `docs/uat.md`、`evidence/M07/` |
+| M08 | 查看者与维护者分别登录 | 允许项可用；修改/底表访问受限；记录实际权限；`ops_view_owner` 白名单外被拒 | `evidence/M08/` 3 文件（`setup-metabase.json`、`verify-metabase-access.json`、`verify-permissions.json`）；`verify_permissions` `review02` 与 `restore01` 均 126/0 `passed=true`（10 表白名单 + 10 视图 + `raw_event`/`reject_row`/`schema_migration` 负向用例），恢复流程以 `_pregrant_view_owner_for_restore` 预授 10 表修复 DEF-07 回归（`view_owner_pregrant` PASS）；`--access-only` 110/110；`restore-ui` 370/370（viewer 只读）；`preflight` `review02` PASS=23/FAIL=0/WARN=1/INFO=5 | `docs/uat.md` |
 | M09 | 1366×768 与 1920×1080 筛选 | 周/站点/团队筛选数字一致、长字段可读、无关键控制台错误 | 双视口截图、控制台记录 | `docs/uat.md` |
 | M10 | 万单数据与空白实例恢复 | 行数、关键聚合、配置、权限和实际看板一致 | 备份/恢复日志、对账、恢复后截图 | `docs/uat.md` |
 
@@ -147,7 +147,7 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 同时满足以下条件才算验收通过（最终判定由独立验收/lead 作出）：
 
 1. 计划第 5 节 A～F 人工答案与 M02/M04 在 CSV、SQL、两张看板三处一致，且独立复算可得；M01～M10 都有可复核证据，不以截图替代数据核对。
-2. 离线 unittest（无 DB，`python -m unittest discover -s tests`）与真实 MySQL 集成测试（`src/qa_fixture_matrix.py` 13 组夹具矩阵 + `src/validate.py`）、浏览器 M08/M09、权限受控测试（`scripts/verify-permissions.ps1`）、恢复验证（`backup.ps1`/`restore.ps1`）分别报告；**真实运行结果与耗时已回填到 `docs/uat.md` 与 `evidence/`（阶段 2 收尾，含 M07 演练、B10 与回滚实跑；离线 109 项约 9–11 s，最近一次 9.268 s）**。
+2. 离线 unittest（无 DB，`python -m unittest discover -s tests`，144 项 / 8.698 s OK，`evidence/tests/offline-unittest.txt`）与真实 MySQL 集成测试（`src/qa_fixture_matrix.py` 13 组夹具矩阵 + `src/validate.py`）、浏览器 M08/M09（`review02` 808/808、48 图非白、布局 110 项）、权限受控测试（`scripts/verify-permissions.ps1`，126/0）、恢复验证（`backup.ps1`/`restore.ps1`，`restore01` 127.50 s、291/291、`validate` 1175/0/0、`restore-ui` 370/370）分别报告并留证；终版结果见 `docs/uat.md` §4–§8、`REVIEW.md` 与 `evidence/`（193 文件：INDEX 收录 121 个非图片文件，另 70 张 PNG 与 `INDEX.json`/`manifest.json`；`INDEX.json` `2026-12-28T13:38:29Z`）。
 3. 质量与可靠性：坏批次不对外可见、未出现半批发布、重放不重复发布、候选切换前中断用户仍见旧版、迟到数据可修订且旧版可追溯、守恒逐站点/团队/全体成立、零分母不显示 100%。
 4. 权限与安全：三库账号最小权限与视图 DEFINER 经实测；查看者/维护者行为符合 §2；仓库无密钥、无真实数据、无备份/数据库文件；日志与截图脱敏；备份在仓库外受保护目录。
 5. 交付物完整：`README.md`、`versions.lock`、迁移、导入/校验工具、固定样本、报表 SQL、卡片配置、看板截图、验收表、恢复演练、脱敏日志、SHA256 清单；`REVIEW.md` 由 lead 按 M01～M10 登记 PASS/FAIL/BLOCKED/NOT_RUN。
@@ -156,9 +156,10 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 
 ### 7.3 当前状态声明
 
-- 本文档与配套文档已按当前仓库实现（迁移、视图、卡片 SQL、脚本、权限配置）对齐（阶段 2 收尾）；脚本参数以 `scripts/` 实际实现和 `README.md` 为准。
-- 阶段 2 收尾已回填离线 unittest 109 项（约 9–11 s，最近一次 9.268 s）、夹具矩阵 13 组 0 失败、`validate.py` 对账（golden 374 / late 391 / big 1171；M07 8 次 0 失败）、M02/M03/M06/M08、M10 性能基线/备份/恢复演练 `restore01`（120.92 s、291/291、恢复后精简浏览器 289/289、22 图）、M09 终轮浏览器验收（`review01`：2026-12-28 15:32:28–15:38:52（UTC+8）、两视口 1366×768 + 1920×1080、三角色、640/640、48 图）、M04 补录/重放与 M05 待定/边界/零分母/空态实测（`validate late` 391/0、矩阵 13 组 0 失败；B10 无匹配筛选）、M07 独立实例演练（`m07`，13329/13003，1187/1187、0 失败、610.31 s；回滚链 `3→2→1`、重放/冲突、v4、8 次 validate、13/13 矩阵）；回滚后无独立 UI 截图，由 `validate`/`verify`/`snapshot_log`/API 断言覆盖；`m07`、`restore01`（2026-12-28 07:31:42Z）、`review01`（07:40:05Z）均已停止、无残留监听。`M01–M10` 结论由 lead 在 `REVIEW.md` 登记（全部 PASS），独立验收由验收人另行复现。文档中的示例数字来自计划第 5 节人工答案、固定夹具 `EXPECTED.md` 或明确标注的实测记录。
-- `docs/uat.md` 中的“实际结果/状态”列给出实测事实与证据，`M01–M10` 结论由 lead 在 `REVIEW.md` 登记（全部 PASS）；无独立截图/画面的三项（`pending` 周、golden-only v1、M07 回滚后 UI）说明等价覆盖证据，不把替代覆盖说成独立截图；`REVIEW.md` 不由文档作者代写。
+- 本文档与配套文档已按当前仓库实现（迁移、视图、卡片 SQL、脚本、权限配置）与终版证据对齐（**阶段 3 整改终版**）；脚本参数以 `scripts/` 实际实现和 `README.md` 为准（`setup-metabase.ps1`/`verify-permissions.ps1`/`restore.ps1` 的 `-WriteRepoEvidence` 等以 README 与脚本 `-?` 为准）。
+- **终版结论（2026-12-28）**：`REVIEW.md` 登记 `M01–M10` 为 PASS 10 / FAIL 0 / BLOCKED 0 / NOT_RUN 0，整改项 13 项（DEF-01～DEF-10、RISK-01～RISK-03）全部落实并复验；离线 unittest 144 项 / 8.698 s；矩阵 13 组 0 失败；`validate` golden 376 / late 394 / big 1060（3 批）→ batch 4–7 后 1175/0/0；`verify_permissions` 126/0、`--access-only` 110/110；M09 `review02` 808/808（48 图非白 48/48、布局 110/110）；M10 备份 `review02` 7.35 s、恢复 `restore01` 默认 120.81 s / 终跑 127.50 s、full verify 291/291、`validate` 1175/0/0、`restore-ui` 370/370（22 图）；M07 `m07` 1403/1403、518.26 s、回滚 3→2→1、v4=12 事件/7 工单/3 周；性能 Q1 572.14 ms / Q1b 24.58 ms / Q2 75.97 ms；`evidence/` 193 文件（INDEX 收录 121 个非图片文件）、`INDEX.json` `2026-12-28T13:38:29Z`；`SHA256SUMS.txt` 与 `evidence/manifest/manifest.json` 由 `make-manifest.ps1` 生成。
+- **归档对照**：独立验收报告记录整改前结果（旧 M07 1187/1187、`review01` 640/640、旧恢复 120.92 s、旧 `INDEX.json` 124 文件等）与 8 项 P2/RISK 问题；这些旧数字仅作整改前后对照，不再作为当前结论。
+- `docs/uat.md` 区分“独立验收记录（整改前，归档）”与“整改后终版复验（当前）”；`REVIEW.md` 由 lead 维护，最终验收结论以 `REVIEW.md` 为准，独立验收由验收人另行复现。
 
 ## 8. 关键假设、约束与风险
 
@@ -170,7 +171,7 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 | OSS 能力边界 | 无按客户分行级隔离、无企业 SSO、无自动订阅外发；默认组权限叠加 | 权限以集合+组+视图最小权限实现；M08 记录实际可访问范围 |
 | 合成数据 | 8 周、≥1 万工单、3 站点；A～F 与 pending 为人工可验小样本 | 不据此推断真实绩效；不宣称真实客户上线或效率提升 |
 | 口径边界 | 周快照按周末边界冻结；跨周后才发生的回复不回写旧周（仅 `occurred_at < 周末边界` 的事件进本版）；到期时刻 `<= period_end` 视为已到期、`> period_end` 为待定 | 见 [metrics.md](metrics.md) §3/§9 与 `v_weekly_summary` 定义 |
-| 证据回填 | 测试/浏览器/权限/恢复结果由 lead 统一收集并脱敏 | 本文不预填结果；未回填前不得宣称通过 |
+| 证据回填 | 测试/浏览器/权限/恢复结果由 lead 统一收集并脱敏；默认不写仓库 `evidence/`，显式 `-WriteRepoEvidence` 后由 `collect_evidence` 入仓 | 终版已入仓 `evidence/` 193 文件（INDEX 收录 121 个非图片文件；`INDEX.json` `2026-12-28T13:38:29Z`，`redactions.paths=897/secrets=0/fields=0`）；本文不预填结论，终版结果见 `docs/uat.md`、`REVIEW.md` 与 `evidence/`；未验证事项已在 `REVIEW.md` §7 如实列示 |
 
 ## 9. 术语表
 
@@ -191,7 +192,7 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 | 超时长度 | 从到期时间到周末边界：`周末边界 - due_at` |
 | 守恒 | `期末 = 期初 + 新增 - 解决次数 + 重开次数`，逐站点/团队/全体成立 |
 | 隔离 | 非法行、冲突行或无法定序的状态冲突导致整批拒绝，不进入正式事件与发布版本 |
-| 回滚（Rollback） | 将 `published_snapshot` 切回历史版本并记录 `ROLLBACK`；不删除事件与旧版本 |
+| 回滚（Rollback） | 将 `published_snapshot` 切回历史版本并记录 `ROLLBACK`；不删除事件、不改 `snapshot_batch`、不重写历史 `weekly_ticket`；回滚后再导入基于目标版本批次集合生成新版本 |
 | 恢复（Restore） | 在新空实例上导入三库备份并重绑数据源；与回滚不同 |
 
 ## 10. 相关文档
@@ -200,7 +201,7 @@ Metabase 侧权限模型要点（`scripts/setup-metabase.ps1` 与 `src/setup_acc
 - [state-machine.md](state-machine.md) — 事件状态机、非法转换与隔离规则
 - [dashboard.md](dashboard.md) — 两张看板卡片说明、筛选映射、空态与重建
 - [runbook.md](runbook.md) — 部署、启停、导入、备份、恢复、回滚、清理、排障
-- [uat.md](uat.md) — M01～M10 用户验收表（阶段 2 收尾已回填，含 M07 演练、B10 与回滚实跑；独立验收由验收人复现）
+- [uat.md](uat.md) — M01～M10 用户验收表（独立验收记录 + 阶段 3 整改后复验回填；独立验收由验收人复现）
 - [third-party.md](third-party.md) — 第三方版本、来源、许可与验签限制
 - [../weekly-review.md](../weekly-review.md) — 主管周报模板与示例
 - [interview-notes.md](interview-notes.md) — 五个面试追问与证据线索

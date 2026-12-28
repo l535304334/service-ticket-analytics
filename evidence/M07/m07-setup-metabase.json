@@ -1,11 +1,11 @@
 {
   "run_id": "m07",
-  "captured_at_utc": "2026-12-28T08:28:12Z",
+  "captured_at_utc": "2026-12-28T12:46:05Z",
   "rc": 0,
   "note": "src/setup_metabase.py invoked directly (not via scripts/setup-metabase.ps1) so the shared repo evidence/M08/setup-metabase.json from the primary run is not overwritten",
   "setup": {
     "run_id": "m07",
-    "started_at": "2026-12-28T08:28:02+00:00",
+    "started_at": "2026-12-28T12:45:57+00:00",
     "web_port": 13003,
     "db_port": 13329,
     "base_url": "http://127.0.0.1:13003",
@@ -282,9 +282,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "39067756-ba08-4f1e-86a7-abdd08c8f1a4",
-          "site": "f319290f-d60b-4063-a5d2-d2dfafd40c30",
-          "team": "0425f77f-eefe-4bf4-931a-e075b460e040"
+          "week": "954a2c6a-721e-4b37-8907-634cefe7031d",
+          "site": "3b62d5f2-5951-4aeb-b729-75e1ba423e8a",
+          "team": "03dfcdc5-61d8-4879-86da-78843f3b813b"
         },
         "dashcard_count": 12,
         "mapping_count": 34,
@@ -359,9 +359,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "affa6c24-7c37-475b-9dc5-ffca649d8049",
-          "site": "07379871-6295-46c2-98cc-2d7491b5e333",
-          "team": "6a3bff28-8e5f-469d-bb0f-f83f46723134"
+          "week": "0b468fa4-78fa-40c6-b9dc-1dfda3d7a270",
+          "site": "5cfc2697-8b16-4297-829e-ca429276f0fa",
+          "team": "ef8566a2-005e-4039-b7dd-a125dd841b59"
         },
         "dashcard_count": 9,
         "mapping_count": 22,
@@ -539,7 +539,7 @@
       "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
       "ok": true
     },
-    "finished_at": "2026-12-28T08:28:12+00:00",
+    "finished_at": "2026-12-28T12:46:05+00:00",
     "ok": true
   }
 }

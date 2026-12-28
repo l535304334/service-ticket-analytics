@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Restore a backup package into a brand-new instance on new loopback ports.
@@ -13,7 +13,8 @@
   dashboards/M02/M04 numbers. Without admin credentials the API rebind/verification is skipped and
   flagged as skipped_no_admin (DB import + row comparison + Metabase startup still complete).
   Reports: <runtime home>/evidence/restore-<To>.json (full) and evidence/restore-<To>.json in the
-  repository (secrets removed, local absolute paths masked) unless -NoRepoEvidence.
+  repository (secrets removed, local absolute paths masked) ONLY when -WriteRepoEvidence is given;
+  by default the repository evidence/ tree is left untouched.
   Exit code: 0 on success, non-zero on failure (partial instance dir kept for inspection).
 .PARAMETER From
   Source run id whose backup package under backups/<From>/ is restored.
@@ -30,8 +31,9 @@
   expected.json exists (e.g. golden, late, big). Also validated against the restored DB.
 .PARAMETER SkipMetabaseRebind
   Skip the Metabase admin API rebind/verification (DB restore + startup only).
-.PARAMETER NoRepoEvidence
-  Do not write the masked report copy into <repo>/evidence/restore-<To>.json.
+.PARAMETER WriteRepoEvidence
+  Also write the masked report copy into <repo>/evidence/restore-<To>.json (default: only
+  <runtime home>/evidence/restore-<To>.json is written; repo evidence stays untouched).
 .PARAMETER Json
   Emit only the JSON result from runtime.py (no summary block is added).
 .EXAMPLE
@@ -47,7 +49,7 @@ param(
     [string]$BackupDir = '',
     [string]$VerifyExpect = '',
     [switch]$SkipMetabaseRebind,
-    [switch]$NoRepoEvidence,
+    [switch]$WriteRepoEvidence,
     [switch]$Json
 )
 
@@ -69,7 +71,7 @@ if (-not $DbPort -or -not $WebPort) {
 $rtArgs = @('restore', '--from', $From, '--to', $To, '--db-port', [string]$DbPort, '--web-port', [string]$WebPort)
 if ($BackupDir) { $rtArgs += @('--backup-dir', $BackupDir) }
 if ($SkipMetabaseRebind) { $rtArgs += '--skip-metabase-rebind' }
-if ($NoRepoEvidence) { $rtArgs += '--no-repo-evidence' }
+if ($WriteRepoEvidence) { $rtArgs += '--write-repo-evidence' }
 if ($VerifyExpect) { $rtArgs += @('--verify-expect', $VerifyExpect) }
 if ($Json) { $rtArgs += '--json' }
 
@@ -119,12 +121,21 @@ if ($res -and -not $Json) {
             source_instance_db_read = $res.source_instance_db_read
             report = $res.report
             report_copy = $res.report_copy
+            repo_evidence_requested = $res.repo_evidence_requested
+            repo_evidence_written = $res.repo_evidence_written
             warnings = @($res.warnings)
         }
         Write-ServiceOpsSummary -Label 'restore' -Data $summary
         if ($rebindStatus -eq 'skipped_no_admin') {
             Write-Output ''
             Write-Output 'NOTE: Metabase admin API rebind/verification was SKIPPED (skipped_no_admin: secrets/metabase_admin.json is missing). DB import, row/view comparisons and Metabase startup succeeded. Run ./scripts/setup-metabase.ps1 -RunId <To> -DbPort <DbPort> -WebPort <WebPort> or rerun restore after setup so the datasource is rebound and M02/M04 are re-verified.'
+        }
+        if (-not $WriteRepoEvidence) {
+            Write-Output ''
+            Write-Output ("NOTE: repo evidence copy NOT written (default). Full report: " + [string]$res.report + "; pass -WriteRepoEvidence to also write <repo>/evidence/restore-" + $To + ".json")
+        } elseif ($res.repo_evidence_written -ne $true) {
+            Write-Output ''
+            Write-Output ("NOTE: -WriteRepoEvidence was set but the repo copy was not written (see warnings). Full report: " + [string]$res.report)
         }
     } else {
         Write-Output ("restore FAILED: " + [string]$res.error)

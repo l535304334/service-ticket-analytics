@@ -6,7 +6,7 @@
   "outcome": {
     "run_id": "m07-matrix",
     "db_port": 13329,
-    "checked_at_utc": "2026-12-28 08:33:26",
+    "checked_at_utc": "2026-12-28 12:50:55",
     "groups_total": 13,
     "groups_failed": 0,
     "passed": true
@@ -66,11 +66,11 @@
     }
   ],
   "report": "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json",
-  "report_sha256": "009b2380fa5c3d4996a50bb83c020709b7a44ede2d929236c12aa43b417352ea",
+  "report_sha256": "3cd8a5267304cf169f5d595c8cda96624ad82b998e4ff4044dddcd6fc6a19b2f",
   "raw": {
     "run_id": "m07-matrix",
     "db_port": 13329,
-    "checked_at_utc": "2026-12-28 08:33:26",
+    "checked_at_utc": "2026-12-28 12:50:55",
     "groups_total": 13,
     "groups_failed": 0,
     "passed": true,
@@ -91,14 +91,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 118,
+            "elapsed_ms": 111,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "golden",
             "rc": 0,
-            "total": 374,
+            "total": 376,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -121,7 +121,7 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 121,
+            "elapsed_ms": 110,
             "ok": true
           },
           {
@@ -136,14 +136,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 2,
-            "elapsed_ms": 140,
+            "elapsed_ms": 111,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "late",
             "rc": 0,
-            "total": 391,
+            "total": 394,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -166,7 +166,7 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 113,
+            "elapsed_ms": 104,
             "ok": true
           },
           {
@@ -181,14 +181,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 150,
+            "elapsed_ms": 125,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "golden",
             "rc": 0,
-            "total": 385,
+            "total": 387,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -211,14 +211,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 134,
+            "elapsed_ms": 136,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "pending_only",
             "rc": 0,
-            "total": 144,
+            "total": 146,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -241,14 +241,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 125,
+            "elapsed_ms": 111,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "boundary",
             "rc": 0,
-            "total": 254,
+            "total": 256,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -271,14 +271,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 130,
+            "elapsed_ms": 138,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "custom_week",
             "rc": 0,
-            "total": 259,
+            "total": 261,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -301,7 +301,7 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 125,
+            "elapsed_ms": 112,
             "ok": true
           },
           {
@@ -316,7 +316,7 @@
             "rejected_rows": 2,
             "blocked_rows": 1,
             "after_version": null,
-            "elapsed_ms": 155,
+            "elapsed_ms": 118,
             "ok": true,
             "reject_rows": [
               {
@@ -349,7 +349,7 @@
             "cmd": "validate",
             "fixture": "conflict",
             "rc": 0,
-            "total": 399,
+            "total": 401,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -372,7 +372,7 @@
             "rejected_rows": 1,
             "blocked_rows": 2,
             "after_version": null,
-            "elapsed_ms": 139,
+            "elapsed_ms": 129,
             "ok": true,
             "reject_rows": [
               {
@@ -426,7 +426,7 @@
             "rejected_rows": 9,
             "blocked_rows": 9,
             "after_version": null,
-            "elapsed_ms": 112,
+            "elapsed_ms": 108,
             "ok": true,
             "reject_rows": [
               {
@@ -549,7 +549,7 @@
             "cmd": "validate",
             "fixture": "bad_mixed",
             "rc": 0,
-            "total": 86,
+            "total": 88,
             "failures": 0,
             "warnings": 1,
             "ok": true
@@ -572,14 +572,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 117,
+            "elapsed_ms": 104,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "pending",
             "rc": 0,
-            "total": 144,
+            "total": 146,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -602,14 +602,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 124,
+            "elapsed_ms": 231,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "edge",
             "rc": 0,
-            "total": 261,
+            "total": 263,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -632,14 +632,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 21103,
+            "elapsed_ms": 13055,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "big",
             "rc": 0,
-            "total": 1022,
+            "total": 1024,
             "failures": 0,
             "warnings": 0,
             "ok": true
@@ -662,7 +662,7 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 1,
-            "elapsed_ms": 140,
+            "elapsed_ms": 125,
             "ok": true
           },
           {
@@ -677,7 +677,7 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 2,
-            "elapsed_ms": 143,
+            "elapsed_ms": 109,
             "ok": true
           },
           {
@@ -692,14 +692,14 @@
             "rejected_rows": 0,
             "blocked_rows": 0,
             "after_version": 3,
-            "elapsed_ms": 21789,
+            "elapsed_ms": 13190,
             "ok": true
           },
           {
             "cmd": "validate",
             "fixture": "big",
             "rc": 0,
-            "total": 1056,
+            "total": 1060,
             "failures": 0,
             "warnings": 0,
             "ok": true

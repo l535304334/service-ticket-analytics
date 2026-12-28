@@ -32,7 +32,7 @@ def run_load(args: list[str], report: Path) -> dict:
     if report.exists():
         try:
             data = json.loads(report.read_text(encoding='utf-8'))
-        except Exception:
+        except (OSError, ValueError):
             data = None
     return {'returncode': proc.returncode, 'report': str(report), 'json': data, 'stderr_tail': (proc.stderr or '')[-400:]}
 

@@ -19,6 +19,10 @@
   Do not create groups/users or touch permission graphs (cards/dashboards only).
 .PARAMETER Timeout
   Seconds to wait for /api/health (default 300).
+.PARAMETER WriteRepoEvidence
+  Also copy the report into <repo>/evidence/M08/setup-metabase.json.  By default the
+  report is written only under <runtime home>/logs/setup-metabase-<RunId>.json and the
+  repository evidence/ tree is left untouched.
 .EXAMPLE
   ./scripts/setup-metabase.ps1 -RunId review01
 #>
@@ -27,7 +31,8 @@ param(
     [int]$DbPort = 0,
     [int]$WebPort = 0,
     [switch]$SkipAccess,
-    [int]$Timeout = 300
+    [int]$Timeout = 300,
+    [switch]$WriteRepoEvidence
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -44,11 +49,12 @@ $pyArgs = @((Join-Path $repo 'src/setup_metabase.py'), '--run-id', $RunId, '--db
 if ($SkipAccess) { $pyArgs += '--skip-access' }
 & python @pyArgs
 $rc = $LASTEXITCODE
-if ($rc -eq 0 -and (Test-Path -LiteralPath $homeReport)) {
+if ($WriteRepoEvidence -and $rc -eq 0 -and (Test-Path -LiteralPath $homeReport)) {
     $evDir = Join-Path $repo 'evidence/M08'
     if (Test-Path -LiteralPath (Join-Path $repo 'evidence')) {
         if (-not (Test-Path -LiteralPath $evDir)) { New-Item -ItemType Directory -Path $evDir -Force | Out-Null }
         Copy-Item -LiteralPath $homeReport -Destination (Join-Path $evDir 'setup-metabase.json') -Force
     }
 }
+if (Test-Path -LiteralPath $homeReport) { Write-Output ("report: " + $homeReport + $(if ($WriteRepoEvidence -and $rc -eq 0) { " (repo copy: evidence/M08/setup-metabase.json)" } else { " (repo evidence not written; pass -WriteRepoEvidence to copy)" })) }
 exit $rc

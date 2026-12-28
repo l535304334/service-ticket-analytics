@@ -39,6 +39,7 @@ COPY_RULES = [
     ("instances/{run}/metabase/env.json", "M01/metabase-env-{run}.json"),
     ("instances/{run}/mysql/my.ini", "M01/my-{run}.ini"),
     ("logs/lead-start-{run}.log", "M01/start-{run}.log"),
+    ("logs/lead-start-{run}b.log", "M01/restart-{run}.log"),
     ("logs/lead-restart-{run}-2.log", "M01/restart-{run}.log"),
     ("logs/setup-metabase-{run}.json", "M08/setup-metabase.json"),
     ("evidence/setup-metabase-{run}.log", "M08/setup-metabase.log"),
@@ -59,6 +60,7 @@ COPY_RULES = [
     ("evidence/m06-*.log", "M06/*"),
     ("evidence/m07-*.json", "M07/*"),
     ("evidence/m07-*.log", "M07/*"),
+    ("evidence/m07-extra/*", "M07/*"),
     ("evidence/m10-*.json", "M10/*"),
     ("evidence/m10-*.log", "M10/*"),
     ("evidence/backup-{run}-*.json", "M10/backup-*.json"),
@@ -76,11 +78,29 @@ COPY_RULES = [
 
 
 def _json_variants(p: Path) -> list[str]:
+    """Render a path in the escaping levels seen in copied artifacts: plain,
+    POSIX, JSON-escaped (2 backslashes), JSON-in-JSON / double-escaped
+    (4 backslashes) and POSIX-with-escaped-slashes (DEF-04)."""
     raw = str(p)
     posix = p.as_posix()
-    doubled = raw.replace("\\", "\\\\")
-    out = [raw, posix, doubled]
+    out = [
+        raw,
+        posix,
+        raw.replace("\\", "\\\\"),
+        raw.replace("\\", "\\\\\\\\"),
+        posix.replace("/", "\\\\"),
+    ]
     return [x for x in dict.fromkeys(out) if x]
+
+
+# Generic fallback for any Windows user-profile prefix (C:\Users\<name>, also
+# JSON-escaped with 2 or 4 backslashes, or forward slashes).  The username is
+# replaced by <USERPROFILE> even when the exact profile of the current host is
+# not known (e.g. paths copied from another machine or nested JSON strings).
+_SEP = r"(?:\\{1,4}|/)+"
+_USER_PATH_RE = re.compile(
+    r"(?i)(?<![A-Za-z0-9])[A-Za-z]:" + _SEP + r"Users" + _SEP + r"[^\\/\s\"'<>|,;:]+"
+)
 
 
 def secret_values(home: Path) -> list[str]:
@@ -130,6 +150,10 @@ def redact_text(text: str, home: Path, repo: Path, secrets: list[str]) -> tuple[
             if v and v in out:
                 stats["paths"] += out.count(v)
                 out = out.replace(v, token)
+    def _userpath(m):
+        stats["paths"] += 1
+        return USER_TOKEN
+    out = _USER_PATH_RE.sub(_userpath, out)
     for s in secrets:
         if s in out:
             stats["secrets"] += out.count(s)
@@ -155,9 +179,6 @@ def sanitize_file(path: Path, home: Path, repo: Path, secrets: list[str]) -> dic
         text = raw.decode("utf-8", errors="replace")
     cleaned, stats = redact_text(text, home, repo, secrets)
     if cleaned != text:
-        if cleaned.endswith("\n") and not text.endswith("\n"):
-            # keep JSON/text structure stable
-            pass
         path.write_bytes(cleaned.encode("utf-8"))
     return {"skipped": False, **stats}
 

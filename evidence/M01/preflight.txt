@@ -1,8 +1,8 @@
-ServiceOpsBI preflight 2026-12-28T05:59:04Z
+ServiceOpsBI preflight 2026-12-28T11:36:11Z
 [PASS] system: OS: Windows 11 (AMD64), build=10.0.26200, python=3.13.4
-[PASS] system: memory available 2770 MB / 16078 MB (load 82%)
-[PASS] system: disk free on runtime home (<SERVICE_OPS_HOME>): 74.53 GB free of 475.46 GB
-[PASS] system: disk free on repo (<REPO_ROOT>): 74.53 GB free of 475.46 GB
+[WARN] system: memory available 1887 MB / 16078 MB (load 88%) (tight: Metabase needs -Xmx1400m plus MySQL; stop idle instances before starting another)
+[PASS] system: disk free on runtime home (<SERVICE_OPS_HOME>): 74.86 GB free of 475.46 GB
+[PASS] system: disk free on repo (<REPO_ROOT>): 74.86 GB free of 475.46 GB
 [PASS] tools: runtime Java 25: <SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -> openjdk version "25.0.5.1" 2026-11-17 LTS
 [PASS] tools: runtime Java is under runtime home (not system Java 17): True
 [INFO] tools: system java on PATH (unused): C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot\bin\java.EXE -> openjdk version "17.0.19" 2026-04-21
@@ -17,15 +17,15 @@ ServiceOpsBI preflight 2026-12-28T05:59:04Z
 [PASS] runtime: runtime home (<SERVICE_OPS_HOME>) and repo (<REPO_ROOT>) are separate
 [PASS] credentials: credentials file present: <SERVICE_OPS_HOME>\secrets\credentials.json; required keys all present
 [PASS] credentials: Metabase admin credentials present: <SERVICE_OPS_HOME>\secrets\metabase_admin.json (email/password keys ok)
-[PASS] ports: port 13000 is free
+[PASS] ports: port 13000 is in use by managed instance review02 (metabase, pid 20628)
 [PASS] ports: port 13001 is free
-[PASS] ports: port 13326 is free
+[PASS] ports: port 13326 is in use by managed instance review02 (mysqld, pid 23100)
 [PASS] ports: port 13327 is free
-[INFO] isolation: running mysqld.exe processes: pid 29116 exe=C:\MySQL\mysql-8.0.42-winx64\bin\mysqld.exe; pid 26144 exe=C:\MySQL\mysql-8.0.42-winx64\bin\mysqld.exe (only runtime-home instances are ever managed/stopped)
-[INFO] isolation: running java.exe processes: pid 14808 exe=C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot\bin\java.exe
+[INFO] isolation: running mysqld.exe processes: pid 26480 exe=<SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe; pid 23100 exe=<SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe (only runtime-home instances are ever managed/stopped)
+[INFO] isolation: running java.exe processes: pid 20628 exe=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe
 [PASS] isolation: runtime mysqld/java live under the runtime home (<SERVICE_OPS_HOME>); system tools are never reused
-[PASS] repo: core assets: settings=True, migrations=['001_schema.sql', '002_snapshot_log.sql'], views=['001_report_views.sql', '002_followup_views.sql'], quality=['001_quality_views.sql']
+[PASS] repo: core assets: settings=True, migrations=['001_schema.sql', '002_snapshot_log.sql', '003_snapshot_batch.sql'], views=['001_report_views.sql', '002_followup_views.sql'], quality=['001_quality_views.sql']
 [PASS] repo: optional/companion assets: all present
-[PASS] repo: repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=103
-[INFO] instances: 2 existing instance(s) under <SERVICE_OPS_HOME>\instances
-Summary: {"PASS": 24, "FAIL": 0, "WARN": 0, "INFO": 5}
+[PASS] repo: repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=204
+[INFO] instances: 6 existing instance(s) under <SERVICE_OPS_HOME>\instances
+Summary: {"PASS": 23, "FAIL": 0, "WARN": 1, "INFO": 5}

@@ -1,0 +1,21 @@
+# Autocrlf=true fresh-clone verification (DEF-02)
+# Captured (UTC): 2026-12-28T13:35:00Z
+# Source: remediation worktree (same src/, sql/, fixtures/, tests/ as the final commit; the closing commit additionally updates docs/evidence/manifest only)
+# Commands:
+#   git -c core.autocrlf=true clone <REPO_ROOT> <SERVICE_OPS_HOME>/tmp/autocrlf-clone
+#   cd <SERVICE_OPS_HOME>/tmp/autocrlf-clone
+#   python -m unittest discover -s tests
+# Result: exit code 0; Ran 144 tests in 12.814s; OK
+#
+# Line-ending samples in the fresh clone (byte scan):
+#   README.md                         crlf=0   bare_cr=0   (text eol=lf)
+#   scripts/start.ps1                 crlf=81  bare_cr=0   (*.ps1 text eol=crlf)
+#   src/runtime.py                    crlf=0   bare_cr=0   (text eol=lf)
+#   sql/cards/S1_conservation.sql     crlf=0   bare_cr=0   (text eol=lf)
+#   evidence/M09/run.log              crlf=0   bare_cr=0   (*.log not forced by .gitattributes; stored as-is)
+#
+# Output tail:
+Ran 144 tests in 12.814s
+
+OK
+self_check: PASS (fixture generator checks printed during tests; final line OK)

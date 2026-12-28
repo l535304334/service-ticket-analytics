@@ -1,8 +1,8 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture big -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-import-big-v3.json"
 rc: 0
-seconds: 14.6
+seconds: 12.79
 ----- STDOUT -----
-import: run_id=m07 fixture=big db_port=13329 crash_stage=none
+import: run_id=m07 fixture=big db_port=13329 crash_stage=none csv_mode=official
 NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BEFORE_COMMIT
 {
   "run_id": "m07",
@@ -24,7 +24,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
     }
   ],
   "batch_id": 5,
-  "started_at_utc": "2026-12-28T08:29:47Z",
+  "started_at_utc": "2026-12-28T12:47:31Z",
   "before_version": 2,
   "outcome": "committed",
   "input_rows": 29826,
@@ -46,7 +46,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
   "status": "committed",
   "after_version": 3,
   "published": true,
-  "finished_at_utc": "2026-12-28T08:29:49Z",
+  "finished_at_utc": "2026-12-28T12:47:32Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 2,
@@ -56,7 +56,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
     "ticket_count": 10507,
     "event_count": 29826
   },
-  "elapsed_ms": 13946
+  "elapsed_ms": 12113
 }
 
 ===== SUMMARY: import =====
@@ -64,6 +64,10 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
   "run_id": "m07",
   "fixture": "big",
   "file": "events.csv",
+  "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+  "csv_mode": "official",
+  "fixture_label_only": false,
+  "official_fixture_sha256_match": null,
   "actor": "service-ops-bi-import",
   "db_port": 13329,
   "outcome": "committed",
@@ -82,7 +86,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
   "error_message": null,
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 13946,
+  "elapsed_ms": 12113,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-big-v3.json",
   "report_read_from_file": false
 }

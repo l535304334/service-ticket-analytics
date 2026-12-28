@@ -9,8 +9,8 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 7,
-  "started_at_utc": "2026-12-28T08:31:52Z",
-  "before_version": 1,
+  "started_at_utc": "2026-12-28T12:48:55Z",
+  "before_version": 3,
   "outcome": "rejected",
   "input_rows": 3,
   "new_rows": 0,
@@ -46,7 +46,7 @@
     }
   ],
   "status": "rejected",
-  "finished_at_utc": "2026-12-28T08:31:52Z",
+  "finished_at_utc": "2026-12-28T12:48:55Z",
   "published": false,
-  "elapsed_ms": 397
+  "elapsed_ms": 449
 }

@@ -148,10 +148,6 @@ def ensure_users(mb, users: dict, group_ids: dict, report: dict, home: Path) -> 
                     mb.update_user(uid, {"is_active": True})
                 except MBError as exc:
                     report.setdefault("warnings", []).append(f"reactivate {info['email']} failed: {exc}")
-            # make sure the password on disk is the one Metabase knows about; an
-            # admin can reset a password with PUT /api/user/{id}/password.
-            if not user.get("is_active", True):
-                pass
         cur_gids = membership.get(uid, set())
         added = []
         for gid in sorted(want_gids - cur_gids):

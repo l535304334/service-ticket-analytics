@@ -40,7 +40,7 @@ def load_cards_config():
 
 
 def load_admin(home, site_name):
-    path = config.credentials_path() if False else (home / "secrets" / "metabase_admin.json")
+    path = home / "secrets" / "metabase_admin.json"
     if path.exists():
         data = config.read_json(path)
     else:

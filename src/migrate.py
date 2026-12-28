@@ -193,6 +193,17 @@ def apply_migrations(port: int | None = None, home: Path | None = None) -> dict:
             _record(conn, rel, sha, count, "ops_migrate")
             report["applied_migrations"].append({"file": rel, "statements": count, "sha256": sha})
 
+        # 1b. ops_view_owner must hold SELECT on exactly the ops_dw tables the
+        #     report views reference BEFORE those views are created: MySQL
+        #     validates a SQL SECURITY DEFINER view (and the nested views it
+        #     references) with the definer's privileges at CREATE time; otherwise
+        #     CREATE VIEW fails with error 1356. raw_event, reject_row and
+        #     schema_migration are NOT granted (DEF-07).
+        with conn.cursor() as cur:
+            for table in db.OPS_VIEW_OWNER_TABLES:
+                cur.execute(f"GRANT SELECT ON `{dbs['business']}`.`{table}` TO 'ops_view_owner'@'127.0.0.1'")
+                report["grants"].append(f"SELECT ON {dbs['business']}.{table} -> ops_view_owner@127.0.0.1")
+
         # 2. Report views (re-applied each run, CREATE OR REPLACE, definer ops_view_owner).
         for path in sorted(VIEW_DIR.glob("*.sql")):
             rel = _rel(path)
@@ -209,13 +220,12 @@ def apply_migrations(port: int | None = None, home: Path | None = None) -> dict:
             _record(conn, rel, sha, count, "ops_migrate")
             report["quality_views"].append({"file": rel, "statements": count, "sha256": sha})
 
-        # 4. Grant view privileges.
+        # 4. Grant privileges.
         # 4a. A SQL SECURITY DEFINER view that references another view in the
         #     report schema needs the definer to hold SELECT on that nested view;
-        #     ops_view_owner otherwise only has SELECT on the ops_dw base tables
-        #     (no base-table access in ops_report exists). Verified on MySQL 8.4.7:
-        #     without these grants v_weekly_summary / v_followup_list fail with
-        #     error 1356 "references invalid table(s) or ... definer ... lack rights".
+        #     verified on MySQL 8.4.7: without these grants v_weekly_summary /
+        #     v_followup_list fail with error 1356 "references invalid table(s)
+        #     or ... definer ... lack rights".
         # 4b. bi_reader receives SELECT on each ops_report view only, no tables.
         views = _view_names(conn, dbs["report"])
         with conn.cursor() as cur:

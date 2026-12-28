@@ -1,6 +1,6 @@
 -- F7 发布与版本记录
 -- F7：PUBLISH/ROLLBACK 指针变化审计（来自 snapshot_log）；不随周/站点/团队筛选变化；最新在上。
--- Variables: {{week}} (YYYY-MM-DD any day of week, empty/latest = latest week), {{site}} (全部 or code/name), {{team}} (全部 or code/name)
+-- 参数：无（config/cards.json 中本卡 params 为空）；SQL 不引用任何筛选变量，故此处不声明变量。
 
 SELECT l.logged_at_local AS `时间（北京时间）`, l.action_text AS `动作`,
        l.target_data_cutoff_local AS `目标数据截至（北京时间）`,

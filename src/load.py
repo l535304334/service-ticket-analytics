@@ -59,12 +59,20 @@ def _load_maps(conn) -> tuple[dict[str, str], dict[str, str], dict[str, str], di
     return site_map, team_map, site_rev, team_rev
 
 
-def _load_existing(conn, site_rev: dict[str, str], team_rev: dict[str, str]) -> list[dict]:
+def _load_existing(conn, site_rev: dict[str, str], team_rev: dict[str, str], version: int | None) -> list[dict]:
+    """Load the history a new import builds on: events of the batches that
+    compose the currently published snapshot version (snapshot_batch).
+    Superseded batches kept for audit are never read back, so a rollback
+    followed by an import cannot resurrect rolled-back events."""
+    if version is None:
+        return []
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT source, event_id, ticket_id, site_code, team_code, priority, event_type, "
-            " occurred_at_utc, ingested_at_utc, payload_sha256 "
-            "FROM ticket_event ORDER BY occurred_at_utc, event_pk"
+            "SELECT e.source, e.event_id, e.ticket_id, e.site_code, e.team_code, e.priority, e.event_type, "
+            " e.occurred_at_utc, e.ingested_at_utc, e.payload_sha256 "
+            "FROM ticket_event e JOIN snapshot_batch sb ON sb.batch_id = e.batch_id "
+            "WHERE sb.snapshot_version = %s ORDER BY e.occurred_at_utc, e.event_pk",
+            (int(version),),
         )
         rows = cur.fetchall()
     out = []
@@ -200,7 +208,7 @@ def _recover_stale(conn, actor: str, now: datetime, report: dict) -> None:
 
 def _check_schema(conn) -> None:
     needed = ["import_batch", "raw_event", "reject_row", "ticket_event", "snapshot_version", "published_snapshot",
-              "weekly_period", "weekly_ticket", "snapshot_log", "dim_site", "dim_team"]
+              "weekly_period", "weekly_ticket", "snapshot_log", "snapshot_batch", "dim_site", "dim_team"]
     with conn.cursor() as cur:
         cur.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()")
         have = {r["table_name"] if "table_name" in r else r["TABLE_NAME"] for r in cur.fetchall()}
@@ -270,10 +278,10 @@ def run_import(
             now = utc_now()
             _recover_stale(conn, actor, now, report)
             site_map, team_map, site_rev, team_rev = _load_maps(conn)
-            existing = _load_existing(conn, site_rev, team_rev)
             with conn.cursor() as cur:
                 pointer = snapshot.get_pointer(cur)
             before_version = int(pointer["snapshot_version"]) if pointer else None
+            existing = _load_existing(conn, site_rev, team_rev, before_version)
             conn.commit()
             # 1) record the batch as started in its own transaction
             now = utc_now()
@@ -384,6 +392,17 @@ def run_import(
                                 "VALUES (%s, %s, %s, %s, %s, %s, %s, 'published')",
                                 (new_version, mat["cutoff_utc"], now, batch_id, len(plan.events), agg["ticket_count"], len(mat["weeks"])),
                             )
+                            # Version membership: inherit the rolled-back/previous version's batches, then add this batch.
+                            if before_version is not None:
+                                cur.execute(
+                                    "INSERT INTO snapshot_batch (snapshot_version, batch_id) "
+                                    "SELECT %s, batch_id FROM snapshot_batch WHERE snapshot_version = %s",
+                                    (new_version, before_version),
+                                )
+                            cur.execute(
+                                "INSERT INTO snapshot_batch (snapshot_version, batch_id) VALUES (%s, %s)",
+                                (new_version, batch_id),
+                            )
                             cur.executemany(
                                 "INSERT INTO weekly_period (snapshot_version, week_start, week_start_utc, week_end_utc, period_end_utc, is_complete) VALUES (%s,%s,%s,%s,%s,%s)",
                                 [(new_version, wk["week_start"], wk["week_start_utc"], wk["week_end_utc"], wk["period_end_utc"], 1 if wk["is_complete"] else 0) for wk in mat["weeks"]],
@@ -428,8 +447,8 @@ def run_import(
                     except Exception as exc:  # noqa: BLE001
                         try:
                             conn.rollback()
-                        except Exception:
-                            pass
+                        except Exception as rb_exc:  # noqa: BLE001
+                            print(f"WARNING: rollback after publish failure also failed: {rb_exc}", file=sys.stderr, flush=True)
                         fail_now = utc_now()
                         msg = f"publish transaction failed and was rolled back: {type(exc).__name__}: {exc}"
                         try:
@@ -438,8 +457,8 @@ def run_import(
                             print(f"WARNING: could not record commit failure: {rec_exc}", file=sys.stderr, flush=True)
                             try:
                                 conn.rollback()
-                            except Exception:
-                                pass
+                            except Exception as rb_exc:  # noqa: BLE001
+                                print(f"WARNING: rollback after failure-record error also failed: {rb_exc}", file=sys.stderr, flush=True)
                         report.update({"status": "rejected", "error_code": "COMMIT_FAILED", "error_message": msg[:500],
                                        "outcome": "rejected", "published": False, "finished_at_utc": fmt(fail_now)})
                         report["reject_rows"] = [{"row_no": 0, "error_code": "COMMIT_FAILED", "message": msg[:500]}]
@@ -451,19 +470,17 @@ def run_import(
                                     "data_cutoff_utc": fmt(mat["cutoff_utc"]), "week_count": len(mat["weeks"]),
                                     "ticket_count": agg["ticket_count"], "event_count": len(plan.events)},
                     })
-                    if int(report.get("new_rows", 0)) == 0 and int(report.get("duplicate_rows", 0)) > 0:
-                        pass
         finally:
             try:
                 with conn.cursor() as cur:
                     cur.execute("SELECT RELEASE_LOCK(%s)", (IMPORT_LOCK,))
-            except Exception:
-                pass
+            except Exception as rel_exc:  # noqa: BLE001
+                print(f"WARNING: could not release import lock explicitly (connection close will release it): {rel_exc}", file=sys.stderr, flush=True)
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as close_exc:  # noqa: BLE001
+            print(f"WARNING: could not close connection cleanly: {close_exc}", file=sys.stderr, flush=True)
     report["elapsed_ms"] = int((time.monotonic() - started_monotonic) * 1000)
     if report_path:
         config.write_json(report_path, report)

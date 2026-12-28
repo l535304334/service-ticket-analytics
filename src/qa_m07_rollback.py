@@ -14,17 +14,29 @@ scripts/*.ps1 wrappers (and the same Python CLIs they wrap):
      second connection (pointer stays v2, no candidate rows visible); after
      the crash backup is refused; rerun big recovers the batch and publishes
      v3; validate big + verify_metabase --expect big.
-  4. rollback to v2 (late) -> rollback to v1 (golden) -> renamed copy of late
-     (duplicate) -> conflict fixture (rejected) -> late again (duplicate) ->
-     extra CREATE row (v4); validate/verify at each state that has a matching
-     fixture.
+  4. renamed copy of late (duplicate, at v3) -> conflict fixture (rejected, at
+     v3) -> late again (duplicate, at v3) -> rollback to v2 (late) -> rollback
+     to v1 (golden) -> extra CREATE row -> v4 = v1 member events (golden) +
+     extra.  Under the snapshot_batch membership model (DEF-03) _load_existing
+     only reads batches that are members of the published version, so the
+     duplicate/conflict checks run while v3 (golden+late+big) is published;
+     after rolling back to v1 late is not a member and would publish v4 itself.
+     validate/verify run at each state that has a matching fixture.  The
+     version-isolated detail views v_ticket_timeline and v_event_detail are
+     asserted at v3 (29826 member events), after rollback to v2 (12 events,
+     late D REPLY visible, big rows hidden), after rollback to v1 (11 events,
+     D REPLY and big rows hidden; 06-01 RESOLVE/REOPEN = 3 rows) and at v4
+     (12 events = golden 11 + EXTRA-1, 06-08 week = F + EXTRA-1 only, no
+     big-only tickets).
   5. fixture matrix (qa_fixture_matrix.py; destructive to ops_dw, runs last),
      stop, isolation checks, evidence collection.
 
 Evidence is written to <runtime home>/evidence/m07-*.json|log (full local
-details) and copied/sanitized into <repo>/evidence/M07/ by
-src/collect_evidence.py.  No password or encryption key is ever written to
-any evidence file.
+details).  With --no-collect (used for the M07 rerun so that the primary
+run's M01/M02/M08 evidence is not overwritten) src/collect_evidence.py is not
+called and the m07-* files are collected later by the lead with
+collect_evidence.py --run-id review01 --restore-run restore01.  No password or
+encryption key is ever written to any evidence file.
 
 Exit code: 0 = all phases and assertions passed; 1 = failed (see
 m07-summary.json and m07-run.log); 2 = usage/precondition error.
@@ -55,7 +67,11 @@ for _p in (str(_REPO), str(_SRC_DIR)):
         sys.path.insert(0, _p)
 
 import config  # noqa: E402
+
+config.ensure_pydeps_on_path(config.home_root())
+
 import db  # noqa: E402
+import pymysql  # noqa: E402
 from src import collect_evidence as ce  # noqa: E402
 
 HOME = config.home_root()
@@ -116,7 +132,7 @@ def read_json_file(path):
         return None
     try:
         return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, UnicodeDecodeError):
         return None
 
 
@@ -170,7 +186,7 @@ def extract_json(text):
     t = str(text).strip()
     try:
         return json.loads(t)
-    except Exception:
+    except (ValueError, TypeError):
         pass
     decoder = json.JSONDecoder()
     for i, ch in enumerate(t):
@@ -178,7 +194,7 @@ def extract_json(text):
             try:
                 obj, _ = decoder.raw_decode(t[i:])
                 return obj
-            except Exception:
+            except ValueError:
                 continue
     return None
 
@@ -212,7 +228,7 @@ def http_health(port: int, timeout: float = 3.0) -> dict:
         with urllib.request.urlopen("http://127.0.0.1:%d/api/health" % int(port), timeout=timeout) as resp:
             body = resp.read().decode("utf-8", "replace")
             return {"ok": int(resp.status) == 200, "status": int(resp.status), "body": body[:300]}
-    except Exception as exc:  # noqa: BLE001
+    except (OSError, urllib.error.URLError, TimeoutError, ValueError) as exc:
         return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
 
 
@@ -236,14 +252,14 @@ def system_processes() -> dict:
             timeout=90,
             env=child_env(),
         )
-    except Exception as exc:  # noqa: BLE001
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
         return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc), "processes": []}
     procs = []
     txt = (r.stdout or "").strip()
     if txt:
         try:
             data = json.loads(txt)
-        except Exception:
+        except ValueError:
             data = []
         if isinstance(data, dict):
             data = [data]
@@ -284,7 +300,7 @@ def db_rows(role: str, database, sql: str, params=()):
     finally:
         try:
             conn.close()
-        except Exception:
+        except (pymysql.Error, OSError):
             pass
 
 
@@ -331,6 +347,16 @@ def db_snapshot() -> dict:
     snap["published"] = db_one(
         "migrate", "ops_dw",
         "SELECT singleton_id, snapshot_version, published_at_utc, published_by_batch FROM published_snapshot WHERE singleton_id = 1",
+    )
+    # DEF-03 membership: which batches compose each snapshot version (inherited + new)
+    snap["snapshot_batch"] = db_rows(
+        "migrate", "ops_dw",
+        "SELECT snapshot_version, batch_id FROM snapshot_batch ORDER BY snapshot_version, batch_id",
+    )
+    snap["version_member_events"] = db_rows(
+        "migrate", "ops_dw",
+        "SELECT sb.snapshot_version, COUNT(e.event_pk) AS n FROM snapshot_batch sb "
+        "LEFT JOIN ticket_event e ON e.batch_id = sb.batch_id GROUP BY sb.snapshot_version ORDER BY sb.snapshot_version",
     )
     snap["snapshot_log"] = db_rows(
         "migrate", "ops_dw",
@@ -391,6 +417,18 @@ def db_snapshot() -> dict:
         "FROM v_followup_list WHERE week_start = %s AND ticket_code = %s ORDER BY ticket_code",
         (EXTRA_WEEK, EXTRA_TICKET_CODE),
     )
+    snap["followup_extra_week"] = db_rows(
+        "reader", "ops_report",
+        "SELECT week_start, ticket_code, is_overdue_unreplied, is_first_reply_pending, open_at_end, last_status_text "
+        "FROM v_followup_list WHERE week_start = %s ORDER BY ticket_code",
+        (EXTRA_WEEK,),
+    )
+    snap["pending_extra_week"] = db_rows(
+        "reader", "ops_report",
+        "SELECT week_start, ticket_code, open_at_end, last_status_text, due_local "
+        "FROM v_pending_list WHERE week_start = %s ORDER BY ticket_code",
+        (EXTRA_WEEK,),
+    )
     snap["weekly_new_counts"] = db_rows(
         "reader", "ops_report",
         "SELECT week_start, COUNT(*) AS n FROM v_weekly_new_list GROUP BY week_start ORDER BY week_start",
@@ -407,6 +445,76 @@ def db_snapshot() -> dict:
             "SELECT ticket_code FROM v_weekly_new_list WHERE week_start = %s ORDER BY ticket_code", (EXTRA_WEEK,),
         )
     ]
+    # --- version-isolated detail views: v_ticket_timeline / v_event_detail (DEF-03) ---
+    # Both views filter ticket_event by the published pointer + snapshot_batch membership
+    # (and occurred_at_utc <= current cutoff), so they must only expose events whose batch
+    # is a member of the currently published version. Rollback moves the pointer only;
+    # superseded batch rows stay in ticket_event but must not appear here.
+    snap["timeline_summary"] = db_one(
+        "reader", "ops_report",
+        "SELECT COUNT(*) AS n, COUNT(DISTINCT batch_id) AS batch_count, "
+        "COUNT(DISTINCT CONCAT(source, ':', ticket_id)) AS ticket_keys, "
+        "MIN(snapshot_version) AS v_min, MAX(snapshot_version) AS v_max FROM v_ticket_timeline",
+    )
+    snap["timeline_by_batch"] = db_rows(
+        "reader", "ops_report",
+        "SELECT batch_id, COUNT(*) AS n, MIN(introduced_version) AS introduced_version "
+        "FROM v_ticket_timeline GROUP BY batch_id ORDER BY batch_id",
+    )
+    tl_n = int((snap["timeline_summary"] or {}).get("n") or 0)
+    snap["timeline_event_ids"] = (
+        [str(r["event_id"]) for r in db_rows("reader", "ops_report", "SELECT event_id FROM v_ticket_timeline ORDER BY event_id")]
+        if tl_n <= 100 else None
+    )
+    tl_special = db_rows(
+        "reader", "ops_report",
+        "SELECT source, ticket_code, event_id, event_type, batch_id, introduced_version, occurred_local "
+        "FROM v_ticket_timeline WHERE event_id IN ('EVT-HELPDESK-D-02', 'EXTRA-CREATE-1') ORDER BY event_id",
+    )
+    snap["timeline_d02_event"] = [r for r in tl_special if str(r.get("event_id")) == "EVT-HELPDESK-D-02"]
+    snap["timeline_extra_event"] = [r for r in tl_special if str(r.get("event_id")) == "EXTRA-CREATE-1"]
+    snap["event_detail_summary"] = db_one(
+        "reader", "ops_report",
+        "SELECT COUNT(*) AS n, COUNT(DISTINCT batch_id) AS batch_count, "
+        "COUNT(DISTINCT CONCAT(source, ':', ticket_id)) AS ticket_keys, "
+        "MIN(snapshot_version) AS v_min, MAX(snapshot_version) AS v_max, "
+        "MIN(week_start_text) AS first_week, MAX(week_start_text) AS last_week FROM v_event_detail",
+    )
+    snap["event_detail_by_batch"] = db_rows(
+        "reader", "ops_report",
+        "SELECT batch_id, COUNT(*) AS n FROM v_event_detail GROUP BY batch_id ORDER BY batch_id",
+    )
+    ed_n = int((snap["event_detail_summary"] or {}).get("n") or 0)
+    snap["event_detail_event_ids"] = (
+        [str(r["event_id"]) for r in db_rows("reader", "ops_report", "SELECT event_id FROM v_event_detail ORDER BY event_id")]
+        if ed_n <= 100 else None
+    )
+    ed_special = db_rows(
+        "reader", "ops_report",
+        "SELECT source, ticket_code, event_id, event_type, batch_id, introduced_version, week_start_text, occurred_local "
+        "FROM v_event_detail WHERE event_id IN ('EVT-HELPDESK-D-02', 'EXTRA-CREATE-1') ORDER BY event_id",
+    )
+    snap["event_detail_d02_event"] = [r for r in ed_special if str(r.get("event_id")) == "EVT-HELPDESK-D-02"]
+    snap["event_detail_extra_event"] = [r for r in ed_special if str(r.get("event_id")) == "EXTRA-CREATE-1"]
+    snap["event_detail_0601_resolve_reopen"] = db_rows(
+        "reader", "ops_report",
+        "SELECT week_start_text, ticket_code, event_id, event_type, batch_id, introduced_version, occurred_local "
+        "FROM v_event_detail WHERE week_start_text = %s AND event_type IN ('RESOLVE', 'REOPEN') "
+        "ORDER BY occurred_at_utc, event_id",
+        (GOLDEN_WEEK,),
+    )
+    snap["event_detail_week_0608_count"] = int(
+        db_one("reader", "ops_report", "SELECT COUNT(*) AS n FROM v_event_detail WHERE week_start_text = %s", (EXTRA_WEEK,))["n"]
+    )
+    snap["event_detail_week_0608_rows"] = (
+        db_rows(
+            "reader", "ops_report",
+            "SELECT week_start_text, ticket_code, event_id, event_type, batch_id, introduced_version, occurred_local "
+            "FROM v_event_detail WHERE week_start_text = %s ORDER BY occurred_at_utc, event_id",
+            (EXTRA_WEEK,),
+        )
+        if snap["event_detail_week_0608_count"] <= 50 else None
+    )
     return snap
 
 
@@ -471,6 +579,27 @@ def snap_weekly_version_rows(snap: dict, version):
         if int(r["snapshot_version"]) == int(version):
             return r
     return None
+
+
+def snap_version_members(snap: dict, version) -> list:
+    return sorted(
+        int(r["batch_id"]) for r in (snap.get("snapshot_batch") or [])
+        if int(r["snapshot_version"]) == int(version)
+    )
+
+
+def snap_version_member_events(snap: dict, version):
+    for r in snap.get("version_member_events") or []:
+        if int(r["snapshot_version"]) == int(version):
+            return int(r["n"])
+    return None
+
+
+def _fixture_event_ids(fixture: str) -> list:
+    """Sorted event_id values from a fixture's events.csv (golden/late)."""
+    path = config.fixture_dir(fixture) / "events.csv"
+    with open(path, "r", encoding="utf-8", newline="") as fh:
+        return sorted(str(r["event_id"]) for r in csv.DictReader(fh))
 
 
 def expected_state(fixture: str) -> dict:
@@ -543,6 +672,74 @@ def assert_f1_late(d, snap: dict):
     d.check("late: 06-01 first_reply_rate_pct == 66.67", abs(float(w["first_reply_rate_pct"]) - 66.67) < 0.005, "actual=%r" % (w["first_reply_rate_pct"],))
     d.eq("late: 06-01 followup overdue tickets", snap_overdue_codes(snap), ["helpdesk:A"])
     d.eq("late: 06-01 pending tickets", snap_pending_codes(snap), ["helpdesk:E"])
+
+
+def assert_big_detail_views(d, prefix: str, snap: dict):
+    """v3 (big) isolation: v_ticket_timeline / v_event_detail expose only the v3 member batches (2, 3, 5)."""
+    tl = snap.get("timeline_summary") or {}
+    ed = snap.get("event_detail_summary") or {}
+    d.eq(prefix + ": v_ticket_timeline snapshot_version (min,max)", (int(tl.get("v_min") or 0), int(tl.get("v_max") or 0)), (3, 3))
+    d.eq(prefix + ": v_ticket_timeline row count == member events (29826)", int(tl.get("n") or 0), 29826)
+    d.eq(prefix + ": v_ticket_timeline ticket keys", int(tl.get("ticket_keys") or 0), 10507)
+    d.eq(prefix + ": v_ticket_timeline batch ids", [(int(r["batch_id"]), int(r["n"])) for r in (snap.get("timeline_by_batch") or [])], [(2, 11), (3, 1), (5, 29814)])
+    d.check(prefix + ": v_ticket_timeline event id list skipped for large version", snap.get("timeline_event_ids") is None, "timeline_event_ids=%r" % (snap.get("timeline_event_ids"),))
+    d.eq(prefix + ": v_event_detail snapshot_version (min,max)", (int(ed.get("v_min") or 0), int(ed.get("v_max") or 0)), (3, 3))
+    d.eq(prefix + ": v_event_detail row count == member events (29826)", int(ed.get("n") or 0), 29826)
+    d.eq(prefix + ": v_event_detail ticket keys", int(ed.get("ticket_keys") or 0), 10507)
+    d.eq(prefix + ": v_event_detail batch ids", [(int(r["batch_id"]), int(r["n"])) for r in (snap.get("event_detail_by_batch") or [])], [(2, 11), (3, 1), (5, 29814)])
+    d.eq(prefix + ": v_event_detail week range", (str(ed.get("first_week") or ""), str(ed.get("last_week") or "")), ("2026-05-25", "2026-07-20"))
+    d.check(prefix + ": v_event_detail 06-08 week contains big tickets (count > 100)", int(snap.get("event_detail_week_0608_count") or 0) > 100, "count=%r" % (snap.get("event_detail_week_0608_count"),))
+    d.check(prefix + ": v_event_detail 06-08 week rows skipped for large version", snap.get("event_detail_week_0608_rows") is None, "rows not None")
+    d.eq(prefix + ": late D REPLY present in v_ticket_timeline (batch3, introduced v2)", [(str(r["event_id"]), str(r["ticket_code"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["occurred_local"])) for r in (snap.get("timeline_d02_event") or [])], [("EVT-HELPDESK-D-02", "helpdesk:D", "REPLY", 3, 2, "2026-06-04 09:30:00")])
+    d.eq(prefix + ": EXTRA-1 absent from v_ticket_timeline", snap.get("timeline_extra_event") or [], [])
+    d.eq(prefix + ": v_event_detail 06-01 RESOLVE/REOPEN rows", [(str(r["event_id"]), str(r["ticket_code"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"])) for r in (snap.get("event_detail_0601_resolve_reopen") or [])], [("EVT-HELPDESK-B-03", "helpdesk:B", "RESOLVE", 2, 1), ("EVT-HELPDESK-C-03", "helpdesk:C", "RESOLVE", 2, 1), ("EVT-HELPDESK-C-04", "helpdesk:C", "REOPEN", 2, 1)])
+
+
+def assert_detail_views(d, prefix: str, snap: dict, *, version: int, event_ids: list, ticket_keys: int,
+                        timeline_batches: list, detail_batches: list, week_0608_rows: list,
+                        include_d02: bool, include_extra: bool):
+    """Small-version isolation for v_ticket_timeline / v_event_detail (v1 golden, v2 late, v4 golden+extra).
+
+    For these versions v_event_detail has <= 50 rows, so the full event id list and the
+    06-08 week rows are captured and compared: big-only tickets (T-xxxxx / BIG-BND-01) never
+    leak into a rolled-back version or into v4 (which inherits only v1's batch set).
+    """
+    tl = snap.get("timeline_summary") or {}
+    ed = snap.get("event_detail_summary") or {}
+    expected_ids = sorted(str(e) for e in event_ids)
+    d.eq(prefix + ": v_ticket_timeline snapshot_version (min,max)", (int(tl.get("v_min") or 0), int(tl.get("v_max") or 0)), (version, version))
+    d.eq(prefix + ": v_ticket_timeline row count == expected member events", int(tl.get("n") or 0), len(expected_ids))
+    d.eq(prefix + ": v_ticket_timeline ticket keys", int(tl.get("ticket_keys") or 0), ticket_keys)
+    d.eq(prefix + ": v_ticket_timeline batch ids", [(int(r["batch_id"]), int(r["n"])) for r in (snap.get("timeline_by_batch") or [])], timeline_batches)
+    d.eq(prefix + ": v_ticket_timeline event ids (only member batches, within cutoff)", snap.get("timeline_event_ids"), expected_ids)
+    d.eq(prefix + ": v_event_detail snapshot_version (min,max)", (int(ed.get("v_min") or 0), int(ed.get("v_max") or 0)), (version, version))
+    d.eq(prefix + ": v_event_detail row count == expected member events", int(ed.get("n") or 0), len(expected_ids))
+    d.eq(prefix + ": v_event_detail ticket keys", int(ed.get("ticket_keys") or 0), ticket_keys)
+    d.eq(prefix + ": v_event_detail batch ids", [(int(r["batch_id"]), int(r["n"])) for r in (snap.get("event_detail_by_batch") or [])], detail_batches)
+    d.eq(prefix + ": v_event_detail event ids (only member batches, within cutoff)", snap.get("event_detail_event_ids"), expected_ids)
+    d.eq(prefix + ": v_event_detail 06-01 RESOLVE/REOPEN rows (B-03, C-03, C-04)", [(str(r["event_id"]), str(r["ticket_code"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"])) for r in (snap.get("event_detail_0601_resolve_reopen") or [])], [("EVT-HELPDESK-B-03", "helpdesk:B", "RESOLVE", 2, 1), ("EVT-HELPDESK-C-03", "helpdesk:C", "RESOLVE", 2, 1), ("EVT-HELPDESK-C-04", "helpdesk:C", "REOPEN", 2, 1)])
+    got_w = [(str(r["ticket_code"]), str(r["event_id"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["occurred_local"])) for r in (snap.get("event_detail_week_0608_rows") or [])]
+    d.eq(prefix + ": v_event_detail 06-08 week row count", int(snap.get("event_detail_week_0608_count") or 0), len(week_0608_rows))
+    d.eq(prefix + ": v_event_detail 06-08 week rows", got_w, week_0608_rows)
+    d.eq(prefix + ": v_weekly_new_list 06-08 tickets", snap.get("weekly_new_extra_week"), sorted(r[0] for r in week_0608_rows))
+    week_tickets = [r[0].split(":", 1)[1] for r in got_w]
+    d.check(prefix + ": v_event_detail 06-08 week excludes big-only tickets", all(t in ("F", "EXTRA-1") for t in week_tickets), "tickets=%r" % (week_tickets,))
+    d02 = snap.get("timeline_d02_event") or []
+    d02d = snap.get("event_detail_d02_event") or []
+    if include_d02:
+        d.eq(prefix + ": v_ticket_timeline includes late D REPLY (batch3, introduced v2)", [(str(r["source"]), str(r["ticket_code"]), str(r["event_id"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["occurred_local"])) for r in d02], [("helpdesk", "helpdesk:D", "EVT-HELPDESK-D-02", "REPLY", 3, 2, "2026-06-04 09:30:00")])
+        d.eq(prefix + ": v_event_detail includes late D REPLY (batch3, introduced v2, week 06-01)", [(str(r["event_id"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["week_start_text"]), str(r["occurred_local"])) for r in d02d], [("EVT-HELPDESK-D-02", 3, 2, GOLDEN_WEEK, "2026-06-04 09:30:00")])
+    else:
+        d.eq(prefix + ": v_ticket_timeline excludes late D REPLY (batch3 not a member of v%d)" % version, d02, [])
+        d.eq(prefix + ": v_event_detail excludes late D REPLY (batch3 not a member of v%d)" % version, d02d, [])
+    ex = snap.get("timeline_extra_event") or []
+    exd = snap.get("event_detail_extra_event") or []
+    if include_extra:
+        d.eq(prefix + ": v_ticket_timeline includes EXTRA-1 CREATE (batch9, introduced v4)", [(str(r["source"]), str(r["ticket_code"]), str(r["event_id"]), str(r["event_type"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["occurred_local"])) for r in ex], [("helpdesk", "helpdesk:EXTRA-1", "EXTRA-CREATE-1", "CREATE", 9, 4, "2026-06-08 09:00:00")])
+        d.eq(prefix + ": v_event_detail includes EXTRA-1 CREATE (batch9, introduced v4, week 06-08)", [(str(r["event_id"]), int(r["batch_id"]), int(r["introduced_version"]), str(r["week_start_text"]), str(r["occurred_local"])) for r in exd], [("EXTRA-CREATE-1", 9, 4, EXTRA_WEEK, "2026-06-08 09:00:00")])
+    else:
+        d.eq(prefix + ": v_ticket_timeline excludes EXTRA-1 (extra not imported yet)", ex, [])
+        d.eq(prefix + ": v_event_detail excludes EXTRA-1 (extra not imported yet)", exd, [])
 
 
 def _fail_count(obj):
@@ -824,7 +1021,7 @@ class Drill:
         seconds = round(time.monotonic() - bg["t"], 2)
         try:
             bg["fh"].close()
-        except Exception:
+        except OSError:
             pass
         for c in self.commands:
             if c.get("background") and c.get("pid") == proc.pid and c.get("rc") is None:
@@ -847,7 +1044,7 @@ class Drill:
                 self.stopped = True
             else:
                 self.warnings.append("cleanup stop failed rc=%s: %s" % (rc, (err or out or "")[-500:]))
-        except Exception as exc:  # noqa: BLE001
+        except (OSError, subprocess.SubprocessError, DrillFailure) as exc:
             self.warnings.append("cleanup stop raised %s: %s" % (type(exc).__name__, exc))
 
 
@@ -977,6 +1174,7 @@ def _status_digest(inst: dict) -> dict:
         "mysql_reachable": m.get("reachable"),
         "mysql_version": m.get("version"),
         "published_version": (pub or {}).get("snapshot_version") if isinstance(pub, dict) else None,
+        "published_by_batch": (pub or {}).get("published_by_batch") if isinstance(pub, dict) else None,
         "active_imports": m.get("active_imports"),
         "import_batches": m.get("import_batches"),
         "ops_dw_tables": m.get("ops_dw_tables"),
@@ -1028,7 +1226,7 @@ def _find_proc(procs, pid):
         try:
             if int(p.get("pid") or 0) == int(pid):
                 return p
-        except Exception:
+        except (TypeError, ValueError):
             continue
     return None
 
@@ -1044,7 +1242,7 @@ def _tracked_other_pids(exclude_run_id: str) -> set:
     base = HOME / "instances"
     try:
         entries = list(base.iterdir()) if base.is_dir() else []
-    except Exception:
+    except OSError:
         entries = []
     for p in entries:
         if p.name == exclude_run_id:
@@ -1054,7 +1252,7 @@ def _tracked_other_pids(exclude_run_id: str) -> set:
             try:
                 if v:
                     pids.add(int(v))
-            except Exception:
+            except (TypeError, ValueError):
                 pass
     return pids
 
@@ -1506,10 +1704,7 @@ def phase3_before_commit(d: Drill) -> dict:
             if bg["proc"].poll() is not None:
                 break
             if crash_report_path.exists():
-                try:
-                    obj = read_json_file(crash_report_path)
-                except Exception:
-                    obj = None
+                obj = read_json_file(crash_report_path)
                 if isinstance(obj, dict) and obj.get("outcome") == "interrupted" and obj.get("interrupted_stage") == "before_commit":
                     hold_report = obj
                     break
@@ -1519,7 +1714,7 @@ def phase3_before_commit(d: Drill) -> dict:
             log_tail = ""
             try:
                 log_tail = bg["log"].read_text(encoding="utf-8", errors="replace")[-1200:]
-            except Exception:
+            except OSError:
                 pass
             raise DrillFailure("before_commit hold was not reached: report=%r proc_rc=%r log_tail=%r" % (crash_report_path.exists(), bg["proc"].poll(), log_tail))
         d.truthy("before_commit: hold process still alive when report observed", bg["proc"].poll() is None, "poll=%r" % (bg["proc"].poll(),))
@@ -1776,87 +1971,100 @@ def _assert_rollback_state(d: Drill, prefix: str, snap: dict, to_version: int, f
     assert_views_match_state(d, prefix, snap, fixture)
 
 
+def _state_summary(snap: dict) -> dict:
+    return {
+        "captured_at_utc": snap.get("captured_at_utc"),
+        "published_version": snap_published_version(snap),
+        "snapshot_versions": snap["snapshot_versions"],
+        "snapshot_batch": snap["snapshot_batch"],
+        "version_member_events": snap["version_member_events"],
+        "snapshot_log": snap["snapshot_log"],
+        "import_batches": snap["import_batches"],
+        "ticket_event_count": snap["ticket_event_count"],
+        "ticket_event_by_batch": snap["ticket_event_by_batch"],
+        "published_status": snap["published_status"],
+        # DEF-03 detail-view isolation evidence (v_ticket_timeline / v_event_detail)
+        "timeline_summary": snap["timeline_summary"],
+        "timeline_by_batch": snap["timeline_by_batch"],
+        "timeline_event_ids": snap["timeline_event_ids"],
+        "timeline_d02_event": snap["timeline_d02_event"],
+        "timeline_extra_event": snap["timeline_extra_event"],
+        "event_detail_summary": snap["event_detail_summary"],
+        "event_detail_by_batch": snap["event_detail_by_batch"],
+        "event_detail_event_ids": snap["event_detail_event_ids"],
+        "event_detail_d02_event": snap["event_detail_d02_event"],
+        "event_detail_extra_event": snap["event_detail_extra_event"],
+        "event_detail_0601_resolve_reopen": snap["event_detail_0601_resolve_reopen"],
+        "event_detail_week_0608_count": snap["event_detail_week_0608_count"],
+        "event_detail_week_0608_rows": snap["event_detail_week_0608_rows"],
+    }
+
+
 def phase4_rollback_and_extra(d: Drill) -> dict:
     rec: dict = {}
     actor = "m07-drill"
     with d.phase_ctx("phase4_rollback_and_extra"):
-        # ---- (a) rollback 3 -> 2 (late) ----
-        reason_a = "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert"
-        rb_a = _rollback_step(d, 2, actor, reason_a, EVIDENCE / "m07-rollback-3to2.json", "rollback-3to2")
-        d.eq("rollback 3->2: snapshot from_version", rb_a["snapshot_result"].get("from_version"), 3)
-        snap_a = db_snapshot()
-        d.checkpoint("phase4_rollback_to_v2", snap_a)
-        _assert_rollback_state(d, "rollback-to-v2", snap_a, 2, 3, actor, reason_a, "late", 4)
-        assert_f1_late(d, snap_a)
-        d.eq("rollback-to-v2: ticket_event rows unchanged", snap_a["ticket_event_count"], 29826)
-        d.eq("rollback-to-v2: snapshot_version rows unchanged", len(snap_a["snapshot_versions"]), 3)
-        st_a = run_status_cmd(d, "after-rollback-to-v2")
-        st_ad = _status_digest(st_a)
-        d.eq("rollback-to-v2: status published_version", st_ad["published_version"], 2)
-        d.eq("rollback-to-v2: status active_imports", st_ad["active_imports"], 0)
-        d.eq("rollback-to-v2: Metabase healthy", http_health(d.web_port).get("ok"), True)
-        val_a = run_validate(d, "rollback-to-v2-late", "late")
-        ver_a = run_verify(d, "rollback-to-v2-late", "late")
-        # ---- (b) rollback 2 -> 1 (golden) ----
-        reason_b = "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain"
-        rb_b = _rollback_step(d, 1, actor, reason_b, EVIDENCE / "m07-rollback-2to1.json", "rollback-2to1")
-        d.eq("rollback 2->1: snapshot from_version", rb_b["snapshot_result"].get("from_version"), 2)
-        snap_b = db_snapshot()
-        d.checkpoint("phase4_rollback_to_v1", snap_b)
-        _assert_rollback_state(d, "rollback-to-v1", snap_b, 1, 2, actor, reason_b, "golden", 5)
-        assert_f1_golden(d, snap_b)
-        d.eq("rollback-to-v1: snapshot_log actions", snap_log_actions(snap_b), [("PUBLISH", None, 1), ("PUBLISH", 1, 2), ("PUBLISH", 2, 3), ("ROLLBACK", 3, 2), ("ROLLBACK", 2, 1)])
-        d.eq("rollback-to-v1: ticket_event rows unchanged", snap_b["ticket_event_count"], 29826)
-        d.eq("rollback-to-v1: v1 weekly_ticket ticket_keys (old materialization kept)", int((snap_weekly_version_rows(snap_b, 1) or {}).get("ticket_keys") or 0), 6)
-        st_b = run_status_cmd(d, "after-rollback-to-v1")
-        st_bd = _status_digest(st_b)
-        d.eq("rollback-to-v1: status published_version", st_bd["published_version"], 1)
-        d.eq("rollback-to-v1: status active_imports", st_bd["active_imports"], 0)
-        d.eq("rollback-to-v1: Metabase healthy", http_health(d.web_port).get("ok"), True)
-        val_b = run_validate(d, "rollback-to-v1-golden", "golden")
-        ver_b = run_verify(d, "rollback-to-v1-golden", "golden")
-        # ---- (c) renamed copy of the late CSV -> duplicate, nothing published ----
+        # DEF-03 semantics: the event set of a published version is the set of batches
+        # recorded in snapshot_batch (inherited from the pointer version plus the
+        # publishing batch). Rollback only moves published_snapshot; ticket_event keeps
+        # every physical row from superseded batches. Therefore duplicate/conflict checks
+        # against the late/golden rows run while v3 (golden+late+big) is published; after
+        # rolling back to v1 a re-import of late would NOT be a duplicate (the late batch
+        # is not a member of v1) and would publish a new version.
+        d.note("phase4: renamed-late duplicate, conflict and late-again duplicate at v3 (big); then rollback 3->2 (late), rollback 2->1 (golden), then extra -> v4 (v1 members + extra)")
+        # baseline state after phase 3: v3 published (members batch2 golden + batch3 late + batch5 big)
+        snap_start = db_snapshot()
+        d.eq("phase4 start: pointer is v3", snap_published_version(snap_start), 3)
+        d.eq("phase4 start: snapshot_log rows", len(snap_start["snapshot_log"]), 3)
+        d.eq("phase4 start: import_batch rows", len(snap_start["import_batches"]), 5)
+        d.eq("phase4 start: ticket_event rows", snap_start["ticket_event_count"], 29826)
+        d.eq("phase4 start: snapshot_version rows", len(snap_start["snapshot_versions"]), 3)
+        d.eq("phase4 start: v1 member batches", snap_version_members(snap_start, 1), [2])
+        d.eq("phase4 start: v2 member batches", snap_version_members(snap_start, 2), [2, 3])
+        d.eq("phase4 start: v3 member batches", snap_version_members(snap_start, 3), [2, 3, 5])
+        d.eq("phase4 start: member event counts v1/v2/v3", [snap_version_member_events(snap_start, v) for v in (1, 2, 3)], [11, 12, 29826])
+        assert_big_detail_views(d, "phase4 start (v3 big)", snap_start)
+        # ---- (a) renamed copy of the late CSV while v3 is published -> duplicate, nothing published ----
         late_csv = config.fixture_dir("late") / "events.csv"
         renamed_dir = HOME / "downloads" / "renamed-m07" / "late"
         renamed_dir.mkdir(parents=True, exist_ok=True)
         renamed_csv = renamed_dir / "events-late-renamed.csv"
         shutil.copyfile(late_csv, renamed_csv)
         d.check("renamed-late: copy sha256 equals fixtures/late/events.csv", sha256_file(renamed_csv) == sha256_file(late_csv), "copy=%s orig=%s" % (sha256_file(renamed_csv), sha256_file(late_csv)))
-        snap_c0 = db_snapshot()
-        entry_c, rep_c = d.run_import(
+        entry_a, rep_a = d.run_import(
             "renamed-late-duplicate", "late", csv_path=renamed_csv,
             report_path=EVIDENCE / "m07-renamed-late-duplicate.json", check_rc=(0,), timeout=300,
         )
-        d.eq("renamed-late: import.ps1 exit code", entry_c["rc"], 0)
-        d.eq("renamed-late: outcome", entry_c["outcome"], "duplicate")
-        d.eq("renamed-late: status", entry_c["status"], "duplicate")
-        d.eq("renamed-late: published", entry_c["published"], False)
-        d.eq("renamed-late: fixture_name", entry_c["fixture_name"], "late")
-        d.eq("renamed-late: file_name", entry_c["file_name"], "events-late-renamed.csv")
-        d.eq("renamed-late: before_version", entry_c["before_version"], 1)
-        d.eq("renamed-late: after_version", entry_c["after_version"], 1)
-        d.eq("renamed-late: counts (input,new,dup,rej,blk)", (entry_c["input_rows"], entry_c["new_rows"], entry_c["duplicate_rows"], entry_c["rejected_rows"], entry_c["blocked_rows"]), (1, 0, 1, 0, 0))
-        d.check("renamed-late: error_code NULL", entry_c["error_code"] is None, "error_code=%r" % (entry_c["error_code"],))
-        snap_c = db_snapshot()
-        d.checkpoint("phase4_renamed_late_duplicate", snap_c)
-        d.eq("renamed-late: pointer unchanged at v1", snap_published_version(snap_c), 1)
-        d.eq("renamed-late: snapshot_version rows unchanged", len(snap_c["snapshot_versions"]), 3)
-        d.eq("renamed-late: snapshot_log unchanged", snap_log_actions(snap_c), snap_log_actions(snap_c0))
-        d.eq("renamed-late: snapshot_log row count", len(snap_c["snapshot_log"]), 5)
-        d.eq("renamed-late: ticket_event rows unchanged", snap_c["ticket_event_count"], snap_c0["ticket_event_count"])
-        d.eq("renamed-late: import_batch rows", len(snap_c["import_batches"]), 6)
-        rb_c = snap_batch(snap_c, entry_c.get("batch_id")) or {}
-        d.eq("renamed-late: DB batch status", rb_c.get("status"), "duplicate")
-        d.eq("renamed-late: DB batch file_name", rb_c.get("file_name"), "events-late-renamed.csv")
-        d.eq("renamed-late: DB batch before/after version", (rb_c.get("before_version"), rb_c.get("after_version")), (1, 1))
-        d.eq("renamed-late: DB batch duplicate_rows", int(rb_c.get("duplicate_rows") or 0), 1)
-        d.eq("renamed-late: DB batch new_rows", int(rb_c.get("new_rows") or 0), 0)
-        assert_views_match_state(d, "renamed-late", snap_c, "golden")
-        assert_f1_golden(d, snap_c)
+        d.eq("renamed-late: import.ps1 exit code", entry_a["rc"], 0)
+        d.eq("renamed-late: outcome", entry_a["outcome"], "duplicate")
+        d.eq("renamed-late: status", entry_a["status"], "duplicate")
+        d.eq("renamed-late: published", entry_a["published"], False)
+        d.eq("renamed-late: fixture_name", entry_a["fixture_name"], "late")
+        d.eq("renamed-late: file_name", entry_a["file_name"], "events-late-renamed.csv")
+        d.eq("renamed-late: before_version (current published v3)", entry_a["before_version"], 3)
+        d.eq("renamed-late: after_version", entry_a["after_version"], 3)
+        d.eq("renamed-late: candidate_version (derived: duplicate -> before_version+1)", entry_a["candidate_version"], 4)
+        d.eq("renamed-late: counts (input,new,dup,rej,blk)", (entry_a["input_rows"], entry_a["new_rows"], entry_a["duplicate_rows"], entry_a["rejected_rows"], entry_a["blocked_rows"]), (1, 0, 1, 0, 0))
+        d.check("renamed-late: error_code NULL", entry_a["error_code"] is None, "error_code=%r" % (entry_a["error_code"],))
+        snap_r = db_snapshot()
+        d.checkpoint("phase4_renamed_late_duplicate", snap_r)
+        d.eq("renamed-late: pointer unchanged at v3", snap_published_version(snap_r), 3)
+        d.eq("renamed-late: snapshot_version rows unchanged", len(snap_r["snapshot_versions"]), 3)
+        d.eq("renamed-late: snapshot_log unchanged", snap_log_actions(snap_r), snap_log_actions(snap_start))
+        d.eq("renamed-late: snapshot_log row count", len(snap_r["snapshot_log"]), 3)
+        d.eq("renamed-late: snapshot_batch unchanged", snap_r["snapshot_batch"], snap_start["snapshot_batch"])
+        d.eq("renamed-late: ticket_event rows unchanged", snap_r["ticket_event_count"], snap_start["ticket_event_count"])
+        d.eq("renamed-late: import_batch rows", len(snap_r["import_batches"]), 6)
+        rb_a = snap_batch(snap_r, entry_a.get("batch_id")) or {}
+        d.eq("renamed-late: DB batch status", rb_a.get("status"), "duplicate")
+        d.eq("renamed-late: DB batch file_name", rb_a.get("file_name"), "events-late-renamed.csv")
+        d.eq("renamed-late: DB batch before/after version", (rb_a.get("before_version"), rb_a.get("after_version")), (3, 3))
+        d.eq("renamed-late: DB batch duplicate_rows", int(rb_a.get("duplicate_rows") or 0), 1)
+        d.eq("renamed-late: DB batch new_rows", int(rb_a.get("new_rows") or 0), 0)
+        assert_views_match_state(d, "renamed-late", snap_r, "big")
         d.eq("renamed-late: Metabase healthy", http_health(d.web_port).get("ok"), True)
-        val_c = run_validate(d, "renamed-late-golden", "golden")
-        # ---- (d) conflict fixture (same key, different content) -> rejected atomically ----
-        conflict_csv = config.fixture_dir("conflict") / "events.csv"
+        val_a = run_validate(d, "renamed-late-big", "big")
+        # ---- (b) conflict fixture (same key, different content) -> rejected atomically at v3 ----
         conflict_exp = read_json_file(config.fixture_dir("conflict") / "expected.json") or {}
         exp_pairs = None
         for variant in (conflict_exp.get("batches") or []):
@@ -1864,62 +2072,128 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
                 exp_pairs = sorted((int(r["row_no"]), str(r["error_code"])) for r in (variant.get("reject_rows") or []))
                 break
         d.check("conflict: expected reject_rows loaded from expected.json", exp_pairs == [(0, "BATCH_REJECTED"), (2, "CONFLICT_KEY_CONTENT"), (3, "BLOCKED_BY_BATCH"), (4, "CONFLICT_KEY_CONTENT")], "pairs=%r" % (exp_pairs,))
-        snap_d0 = db_snapshot()
-        entry_d, rep_d = d.run_import(
+        snap_cf0 = db_snapshot()
+        entry_b, rep_b = d.run_import(
             "conflict-rejected", "conflict",
             report_path=EVIDENCE / "m07-conflict-rejected.json", check_rc=(0,), timeout=300,
         )
-        d.eq("conflict: import.ps1 exit code", entry_d["rc"], 0)
-        d.eq("conflict: outcome", entry_d["outcome"], "rejected")
-        d.eq("conflict: status", entry_d["status"], "rejected")
-        d.eq("conflict: published", entry_d["published"], False)
-        d.eq("conflict: error_code", entry_d["error_code"], "BATCH_REJECTED")
-        d.eq("conflict: before_version", entry_d["before_version"], 1)
-        d.check("conflict: after_version NULL", entry_d["after_version"] is None, "after_version=%r" % (entry_d["after_version"],))
-        d.eq("conflict: candidate_version (derived: rejected -> before_version+1)", entry_d["candidate_version"], 2)
-        d.eq("conflict: counts (input,new,dup,rej,blk)", (entry_d["input_rows"], entry_d["new_rows"], entry_d["duplicate_rows"], entry_d["rejected_rows"], entry_d["blocked_rows"]), (3, 0, 0, 2, 1))
-        got_pairs = sorted((int(r["row_no"]), str(r["error_code"])) for r in (entry_d.get("reject_rows") or []))
+        d.eq("conflict: import.ps1 exit code", entry_b["rc"], 0)
+        d.eq("conflict: outcome", entry_b["outcome"], "rejected")
+        d.eq("conflict: status", entry_b["status"], "rejected")
+        d.eq("conflict: published", entry_b["published"], False)
+        d.eq("conflict: error_code", entry_b["error_code"], "BATCH_REJECTED")
+        d.eq("conflict: before_version (current published v3)", entry_b["before_version"], 3)
+        d.check("conflict: after_version NULL", entry_b["after_version"] is None, "after_version=%r" % (entry_b["after_version"],))
+        d.eq("conflict: candidate_version (derived: rejected -> before_version+1)", entry_b["candidate_version"], 4)
+        d.eq("conflict: counts (input,new,dup,rej,blk)", (entry_b["input_rows"], entry_b["new_rows"], entry_b["duplicate_rows"], entry_b["rejected_rows"], entry_b["blocked_rows"]), (3, 0, 0, 2, 1))
+        got_pairs = sorted((int(r["row_no"]), str(r["error_code"])) for r in (entry_b.get("reject_rows") or []))
         d.eq("conflict: report reject_rows (row_no, error_code)", got_pairs, exp_pairs)
-        snap_d = db_snapshot()
-        d.checkpoint("phase4_conflict_rejected", snap_d)
-        d.eq("conflict: pointer unchanged at v1", snap_published_version(snap_d), 1)
-        d.eq("conflict: snapshot_version rows unchanged", len(snap_d["snapshot_versions"]), 3)
-        d.eq("conflict: snapshot_log unchanged", snap_log_actions(snap_d), snap_log_actions(snap_d0))
-        d.eq("conflict: ticket_event rows unchanged", snap_d["ticket_event_count"], snap_d0["ticket_event_count"])
-        d.eq("conflict: ticket G not in ticket_event", snap_d["conflict_ticket_event_count"], 0)
-        d.eq("conflict: import_batch rows", len(snap_d["import_batches"]), 7)
-        rb_d = snap_batch(snap_d, entry_d.get("batch_id")) or {}
-        d.eq("conflict: DB batch status", rb_d.get("status"), "rejected")
-        d.eq("conflict: DB batch error_code", rb_d.get("error_code"), "BATCH_REJECTED")
-        d.eq("conflict: DB batch counts (in,new,dup,rej,blk)", (int(rb_d.get("input_rows") or 0), int(rb_d.get("new_rows") or 0), int(rb_d.get("duplicate_rows") or 0), int(rb_d.get("rejected_rows") or 0), int(rb_d.get("blocked_rows") or 0)), (3, 0, 0, 2, 1))
-        d.eq("conflict: DB reject_row rows", sorted((int(r["row_no"]), str(r["error_code"])) for r in snap_d["reject_rows"] if int(r["batch_id"]) == int(entry_d.get("batch_id") or 0)), exp_pairs)
-        raw_d = db_rows("migrate", "ops_dw", "SELECT row_no, parse_status, error_code FROM raw_event WHERE batch_id = %s ORDER BY row_no", (entry_d.get("batch_id"),))
-        d.eq("conflict: raw_event parse_status by row", sorted((int(r["row_no"]), str(r["parse_status"])) for r in raw_d), [(2, "rejected"), (3, "blocked"), (4, "rejected")])
-        assert_views_match_state(d, "conflict", snap_d, "golden")
-        assert_f1_golden(d, snap_d)
+        snap_cf = db_snapshot()
+        d.checkpoint("phase4_conflict_rejected", snap_cf)
+        d.eq("conflict: pointer unchanged at v3", snap_published_version(snap_cf), 3)
+        d.eq("conflict: snapshot_version rows unchanged", len(snap_cf["snapshot_versions"]), 3)
+        d.eq("conflict: snapshot_log unchanged", snap_log_actions(snap_cf), snap_log_actions(snap_cf0))
+        d.eq("conflict: snapshot_batch unchanged", snap_cf["snapshot_batch"], snap_cf0["snapshot_batch"])
+        d.eq("conflict: ticket_event rows unchanged", snap_cf["ticket_event_count"], snap_cf0["ticket_event_count"])
+        d.eq("conflict: ticket G not in ticket_event", snap_cf["conflict_ticket_event_count"], 0)
+        d.eq("conflict: import_batch rows", len(snap_cf["import_batches"]), 7)
+        rb_b = snap_batch(snap_cf, entry_b.get("batch_id")) or {}
+        d.eq("conflict: DB batch status", rb_b.get("status"), "rejected")
+        d.eq("conflict: DB batch error_code", rb_b.get("error_code"), "BATCH_REJECTED")
+        d.eq("conflict: DB batch counts (in,new,dup,rej,blk)", (int(rb_b.get("input_rows") or 0), int(rb_b.get("new_rows") or 0), int(rb_b.get("duplicate_rows") or 0), int(rb_b.get("rejected_rows") or 0), int(rb_b.get("blocked_rows") or 0)), (3, 0, 0, 2, 1))
+        d.eq("conflict: DB reject_row rows", sorted((int(r["row_no"]), str(r["error_code"])) for r in snap_cf["reject_rows"] if int(r["batch_id"]) == int(entry_b.get("batch_id") or 0)), exp_pairs)
+        raw_cf = db_rows("migrate", "ops_dw", "SELECT row_no, parse_status, error_code FROM raw_event WHERE batch_id = %s ORDER BY row_no", (entry_b.get("batch_id"),))
+        d.eq("conflict: raw_event parse_status by row", sorted((int(r["row_no"]), str(r["parse_status"])) for r in raw_cf), [(2, "rejected"), (3, "blocked"), (4, "rejected")])
+        assert_views_match_state(d, "conflict", snap_cf, "big")
         d.eq("conflict: Metabase healthy", http_health(d.web_port).get("ok"), True)
-        val_d = run_validate(d, "conflict-golden", "golden")
-        # ---- (e) re-import late after rollback: duplicate because ticket_event keeps all loaded rows ----
-        snap_e0 = db_snapshot()
-        entry_e, rep_e = d.run_import(
+        val_b = run_validate(d, "conflict-big", "big")
+        # ---- (c) re-import late while v3 is published: duplicate because batch3 is a member of v3 ----
+        snap_la0 = db_snapshot()
+        entry_c, rep_c = d.run_import(
             "late-again-duplicate", "late",
             report_path=EVIDENCE / "m07-late-again-duplicate.json", check_rc=(0,), timeout=300,
         )
-        d.eq("late-again: import.ps1 exit code", entry_e["rc"], 0)
-        d.eq("late-again: outcome", entry_e["outcome"], "duplicate")
-        d.eq("late-again: published", entry_e["published"], False)
-        d.eq("late-again: before/after version", (entry_e["before_version"], entry_e["after_version"]), (1, 1))
-        d.eq("late-again: counts (input,new,dup,rej,blk)", (entry_e["input_rows"], entry_e["new_rows"], entry_e["duplicate_rows"], entry_e["rejected_rows"], entry_e["blocked_rows"]), (1, 0, 1, 0, 0))
-        snap_e = db_snapshot()
-        d.checkpoint("phase4_late_again_duplicate", snap_e)
-        d.eq("late-again: pointer still v1", snap_published_version(snap_e), 1)
-        d.eq("late-again: snapshot_version rows unchanged", len(snap_e["snapshot_versions"]), 3)
-        d.eq("late-again: snapshot_log unchanged", snap_log_actions(snap_e), snap_log_actions(snap_e0))
-        d.eq("late-again: ticket_event rows unchanged", snap_e["ticket_event_count"], snap_e0["ticket_event_count"])
-        d.eq("late-again: import_batch rows", len(snap_e["import_batches"]), 8)
-        assert_views_match_state(d, "late-again", snap_e, "golden")
-        val_e = run_validate(d, "late-again-golden", "golden")
-        # ---- (f) extra CREATE row -> new version v4 ----
+        d.eq("late-again: import.ps1 exit code", entry_c["rc"], 0)
+        d.eq("late-again: outcome", entry_c["outcome"], "duplicate")
+        d.eq("late-again: status", entry_c["status"], "duplicate")
+        d.eq("late-again: published", entry_c["published"], False)
+        d.eq("late-again: before/after version", (entry_c["before_version"], entry_c["after_version"]), (3, 3))
+        d.eq("late-again: candidate_version (derived: duplicate -> before_version+1)", entry_c["candidate_version"], 4)
+        d.eq("late-again: counts (input,new,dup,rej,blk)", (entry_c["input_rows"], entry_c["new_rows"], entry_c["duplicate_rows"], entry_c["rejected_rows"], entry_c["blocked_rows"]), (1, 0, 1, 0, 0))
+        snap_la = db_snapshot()
+        d.checkpoint("phase4_late_again_duplicate", snap_la)
+        d.eq("late-again: pointer still v3", snap_published_version(snap_la), 3)
+        d.eq("late-again: snapshot_version rows unchanged", len(snap_la["snapshot_versions"]), 3)
+        d.eq("late-again: snapshot_log unchanged", snap_log_actions(snap_la), snap_log_actions(snap_la0))
+        d.eq("late-again: snapshot_batch unchanged", snap_la["snapshot_batch"], snap_la0["snapshot_batch"])
+        d.eq("late-again: ticket_event rows unchanged", snap_la["ticket_event_count"], snap_la0["ticket_event_count"])
+        d.eq("late-again: import_batch rows", len(snap_la["import_batches"]), 8)
+        rb_c = snap_batch(snap_la, entry_c.get("batch_id")) or {}
+        d.eq("late-again: DB batch status", rb_c.get("status"), "duplicate")
+        d.eq("late-again: DB batch before/after version", (rb_c.get("before_version"), rb_c.get("after_version")), (3, 3))
+        assert_views_match_state(d, "late-again", snap_la, "big")
+        val_c = run_validate(d, "late-again-big", "big")
+        # ---- (d) rollback 3 -> 2 (late): pointer only, membership untouched ----
+        reason_d = "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)"
+        rb_d = _rollback_step(d, 2, actor, reason_d, EVIDENCE / "m07-rollback-3to2.json", "rollback-3to2")
+        d.eq("rollback 3->2: snapshot from_version", rb_d["snapshot_result"].get("from_version"), 3)
+        snap_rb2 = db_snapshot()
+        d.checkpoint("phase4_rollback_to_v2", snap_rb2)
+        _assert_rollback_state(d, "rollback-to-v2", snap_rb2, 2, 3, actor, reason_d, "late", 4)
+        assert_f1_late(d, snap_rb2)
+        d.eq("rollback-to-v2: ticket_event rows unchanged (physical history kept)", snap_rb2["ticket_event_count"], 29826)
+        d.eq("rollback-to-v2: snapshot_version rows unchanged", len(snap_rb2["snapshot_versions"]), 3)
+        d.eq("rollback-to-v2: snapshot_batch unchanged by rollback", snap_rb2["snapshot_batch"], snap_la["snapshot_batch"])
+        d.eq("rollback-to-v2: v2 member batches", snap_version_members(snap_rb2, 2), [2, 3])
+        d.eq("rollback-to-v2: member event counts v1/v2/v3", [snap_version_member_events(snap_rb2, v) for v in (1, 2, 3)], [11, 12, 29826])
+        st_d = run_status_cmd(d, "after-rollback-to-v2")
+        st_dd = _status_digest(st_d)
+        d.eq("rollback-to-v2: status published_version", st_dd["published_version"], 2)
+        d.eq("rollback-to-v2: status active_imports", st_dd["active_imports"], 0)
+        d.eq("rollback-to-v2: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        # view isolation at v2: only batches 2 (golden) + 3 (late) are exposed (12 events); big rows invisible
+        assert_detail_views(
+            d, "rollback-to-v2", snap_rb2, version=2,
+            event_ids=_fixture_event_ids("golden") + _fixture_event_ids("late"),
+            ticket_keys=6,
+            timeline_batches=[(2, 11), (3, 1)], detail_batches=[(2, 11), (3, 1)],
+            week_0608_rows=[("helpdesk:F", "EVT-HELPDESK-F-01", "CREATE", 2, 1, "2026-06-08 00:00:00")],
+            include_d02=True, include_extra=False,
+        )
+        val_d = run_validate(d, "rollback-to-v2-late", "late")
+        ver_d = run_verify(d, "rollback-to-v2-late", "late")
+        # ---- (e) rollback 2 -> 1 (golden): pointer only, late/big rows stay physically in ticket_event ----
+        reason_e = "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)"
+        rb_e = _rollback_step(d, 1, actor, reason_e, EVIDENCE / "m07-rollback-2to1.json", "rollback-2to1")
+        d.eq("rollback 2->1: snapshot from_version", rb_e["snapshot_result"].get("from_version"), 2)
+        snap_rb1 = db_snapshot()
+        d.checkpoint("phase4_rollback_to_v1", snap_rb1)
+        _assert_rollback_state(d, "rollback-to-v1", snap_rb1, 1, 2, actor, reason_e, "golden", 5)
+        assert_f1_golden(d, snap_rb1)
+        d.eq("rollback-to-v1: snapshot_log actions", snap_log_actions(snap_rb1), [("PUBLISH", None, 1), ("PUBLISH", 1, 2), ("PUBLISH", 2, 3), ("ROLLBACK", 3, 2), ("ROLLBACK", 2, 1)])
+        d.eq("rollback-to-v1: ticket_event rows unchanged (late/big rows still physically present)", snap_rb1["ticket_event_count"], 29826)
+        d.eq("rollback-to-v1: ticket_event by batch", [(int(r["batch_id"]), int(r["n"])) for r in snap_rb1["ticket_event_by_batch"] if int(r["n"]) > 0], [(2, 11), (3, 1), (5, 29814)])
+        d.eq("rollback-to-v1: snapshot_batch unchanged by rollback", snap_rb1["snapshot_batch"], snap_la["snapshot_batch"])
+        d.eq("rollback-to-v1: v1 member batches", snap_version_members(snap_rb1, 1), [2])
+        d.eq("rollback-to-v1: member event counts v1/v2/v3", [snap_version_member_events(snap_rb1, v) for v in (1, 2, 3)], [11, 12, 29826])
+        d.eq("rollback-to-v1: v1 weekly_ticket ticket_keys (old materialization kept)", int((snap_weekly_version_rows(snap_rb1, 1) or {}).get("ticket_keys") or 0), 6)
+        st_e = run_status_cmd(d, "after-rollback-to-v1")
+        st_ed = _status_digest(st_e)
+        d.eq("rollback-to-v1: status published_version", st_ed["published_version"], 1)
+        d.eq("rollback-to-v1: status active_imports", st_ed["active_imports"], 0)
+        d.eq("rollback-to-v1: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        # view isolation at v1: only batch 2 (golden, 11 events); late D REPLY and big rows invisible
+        assert_detail_views(
+            d, "rollback-to-v1", snap_rb1, version=1,
+            event_ids=_fixture_event_ids("golden"),
+            ticket_keys=6,
+            timeline_batches=[(2, 11)], detail_batches=[(2, 11)],
+            week_0608_rows=[("helpdesk:F", "EVT-HELPDESK-F-01", "CREATE", 2, 1, "2026-06-08 00:00:00")],
+            include_d02=False, include_extra=False,
+        )
+        val_e = run_validate(d, "rollback-to-v1-golden", "golden")
+        ver_e = run_verify(d, "rollback-to-v1-golden", "golden")
+        # ---- (f) extra CREATE row on top of rolled-back v1 -> new version v4 = v1 members + extra ----
         extra_dir = EVIDENCE / "m07-extra"
         extra_dir.mkdir(parents=True, exist_ok=True)
         extra_csv = extra_dir / "rollback_extra.csv"
@@ -1953,8 +2227,8 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.eq("extra-v4: published", entry_f["published"], True)
         d.eq("extra-v4: fixture_name", entry_f["fixture_name"], "extra")
         d.eq("extra-v4: file_name", entry_f["file_name"], "rollback_extra.csv")
-        d.eq("extra-v4: before_version", entry_f["before_version"], 1)
-        d.eq("extra-v4: after_version", entry_f["after_version"], 4)
+        d.eq("extra-v4: before_version (rolled-back pointer v1)", entry_f["before_version"], 1)
+        d.eq("extra-v4: after_version (MAX(snapshot_version)+1 = 4)", entry_f["after_version"], 4)
         d.eq("extra-v4: candidate_version (derived: committed -> after_version)", entry_f["candidate_version"], 4)
         d.eq("extra-v4: counts (input,new,dup,rej,blk)", (entry_f["input_rows"], entry_f["new_rows"], entry_f["duplicate_rows"], entry_f["rejected_rows"], entry_f["blocked_rows"]), (1, 1, 0, 0, 0))
         d.check("extra-v4: error_code NULL", entry_f["error_code"] is None, "error_code=%r" % (entry_f["error_code"],))
@@ -1963,8 +2237,12 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.eq("extra-v4: publish from_version", pub.get("from_version"), 1)
         d.eq("extra-v4: publish to_version", pub.get("to_version"), 4)
         cand = rep_f.get("candidate") or {}
-        d.eq("extra-v4: candidate counts (event,ticket,week)", (cand.get("event_count"), cand.get("ticket_count"), cand.get("week_count")), (29827, 10508, 9))
-        d.check("extra-v4: candidate cutoff_local starts 2026-07-20", str(cand.get("data_cutoff_local") or "").startswith("2026-07-20"), "data_cutoff_local=%r" % (cand.get("data_cutoff_local"),))
+        d.eq("extra-v4: candidate counts (event,ticket,week) = golden v1 events + EXTRA-1", (cand.get("event_count"), cand.get("ticket_count"), cand.get("week_count")), (12, 7, 3))
+        # load.py reports candidate/publish timestamps in ISO-8601 Z form ("2026-06-08T01:00:00Z"); DB DATETIME
+        # columns (snapshot_version / views) use the space form ("2026-06-08 01:00:00"). Normalize the ISO report
+        # values here instead of mixing the two formats (attempt 7 failed on the wrong format expectation).
+        d.eq("extra-v4: candidate cutoff_utc (ISO report value)", str(cand.get("data_cutoff_utc") or ""), "2026-06-08T01:00:00Z")
+        d.eq("extra-v4: candidate cutoff_local starts 2026-06-08 09:00", str(cand.get("data_cutoff_local") or "").replace("T", " ")[:16], "2026-06-08 09:00")
         d.check("extra-v4: candidate reconciliation clean", not (cand.get("reconciliation_errors") or []), "errors=%r" % (cand.get("reconciliation_errors"),))
         snap_v4 = db_snapshot()
         d.checkpoint("phase4_v4_extra", snap_v4)
@@ -1976,7 +2254,8 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         v4 = snap_version(snap_v4, 4) or {}
         d.eq("extra-v4: v4 published", v4.get("status"), "published")
         d.eq("extra-v4: v4 batch_id == extra batch", int(v4.get("batch_id") or 0), int(entry_f.get("batch_id") or 0))
-        d.eq("extra-v4: v4 counts (event,ticket,week)", (int(v4.get("event_count") or 0), int(v4.get("ticket_count") or 0), int(v4.get("week_count") or 0)), (29827, 10508, 9))
+        d.eq("extra-v4: v4 counts (event,ticket,week)", (int(v4.get("event_count") or 0), int(v4.get("ticket_count") or 0), int(v4.get("week_count") or 0)), (12, 7, 3))
+        d.eq("extra-v4: v4 data_cutoff_utc", str(v4.get("data_cutoff_utc") or ""), "2026-06-08 01:00:00")
         d.eq("extra-v4: snapshot_version rows", len(snap_v4["snapshot_versions"]), 4)
         d.eq("extra-v4: snapshot_log actions", snap_log_actions(snap_v4), [("PUBLISH", None, 1), ("PUBLISH", 1, 2), ("PUBLISH", 2, 3), ("ROLLBACK", 3, 2), ("ROLLBACK", 2, 1), ("PUBLISH", 1, 4)])
         last = snap_last_log(snap_v4) or {}
@@ -1986,7 +2265,15 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.eq("extra-v4: last log to_version", int(last.get("to_version") or 0), 4)
         d.eq("extra-v4: last log batch_id == extra batch", int(last.get("batch_id") or 0), int(entry_f.get("batch_id") or 0))
         d.check("extra-v4: last log actor set", bool(last.get("actor")), "actor=%r" % (last.get("actor"),))
-        d.eq("extra-v4: ticket_event rows", snap_v4["ticket_event_count"], 29827)
+        # DEF-03 membership: v4 is built on top of the rolled-back pointer version v1, whose only member is
+        # batch2 (golden); load.py copies the before_version members into snapshot_batch for the new version and
+        # adds the new batch, so v4 gets BOTH (4, batch2) and (4, batch9).  Superseded batches 3 (late) and
+        # 5 (big) stay physically in ticket_event but are never members of v4.
+        # (attempt8 fix: the earlier expectation below forgot (4, batch2); the actual rows are correct.)
+        d.eq("extra-v4: snapshot_batch rows", snap_v4["snapshot_batch"], snap_f0["snapshot_batch"] + [{"snapshot_version": 4, "batch_id": 2}, {"snapshot_version": 4, "batch_id": int(entry_f.get("batch_id") or 0)}])
+        d.eq("extra-v4: v4 member batches = v1 members + extra batch", snap_version_members(snap_v4, 4), [2, int(entry_f.get("batch_id") or 0)])
+        d.eq("extra-v4: member event counts v1/v2/v3/v4", [snap_version_member_events(snap_v4, v) for v in (1, 2, 3, 4)], [11, 12, 29826, 12])
+        d.eq("extra-v4: ticket_event rows (physical history keeps late/big rows)", snap_v4["ticket_event_count"], 29827)
         d.eq("extra-v4: ticket_event by batch", [(int(r["batch_id"]), int(r["n"])) for r in snap_v4["ticket_event_by_batch"] if int(r["n"]) > 0], [(2, 11), (3, 1), (5, 29814), (9, 1)])
         d.eq("extra-v4: EXTRA-1 ticket_event row count", len(snap_v4["extra_ticket_event"]), 1)
         if snap_v4["extra_ticket_event"]:
@@ -1995,79 +2282,120 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
             d.eq("extra-v4: EXTRA-1 event fields (site_code/team_code are dim codes)", (et.get("source"), et.get("event_id"), et.get("ticket_id"), et.get("site_code"), et.get("team_code"), et.get("priority"), et.get("event_type")), ("helpdesk", "EXTRA-CREATE-1", "EXTRA-1", "east", "team1", "P2", "CREATE"))
         d.eq("extra-v4: conflict ticket G still absent", snap_v4["conflict_ticket_event_count"], 0)
         d.eq("extra-v4: import_batch rows", len(snap_v4["import_batches"]), 9)
-        d.eq("extra-v4: v4 weekly_ticket ticket_keys", int((snap_weekly_version_rows(snap_v4, 4) or {}).get("ticket_keys") or 0), 10508)
-        # views: golden+late+big+extra; 05-25/06-01 identical to big, 06-08..07-20 carry EXTRA-1 (open, overdue)
+        d.eq("extra-v4: v4 weekly_ticket ticket_keys", int((snap_weekly_version_rows(snap_v4, 4) or {}).get("ticket_keys") or 0), 7)
+        d.eq("extra-v4: v4 weekly_ticket rows_count", int((snap_weekly_version_rows(snap_v4, 4) or {}).get("rows_count") or 0), 13)
+        # views: v4 = golden + EXTRA-1 only (v1 members + extra batch); late/big rows are not resurrected
         ps = snap_published_status(snap_v4) or {}
-        big_state = expected_state("big")
+        golden_state = expected_state("golden")
         d.eq("extra-v4: v_published_status snapshot_version", int(ps.get("snapshot_version") or 0), 4)
         d.eq("extra-v4: v_published_status fixture_name", str(ps.get("fixture_name") or ""), "extra")
         d.eq("extra-v4: v_published_status file_name", str(ps.get("file_name") or ""), "rollback_extra.csv")
-        d.eq("extra-v4: v_published_status counts (event,ticket,week)", (int(ps.get("event_count") or 0), int(ps.get("ticket_count") or 0), int(ps.get("week_count") or 0)), (29827, 10508, 9))
-        d.eq("extra-v4: v_published_status data_cutoff_text", str(ps.get("data_cutoff_text") or ""), "2026-07-20 00:00")
-        d.eq("extra-v4: v_published_status latest_week_start_text", str(ps.get("latest_week_start_text") or ""), "2026-07-20")
+        d.eq("extra-v4: v_published_status counts (event,ticket,week)", (int(ps.get("event_count") or 0), int(ps.get("ticket_count") or 0), int(ps.get("week_count") or 0)), (12, 7, 3))
+        d.eq("extra-v4: v_published_status data_cutoff_utc", str(ps.get("data_cutoff_utc") or ""), "2026-06-08 01:00:00")
+        d.eq("extra-v4: v_published_status data_cutoff_local", str(ps.get("data_cutoff_local") or ""), "2026-06-08 09:00:00")
+        d.eq("extra-v4: v_published_status data_cutoff_text", str(ps.get("data_cutoff_text") or ""), "2026-06-08 09:00")
+        d.eq("extra-v4: v_published_status latest_week_start_text", str(ps.get("latest_week_start_text") or ""), "2026-06-08")
         d.eq("extra-v4: v_published_status latest_is_complete", int(ps.get("latest_is_complete") or 0), 0)
-        big_weeks = big_state.get("weeks") or []
+        golden_weeks = golden_state.get("weeks") or []
         got_weeks = [str(w["week_start"]) for w in (snap_v4["weekly_totals"] or [])]
-        d.eq("extra-v4: v_weekly_summary weeks", got_weeks, [w["week_start"] for w in big_weeks])
-        for w in big_weeks:
+        d.eq("extra-v4: v_weekly_summary weeks", got_weeks, [w["week_start"] for w in golden_weeks])
+        d.eq("extra-v4: v_weekly_summary week count", len(got_weeks), 3)
+        for w in golden_weeks:
             wk = w["week_start"]
             t = dict(w.get("totals") or {})
             if wk < EXTRA_WEEK:
-                assert_week(d, "extra-v4 (unchanged)", snap_v4, wk, t, "big")
+                assert_week(d, "extra-v4 (unchanged from golden)", snap_v4, wk, t, "golden")
                 continue
-            adjusted = dict(t)
-            adjusted["open_at_end"] = int(t.get("open_at_end") or 0) + 1
-            adjusted["overdue_unreplied"] = int(t.get("overdue_unreplied") or 0) + 1
-            if wk == EXTRA_WEEK:
-                adjusted["new_tickets"] = int(t.get("new_tickets") or 0) + 1
-                adjusted["first_reply_due"] = int(t.get("first_reply_due") or 0) + 1
-                adjusted["first_reply_rate"] = {"rate_percent": round(100.0 * int(t.get("first_reply_met") or 0) / (int(t.get("first_reply_due") or 0) + 1), 2)}
-            else:
-                # EXTRA-1 is already open at the start of every following week (# created 2026-06-08 09:00 Beijing)
-                adjusted["open_at_start"] = int(t.get("open_at_start") or 0) + 1
-            assert_week(d, "extra-v4 (+EXTRA-1)", snap_v4, wk, adjusted, "big")
+            # 06-08 is NOT golden's totals + a quiet EXTRA-1 row: v4's cutoff moves from 06-08 00:00 to
+            # 06-08 09:00 Beijing (EXTRA-1's CREATE), which makes golden's still-unreplied tickets due/overdue:
+            #   E  CREATE 06-07 23:30 P2 -> due 06-08 03:30 <= 09:00, open, no reply, not new this week -> overdue
+            #   F  CREATE 06-08 00:00 P1 -> due 06-08 01:00 <= 09:00, open, no reply -> first_reply_due=1, overdue=1 (pending=0)
+            #   EXTRA-1 CREATE 06-08 09:00 P2 -> due 06-08 13:00 > 09:00, open, no reply -> pending=1 (not due/overdue)
+            # totals: open_start 4 (A,C,D,E), new 2 (F,EXTRA-1), resolved 0, reopened 0, open_end 6 (A,C,D,E,F,EXTRA-1),
+            # met 0, due 1 (F), pending 1 (EXTRA-1), overdue 4 (A,D,E,F), first_reply_rate 0/1 = 0.00% (NOT NULL).
+            adjusted = {
+                "open_at_start": 4, "new_tickets": 2, "resolved_count": 0, "reopened_count": 0,
+                "open_at_end": 6, "first_reply_met": 0, "first_reply_due": 1,
+                "first_reply_pending": 1, "overdue_unreplied": 4,
+                "first_reply_rate": {"rate_percent": 0.0},
+            }
+            assert_week(d, "extra-v4 (+EXTRA-1)", snap_v4, wk, adjusted, "golden")
         w_extra = snap_week(snap_v4, EXTRA_WEEK) or {}
-        d.check("extra-v4: 06-08 first_reply_rate_pct == 57.39", abs(float(w_extra.get("first_reply_rate_pct")) - 57.39) < 0.005, "actual=%r" % (w_extra.get("first_reply_rate_pct"),))
-        d.check("extra-v4: 06-08 new tickets == 1760", int(w_extra.get("new_tickets") or 0) == 1760, "actual=%r" % (w_extra.get("new_tickets"),))
-        d.check("extra-v4: 06-08 open_at_end == 705", int(w_extra.get("open_at_end") or 0) == 705, "actual=%r" % (w_extra.get("open_at_end"),))
-        d.check("extra-v4: 06-08 overdue_unreplied == 252", int(w_extra.get("overdue_unreplied") or 0) == 252, "actual=%r" % (w_extra.get("overdue_unreplied"),))
-        d.check("extra-v4: v_weekly_new_list 06-08 count == 1760", snap_week_new_count(snap_v4, EXTRA_WEEK) == 1760, "actual=%r" % (snap_week_new_count(snap_v4, EXTRA_WEEK),))
-        d.check("extra-v4: EXTRA-1 in v_weekly_new_list 06-08", EXTRA_TICKET_CODE in (snap_v4.get("weekly_new_extra_week") or []), "sample=%r" % ((snap_v4.get("weekly_new_extra_week") or [])[:5],))
-        d.check("extra-v4: 06-01 weekly_new_list unchanged (4 tickets)", snap_v4.get("weekly_new_0601") == ["helpdesk:B", "helpdesk:C", "helpdesk:D", "helpdesk:E"], "actual=%r" % (snap_v4.get("weekly_new_0601"),))
+        d.check("extra-v4: 06-08 first_reply_rate_pct is 0.0 (0/1)", w_extra.get("first_reply_rate_pct") is not None and abs(float(w_extra.get("first_reply_rate_pct")) - 0.0) < 0.005, "actual=%r" % (w_extra.get("first_reply_rate_pct"),))
+        d.eq("extra-v4: 06-08 totals (open_start,new,res,reo,open_end,met,due,pending,overdue)", (int(w_extra.get("open_at_start") or 0), int(w_extra.get("new_tickets") or 0), int(w_extra.get("resolved_count") or 0), int(w_extra.get("reopened_count") or 0), int(w_extra.get("open_at_end") or 0), int(w_extra.get("first_reply_met") or 0), int(w_extra.get("first_reply_due") or 0), int(w_extra.get("first_reply_pending") or 0), int(w_extra.get("overdue_unreplied") or 0)), (4, 2, 0, 0, 6, 0, 1, 1, 4))
+        d.eq("extra-v4: weekly_new_counts", [(str(r["week_start"]), int(r["n"])) for r in (snap_v4["weekly_new_counts"] or [])], [("2026-05-25", 1), ("2026-06-01", 4), ("2026-06-08", 2)])
+        d.eq("extra-v4: v_weekly_new_list 06-08", snap_v4.get("weekly_new_extra_week"), ["helpdesk:EXTRA-1", "helpdesk:F"])
+        d.eq("extra-v4: 06-01 weekly_new_list unchanged (4 tickets)", snap_v4.get("weekly_new_0601"), ["helpdesk:B", "helpdesk:C", "helpdesk:D", "helpdesk:E"])
+        fw = snap_v4.get("followup_extra_week") or []
+        d.eq("extra-v4: v_followup_list 06-08 ticket codes", [str(r["ticket_code"]) for r in fw], ["helpdesk:A", "helpdesk:C", "helpdesk:D", "helpdesk:E", "helpdesk:EXTRA-1", "helpdesk:F"])
+        # cutoff 09:00 makes E (due 03:30) and F (due 01:00) overdue; only EXTRA-1 (due 13:00) is still pending
+        d.eq("extra-v4: v_followup_list 06-08 overdue codes", sorted(str(r["ticket_code"]) for r in fw if int(r.get("is_overdue_unreplied") or 0) == 1), ["helpdesk:A", "helpdesk:D", "helpdesk:E", "helpdesk:F"])
+        d.eq("extra-v4: v_followup_list 06-08 pending codes", sorted(str(r["ticket_code"]) for r in fw if int(r.get("is_first_reply_pending") or 0) == 1), ["helpdesk:EXTRA-1"])
         f_up = snap_v4.get("followup_extra") or []
         d.eq("extra-v4: v_followup_list 06-08 EXTRA-1 rows", len(f_up), 1)
         if f_up:
             fu = f_up[0]
-            d.eq("extra-v4: EXTRA-1 followup flags (open,overdue,pending,last_status)", (int(fu.get("open_at_end") or 0), int(fu.get("is_overdue_unreplied") or 0), int(fu.get("is_first_reply_pending") or 0), str(fu.get("last_status_text") or "")), (1, 1, 0, "开放"))
-        d.eq("extra-v4: EXTRA-1 not in v_pending_list 06-08", snap_v4.get("pending_extra") or [], [])
+            d.eq("extra-v4: EXTRA-1 followup flags (open,overdue,pending,last_status)", (int(fu.get("open_at_end") or 0), int(fu.get("is_overdue_unreplied") or 0), int(fu.get("is_first_reply_pending") or 0), str(fu.get("last_status_text") or "")), (1, 0, 1, "开放"))
+        f_f = [r for r in fw if str(r.get("ticket_code")) == "helpdesk:F"]
+        d.eq("extra-v4: v_followup_list 06-08 F row count", len(f_f), 1)
+        if f_f:
+            d.eq("extra-v4: F followup flags (open,overdue,pending,last_status)", (int(f_f[0].get("open_at_end") or 0), int(f_f[0].get("is_overdue_unreplied") or 0), int(f_f[0].get("is_first_reply_pending") or 0), str(f_f[0].get("last_status_text") or "")), (1, 1, 0, "开放"))
+        pw = snap_v4.get("pending_extra_week") or []
+        d.eq("extra-v4: v_pending_list 06-08 ticket codes", [str(r["ticket_code"]) for r in pw], ["helpdesk:EXTRA-1"])
+        p_up = snap_v4.get("pending_extra") or []
+        d.eq("extra-v4: v_pending_list 06-08 EXTRA-1 rows", len(p_up), 1)
+        if p_up:
+            pu = p_up[0]
+            d.eq("extra-v4: EXTRA-1 pending row (open,last_status,due_local)", (int(pu.get("open_at_end") or 0), str(pu.get("last_status_text") or ""), str(pu.get("due_local") or "")), (1, "开放", "2026-06-08 13:00"))
         et_rows = snap_v4.get("extra_weekly_ticket") or []
-        d.eq("extra-v4: weekly_ticket rows for EXTRA-1", len(et_rows), 7)
-        d.eq("extra-v4: EXTRA-1 weeks", [str(r["week_start"]) for r in et_rows], ["2026-06-08", "2026-06-15", "2026-06-22", "2026-06-29", "2026-07-06", "2026-07-13", "2026-07-20"])
+        d.eq("extra-v4: weekly_ticket rows for EXTRA-1", len(et_rows), 1)
         if et_rows:
             r0 = et_rows[0]
-            d.eq("extra-v4: EXTRA-1 06-08 weekly_ticket (is_new,open,met,due,pending,overdue)", (int(r0.get("is_new") or 0), int(r0.get("open_at_end") or 0), int(r0.get("is_first_reply_met") or 0), int(r0.get("is_first_reply_due") or 0), int(r0.get("is_first_reply_pending") or 0), int(r0.get("is_overdue_unreplied") or 0)), (1, 1, 0, 1, 0, 1))
-        for r in et_rows[1:]:
-            wk = str(r["week_start"])
-            d.check("extra-v4: EXTRA-1 " + wk + " open at end and overdue", int(r.get("open_at_end") or 0) == 1 and int(r.get("is_overdue_unreplied") or 0) == 1, "row=%r" % (r,))
-            d.check("extra-v4: EXTRA-1 " + wk + " not new / not met / not pending", int(r.get("is_new") or 0) == 0 and int(r.get("is_first_reply_met") or 0) == 0 and int(r.get("is_first_reply_pending") or 0) == 0, "row=%r" % (r,))
+            d.eq("extra-v4: EXTRA-1 weekly_ticket row (version,week,is_new,open,met,due,pending,overdue)", (int(r0.get("snapshot_version") or 0), str(r0.get("week_start") or ""), int(r0.get("is_new") or 0), int(r0.get("open_at_end") or 0), int(r0.get("is_first_reply_met") or 0), int(r0.get("is_first_reply_due") or 0), int(r0.get("is_first_reply_pending") or 0), int(r0.get("is_overdue_unreplied") or 0)), (4, "2026-06-08", 1, 1, 0, 0, 1, 0))
         st_f = run_status_cmd(d, "after-v4-extra")
         st_fd = _status_digest(st_f)
         d.eq("extra-v4: status published_version", st_fd["published_version"], 4)
+        d.eq("extra-v4: status published_by_batch == extra batch", st_fd.get("published_by_batch"), int(entry_f.get("batch_id") or 0))
         d.eq("extra-v4: status active_imports", st_fd["active_imports"], 0)
         d.eq("extra-v4: status import_batches", st_fd["import_batches"], 9)
         d.eq("extra-v4: Metabase healthy", http_health(d.web_port).get("ok"), True)
-        d.note("phase4: v4 = golden+late+big+extra (ticket_event is append-only; rollback only moves the pointer), so cutoff stays 2026-07-20 and weeks stay 9 instead of golden+extra; validate is not run after v4 because validate_state compares the expected fixture state")
+        # view isolation at v4 (DEF-03): only v1 member batch 2 + extra batch 9 are exposed (12 events);
+        # the superseded late (batch3) and big (batch5) physical rows must not leak into any view
+        assert_detail_views(
+            d, "extra-v4", snap_v4, version=4,
+            event_ids=_fixture_event_ids("golden") + ["EXTRA-CREATE-1"],
+            ticket_keys=7,
+            timeline_batches=[(2, 11), (9, 1)], detail_batches=[(2, 11), (9, 1)],
+            week_0608_rows=[
+                ("helpdesk:F", "EVT-HELPDESK-F-01", "CREATE", 2, 1, "2026-06-08 00:00:00"),
+                ("helpdesk:EXTRA-1", "EXTRA-CREATE-1", "CREATE", 9, 4, "2026-06-08 09:00:00"),
+            ],
+            include_d02=False, include_extra=True,
+        )
+        d.note("phase4: DEF-03 semantics verified: v4 = v1 member events (golden, 11) + EXTRA-1 (1) = 12 events / 7 tickets / 3 weeks / cutoff 2026-06-08 09:00 Beijing; late and big rows remain physically in ticket_event (29827 rows) but are not members of v4 (snapshot_batch v4 = [batch2, batch9]); 06-08 week with cutoff 09:00 = open_start 4, new 2, open_end 6, met 0, due 1 (F), pending 1 (EXTRA-1), overdue 4 (A,D,E,F), rate 0/1 = 0.00%; validate is not run after v4 because validate_state compares the expected fixture state")
         d.deviations.append({
-            "item": "v4 materialization after rollback",
-            "expected_in_plan": "v4 assumed golden+extra (cutoff 2026-06-08, 3 weeks)",
-            "actual": "ticket_event is append-only and rollback only moves published_snapshot; v4 = golden + late + big + extra = 29827 events / 10508 tickets / 9 weeks / cutoff 2026-07-20 00:00 Beijing; 06-08 gains new=1760, open_at_end=705, first_reply_due=1753, overdue=252, rate=57.39%",
-            "why": "src/load.py always computes the next candidate from ALL ticket_event rows; rollback does not delete event history (by design)",
+            "item": "phase4 order: duplicate/conflict checks before rollback (DEF-03)",
+            "expected_in_plan": "rollback 3->2 -> rollback 2->1 -> renamed late duplicate -> conflict -> late again duplicate -> extra",
+            "actual": "renamed late duplicate, conflict rejected and late-again duplicate run while v3 (big) is published; then rollback 3->2 (late), rollback 2->1 (golden); then extra -> v4",
+            "why": "under the new snapshot_batch membership (DEF-03) _load_existing only reads rows whose batch is a member of the published version. After rolling back to v1 the late batch is not a member, so re-importing late would COMMIT a new version instead of duplicate. At v3 the late row (batch3) is a member and the golden rows (batch2) are members, so duplicate/conflict detection is still exercised against real rows; the rollback steps then verify pointer + view reversion (and that snapshot_batch is unchanged).",
+        })
+        d.deviations.append({
+            "item": "v4 materialization after rollback (DEF-03)",
+            "expected_in_plan": "v4 = rolled-back target version (golden, 11 events) + extra row = 12 events / 7 tickets / 3 weeks / cutoff 2026-06-08 09:00 Beijing",
+            "actual": "v4 = golden + EXTRA-1 = 12 events / 7 tickets / 3 weeks / cutoff 2026-06-08 09:00 Beijing; ticket_event keeps superseded late/big rows (29827 physical rows); snapshot_batch v4 = [batch2, batch9]; 06-08 = open_start 4, new 2, open_end 6, met 0, due 1, pending 1, overdue 4, rate 0/1 = 0.00%; 05-25 and 06-01 identical to golden",
+            "why": "load.py builds the candidate from ticket_event rows whose batch is in snapshot_batch for the pointer version, inherits the pointer version members into snapshot_batch for the new version and numbers the version MAX(snapshot_version)+1 (4); rollback only moves published_snapshot and never deletes ticket_event rows.",
         })
         d.deviations.append({
             "item": "validate --fixture golden after v4",
             "expected_in_plan": "validate golden after extra import",
             "actual": "not run after v4",
-            "why": "validate_state compares the published state against the expected fixture state; v4 is golden+late+big+extra, so validate would fail on expected-vs-actual even though validate_batches now tolerates unknown fixture names (warning). DB/view assertions cover v4 instead.",
+            "why": "validate_state compares the published state against the expected fixture state; v4 is golden+extra (7 tickets / 12 events), so validate would fail on expected-vs-actual. DB/view assertions cover v4 instead.",
+        })
+        d.deviations.append({
+            "item": "snapshot_log row count wording (6 rows, not 7)",
+            "expected_in_plan": "snapshot_log 7 rows with 2 ROLLBACK entries",
+            "actual": "snapshot_log has 6 rows (log_id 1, 2, 4, 5, 6, 7) including 2 ROLLBACK rows; max(log_id)=7",
+            "why": "the crashed before_commit transaction in phase 3 consumed auto-increment log_id 3 and was rolled back, so log_id 3 is a gap. The 6 rows are PUBLISH x4 (None->1, 1->2, 2->3, 1->4) + ROLLBACK x2 (3->2, 2->1), consistent with uat.md B9; the '7' figure refers to max(log_id)=7 / the #7 entry (PUBLISH 1->4).",
         })
         d.deviations.append({
             "item": "setup-metabase invoked directly",
@@ -2084,48 +2412,42 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.deviations.append({
             "item": "candidate_version in import assertions (attempt 1 fix)",
             "expected_in_plan": "import report carries candidate_version on every outcome",
-            "actual": "derived in the drill script: committed -> after_version (== publish.to_version); interrupted before_commit -> report candidate_version; rejected -> before_version+1; duplicate -> before_version+1. load.py was not modified.",
+            "actual": "derived in the drill script: committed -> after_version (== publish.to_version); interrupted before_commit -> report candidate_version; rejected/duplicate -> before_version+1. load.py was not modified.",
             "why": "load.py only writes candidate_version in the crash_stage=before_commit interrupted report; committed reports use after_version and rejected reports only have before_version. Attempt 1 stopped at the first assertion (golden-v1 candidate_version=None); fixed by deriving the value in the drill script.",
+        })
+        d.deviations.append({
+            "item": "extra-v4 06-08 week expectations (attempt 9 fix)",
+            "expected_in_plan": "v4 06-08 week derived from golden 06-08 totals + EXTRA-1 (pending 2, overdue 2, due 0, rate NULL)",
+            "actual": "06-08 = open_start 4, new 2 (F, EXTRA-1), open_end 6, met 0, due 1, pending 1, overdue 4, rate 0/1 = 0.00%",
+            "why": "golden's cutoff is 2026-06-08 00:00 Beijing, but v4's cutoff is EXTRA-1's occurred_at = 2026-06-08 09:00 Beijing. That 9-hour shift makes E (CREATE 06-07 23:30 P2, due 03:30) and F (CREATE 06-08 00:00 P1, due 01:00) due-and-overdue instead of not-yet-due; only EXTRA-1 (CREATE 09:00 P2, due 13:00) is pending. The product code and DB/view values were correct; the test expectation copied golden's 00:00 numbers. Attempt 9 stopped at extra-v4 first_reply_due (actual=1 expected=0, 1316/1317).",
         })
         rec = {
             "run_id": d.run_id, "db_port": d.db_port, "web_port": d.web_port,
             "actor": actor,
-            "rollback_3_to_2": {"step": rb_a, "validate": val_a, "verify": ver_a,
-                                 "state": {"published_version": snap_published_version(snap_a), "status": st_ad,
-                                           "snapshot_versions": snap_a["snapshot_versions"], "snapshot_log": snap_a["snapshot_log"],
-                                           "published_status": snap_a["published_status"], "weekly_totals": snap_a["weekly_totals"],
-                                           "followup_0601": snap_a["followup_0601"], "pending_0601": snap_a["pending_0601"]}},
-            "rollback_2_to_1": {"step": rb_b, "validate": val_b, "verify": ver_b,
-                                 "state": {"published_version": snap_published_version(snap_b), "status": st_bd,
-                                           "snapshot_versions": snap_b["snapshot_versions"], "snapshot_log": snap_b["snapshot_log"],
-                                           "published_status": snap_b["published_status"], "weekly_totals": snap_b["weekly_totals"],
-                                           "followup_0601": snap_b["followup_0601"], "pending_0601": snap_b["pending_0601"]}},
-            "renamed_late_duplicate": {"import": entry_c, "report": rep_c, "csv": str(renamed_csv), "csv_sha256": sha256_file(renamed_csv),
-                                       "validate": val_c,
-                                       "state": {"published_version": snap_published_version(snap_c), "snapshot_log": snap_c["snapshot_log"],
-                                                 "import_batches": snap_c["import_batches"], "published_status": snap_c["published_status"]}},
-            "conflict_rejected": {"import": entry_d, "report": rep_d, "validate": val_d,
+            "renamed_late_duplicate": {"import": entry_a, "report": rep_a, "csv": str(renamed_csv), "csv_sha256": sha256_file(renamed_csv),
+                                       "validate": val_a,
+                                       "state": _state_summary(snap_r)},
+            "conflict_rejected": {"import": entry_b, "report": rep_b, "validate": val_b,
                                    "expected_reject_rows": [{"row_no": r, "error_code": c} for r, c in (exp_pairs or [])],
-                                   "state": {"published_version": snap_published_version(snap_d), "snapshot_log": snap_d["snapshot_log"],
-                                             "import_batches": snap_d["import_batches"], "published_status": snap_d["published_status"],
-                                             "conflict_ticket_event_count": snap_d["conflict_ticket_event_count"],
-                                             "reject_rows": [r for r in snap_d["reject_rows"] if int(r["batch_id"]) == int(entry_d.get("batch_id") or 0)]}},
-            "late_again_duplicate": {"import": entry_e, "report": rep_e, "validate": val_e,
-                                      "state": {"published_version": snap_published_version(snap_e), "snapshot_log": snap_e["snapshot_log"],
-                                                "import_batches": snap_e["import_batches"], "published_status": snap_e["published_status"]}},
+                                   "state": dict(_state_summary(snap_cf), conflict_ticket_event_count=snap_cf["conflict_ticket_event_count"],
+                                                   reject_rows=[r for r in snap_cf["reject_rows"] if int(r["batch_id"]) == int(entry_b.get("batch_id") or 0)])},
+            "late_again_duplicate": {"import": entry_c, "report": rep_c, "validate": val_c,
+                                      "state": _state_summary(snap_la)},
+            "rollback_3_to_2": {"step": rb_d, "validate": val_d, "verify": ver_d,
+                                 "state": dict(_state_summary(snap_rb2), status=st_dd, weekly_totals=snap_rb2["weekly_totals"],
+                                                followup_0601=snap_rb2["followup_0601"], pending_0601=snap_rb2["pending_0601"])},
+            "rollback_2_to_1": {"step": rb_e, "validate": val_e, "verify": ver_e,
+                                 "state": dict(_state_summary(snap_rb1), status=st_ed, weekly_totals=snap_rb1["weekly_totals"],
+                                                followup_0601=snap_rb1["followup_0601"], pending_0601=snap_rb1["pending_0601"])},
             "extra_v4": {"import": entry_f, "report": rep_f, "csv": str(extra_csv), "csv_sha256": sha256_file(extra_csv),
                          "csv_content": extra_csv.read_text(encoding="utf-8"),
-                         "state": {"published_version": snap_published_version(snap_v4), "status": st_fd,
-                                   "import_batches": snap_v4["import_batches"], "snapshot_versions": snap_v4["snapshot_versions"],
-                                   "snapshot_log": snap_v4["snapshot_log"], "ticket_event_count": snap_v4["ticket_event_count"],
-                                   "ticket_event_by_batch": snap_v4["ticket_event_by_batch"], "extra_ticket_event": snap_v4["extra_ticket_event"],
-                                   "published_status": snap_v4["published_status"], "weekly_totals": snap_v4["weekly_totals"],
-                                   "followup_0601": snap_v4["followup_0601"], "pending_0601": snap_v4["pending_0601"],
-                                   "followup_extra": snap_v4["followup_extra"], "pending_extra": snap_v4["pending_extra"],
-                                   "extra_weekly_ticket": snap_v4["extra_weekly_ticket"],
-                                   "weekly_new_counts": snap_v4["weekly_new_counts"],
-                                   "weekly_new_0601": snap_v4["weekly_new_0601"],
-                                   "weekly_new_extra_week_count": len(snap_v4["weekly_new_extra_week"] or [])}},
+                         "state": dict(_state_summary(snap_v4), status=st_fd, extra_ticket_event=snap_v4["extra_ticket_event"],
+                                        weekly_totals=snap_v4["weekly_totals"], followup_0601=snap_v4["followup_0601"],
+                                        pending_0601=snap_v4["pending_0601"], followup_extra=snap_v4["followup_extra"],
+                                        pending_extra=snap_v4["pending_extra"], followup_extra_week=snap_v4["followup_extra_week"],
+                                        pending_extra_week=snap_v4["pending_extra_week"], extra_weekly_ticket=snap_v4["extra_weekly_ticket"],
+                                        weekly_new_counts=snap_v4["weekly_new_counts"], weekly_new_0601=snap_v4["weekly_new_0601"],
+                                        weekly_new_extra_week=snap_v4["weekly_new_extra_week"])},
             "deviations": list(d.deviations),
         }
         _write_record(d, "rollback", rec)
@@ -2135,6 +2457,21 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
             "snapshot_log": snap_v4["snapshot_log"],
             "published": snap_v4["published"],
             "snapshot_versions": snap_v4["snapshot_versions"],
+            "snapshot_batch": snap_v4["snapshot_batch"],
+            "version_member_events": snap_v4["version_member_events"],
+            "log_row_count": len(snap_v4["snapshot_log"]),
+            "log_id_sequence": [int(r["log_id"]) for r in snap_v4["snapshot_log"]],
+            "rollback_row_count": len([r for r in snap_v4["snapshot_log"] if str(r["action"]) == "ROLLBACK"]),
+            "view_isolation_v4": {
+                "timeline_summary": snap_v4["timeline_summary"],
+                "timeline_by_batch": snap_v4["timeline_by_batch"],
+                "timeline_event_ids": snap_v4["timeline_event_ids"],
+                "event_detail_summary": snap_v4["event_detail_summary"],
+                "event_detail_by_batch": snap_v4["event_detail_by_batch"],
+                "event_detail_event_ids": snap_v4["event_detail_event_ids"],
+                "event_detail_0601_resolve_reopen": snap_v4["event_detail_0601_resolve_reopen"],
+                "event_detail_week_0608_rows": snap_v4["event_detail_week_0608_rows"],
+            },
         }
         _write_record(d, "snapshot_log", snap_log_rec)
     return rec

@@ -135,7 +135,8 @@ def main(argv=None) -> int:
             ("K6 shows zero-denominator text", k6 is not None and k6[0] == EMPTY_TEXT, f"row={k6!r}"),
             ("K7 pending = 0", k7 is not None and k7[0] == 0, f"row={k7!r}"),
             ("K8 overdue = 0", k8 is not None and k8[0] == 0, f"row={k8!r}"),
-            ("S1 one all-zero row with zero-denominator text", s1 is not None and len(s1) == 12 and s1[0] == "全体" and all(v == 0 for v in s1[1:8]) and s1[8] == "是" and s1[9] == 0 and s1[10] == 0 and s1[11] == EMPTY_TEXT, f"row={s1!r}"),
+            # DEF-05 final 10 columns: 分组,期初,新增,解决次数,重开次数,期末,是否通过,达标分子,到期分母,首响达标率
+            ("S1 one all-zero row with zero-denominator text", s1 is not None and len(s1) == 10 and s1[0] == "全体" and all(v == 0 for v in s1[1:6]) and s1[6] == "是" and s1[7] == 0 and s1[8] == 0 and s1[9] == EMPTY_TEXT, f"row={s1!r}"),
             ("T1 eight weeks of zeros", len(t1) == 8 and all(len(r) == 3 and r[1] == 0 and r[2] == 0 for r in t1), f"rows={t1!r}"),
             ("T2 eight NULL rates", len(t2) == 8 and all(len(r) == 2 and r[1] is None for r in t2), f"rows={t2!r}"),
             ("F0 strip all zeros", f0 is not None and len(f0) == 7 and all(v == 0 for v in f0), f"row={f0!r}"),

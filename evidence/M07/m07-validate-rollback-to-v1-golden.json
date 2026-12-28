@@ -2,10 +2,10 @@
   "run_id": "m07",
   "db_port": 13329,
   "fixture": "golden",
-  "checked_at_utc": "2026-12-28 08:31:31",
+  "checked_at_utc": "2026-12-28 12:49:31",
   "expected_path": "<REPO_ROOT>\\fixtures\\golden\\expected.json",
   "expected_fixture": "golden",
-  "total": 438,
+  "total": 488,
   "failures": 0,
   "warnings": 0,
   "passed": true,
@@ -269,6 +269,138 @@
       "severity": "error"
     },
     {
+      "name": "batch[6] duplicate late: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: input rows > 0",
+      "ok": true,
+      "detail": "input_rows=1",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: duplicate_rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: pointer unchanged (before == after)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw duplicate == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw accepted",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: no reject_row rows",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=1 expected=1 min=2 max=2",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: input rows > 0",
+      "ok": true,
+      "detail": "input_rows=1",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: duplicate_rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: pointer unchanged (before == after)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: raw duplicate == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: raw accepted",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: no reject_row rows",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "batch[8] duplicate late: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=1 expected=1 min=2 max=2",
+      "severity": "error"
+    },
+    {
       "name": "history batch 3 late: outcome",
       "ok": true,
       "detail": "",
@@ -410,6 +542,150 @@
       "name": "history batch 5 big: raw_event row_no sequence contiguous",
       "ok": true,
       "detail": "rows=29826 expected=29826 min=2 max=29827",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: error_code",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: reject_row (row_no,error_code) set",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 2 has reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 2 error_code matches raw_event",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 2 parse_status matches reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 3 has reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 3 error_code matches raw_event",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 3 parse_status matches reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 4 has reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 4 error_code matches raw_event",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: row 4 parse_status matches reject_row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: no reject_row for accepted rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 7 conflict: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=3 expected=3 min=2 max=4",
       "severity": "error"
     },
     {
@@ -2531,7 +2807,13 @@
       "severity": "error"
     },
     {
-      "name": "snapshot v1: event_count == introduced events",
+      "name": "snapshot v1: event_count == version events (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: (source,event_id) unique within version",
       "ok": true,
       "detail": "",
       "severity": "error"
@@ -2561,7 +2843,13 @@
       "severity": "error"
     },
     {
-      "name": "snapshot v2: event_count == introduced events",
+      "name": "snapshot v2: event_count == version events (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: (source,event_id) unique within version",
       "ok": true,
       "detail": "",
       "severity": "error"
@@ -2591,7 +2879,13 @@
       "severity": "error"
     },
     {
-      "name": "snapshot v3: event_count == introduced events",
+      "name": "snapshot v3: event_count == version events (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: (source,event_id) unique within version",
       "ok": true,
       "detail": "",
       "severity": "error"
@@ -2633,7 +2927,13 @@
       "severity": "error"
     },
     {
-      "name": "ticket_event (source,event_id) unique",
+      "name": "ticket_event: every row belongs to a snapshot version (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot_batch: only committed batches and existing versions",
       "ok": true,
       "detail": "",
       "severity": "error"

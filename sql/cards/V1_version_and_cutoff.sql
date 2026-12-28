@@ -1,6 +1,6 @@
 -- V1 数据截至与发布版本
 -- V1：所选周的数据截至（北京时间）、当前发布版本、快照发布时间与完整性；无快照周显示空态说明。
--- Variables: {{week}} (YYYY-MM-DD any day of week, empty/latest = latest week), {{site}} (全部 or code/name), {{team}} (全部 or code/name)
+-- Variables: {{week}} (YYYY-MM-DD any day of week, empty/latest = latest week)
 
 WITH sel AS (
   SELECT COALESCE(

@@ -1,13 +1,13 @@
 {
   "command": "preflight",
   "ok": true,
-  "generated_at_utc": "2026-12-28T05:59:04Z",
+  "generated_at_utc": "2026-12-28T11:36:11Z",
   "home": "<SERVICE_OPS_HOME>",
   "repo_root": "<REPO_ROOT>",
   "summary": {
-    "PASS": 24,
+    "PASS": 23,
     "FAIL": 0,
-    "WARN": 0,
+    "WARN": 1,
     "INFO": 5
   },
   "checks": [
@@ -27,35 +27,35 @@
     },
     {
       "category": "system",
-      "status": "PASS",
-      "message": "memory available 2770 MB / 16078 MB (load 82%)",
+      "status": "WARN",
+      "message": "memory available 1887 MB / 16078 MB (load 88%) (tight: Metabase needs -Xmx1400m plus MySQL; stop idle instances before starting another)",
       "detail": {
         "total_mb": 16077.5,
-        "available_mb": 2770.0,
-        "load_pct": 82,
-        "total_pagefile_mb": 30133.3,
-        "available_pagefile_mb": 4659.6
+        "available_mb": 1887.3,
+        "load_pct": 88,
+        "total_pagefile_mb": 28310.9,
+        "available_pagefile_mb": 1717.4
       }
     },
     {
       "category": "system",
       "status": "PASS",
-      "message": "disk free on runtime home (<SERVICE_OPS_HOME>): 74.53 GB free of 475.46 GB",
+      "message": "disk free on runtime home (<SERVICE_OPS_HOME>): 74.86 GB free of 475.46 GB",
       "detail": {
         "path": "<SERVICE_OPS_HOME>",
         "total_gb": 475.46,
-        "free_gb": 74.53,
+        "free_gb": 74.86,
         "used_pct": 84.3
       }
     },
     {
       "category": "system",
       "status": "PASS",
-      "message": "disk free on repo (<REPO_ROOT>): 74.53 GB free of 475.46 GB",
+      "message": "disk free on repo (<REPO_ROOT>): 74.86 GB free of 475.46 GB",
       "detail": {
         "path": "<REPO_ROOT>",
         "total_gb": 475.46,
-        "free_gb": 74.53,
+        "free_gb": 74.86,
         "used_pct": 84.3
       }
     },
@@ -255,15 +255,21 @@
     {
       "category": "ports",
       "status": "PASS",
-      "message": "port 13000 is free",
+      "message": "port 13000 is in use by managed instance review02 (metabase, pid 20628)",
       "detail": {
         "port": 13000,
-        "owners": [],
+        "owners": [
+          {
+            "pid": 20628,
+            "local": "127.0.0.1:13000",
+            "process": "java.exe"
+          }
+        ],
         "managed": {
-          "run_id": "dev01",
+          "run_id": "review02",
           "service": "metabase",
-          "pid": null,
-          "owned": false
+          "pid": 20628,
+          "owned": true
         }
       }
     },
@@ -274,21 +280,32 @@
       "detail": {
         "port": 13001,
         "owners": [],
-        "managed": null
+        "managed": {
+          "run_id": "restore01",
+          "service": "metabase",
+          "pid": null,
+          "owned": false
+        }
       }
     },
     {
       "category": "ports",
       "status": "PASS",
-      "message": "port 13326 is free",
+      "message": "port 13326 is in use by managed instance review02 (mysqld, pid 23100)",
       "detail": {
         "port": 13326,
-        "owners": [],
+        "owners": [
+          {
+            "pid": 23100,
+            "local": "127.0.0.1:13326",
+            "process": "mysqld.exe"
+          }
+        ],
         "managed": {
-          "run_id": "dev01",
+          "run_id": "review02",
           "service": "mysqld",
-          "pid": null,
-          "owned": false
+          "pid": 23100,
+          "owned": true
         }
       }
     },
@@ -299,35 +316,40 @@
       "detail": {
         "port": 13327,
         "owners": [],
-        "managed": null
+        "managed": {
+          "run_id": "restore01",
+          "service": "mysqld",
+          "pid": null,
+          "owned": false
+        }
       }
     },
     {
       "category": "isolation",
       "status": "INFO",
-      "message": "running mysqld.exe processes: pid 29116 exe=C:\\MySQL\\mysql-8.0.42-winx64\\bin\\mysqld.exe; pid 26144 exe=C:\\MySQL\\mysql-8.0.42-winx64\\bin\\mysqld.exe (only runtime-home instances are ever managed/stopped)",
+      "message": "running mysqld.exe processes: pid 26480 exe=<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe; pid 23100 exe=<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe (only runtime-home instances are ever managed/stopped)",
       "detail": [
         {
-          "pid": 29116,
+          "pid": 26480,
           "name": "mysqld.exe",
-          "exe": "C:\\MySQL\\mysql-8.0.42-winx64\\bin\\mysqld.exe"
+          "exe": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe"
         },
         {
-          "pid": 26144,
+          "pid": 23100,
           "name": "mysqld.exe",
-          "exe": "C:\\MySQL\\mysql-8.0.42-winx64\\bin\\mysqld.exe"
+          "exe": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe"
         }
       ]
     },
     {
       "category": "isolation",
       "status": "INFO",
-      "message": "running java.exe processes: pid 14808 exe=C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe",
+      "message": "running java.exe processes: pid 20628 exe=<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
       "detail": [
         {
-          "pid": 14808,
+          "pid": 20628,
           "name": "java.exe",
-          "exe": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.exe"
+          "exe": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe"
         }
       ]
     },
@@ -336,18 +358,35 @@
       "status": "PASS",
       "message": "runtime mysqld/java live under the runtime home (<SERVICE_OPS_HOME>); system tools are never reused",
       "detail": {
-        "runtime_owned_processes": []
+        "runtime_owned_processes": [
+          {
+            "pid": 26480,
+            "name": "mysqld.exe",
+            "exe": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe"
+          },
+          {
+            "pid": 23100,
+            "name": "mysqld.exe",
+            "exe": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe"
+          },
+          {
+            "pid": 20628,
+            "name": "java.exe",
+            "exe": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe"
+          }
+        ]
       }
     },
     {
       "category": "repo",
       "status": "PASS",
-      "message": "core assets: settings=True, migrations=['001_schema.sql', '002_snapshot_log.sql'], views=['001_report_views.sql', '002_followup_views.sql'], quality=['001_quality_views.sql']",
+      "message": "core assets: settings=True, migrations=['001_schema.sql', '002_snapshot_log.sql', '003_snapshot_batch.sql'], views=['001_report_views.sql', '002_followup_views.sql'], quality=['001_quality_views.sql']",
       "detail": {
         "settings_json": true,
         "sql_migrations": [
           "001_schema.sql",
-          "002_snapshot_log.sql"
+          "002_snapshot_log.sql",
+          "003_snapshot_batch.sql"
         ],
         "sql_views": [
           "001_report_views.sql",
@@ -373,7 +412,8 @@
         "settings_json": true,
         "sql_migrations": [
           "001_schema.sql",
-          "002_snapshot_log.sql"
+          "002_snapshot_log.sql",
+          "003_snapshot_batch.sql"
         ],
         "sql_views": [
           "001_report_views.sql",
@@ -394,38 +434,38 @@
     {
       "category": "repo",
       "status": "PASS",
-      "message": "repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=103",
+      "message": "repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=204",
       "detail": {
         "forbidden_dirs": [],
         "forbidden_files": [],
         "secret_value_hits": [],
         "gitignore_missing": [],
-        "files_scanned": 103,
+        "files_scanned": 204,
         "tracked_forbidden": [],
-        "git_dirty_count": 11
+        "git_dirty_count": 52
       }
     },
     {
       "category": "instances",
       "status": "INFO",
-      "message": "2 existing instance(s) under <SERVICE_OPS_HOME>\\instances",
+      "message": "6 existing instance(s) under <SERVICE_OPS_HOME>\\instances",
       "detail": [
         {
           "run_id": "dev01",
           "role": "primary",
-          "live_state": "stopped",
+          "live_state": "metabase_only",
           "db_port": 13326,
           "web_port": 13000,
           "pids": {
             "mysqld": null,
-            "metabase": null,
+            "metabase": 20628,
             "recorded": {
               "mysqld": null,
               "metabase": null,
               "mysqld_launcher": 32584
             }
           },
-          "health_ok": null
+          "health_ok": true
         },
         {
           "run_id": "lead01",
@@ -443,6 +483,74 @@
             }
           },
           "health_ok": null
+        },
+        {
+          "run_id": "m07",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13329,
+          "web_port": 13003,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 25192
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "restore01",
+          "role": "restore",
+          "live_state": "stopped",
+          "db_port": 13327,
+          "web_port": 13001,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 10920
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "review01",
+          "role": "primary",
+          "live_state": "metabase_only",
+          "db_port": 13326,
+          "web_port": 13000,
+          "pids": {
+            "mysqld": null,
+            "metabase": 20628,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 8880
+            }
+          },
+          "health_ok": true
+        },
+        {
+          "run_id": "review02",
+          "role": "primary",
+          "live_state": "running",
+          "db_port": 13326,
+          "web_port": 13000,
+          "pids": {
+            "mysqld": 23100,
+            "metabase": 20628,
+            "recorded": {
+              "mysqld": 23100,
+              "metabase": 20628,
+              "mysqld_launcher": 26480
+            }
+          },
+          "health_ok": true
         }
       ]
     }
@@ -451,13 +559,19 @@
     {
       "port": 13000,
       "status": "PASS",
-      "message": "port 13000 is free",
-      "owners": [],
+      "message": "port 13000 is in use by managed instance review02 (metabase, pid 20628)",
+      "owners": [
+        {
+          "pid": 20628,
+          "local": "127.0.0.1:13000",
+          "process": "java.exe"
+        }
+      ],
       "managed": {
-        "run_id": "dev01",
+        "run_id": "review02",
         "service": "metabase",
-        "pid": null,
-        "owned": false
+        "pid": 20628,
+        "owned": true
       }
     },
     {
@@ -465,18 +579,29 @@
       "status": "PASS",
       "message": "port 13001 is free",
       "owners": [],
-      "managed": null
+      "managed": {
+        "run_id": "restore01",
+        "service": "metabase",
+        "pid": null,
+        "owned": false
+      }
     },
     {
       "port": 13326,
       "status": "PASS",
-      "message": "port 13326 is free",
-      "owners": [],
+      "message": "port 13326 is in use by managed instance review02 (mysqld, pid 23100)",
+      "owners": [
+        {
+          "pid": 23100,
+          "local": "127.0.0.1:13326",
+          "process": "mysqld.exe"
+        }
+      ],
       "managed": {
-        "run_id": "dev01",
+        "run_id": "review02",
         "service": "mysqld",
-        "pid": null,
-        "owned": false
+        "pid": 23100,
+        "owned": true
       }
     },
     {
@@ -484,7 +609,12 @@
       "status": "PASS",
       "message": "port 13327 is free",
       "owners": [],
-      "managed": null
+      "managed": {
+        "run_id": "restore01",
+        "service": "mysqld",
+        "pid": null,
+        "owned": false
+      }
     }
   ],
   "versions": {
@@ -548,21 +678,21 @@
     },
     "memory": {
       "total_mb": 16077.5,
-      "available_mb": 2770.0,
-      "load_pct": 82,
-      "total_pagefile_mb": 30133.3,
-      "available_pagefile_mb": 4659.6
+      "available_mb": 1887.3,
+      "load_pct": 88,
+      "total_pagefile_mb": 28310.9,
+      "available_pagefile_mb": 1717.4
     },
     "disk_home": {
       "path": "<SERVICE_OPS_HOME>",
       "total_gb": 475.46,
-      "free_gb": 74.53,
+      "free_gb": 74.86,
       "used_pct": 84.3
     },
     "disk_repo": {
       "path": "<REPO_ROOT>",
       "total_gb": 475.46,
-      "free_gb": 74.53,
+      "free_gb": 74.86,
       "used_pct": 84.3
     }
   },
@@ -570,19 +700,19 @@
     {
       "run_id": "dev01",
       "role": "primary",
-      "live_state": "stopped",
+      "live_state": "metabase_only",
       "db_port": 13326,
       "web_port": 13000,
       "pids": {
         "mysqld": null,
-        "metabase": null,
+        "metabase": 20628,
         "recorded": {
           "mysqld": null,
           "metabase": null,
           "mysqld_launcher": 32584
         }
       },
-      "health_ok": null
+      "health_ok": true
     },
     {
       "run_id": "lead01",
@@ -600,11 +730,79 @@
         }
       },
       "health_ok": null
+    },
+    {
+      "run_id": "m07",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13329,
+      "web_port": 13003,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 25192
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "restore01",
+      "role": "restore",
+      "live_state": "stopped",
+      "db_port": 13327,
+      "web_port": 13001,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 10920
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "review01",
+      "role": "primary",
+      "live_state": "metabase_only",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": null,
+        "metabase": 20628,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 8880
+        }
+      },
+      "health_ok": true
+    },
+    {
+      "run_id": "review02",
+      "role": "primary",
+      "live_state": "running",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": 23100,
+        "metabase": 20628,
+        "recorded": {
+          "mysqld": 23100,
+          "metabase": 20628,
+          "mysqld_launcher": 26480
+        }
+      },
+      "health_ok": true
     }
   ],
   "evidence": {
-    "json": "<SERVICE_OPS_HOME>\\evidence\\preflight-20261228T055904Z.json",
+    "json": "<SERVICE_OPS_HOME>\\evidence\\preflight-20261228T113611Z.json",
     "latest": "<SERVICE_OPS_HOME>\\evidence\\preflight.json",
-    "text": "<SERVICE_OPS_HOME>\\evidence\\preflight-20261228T055904Z.txt"
+    "text": "<SERVICE_OPS_HOME>\\evidence\\preflight-20261228T113611Z.txt"
   }
 }

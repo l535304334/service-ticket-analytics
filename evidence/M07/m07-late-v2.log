@@ -2,7 +2,7 @@ argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypas
 rc: 0
 seconds: 0.77
 ----- STDOUT -----
-import: run_id=m07 fixture=late db_port=13329 crash_stage=none
+import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
 {
   "run_id": "m07",
   "fixture_name": "late",
@@ -14,7 +14,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 3,
-  "started_at_utc": "2026-12-28T08:28:43Z",
+  "started_at_utc": "2026-12-28T12:46:33Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -36,7 +36,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none
   "status": "committed",
   "after_version": 2,
   "published": true,
-  "finished_at_utc": "2026-12-28T08:28:43Z",
+  "finished_at_utc": "2026-12-28T12:46:33Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
@@ -46,7 +46,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none
     "ticket_count": 6,
     "event_count": 12
   },
-  "elapsed_ms": 98
+  "elapsed_ms": 105
 }
 
 ===== SUMMARY: import =====
@@ -54,6 +54,10 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none
   "run_id": "m07",
   "fixture": "late",
   "file": "events.csv",
+  "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+  "csv_mode": "official",
+  "fixture_label_only": false,
+  "official_fixture_sha256_match": null,
   "actor": "service-ops-bi-import",
   "db_port": 13329,
   "outcome": "committed",
@@ -72,7 +76,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none
   "error_message": null,
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 98,
+  "elapsed_ms": 105,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-late-v2.json",
   "report_read_from_file": false
 }

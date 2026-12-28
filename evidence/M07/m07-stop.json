@@ -8,7 +8,7 @@
     "groups_failed": 0,
     "passed": true,
     "report": "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json",
-    "report_sha256": "009b2380fa5c3d4996a50bb83c020709b7a44ede2d929236c12aa43b417352ea"
+    "report_sha256": "3cd8a5267304cf169f5d595c8cda96624ad82b998e4ff4044dddcd6fc6a19b2f"
   },
   "stop": {
     "command": "stop",
@@ -18,34 +18,37 @@
     "db_port": 13329,
     "web_port": 13003,
     "metabase": {
-      "pid": 4844,
+      "pid": 25160,
       "web_port": 13003,
       "already_stopped": false,
       "graceful_supported": false,
       "method": "taskkill_force_after_graceful_unsupported",
       "force_used": true,
+      "force_reason": "graceful_unsupported",
+      "graceful_note": "taskkill /PID without /F (rc=1) reported that the process can only be terminated forcefully; taskkill /F used",
+      "stop_policy": "taskkill /PID (no /F) for up to 15s; if still alive or graceful termination unsupported, taskkill /PID /F for up to 30s; then wait up to 20s for the web port to be released",
       "alive_after": false,
       "port_released": true,
       "listeners_after": [],
       "ownership": {
         "owned": true,
-        "pid": 4844,
+        "pid": 25160,
         "cmdline": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java -jar <SERVICE_OPS_HOME>\\metabase\\metabase.jar",
         "reason": null
       },
       "graceful_attempt": {
         "rc": 1,
         "stdout": "",
-        "stderr": "ERROR: The process with PID 4844 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
+        "stderr": "ERROR: The process with PID 25160 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
       },
       "force": {
         "rc": 0,
-        "stdout": "SUCCESS: The process with PID 4844 has been terminated.",
+        "stdout": "SUCCESS: The process with PID 25160 has been terminated.",
         "stderr": ""
       }
     },
     "mysqld": {
-      "pid": 16304,
+      "pid": 18276,
       "port": 13329,
       "already_stopped": false,
       "method": "mysqladmin_shutdown",
@@ -64,7 +67,7 @@
       "listeners_after": [],
       "ownership": {
         "owned": true,
-        "pid": 16304,
+        "pid": 18276,
         "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\my.ini",
         "reason": null
       },
@@ -122,7 +125,7 @@
       "recorded": {
         "mysqld": null,
         "metabase": null,
-        "mysqld_launcher": 25192
+        "mysqld_launcher": 26652
       }
     },
     "metabase_ok": null,
@@ -131,6 +134,7 @@
     "mysql_reachable": false,
     "mysql_version": null,
     "published_version": null,
+    "published_by_batch": null,
     "active_imports": null,
     "import_batches": null,
     "ops_dw_tables": null,
@@ -138,8 +142,8 @@
     "mb_app_tables": null,
     "schema_migrations": null,
     "metabase_stopped_for_backup": false,
-    "started_at_utc": "2026-12-28T08:27:57Z",
-    "stopped_at_utc": "2026-12-28T08:33:36Z",
+    "started_at_utc": "2026-12-28T12:45:53Z",
+    "stopped_at_utc": "2026-12-28T12:51:04Z",
     "last_backup": null,
     "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
   },

@@ -1,0 +1,204 @@
+{
+  "command": "start",
+  "ok": true,
+  "run_id": "review02",
+  "reused_existing": false,
+  "status": "running",
+  "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
+  "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+  "db_port": 13326,
+  "web_port": 13000,
+  "pids": {
+    "mysqld": 28060,
+    "metabase": 30668,
+    "mysqld_launcher": 25204
+  },
+  "launch": {
+    "mysqld": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "mysqld",
+      "pid": 25204
+    },
+    "metabase": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "metabase",
+      "pid": 30668
+    }
+  },
+  "versions": {
+    "java": "25.0.5.1",
+    "mysql": "8.4.7",
+    "metabase": "v0.66.3.4"
+  },
+  "server_info": {
+    "version": "8.4.7",
+    "version_comment": "MySQL Community Server - GPL",
+    "port": 13326,
+    "server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+    "datadir": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\data\\",
+    "session_time_zone": "+00:00",
+    "global_time_zone": "+00:00",
+    "system_time_zone": "??????b??????"
+  },
+  "mysql_vars": {
+    "skip_name_resolve": 1,
+    "local_infile": 0,
+    "secure_file_priv": "NULL",
+    "performance_schema": 0,
+    "log_bin": 0,
+    "innodb_buffer_pool_size": 268435456,
+    "max_connections": 60,
+    "bind_address": "127.0.0.1",
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_unicode_ci"
+  },
+  "metabase_url": "http://127.0.0.1:13000",
+  "metabase_health": {
+    "ok": true,
+    "checked_at_utc": "2026-12-28T10:27:21Z",
+    "startup_seconds": 203.75,
+    "health_attempts": 89,
+    "url": "http://127.0.0.1:13000/api/health",
+    "http_status": 200,
+    "loopback_only": true,
+    "listener_pid": 30668,
+    "mb_app_table_count": 222,
+    "session_properties_ok": true,
+    "version_api": {
+      "date": "2026-12-24",
+      "tag": "v0.66.3.4",
+      "hash": "109866b"
+    },
+    "anon_tracking_enabled": false,
+    "check_for_updates": null,
+    "site_name": null,
+    "launch": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "metabase",
+      "pid": 30668
+    }
+  },
+  "migrations": {
+    "applied_migrations": {
+      "count": 3,
+      "items": [
+        {
+          "file": "migrations/001_schema.sql",
+          "statements": 13,
+          "sha256": "2e9ff1f4cd04e8c96f62d535a17495bb32d26eea4e7e1e9ec0782208d8a13708"
+        },
+        {
+          "file": "migrations/002_snapshot_log.sql",
+          "statements": 1,
+          "sha256": "640f312d5fefc7e1584fad4eb41e9e403757a501d92ee1a7cfc2ecea2a2e4692"
+        },
+        {
+          "file": "migrations/003_snapshot_batch.sql",
+          "statements": 2,
+          "sha256": "05548ba47e0fda94c72343a65d54095926e701c09cf8e542e1ecf81edef1f6d7"
+        }
+      ]
+    },
+    "skipped_migrations": {
+      "count": 0,
+      "items": []
+    },
+    "views": {
+      "count": 2,
+      "items": [
+        {
+          "file": "views/001_report_views.sql",
+          "statements": 6,
+          "sha256": "7c59fb783f622a91473d3d872da3fb1941b2bfba32c1b87438218fe7542b2311"
+        },
+        {
+          "file": "views/002_followup_views.sql",
+          "statements": 5,
+          "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
+        }
+      ]
+    },
+    "quality_views": {
+      "count": 1,
+      "items": [
+        {
+          "file": "quality/001_quality_views.sql",
+          "statements": 5,
+          "sha256": "ad1301a9d4443cdc86ee7a0b79fcbb972fb927fdd234399d87c625b74052b318"
+        }
+      ]
+    },
+    "grants": {
+      "count": 30,
+      "items": [
+        "SELECT ON ops_dw.dim_site -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.dim_team -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.import_batch -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.ticket_event -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_version -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.published_snapshot -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.weekly_period -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.weekly_ticket -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_log -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_dw.snapshot_batch -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_followup_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_opening_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_opening_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_pending_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_pending_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_published_status -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_published_status -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_snapshot_log -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_snapshot_log -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_ticket_timeline -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_ticket_timeline -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_week_dim -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_week_dim -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_new_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_new_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_summary -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_summary -> bi_reader@127.0.0.1"
+      ]
+    },
+    "views_granted": {
+      "count": 10,
+      "items": [
+        "v_event_detail",
+        "v_followup_list",
+        "v_opening_list",
+        "v_pending_list",
+        "v_published_status",
+        "v_snapshot_log",
+        "v_ticket_timeline",
+        "v_week_dim",
+        "v_weekly_new_list",
+        "v_weekly_summary"
+      ]
+    },
+    "warnings": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "timings": {
+    "mysql_start_seconds": 2.16,
+    "metabase_start_seconds": 203.75,
+    "total_seconds": 218.76
+  },
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\review02\\instance.json"
+}

@@ -32,8 +32,13 @@ REPORT_VIEWS = [
 DW_TABLES = [
     "dim_site", "dim_team", "import_batch", "raw_event", "reject_row", "ticket_event",
     "snapshot_version", "published_snapshot", "snapshot_log", "weekly_period",
-    "weekly_ticket", "schema_migration",
+    "weekly_ticket", "snapshot_batch", "schema_migration",
 ]
+# Tables the report-view definer may read: exactly those referenced by the
+# ops_report views (kept in db.OPS_VIEW_OWNER_TABLES).  raw_event, reject_row
+# and schema_migration are deliberately excluded (DEF-07).
+OWNER_READ_TABLES = list(db.OPS_VIEW_OWNER_TABLES)
+OWNER_FORBIDDEN_TABLES = ["raw_event", "reject_row", "schema_migration"]
 DW_QUALITY = ["q_conservation", "q_version_summary", "q_batch_summary", "q_rate_totals", "q_ticket_meta"]
 
 
@@ -132,8 +137,10 @@ def _run_positive(cur, account: str, m: Matrix, grants: list[str]) -> None:
         for v in REPORT_VIEWS:
             _expect_ok(cur, m, account, f"SELECT ops_report.{v}", f"SELECT COUNT(*) FROM ops_report.{v}")
     elif account == "ops_view_owner":
-        for t in ("ticket_event", "weekly_ticket", "weekly_period", "raw_event", "published_snapshot", "snapshot_version", "import_batch"):
+        for t in OWNER_READ_TABLES:
             _expect_ok(cur, m, account, f"SELECT ops_dw.{t}", f"SELECT COUNT(*) FROM ops_dw.{t}")
+        for v in REPORT_VIEWS:
+            _expect_ok(cur, m, account, f"SELECT ops_report.{v} (nested definer chain)", f"SELECT COUNT(*) FROM ops_report.{v}")
     elif account == "mb_runtime":
         _expect_ok(cur, m, account, "SELECT information_schema for mb_app",
                    "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='mb_app'")
@@ -184,6 +191,9 @@ def _run_negative(conn, cur, account: str, m: Matrix) -> None:
         _expect_deny(cur, m, account, "UPDATE ops_dw.import_batch", "UPDATE ops_dw.import_batch SET error_message = error_message WHERE 1=0")
         _expect_deny(cur, m, account, "DELETE from ops_dw.reject_row", "DELETE FROM ops_dw.reject_row WHERE 1=0")
         _expect_deny(cur, m, account, "CREATE TABLE in ops_dw", "CREATE TABLE ops_dw._perm_probe_owner (id INT)")
+        # DEF-07: ingest audit / DDL bookkeeping tables are not readable by the view definer.
+        for t in OWNER_FORBIDDEN_TABLES:
+            _expect_deny(cur, m, account, f"SELECT ops_dw.{t} (audit table hidden)", f"SELECT COUNT(*) FROM ops_dw.{t}")
     elif account == "mb_runtime":
         _expect_deny(cur, m, account, "SELECT ops_dw.ticket_event", "SELECT COUNT(*) FROM ops_dw.ticket_event")
         _expect_deny(cur, m, account, "SELECT ops_report.v_weekly_summary", "SELECT COUNT(*) FROM ops_report.v_weekly_summary")
@@ -217,14 +227,24 @@ def check_grants_matrix(c: Matrix, admin_cur, creds: dict[str, Any]) -> None:
     lg = [r[0] for r in admin_cur.fetchall()]
     ok_loader = all(("ON `ops_dw`.*" in g or "USAGE ON" in g) for g in lg) and any("SELECT, INSERT, UPDATE, DELETE ON `ops_dw`.*" in g or ("SELECT" in g and "INSERT" in g and "UPDATE" in g and "DELETE" in g and "`ops_dw`.*" in g) for g in lg)
     c.add("matrix", "positive", "ops_loader: DML-only grant on ops_dw.*", "SHOW GRANTS FOR ops_loader", ok_loader, " | ".join(lg))
-    # ops_view_owner: SELECT on ops_dw.* plus SELECT on the ops_report views it defines
-    # (needed for the nested view chain; no write/DDL/global privileges).
+    # ops_view_owner: SELECT only on the ops_dw tables referenced by the report
+    # views (table-level grants, no ops_dw.* wildcard, no raw_event/reject_row/
+    # schema_migration), plus SELECT on the ops_report views it defines (needed
+    # for the nested view chain; no write/DDL/global privileges).
     admin_cur.execute("SHOW GRANTS FOR 'ops_view_owner'@'127.0.0.1'")
     og = [r[0] for r in admin_cur.fetchall()]
-    ok_owner = any("SELECT ON `ops_dw`.*" in g for g in og) and all(
-        ("USAGE ON" in g or "SELECT ON `ops_dw`.*" in g or "SELECT ON `ops_report`.`v_" in g) for g in og
-    )
-    c.add("matrix", "positive", "ops_view_owner: SELECT-only on ops_dw.* (+ SELECT on defined ops_report views; no write/DDL)",
+    missing_owner = [t for t in OWNER_READ_TABLES if not any(f"SELECT ON `ops_dw`.`{t}`" in g for g in og)]
+    owner_grants_text = " | ".join(og)
+    c.add("matrix", "positive", "ops_view_owner: SELECT granted on every report-referenced ops_dw table (no wildcard)",
+          "SHOW GRANTS FOR ops_view_owner", not missing_owner, "missing=" + repr(missing_owner) + "; | " + owner_grants_text)
+    forbidden_grants = [g for g in og if "ON `ops_dw`.*" in g or any(f"`ops_dw`.`{t}`" in g for t in OWNER_FORBIDDEN_TABLES)]
+    c.add("matrix", "negative", "ops_view_owner: no wildcard grant and no access to raw_event/reject_row/schema_migration",
+          "SHOW GRANTS FOR ops_view_owner", not forbidden_grants, " | ".join(forbidden_grants) or "none")
+    ok_owner = all((
+        "USAGE ON" in g or any(f"SELECT ON `ops_dw`.`{t}`" in g for t in OWNER_READ_TABLES)
+        or "SELECT ON `ops_report`.`v_" in g
+    ) for g in og) and not forbidden_grants and not missing_owner
+    c.add("matrix", "positive", "ops_view_owner: SELECT-only (tables + defined report views; no write/DDL/global)",
           "SHOW GRANTS FOR ops_view_owner", ok_owner, " | ".join(og))
     # mb_runtime: only on mb_app
     admin_cur.execute("SHOW GRANTS FOR 'mb_runtime'@'127.0.0.1'")

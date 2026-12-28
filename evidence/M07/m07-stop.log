@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\stop.ps1" -RunId m07 -Json
 rc: 0
-seconds: 10.53
+seconds: 9.0
 ----- STDOUT -----
 {
   "command": "stop",
@@ -10,34 +10,37 @@ seconds: 10.53
   "db_port": 13329,
   "web_port": 13003,
   "metabase": {
-    "pid": 4844,
+    "pid": 25160,
     "web_port": 13003,
     "already_stopped": false,
     "graceful_supported": false,
     "method": "taskkill_force_after_graceful_unsupported",
     "force_used": true,
+    "force_reason": "graceful_unsupported",
+    "graceful_note": "taskkill /PID without /F (rc=1) reported that the process can only be terminated forcefully; taskkill /F used",
+    "stop_policy": "taskkill /PID (no /F) for up to 15s; if still alive or graceful termination unsupported, taskkill /PID /F for up to 30s; then wait up to 20s for the web port to be released",
     "alive_after": false,
     "port_released": true,
     "listeners_after": [],
     "ownership": {
       "owned": true,
-      "pid": 4844,
+      "pid": 25160,
       "cmdline": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java -jar <SERVICE_OPS_HOME>\\metabase\\metabase.jar",
       "reason": null
     },
     "graceful_attempt": {
       "rc": 1,
       "stdout": "",
-      "stderr": "ERROR: The process with PID 4844 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
+      "stderr": "ERROR: The process with PID 25160 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
     },
     "force": {
       "rc": 0,
-      "stdout": "SUCCESS: The process with PID 4844 has been terminated.",
+      "stdout": "SUCCESS: The process with PID 25160 has been terminated.",
       "stderr": ""
     }
   },
   "mysqld": {
-    "pid": 16304,
+    "pid": 18276,
     "port": 13329,
     "already_stopped": false,
     "method": "mysqladmin_shutdown",
@@ -56,7 +59,7 @@ seconds: 10.53
     "listeners_after": [],
     "ownership": {
       "owned": true,
-      "pid": 16304,
+      "pid": 18276,
       "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\my.ini",
       "reason": null
     },

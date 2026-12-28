@@ -9,7 +9,7 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 9,
-  "started_at_utc": "2026-12-28T08:32:00Z",
+  "started_at_utc": "2026-12-28T12:49:47Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -21,26 +21,26 @@
   "error_message": null,
   "reject_rows": [],
   "candidate": {
-    "data_cutoff_utc": "2026-07-19T16:00:00Z",
-    "data_cutoff_local": "2026-07-20T00:00:00Z",
-    "week_count": 9,
-    "ticket_count": 10508,
-    "event_count": 29827,
-    "weekly_ticket_rows": 47224,
+    "data_cutoff_utc": "2026-06-08T01:00:00Z",
+    "data_cutoff_local": "2026-06-08T09:00:00Z",
+    "week_count": 3,
+    "ticket_count": 7,
+    "event_count": 12,
+    "weekly_ticket_rows": 13,
     "reconciliation_errors": []
   },
   "status": "committed",
   "after_version": 4,
   "published": true,
-  "finished_at_utc": "2026-12-28T08:32:01Z",
+  "finished_at_utc": "2026-12-28T12:49:47Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
     "to_version": 4,
-    "data_cutoff_utc": "2026-07-19T16:00:00Z",
-    "week_count": 9,
-    "ticket_count": 10508,
-    "event_count": 29827
+    "data_cutoff_utc": "2026-06-08T01:00:00Z",
+    "week_count": 3,
+    "ticket_count": 7,
+    "event_count": 12
   },
-  "elapsed_ms": 3209
+  "elapsed_ms": 145
 }

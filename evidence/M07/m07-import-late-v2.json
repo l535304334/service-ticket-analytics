@@ -9,7 +9,7 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 3,
-  "started_at_utc": "2026-12-28T08:28:43Z",
+  "started_at_utc": "2026-12-28T12:46:33Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -32,7 +32,7 @@
   "status": "committed",
   "after_version": 2,
   "published": true,
-  "finished_at_utc": "2026-12-28T08:28:43Z",
+  "finished_at_utc": "2026-12-28T12:46:33Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
@@ -42,5 +42,5 @@
     "ticket_count": 6,
     "event_count": 12
   },
-  "elapsed_ms": 98
+  "elapsed_ms": 105
 }

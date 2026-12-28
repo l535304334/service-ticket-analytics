@@ -2,10 +2,10 @@
   "run_id": "m07",
   "db_port": 13329,
   "fixture": "golden",
-  "checked_at_utc": "2026-12-28 08:28:24",
+  "checked_at_utc": "2026-12-28 12:46:17",
   "expected_path": "<REPO_ROOT>\\fixtures\\golden\\expected.json",
   "expected_fixture": "golden",
-  "total": 389,
+  "total": 391,
   "failures": 0,
   "warnings": 0,
   "passed": true,
@@ -2297,7 +2297,13 @@
       "severity": "error"
     },
     {
-      "name": "snapshot v1: event_count == introduced events",
+      "name": "snapshot v1: event_count == version events (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: (source,event_id) unique within version",
       "ok": true,
       "detail": "",
       "severity": "error"
@@ -2339,7 +2345,13 @@
       "severity": "error"
     },
     {
-      "name": "ticket_event (source,event_id) unique",
+      "name": "ticket_event: every row belongs to a snapshot version (snapshot_batch)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot_batch: only committed batches and existing versions",
       "ok": true,
       "detail": "",
       "severity": "error"

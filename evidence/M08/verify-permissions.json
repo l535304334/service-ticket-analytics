@@ -1,8 +1,8 @@
 {
-  "run_id": "review01",
+  "run_id": "review02",
   "db_port": 13326,
-  "checked_at_utc": "2026-12-28 06:35:24",
-  "total": 107,
+  "checked_at_utc": "2026-12-28 11:23:44",
+  "total": 126,
   "failures": 0,
   "passed": true,
   "rows": [
@@ -89,10 +89,26 @@
     {
       "account": "matrix",
       "kind": "positive",
-      "check": "ops_view_owner: SELECT-only on ops_dw.* (+ SELECT on defined ops_report views; no write/DDL)",
+      "check": "ops_view_owner: SELECT granted on every report-referenced ops_dw table (no wildcard)",
       "sql": "SHOW GRANTS FOR ops_view_owner",
       "ok": true,
-      "detail": "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
+      "detail": "missing=[]; | GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_site` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_team` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`import_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`published_snapshot` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_version` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`ticket_event` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_period` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_ticket` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
+    },
+    {
+      "account": "matrix",
+      "kind": "negative",
+      "check": "ops_view_owner: no wildcard grant and no access to raw_event/reject_row/schema_migration",
+      "sql": "SHOW GRANTS FOR ops_view_owner",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "account": "matrix",
+      "kind": "positive",
+      "check": "ops_view_owner: SELECT-only (tables + defined report views; no write/DDL/global)",
+      "sql": "SHOW GRANTS FOR ops_view_owner",
+      "ok": true,
+      "detail": "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_site` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_team` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`import_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`published_snapshot` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_version` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`ticket_event` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_period` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_ticket` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
     },
     {
       "account": "matrix",
@@ -326,45 +342,37 @@
       "check": "SHOW GRANTS",
       "sql": "SHOW GRANTS",
       "ok": true,
-      "detail": "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
+      "detail": "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_site` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`dim_team` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`import_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`published_snapshot` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_batch` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`snapshot_version` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`ticket_event` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_period` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_dw`.`weekly_ticket` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1` | GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.dim_site",
+      "sql": "SELECT COUNT(*) FROM ops_dw.dim_site",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.dim_team",
+      "sql": "SELECT COUNT(*) FROM ops_dw.dim_team",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.import_batch",
+      "sql": "SELECT COUNT(*) FROM ops_dw.import_batch",
+      "ok": true,
+      "detail": ""
     },
     {
       "account": "ops_view_owner",
       "kind": "positive",
       "check": "SELECT ops_dw.ticket_event",
       "sql": "SELECT COUNT(*) FROM ops_dw.ticket_event",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "account": "ops_view_owner",
-      "kind": "positive",
-      "check": "SELECT ops_dw.weekly_ticket",
-      "sql": "SELECT COUNT(*) FROM ops_dw.weekly_ticket",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "account": "ops_view_owner",
-      "kind": "positive",
-      "check": "SELECT ops_dw.weekly_period",
-      "sql": "SELECT COUNT(*) FROM ops_dw.weekly_period",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "account": "ops_view_owner",
-      "kind": "positive",
-      "check": "SELECT ops_dw.raw_event",
-      "sql": "SELECT COUNT(*) FROM ops_dw.raw_event",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "account": "ops_view_owner",
-      "kind": "positive",
-      "check": "SELECT ops_dw.published_snapshot",
-      "sql": "SELECT COUNT(*) FROM ops_dw.published_snapshot",
       "ok": true,
       "detail": ""
     },
@@ -379,8 +387,120 @@
     {
       "account": "ops_view_owner",
       "kind": "positive",
-      "check": "SELECT ops_dw.import_batch",
-      "sql": "SELECT COUNT(*) FROM ops_dw.import_batch",
+      "check": "SELECT ops_dw.published_snapshot",
+      "sql": "SELECT COUNT(*) FROM ops_dw.published_snapshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.weekly_period",
+      "sql": "SELECT COUNT(*) FROM ops_dw.weekly_period",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.weekly_ticket",
+      "sql": "SELECT COUNT(*) FROM ops_dw.weekly_ticket",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.snapshot_log",
+      "sql": "SELECT COUNT(*) FROM ops_dw.snapshot_log",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_dw.snapshot_batch",
+      "sql": "SELECT COUNT(*) FROM ops_dw.snapshot_batch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_published_status (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_published_status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_week_dim (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_week_dim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_weekly_summary (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_weekly_summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_followup_list (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_followup_list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_pending_list (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_pending_list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_ticket_timeline (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_ticket_timeline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_event_detail (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_event_detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_weekly_new_list (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_weekly_new_list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_opening_list (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_opening_list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "positive",
+      "check": "SELECT ops_report.v_snapshot_log (nested definer chain)",
+      "sql": "SELECT COUNT(*) FROM ops_report.v_snapshot_log",
       "ok": true,
       "detail": ""
     },
@@ -418,6 +538,33 @@
       "sql": "CREATE TABLE ops_dw._perm_probe_owner (id INT)",
       "ok": true,
       "detail": "denied as expected: OperationalError: (1142, \"CREATE command denied to user 'ops_view_owner'@'127.0.0.1' for table '_perm_probe_owner'\")",
+      "error_code": 1142
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "negative",
+      "check": "SELECT ops_dw.raw_event (audit table hidden)",
+      "sql": "SELECT COUNT(*) FROM ops_dw.raw_event",
+      "ok": true,
+      "detail": "denied as expected: OperationalError: (1142, \"SELECT command denied to user 'ops_view_owner'@'127.0.0.1' for table 'raw_event'\")",
+      "error_code": 1142
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "negative",
+      "check": "SELECT ops_dw.reject_row (audit table hidden)",
+      "sql": "SELECT COUNT(*) FROM ops_dw.reject_row",
+      "ok": true,
+      "detail": "denied as expected: OperationalError: (1142, \"SELECT command denied to user 'ops_view_owner'@'127.0.0.1' for table 'reject_row'\")",
+      "error_code": 1142
+    },
+    {
+      "account": "ops_view_owner",
+      "kind": "negative",
+      "check": "SELECT ops_dw.schema_migration (audit table hidden)",
+      "sql": "SELECT COUNT(*) FROM ops_dw.schema_migration",
+      "ok": true,
+      "detail": "denied as expected: OperationalError: (1142, \"SELECT command denied to user 'ops_view_owner'@'127.0.0.1' for table 'schema_migration'\")",
       "error_code": 1142
     },
     {
@@ -708,6 +855,15 @@
       "sql": "SELECT COUNT(*) FROM ops_dw.weekly_ticket",
       "ok": true,
       "detail": "denied as expected: OperationalError: (1142, \"SELECT command denied to user 'bi_reader'@'127.0.0.1' for table 'weekly_ticket'\")",
+      "error_code": 1142
+    },
+    {
+      "account": "bi_reader",
+      "kind": "negative",
+      "check": "SELECT ops_dw.snapshot_batch (base table hidden)",
+      "sql": "SELECT COUNT(*) FROM ops_dw.snapshot_batch",
+      "ok": true,
+      "detail": "denied as expected: OperationalError: (1142, \"SELECT command denied to user 'bi_reader'@'127.0.0.1' for table 'snapshot_batch'\")",
       "error_code": 1142
     },
     {

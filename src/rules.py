@@ -202,7 +202,11 @@ def _validate_row(row: SourceRow, site_map: dict[str, str], team_map: dict[str, 
         row.reject(ERR_MISSING, f"empty required field: {field}", field)
         return
     if not _token_ok(vals["source"], 16):
-        row.reject(ERR_SOURCE, f"invalid source: {vals['source']!r} (1-16 chars of letters/digits/_-. :)" .replace("_-.", "_-."), "source")
+        row.reject(
+            ERR_SOURCE,
+            f"invalid source: {vals['source']!r} (1-16 chars: start with letter/digit, then letters/digits/_ . : -)",
+            "source",
+        )
         return
     if not _token_ok(vals["event_id"], 64):
         row.reject(ERR_EVENT_ID, f"invalid event_id: {vals['event_id']!r}", "event_id")
@@ -755,10 +759,3 @@ def aggregate(mat: dict[str, Any], site_map: dict[str, str] | None = None, team_
 def week_index(agg: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {w["week_start"]: w for w in agg["weeks"]}
 
-
-def _ticket_key(row: dict[str, Any]) -> tuple[str, str]:
-    return (row["source"], row["ticket_id"])
-
-
-def _ticket_events_map(mat: dict[str, Any]) -> dict[tuple[str, str], list[dict[str, Any]]]:
-    return {}

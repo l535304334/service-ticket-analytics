@@ -5,9 +5,9 @@ seconds: 2.1
 {
   "command": "backup",
   "ok": false,
-  "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 08:29:05.953036\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
+  "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:51.282456\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
 }
 
 ----- STDERR -----
-ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{"batch_id": 4, "fixture_name": "big", "actor": "service-ops-bi-import", "started_at_utc": "2026-12-28 08:29:05.953036"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.
+ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{"batch_id": 4, "fixture_name": "big", "actor": "service-ops-bi-import", "started_at_utc": "2026-12-28 12:46:51.282456"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.
 

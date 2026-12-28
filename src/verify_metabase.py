@@ -55,7 +55,7 @@ ANCHORS = {
     "golden": [
         {"label": "golden 06-01 全部", "week": "2026-06-01", "site": "全部", "team": "全部",
          "k": {"K1": 4, "K2": 1, "K3": 2, "K4": 1, "K5": 4, "K6": "1/3 = 33.33%", "K7": 1, "K8": 2},
-         "s1": ["全体", 1, 4, 2, 1, 4, 4, 0, "是", 1, 3, "33.33%"]},
+         "s1": ["全体", 1, 4, 2, 1, 4, "是", 1, 3, "33.33%"]},
         {"label": "golden 06-01 华东站点/实施一组", "week": "2026-06-01", "site": "华东站点", "team": "实施一组",
          "k": {"K1": 2, "K2": 1, "K3": 1, "K4": 0, "K5": 2, "K6": "1/1 = 100.00%", "K7": 1, "K8": 1}},
         {"label": "golden 06-01 华北站点/实施二组", "week": "2026-06-01", "site": "华北站点", "team": "实施二组",
@@ -64,12 +64,12 @@ ANCHORS = {
          "k": {"K1": 1, "K2": 0, "K3": 0, "K4": 0, "K5": 1, "K6": "0/1 = 0.00%", "K7": 0, "K8": 1}},
         {"label": "golden 06-08 全部（部分周）", "week": "2026-06-08", "site": "全部", "team": "全部",
          "k": {"K1": 1, "K2": 4, "K3": 0, "K4": 0, "K5": 5, "K6": "暂无到期样本", "K7": 1, "K8": 2},
-         "s1": ["全体", 4, 1, 0, 0, 5, 5, 0, "是", 0, 0, "暂无到期样本"]},
+         "s1": ["全体", 4, 1, 0, 0, 5, "是", 0, 0, "暂无到期样本"]},
     ],
     "late": [
         {"label": "late 06-01 全部", "week": "2026-06-01", "site": "全部", "team": "全部",
          "k": {"K1": 4, "K2": 1, "K3": 2, "K4": 1, "K5": 4, "K6": "2/3 = 66.67%", "K7": 1, "K8": 1},
-         "s1": ["全体", 1, 4, 2, 1, 4, 4, 0, "是", 2, 3, "66.67%"]},
+         "s1": ["全体", 1, 4, 2, 1, 4, "是", 2, 3, "66.67%"]},
         {"label": "late 06-01 华南站点/实施三组", "week": "2026-06-01", "site": "华南站点", "team": "实施三组",
          "k": {"K1": 1, "K2": 0, "K3": 0, "K4": 0, "K5": 1, "K6": "1/1 = 100.00%", "K7": 0, "K8": 0}},
         {"label": "late 06-01 华北站点/实施二组", "week": "2026-06-01", "site": "华北站点", "team": "实施二组",
@@ -80,7 +80,7 @@ ANCHORS = {
     "edge": [
         {"label": "edge 09-07 全部", "week": "2026-09-07", "site": "全部", "team": "全部",
          "k": {"K1": 6, "K2": 0, "K3": 4, "K4": 0, "K5": 2, "K6": "3/5 = 60.00%", "K7": 1, "K8": 1},
-         "s1": ["全体", 0, 6, 4, 0, 2, 2, 0, "是", 3, 5, "60.00%"]},
+         "s1": ["全体", 0, 6, 4, 0, 2, "是", 3, 5, "60.00%"]},
         {"label": "edge 09-07 华东站点/实施一组", "week": "2026-09-07", "site": "华东站点", "team": "实施一组",
          "k": {"K1": 3, "K2": 0, "K3": 3, "K4": 0, "K5": 0, "K6": "2/3 = 66.67%", "K7": 0, "K8": 0}},
         {"label": "edge 09-07 华北站点/实施三组", "week": "2026-09-07", "site": "华北站点", "team": "实施三组",
@@ -259,7 +259,7 @@ def expected_s1(conn, week_start, site, team):
         s = _sums(rs)
         calc = s["open_at_start"] + s["new_tickets"] - s["resolved_count"] + s["reopened_count"]
         out.append([label, s["open_at_start"], s["new_tickets"], s["resolved_count"], s["reopened_count"],
-                    s["open_at_end"], calc, s["open_at_end"] - calc, "是" if s["open_at_end"] == calc else "否",
+                    s["open_at_end"], "是" if s["open_at_end"] == calc else "否",
                     s["first_reply_met"], s["first_reply_due"], _pct_str(s["first_reply_met"], s["first_reply_due"])])
 
     mk("全体", rows)
@@ -298,23 +298,23 @@ def _followup(conn, week_start, site, team):
 def expected_f1(conn, week_start, site, team):
     rows = [r for r in _followup(conn, week_start, site, team) if _int(r["is_overdue_unreplied"]) == 1]
     rows.sort(key=lambda r: (r["priority"], -_int(r["overdue_minutes"]), _txt(r["created_at_utc"]), r["ticket_code"]))
-    return [[r["ticket_code"], r["site_name"], r["team_name"], r["priority"], r["created_local"], r["due_local"],
+    return [[r["ticket_code"], r["site_name"], r["priority"], r["created_local"], r["due_local"],
              r["backlog_age_text"], r["overdue_text"], r["has_reply_text"], r["last_status_text"]] for r in rows]
 
 
 def expected_f2(conn, week_start, site, team):
     rows = [r for r in _followup(conn, week_start, site, team) if _int(r["open_at_end"]) == 1]
     rows.sort(key=lambda r: (r["priority"], -_int(r["backlog_age_minutes"]), r["ticket_code"]))
-    return [[r["ticket_code"], r["site_name"], r["team_name"], r["priority"], r["created_local"], r["due_local"],
-             _txt(r["first_reply_local"]), r["has_reply_text"], r["last_status_text"], r["backlog_age_text"],
-             r["is_overdue_text"], "是" if _int(r["is_first_reply_pending"]) == 1 else "否"] for r in rows]
+    return [[r["ticket_code"], r["site_name"], r["priority"], r["created_local"], r["has_reply_text"],
+             r["last_status_text"], r["backlog_age_text"], r["is_overdue_text"],
+             "是" if _int(r["is_first_reply_pending"]) == 1 else "否"] for r in rows]
 
 
 def expected_f3(conn, week_start, site, team):
     rows = _fetch(conn, "SELECT * FROM ops_report.v_weekly_new_list WHERE week_start = %s", (week_start,))
     rows = [r for r in rows if _site_ok(r, site) and _team_ok(r, team)]
     rows.sort(key=lambda r: (r["priority"], _txt(r["created_at_utc"]), r["ticket_code"]))
-    return [[r["ticket_code"], r["site_name"], r["team_name"], r["priority"], r["created_local"], r["due_local"],
+    return [[r["ticket_code"], r["site_name"], r["priority"], r["created_local"], r["due_local"],
              _txt(r["first_reply_local"]), r["has_reply_text"], r["first_reply_result_text"], r["last_status_text"]] for r in rows]
 
 
@@ -322,7 +322,7 @@ def expected_f4(conn, week_start, site, team):
     rows = _fetch(conn, "SELECT * FROM ops_report.v_event_detail WHERE week_start = %s", (week_start,))
     rows = [r for r in rows if _site_ok(r, site) and _team_ok(r, team) and r["event_type"] in ("RESOLVE", "REOPEN")]
     rows.sort(key=lambda r: (_txt(r["occurred_at_utc"]), r["ticket_code"], r["event_id"]))
-    return [[r["ticket_code"], r["site_name"], r["team_name"], r["priority"],
+    return [[r["ticket_code"], r["site_name"], r["priority"],
              {"RESOLVE": "解决", "REOPEN": "重开"}[r["event_type"]], r["occurred_local"], r["event_id"],
              int(r["introduced_version"])] for r in rows]
 
@@ -331,8 +331,8 @@ def expected_f5(conn, week_start, site, team):
     rows = _fetch(conn, "SELECT * FROM ops_report.v_opening_list WHERE week_start = %s", (week_start,))
     rows = [r for r in rows if _site_ok(r, site) and _team_ok(r, team)]
     rows.sort(key=lambda r: (r["priority"], _txt(r["created_at_utc"]), r["ticket_code"]))
-    return [[r["ticket_code"], r["site_name"], r["team_name"], r["priority"], r["created_local"], r["due_local"],
-             r["opening_age_text"], _txt(r["first_reply_local"]), r["has_reply_text"], "开放", r["last_status_text"],
+    return [[r["ticket_code"], r["site_name"], r["priority"], r["created_local"], r["due_local"],
+             r["opening_age_text"], r["has_reply_text"], r["last_status_text"],
              r["is_overdue_text"]] for r in rows]
 
 
@@ -343,7 +343,7 @@ def expected_f6(conn, week_start, site, team):
     out = []
     for r in rows:
         rem = _int(r["remaining_minutes"])
-        out.append([r["ticket_code"], r["site_name"], r["team_name"], r["priority"], r["created_local"], r["due_local"],
+        out.append([r["ticket_code"], r["site_name"], r["priority"], r["created_local"], r["due_local"],
                     r["backlog_age_text"], f"{rem // 60}小时{rem % 60}分", r["has_reply_text"], r["last_status_text"]])
     return out
 
@@ -478,7 +478,7 @@ def verify_card_suite(ck, mb, conn, state, card_ids, week, site, team, label, ke
             _compare_rows(ck, grp, "F3 weekly new list", exp, [list(r) for r in rows])
         elif key == "F4":
             exp = expected_f4(conn, week_start, site, team)
-            act = [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], int(r[7]) if r[7] is not None else None] for r in rows]
+            act = [[r[0], r[1], r[2], r[3], r[4], r[5], int(r[6]) if r[6] is not None else None] for r in rows]
             _compare_rows(ck, grp, "F4 resolve/reopen events", exp, act)
         elif key == "F5":
             exp = expected_f5(conn, week_start, site, team)

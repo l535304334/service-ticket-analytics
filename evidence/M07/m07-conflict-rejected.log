@@ -1,8 +1,8 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture conflict -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-conflict-rejected.json"
 rc: 0
-seconds: 1.17
+seconds: 1.18
 ----- STDOUT -----
-import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
+import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none csv_mode=official
 {
   "run_id": "m07",
   "fixture_name": "conflict",
@@ -14,8 +14,8 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 7,
-  "started_at_utc": "2026-12-28T08:31:52Z",
-  "before_version": 1,
+  "started_at_utc": "2026-12-28T12:48:55Z",
+  "before_version": 3,
   "outcome": "rejected",
   "input_rows": 3,
   "new_rows": 0,
@@ -25,9 +25,9 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
   "error_code": "BATCH_REJECTED",
   "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
   "status": "rejected",
-  "finished_at_utc": "2026-12-28T08:31:52Z",
+  "finished_at_utc": "2026-12-28T12:48:55Z",
   "published": false,
-  "elapsed_ms": 397,
+  "elapsed_ms": 449,
   "reject_rows": [
     {
       "row_no": 0,
@@ -61,13 +61,17 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
   "run_id": "m07",
   "fixture": "conflict",
   "file": "events.csv",
+  "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+  "csv_mode": "official",
+  "fixture_label_only": false,
+  "official_fixture_sha256_match": null,
   "actor": "service-ops-bi-import",
   "db_port": 13329,
   "outcome": "rejected",
   "status": "rejected",
   "batch_id": 7,
   "published": false,
-  "before_version": 1,
+  "before_version": 3,
   "after_version": null,
   "candidate_version": null,
   "input_rows": 3,
@@ -79,7 +83,7 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
   "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
   "interrupt_stage": null,
   "reject_rows_count": 4,
-  "elapsed_ms": 397,
+  "elapsed_ms": 449,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.json",
   "report_read_from_file": false
 }

@@ -1,5 +1,5 @@
 {
-  "run_id": "review01",
+  "run_id": "review02",
   "fixture_name": "late",
   "file_name": "events.csv",
   "file_path": "<REPO_ROOT>\\fixtures\\late\\events.csv",
@@ -9,7 +9,7 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 2,
-  "started_at_utc": "2026-12-28T06:04:29Z",
+  "started_at_utc": "2026-12-28T10:32:36Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -32,7 +32,7 @@
   "status": "committed",
   "after_version": 2,
   "published": true,
-  "finished_at_utc": "2026-12-28T06:04:29Z",
+  "finished_at_utc": "2026-12-28T10:32:36Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
@@ -42,5 +42,5 @@
     "ticket_count": 6,
     "event_count": 12
   },
-  "elapsed_ms": 147
+  "elapsed_ms": 109
 }

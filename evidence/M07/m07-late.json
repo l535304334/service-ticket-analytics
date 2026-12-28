@@ -41,7 +41,7 @@
     "crash_stage": null,
     "recovered_stale_batches": [],
     "batch_id": 3,
-    "started_at_utc": "2026-12-28T08:28:43Z",
+    "started_at_utc": "2026-12-28T12:46:33Z",
     "before_version": 1,
     "outcome": "committed",
     "input_rows": 1,
@@ -64,7 +64,7 @@
     "status": "committed",
     "after_version": 2,
     "published": true,
-    "finished_at_utc": "2026-12-28T08:28:43Z",
+    "finished_at_utc": "2026-12-28T12:46:33Z",
     "publish": {
       "action": "PUBLISH",
       "from_version": 1,
@@ -74,7 +74,7 @@
       "ticket_count": 6,
       "event_count": 12
     },
-    "elapsed_ms": 98
+    "elapsed_ms": 105
   },
   "state": {
     "published_version": 2,
@@ -96,8 +96,8 @@
         "after_version": null,
         "error_code": "INTERRUPTED_BEFORE_COMMIT",
         "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-        "started_at_utc": "2026-12-28 08:28:13.481139",
-        "finished_at_utc": "2026-12-28 08:28:20.232945"
+        "started_at_utc": "2026-12-28 12:46:06.447197",
+        "finished_at_utc": "2026-12-28 12:46:13.323065"
       },
       {
         "batch_id": 2,
@@ -116,8 +116,8 @@
         "after_version": 1,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 08:28:20.239998",
-        "finished_at_utc": "2026-12-28 08:28:20.246020"
+        "started_at_utc": "2026-12-28 12:46:13.338063",
+        "finished_at_utc": "2026-12-28 12:46:13.344293"
       },
       {
         "batch_id": 3,
@@ -136,8 +136,8 @@
         "after_version": 2,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 08:28:43.417053",
-        "finished_at_utc": "2026-12-28 08:28:43.421225"
+        "started_at_utc": "2026-12-28 12:46:33.616475",
+        "finished_at_utc": "2026-12-28 12:46:33.620108"
       }
     ],
     "snapshot_versions": [
@@ -149,8 +149,8 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "superseded",
-        "created_at_utc": "2026-12-28 08:28:20.246020",
-        "superseded_at_utc": "2026-12-28 08:28:43.421225"
+        "created_at_utc": "2026-12-28 12:46:13.344293",
+        "superseded_at_utc": "2026-12-28 12:46:33.620108"
       },
       {
         "snapshot_version": 2,
@@ -160,7 +160,7 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "published",
-        "created_at_utc": "2026-12-28 08:28:43.421225",
+        "created_at_utc": "2026-12-28 12:46:33.620108",
         "superseded_at_utc": null
       }
     ],
@@ -174,7 +174,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #2 (golden)",
         "batch_id": 2,
-        "created_at_utc": "2026-12-28 08:28:20.246020"
+        "created_at_utc": "2026-12-28 12:46:13.344293"
       },
       {
         "log_id": 2,
@@ -185,7 +185,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #3 (late)",
         "batch_id": 3,
-        "created_at_utc": "2026-12-28 08:28:43.421225"
+        "created_at_utc": "2026-12-28 12:46:33.620108"
       }
     ],
     "ticket_event_count": 12,
@@ -324,12 +324,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 16304,
-        "metabase": 4844,
+        "mysqld": 18276,
+        "metabase": 25160,
         "recorded": {
-          "mysqld": 16304,
-          "metabase": 4844,
-          "mysqld_launcher": 25192
+          "mysqld": 18276,
+          "metabase": 25160,
+          "mysqld_launcher": 26652
         }
       },
       "metabase_ok": true,
@@ -338,14 +338,15 @@
       "mysql_reachable": true,
       "mysql_version": "8.4.7",
       "published_version": 2,
+      "published_by_batch": 3,
       "active_imports": 0,
       "import_batches": 3,
-      "ops_dw_tables": 12,
+      "ops_dw_tables": 13,
       "ops_report_views": 10,
       "mb_app_tables": 224,
-      "schema_migrations": 5,
+      "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T08:27:57Z",
+      "started_at_utc": "2026-12-28T12:45:53Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
@@ -356,7 +357,7 @@
     "fixture": "late",
     "rc": 0,
     "passed": true,
-    "total": 406,
+    "total": 409,
     "failures": 0,
     "warnings": 0,
     "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-late.json"
@@ -403,8 +404,6 @@
             2,
             1,
             4,
-            4,
-            0,
             "是",
             2,
             3,

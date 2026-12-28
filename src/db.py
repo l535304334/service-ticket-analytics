@@ -36,6 +36,15 @@ ROLE_MAP = {
 
 _ALPHABET = string.ascii_letters + string.digits
 
+# Tables ops_view_owner may SELECT: exactly the base/dimension tables referenced
+# by the ops_report views. raw_event, reject_row and schema_migration hold
+# ingest audit/DDL bookkeeping and are deliberately NOT readable by the view
+# definer account.
+OPS_VIEW_OWNER_TABLES = (
+    "dim_site", "dim_team", "import_batch", "ticket_event", "snapshot_version",
+    "published_snapshot", "weekly_period", "weekly_ticket", "snapshot_log", "snapshot_batch",
+)
+
 
 def settings(home: Path | None = None) -> dict:
     data = config.read_json(SETTINGS_FILE)
@@ -148,6 +157,16 @@ def schema_names(home: Path | None = None) -> dict:
     return dict(settings(home)["databases"])
 
 
+def _password_literal(creds: dict, key: str) -> str:
+    """Return a generated password after proving it is safe to embed in DDL."""
+    value = str(creds.get(key) or "")
+    if not value or any(not (ch.isascii() and ch.isalnum()) for ch in value):
+        raise RuntimeError(
+            f"credential {key!r} must be non-empty ASCII alphanumeric; refusing to build account DDL from a hand-edited credentials file"
+        )
+    return value
+
+
 def ensure_databases_and_accounts(port: int, home: Path | None = None) -> list[str]:
     """First-boot provisioning.  Connects as root@localhost with the initial empty password.
 
@@ -170,6 +189,11 @@ def ensure_databases_and_accounts(port: int, home: Path | None = None) -> list[s
         cursorclass=DictCursor,
         connect_timeout=10,
     )
+    # Passwords are generated from [A-Za-z0-9] only; validate them before they
+    # are interpolated into account DDL (DDL cannot be parameterised).
+    pw = {key: _password_literal(creds, key) for key in (
+        "mysql_root", "mysql_root_localhost", "ops_migrate", "ops_view_owner",
+        "ops_loader", "bi_reader", "mb_runtime")}
     statements = []
     for key in ("business", "report", "app"):
         name = dbs[key]
@@ -177,25 +201,26 @@ def ensure_databases_and_accounts(port: int, home: Path | None = None) -> list[s
             f"CREATE DATABASE IF NOT EXISTS `{name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
         )
     statements.append(
-        f"CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '{creds['mysql_root']}'"
+        f"CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '{pw['mysql_root']}'"
     )
     statements.append("GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION")
     statements.append(
-        f"ALTER USER 'root'@'localhost' IDENTIFIED BY '{creds['mysql_root_localhost']}'"
+        f"ALTER USER 'root'@'localhost' IDENTIFIED BY '{pw['mysql_root_localhost']}'"
     )
     # Service accounts (all @127.0.0.1 because skip-name-resolve is enabled at runtime).
     statements += [
-        f"CREATE USER IF NOT EXISTS 'ops_migrate'@'127.0.0.1' IDENTIFIED BY '{creds['ops_migrate']}'",
-        f"CREATE USER IF NOT EXISTS 'ops_view_owner'@'127.0.0.1' IDENTIFIED BY '{creds['ops_view_owner']}'",
-        f"CREATE USER IF NOT EXISTS 'ops_loader'@'127.0.0.1' IDENTIFIED BY '{creds['ops_loader']}'",
-        f"CREATE USER IF NOT EXISTS 'bi_reader'@'127.0.0.1' IDENTIFIED BY '{creds['bi_reader']}'",
-        f"CREATE USER IF NOT EXISTS 'mb_runtime'@'127.0.0.1' IDENTIFIED BY '{creds['mb_runtime']}'",
+        f"CREATE USER IF NOT EXISTS 'ops_migrate'@'127.0.0.1' IDENTIFIED BY '{pw['ops_migrate']}'",
+        f"CREATE USER IF NOT EXISTS 'ops_view_owner'@'127.0.0.1' IDENTIFIED BY '{pw['ops_view_owner']}'",
+        f"CREATE USER IF NOT EXISTS 'ops_loader'@'127.0.0.1' IDENTIFIED BY '{pw['ops_loader']}'",
+        f"CREATE USER IF NOT EXISTS 'bi_reader'@'127.0.0.1' IDENTIFIED BY '{pw['bi_reader']}'",
+        f"CREATE USER IF NOT EXISTS 'mb_runtime'@'127.0.0.1' IDENTIFIED BY '{pw['mb_runtime']}'",
         # ops_migrate: DDL on both schemas, plus the ability to define views owned by ops_view_owner.
         f"GRANT ALL PRIVILEGES ON `{dbs['business']}`.* TO 'ops_migrate'@'127.0.0.1' WITH GRANT OPTION",
         f"GRANT ALL PRIVILEGES ON `{dbs['report']}`.* TO 'ops_migrate'@'127.0.0.1' WITH GRANT OPTION",
         "GRANT SET_ANY_DEFINER ON *.* TO 'ops_migrate'@'127.0.0.1'",
-        # ops_view_owner: read-only access to the business schema; executes the report views.
-        f"GRANT SELECT ON `{dbs['business']}`.* TO 'ops_view_owner'@'127.0.0.1'",
+        # ops_view_owner: NO schema-wide grant here. It receives SELECT only on the
+        # tables referenced by the ops_report views, table by table, from
+        # src/migrate.py after the migrations have created them (DEF-07).
         # ops_loader: DML only on the business schema, no DDL.
         f"GRANT SELECT, INSERT, UPDATE, DELETE ON `{dbs['business']}`.* TO 'ops_loader'@'127.0.0.1'",
         # mb_runtime: Metabase application database only.

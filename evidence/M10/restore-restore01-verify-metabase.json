@@ -5,7 +5,7 @@
   "base_url": "http://127.0.0.1:13001",
   "mode": "full",
   "expect": "big",
-  "checked_at_utc": "2026-12-28T07:26:52Z",
+  "checked_at_utc": "2026-12-28T12:54:02Z",
   "state": {
     "empty": false,
     "snapshot_version": 3,
@@ -222,7 +222,19 @@
     },
     {
       "group": "cards[default/latest 全部 全部]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-07-20 site=全部 team=全部"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-07-20 site=全部 team=全部"
     },
@@ -234,91 +246,7 @@
     },
     {
       "group": "cards[default/latest 全部 全部]",
-      "name": "V1 version & data cutoff",
-      "ok": true,
-      "detail": "1 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "T1 8-week volume trend",
-      "ok": true,
-      "detail": "8 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "K2 value",
-      "ok": true,
-      "detail": "week=2026-07-20 site=全部 team=全部"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "F0 summary strip",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-07-20 site=全部 team=全部"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-07-20 site=全部 team=全部"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
       "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-07-20 site=全部 team=全部"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "T2 8-week rate trend",
-      "ok": true,
-      "detail": "8 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-07-20 site=全部 team=全部"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "4181 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "F3 weekly new list",
-      "ok": true,
-      "detail": "1 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "S1 conservation & rate by site/team",
-      "ok": true,
-      "detail": "7 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "F5 opening backlog list",
-      "ok": true,
-      "detail": "4180 rows"
-    },
-    {
-      "group": "cards[default/latest 全部 全部]",
-      "name": "K5 value",
       "ok": true,
       "detail": "week=2026-07-20 site=全部 team=全部"
     },
@@ -330,9 +258,75 @@
     },
     {
       "group": "cards[default/latest 全部 全部]",
+      "name": "T1 8-week volume trend",
+      "ok": true,
+      "detail": "8 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "F5 opening backlog list",
+      "ok": true,
+      "detail": "4180 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "F0 summary strip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "T2 8-week rate trend",
+      "ok": true,
+      "detail": "8 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "F3 weekly new list",
+      "ok": true,
+      "detail": "1 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "S1 conservation & rate by site/team",
+      "ok": true,
+      "detail": "7 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "V1 version & data cutoff",
+      "ok": true,
+      "detail": "1 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "F2 open-at-end list",
+      "ok": true,
+      "detail": "4181 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
       "name": "F6 pending list",
       "ok": true,
       "detail": "1 rows"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-07-20 site=全部 team=全部"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-07-20 site=全部 team=全部"
+    },
+    {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-07-20 site=全部 team=全部"
     },
     {
       "group": "cards[default/latest 全部 全部]",
@@ -341,8 +335,26 @@
       "detail": "week=2026-07-20 site=全部 team=全部"
     },
     {
+      "group": "cards[default/latest 全部 全部]",
+      "name": "K7 value",
+      "ok": true,
+      "detail": "week=2026-07-20 site=全部 team=全部"
+    },
+    {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-06-01 site=全部 team=全部"
     },
@@ -354,7 +366,13 @@
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "V1 version & data cutoff",
+      "name": "K6 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "F1 overdue list",
       "ok": true,
       "detail": "1 rows"
     },
@@ -366,9 +384,9 @@
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "K2 value",
+      "name": "F5 opening backlog list",
       "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
@@ -378,45 +396,9 @@
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
       "name": "T2 8-week rate trend",
       "ok": true,
       "detail": "8 rows"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "4 rows"
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
@@ -432,21 +414,15 @@
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "F5 opening backlog list",
+      "name": "V1 version & data cutoff",
       "ok": true,
       "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
-      "name": "K5 value",
+      "name": "F2 open-at-end list",
       "ok": true,
-      "detail": "week=2026-06-01 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-01 全部 全部]",
-      "name": "F1 overdue list",
-      "ok": true,
-      "detail": "1 rows"
+      "detail": "4 rows"
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
@@ -456,13 +432,49 @@
     },
     {
       "group": "cards[2026-06-01 全部 全部]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-01 全部 全部]",
       "name": "K3 value",
       "ok": true,
       "detail": "week=2026-06-01 site=全部 team=全部"
     },
     {
+      "group": "cards[2026-06-01 全部 全部]",
+      "name": "K7 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=全部 team=全部"
+    },
+    {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-06-01 site=华东站点 team=实施一组"
     },
@@ -474,7 +486,13 @@
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "V1 version & data cutoff",
+      "name": "K6 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "F1 overdue list",
       "ok": true,
       "detail": "1 rows"
     },
@@ -486,9 +504,9 @@
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K2 value",
+      "name": "F5 opening backlog list",
       "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
@@ -498,45 +516,9 @@
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
       "name": "T2 8-week rate trend",
       "ok": true,
       "detail": "8 rows"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "2 rows"
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
@@ -552,21 +534,15 @@
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "F5 opening backlog list",
+      "name": "V1 version & data cutoff",
       "ok": true,
       "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "K5 value",
+      "name": "F2 open-at-end list",
       "ok": true,
-      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
-    },
-    {
-      "group": "cards[2026-06-01 华东站点 实施一组]",
-      "name": "F1 overdue list",
-      "ok": true,
-      "detail": "1 rows"
+      "detail": "2 rows"
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
@@ -576,7 +552,31 @@
     },
     {
       "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
       "name": "K3 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华东站点 team=实施一组"
+    },
+    {
+      "group": "cards[2026-06-01 华东站点 实施一组]",
+      "name": "K7 value",
       "ok": true,
       "detail": "week=2026-06-01 site=华东站点 team=实施一组"
     },
@@ -618,7 +618,19 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-06-01 site=华南站点 team=实施三组"
     },
@@ -630,9 +642,15 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "V1 version & data cutoff",
+      "name": "K6 value",
       "ok": true,
-      "detail": "1 rows"
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "F1 overdue list",
+      "ok": true,
+      "detail": "0 rows"
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
@@ -642,9 +660,9 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K2 value",
+      "name": "F5 opening backlog list",
       "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+      "detail": "0 rows"
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
@@ -654,45 +672,9 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
       "name": "T2 8-week rate trend",
       "ok": true,
       "detail": "8 rows"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
@@ -708,21 +690,15 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "F5 opening backlog list",
+      "name": "V1 version & data cutoff",
       "ok": true,
-      "detail": "0 rows"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "K5 value",
+      "name": "F2 open-at-end list",
       "ok": true,
-      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
-    },
-    {
-      "group": "cards[2026-06-01 华南站点 实施三组]",
-      "name": "F1 overdue list",
-      "ok": true,
-      "detail": "0 rows"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
@@ -732,7 +708,31 @@
     },
     {
       "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
       "name": "K3 value",
+      "ok": true,
+      "detail": "week=2026-06-01 site=华南站点 team=实施三组"
+    },
+    {
+      "group": "cards[2026-06-01 华南站点 实施三组]",
+      "name": "K7 value",
       "ok": true,
       "detail": "week=2026-06-01 site=华南站点 team=实施三组"
     },
@@ -798,7 +798,19 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-03-02 site=全部 team=全部"
     },
@@ -810,9 +822,15 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "V1 version & data cutoff",
+      "name": "K6 value",
       "ok": true,
-      "detail": "1 rows"
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "F1 overdue list",
+      "ok": true,
+      "detail": "0 rows"
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
@@ -822,9 +840,9 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K2 value",
+      "name": "F5 opening backlog list",
       "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
+      "detail": "0 rows"
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
@@ -834,45 +852,9 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
       "name": "T2 8-week rate trend",
       "ok": true,
       "detail": "8 rows"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "0 rows"
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
@@ -888,19 +870,13 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "F5 opening backlog list",
+      "name": "V1 version & data cutoff",
       "ok": true,
-      "detail": "0 rows"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "K5 value",
-      "ok": true,
-      "detail": "week=2026-03-02 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
-      "name": "F1 overdue list",
+      "name": "F2 open-at-end list",
       "ok": true,
       "detail": "0 rows"
     },
@@ -912,13 +888,49 @@
     },
     {
       "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
       "name": "K3 value",
       "ok": true,
       "detail": "week=2026-03-02 site=全部 team=全部"
     },
     {
+      "group": "cards[2026-03-04 (mid-week input -> 2026-03-02, no snapshot)]",
+      "name": "K7 value",
+      "ok": true,
+      "detail": "week=2026-03-02 site=全部 team=全部"
+    },
+    {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K8 value",
+      "name": "F7 publish/rollback log",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K4 value",
+      "ok": true,
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K1 value",
       "ok": true,
       "detail": "week=2026-06-08 site=全部 team=全部"
     },
@@ -930,9 +942,15 @@
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "V1 version & data cutoff",
+      "name": "K6 value",
       "ok": true,
-      "detail": "1 rows"
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "F1 overdue list",
+      "ok": true,
+      "detail": "251 rows"
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
@@ -942,9 +960,9 @@
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K2 value",
+      "name": "F5 opening backlog list",
       "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
+      "detail": "4 rows"
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
@@ -954,45 +972,9 @@
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K7 value",
-      "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K4 value",
-      "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K6 value",
-      "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
       "name": "T2 8-week rate trend",
       "ok": true,
       "detail": "8 rows"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K1 value",
-      "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "F7 publish/rollback log",
-      "ok": true,
-      "detail": "3 rows"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "F2 open-at-end list",
-      "ok": true,
-      "detail": "704 rows"
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
@@ -1008,21 +990,15 @@
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "F5 opening backlog list",
+      "name": "V1 version & data cutoff",
       "ok": true,
-      "detail": "4 rows"
+      "detail": "1 rows"
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "K5 value",
+      "name": "F2 open-at-end list",
       "ok": true,
-      "detail": "week=2026-06-08 site=全部 team=全部"
-    },
-    {
-      "group": "cards[2026-06-08 全部 全部 (partial week)]",
-      "name": "F1 overdue list",
-      "ok": true,
-      "detail": "251 rows"
+      "detail": "704 rows"
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
@@ -1032,7 +1008,31 @@
     },
     {
       "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K8 value",
+      "ok": true,
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K5 value",
+      "ok": true,
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K2 value",
+      "ok": true,
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
       "name": "K3 value",
+      "ok": true,
+      "detail": "week=2026-06-08 site=全部 team=全部"
+    },
+    {
+      "group": "cards[2026-06-08 全部 全部 (partial week)]",
+      "name": "K7 value",
       "ok": true,
       "detail": "week=2026-06-08 site=全部 team=全部"
     },
@@ -1280,13 +1280,13 @@
       "group": "access",
       "name": "admin created synthetic canary card+dashboard in 运营验收",
       "ok": true,
-      "detail": "card=78 dash=18"
+      "detail": "card=72 dash=14"
     },
     {
       "group": "access",
       "name": "admin created synthetic canary card in root collection",
       "ok": true,
-      "detail": "card=79"
+      "detail": "card=73"
     },
     {
       "group": "access",
@@ -1496,13 +1496,13 @@
       "group": "access",
       "name": "analyst allowed: create native card in 运营验收",
       "ok": true,
-      "detail": "status=200 id=80"
+      "detail": "status=200 id=74"
     },
     {
       "group": "access",
       "name": "analyst allowed: edit own card in 运营验收",
       "ok": true,
-      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:27:48.283192+08:00\", \"description\": \"temporary verification card (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_type"
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T20:55:01.312488+08:00\", \"description\": \"temporary verification card (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_type"
     },
     {
       "group": "access",
@@ -1520,13 +1520,13 @@
       "group": "access",
       "name": "analyst allowed: create dashboard in 运营验收",
       "ok": true,
-      "detail": "status=200 id=19"
+      "detail": "status=200 id=15"
     },
     {
       "group": "access",
       "name": "analyst allowed: edit own dashboard in 运营验收",
       "ok": true,
-      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"analyst@service-ops.local\", \"first_name\": \"分析\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:27:47+08:00\", \"is_qbnewb\": true, \"is_superuser\""
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"analyst@service-ops.local\", \"first_name\": \"分析\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T12:55:00+08:00\", \"is_qbnewb\": true, \"is_superuser\""
     },
     {
       "group": "access",
@@ -1538,19 +1538,19 @@
       "group": "access",
       "name": "maintainer curate: edit card in 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:27:48.977092+08:00\", \"description\": \"synthetic access probe canary (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_ty"
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T20:55:02.07547+08:00\", \"description\": \"synthetic access probe canary (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_typ"
     },
     {
       "group": "access",
       "name": "maintainer curate: edit dashboard in 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"admin@service-ops.local\", \"first_name\": \"运营\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:27:42+08:00\", \"is_qbnewb\": true, \"is_superuser\": "
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"admin@service-ops.local\", \"first_name\": \"运营\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T12:54:02+08:00\", \"is_qbnewb\": true, \"is_superuser\": "
     },
     {
       "group": "access",
       "name": "maintainer curate: create sub-collection inside 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 id=15"
+      "detail": "status=200 id=12"
     },
     {
       "group": "access",
@@ -1592,37 +1592,37 @@
       "group": "access",
       "name": "analyst direct SQL denied: read ops_dw base table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.8457542+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.0850872+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: read raw_event base table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.8763795+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.1167872+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: update ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.8897782+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"UPDATE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.1297902+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"UPDATE "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: insert into ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.9218018+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"INSERT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.1615957+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"INSERT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: delete from ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.9530041+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"DELETE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.1928036+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"DELETE "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: create table in ops_report",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:27:49.9838033+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"CREATE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:03.2237199+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"CREATE "
     },
     {
       "group": "access",
@@ -1778,7 +1778,7 @@
       "group": "access",
       "name": "canary cleanup complete",
       "ok": true,
-      "detail": "removed=['card:79:权限探针卡（根集合）', 'collection:15:权限探针维护者子集合:200']"
+      "detail": "removed=['card:73:权限探针卡（根集合）', 'collection:12:权限探针维护者子集合:200']"
     }
   ],
   "report_path": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json"

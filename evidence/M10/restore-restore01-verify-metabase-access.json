@@ -5,7 +5,7 @@
   "base_url": "http://127.0.0.1:13001",
   "mode": "access-only",
   "expect": "auto",
-  "checked_at_utc": "2026-12-28T07:28:34Z",
+  "checked_at_utc": "2026-12-28T12:55:30Z",
   "state": {
     "empty": false,
     "snapshot_version": 3,
@@ -193,13 +193,13 @@
       "group": "access",
       "name": "admin created synthetic canary card+dashboard in 运营验收",
       "ok": true,
-      "detail": "card=81 dash=20"
+      "detail": "card=75 dash=16"
     },
     {
       "group": "access",
       "name": "admin created synthetic canary card in root collection",
       "ok": true,
-      "detail": "card=82"
+      "detail": "card=76"
     },
     {
       "group": "access",
@@ -409,13 +409,13 @@
       "group": "access",
       "name": "analyst allowed: create native card in 运营验收",
       "ok": true,
-      "detail": "status=200 id=83"
+      "detail": "status=200 id=77"
     },
     {
       "group": "access",
       "name": "analyst allowed: edit own card in 运营验收",
       "ok": true,
-      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:28:38.530064+08:00\", \"description\": \"temporary verification card (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_type"
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T20:55:35.353104+08:00\", \"description\": \"temporary verification card (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_type"
     },
     {
       "group": "access",
@@ -433,13 +433,13 @@
       "group": "access",
       "name": "analyst allowed: create dashboard in 运营验收",
       "ok": true,
-      "detail": "status=200 id=21"
+      "detail": "status=200 id=17"
     },
     {
       "group": "access",
       "name": "analyst allowed: edit own dashboard in 运营验收",
       "ok": true,
-      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"analyst@service-ops.local\", \"first_name\": \"分析\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:28:37+08:00\", \"is_qbnewb\": true, \"is_superuser\""
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"analyst@service-ops.local\", \"first_name\": \"分析\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T12:55:34+08:00\", \"is_qbnewb\": true, \"is_superuser\""
     },
     {
       "group": "access",
@@ -451,19 +451,19 @@
       "group": "access",
       "name": "maintainer curate: edit card in 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:28:39.212579+08:00\", \"description\": \"synthetic access probe canary (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_ty"
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T20:55:36.152884+08:00\", \"description\": \"synthetic access probe canary (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_ty"
     },
     {
       "group": "access",
       "name": "maintainer curate: edit dashboard in 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"admin@service-ops.local\", \"first_name\": \"运营\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:28:34+08:00\", \"is_qbnewb\": true, \"is_superuser\": "
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"admin@service-ops.local\", \"first_name\": \"运营\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T12:55:30+08:00\", \"is_qbnewb\": true, \"is_superuser\": "
     },
     {
       "group": "access",
       "name": "maintainer curate: create sub-collection inside 运营验收 allowed (OSS write=curate)",
       "ok": true,
-      "detail": "status=200 id=16"
+      "detail": "status=200 id=13"
     },
     {
       "group": "access",
@@ -505,37 +505,37 @@
       "group": "access",
       "name": "analyst direct SQL denied: read ops_dw base table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:39.9359317+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.0695537+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: read raw_event base table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:39.9708971+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.0998614+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: update ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0001426+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"UPDATE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.1313999+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"UPDATE "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: insert into ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0325356+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"INSERT "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.1622152+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"INSERT "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: delete from ops_dw table",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0648836+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"DELETE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.1916593+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"DELETE "
     },
     {
       "group": "access",
       "name": "analyst direct SQL denied: create table in ops_report",
       "ok": true,
-      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0939579+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"CREATE "
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T20:55:37.2242026+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"CREATE "
     },
     {
       "group": "access",
@@ -691,7 +691,7 @@
       "group": "access",
       "name": "canary cleanup complete",
       "ok": true,
-      "detail": "removed=['card:82:权限探针卡（根集合）', 'collection:16:权限探针维护者子集合:200']"
+      "detail": "removed=['card:76:权限探针卡（根集合）', 'collection:13:权限探针维护者子集合:200']"
     }
   ],
   "report_path": "<SERVICE_OPS_HOME>\\logs\\verify-metabase-access-restore01.json"

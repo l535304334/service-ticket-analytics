@@ -1,0 +1,21 @@
+# Requirements hash-verified install (RISK-01 / DEF-02)
+# Captured (UTC): 2026-12-28T13:32:19Z
+# Command: python -m pip install --require-hashes --no-deps --index-url https://pypi.org/simple --target <SERVICE_OPS_HOME>/tmp/hashcheck -r config/requirements.txt
+# (pip global index-url is a mirror without the pinned versions; PyPI used explicitly to verify hashes)
+# Exit code: 0
+
+Collecting PyMySQL==1.2.4 (from -r <REPO_ROOT>/config/requirements.txt (line 28))
+  Using cached pymysql-1.2.4-py3-none-any.whl (46 kB)
+Collecting cryptography==46.0.3 (from -r <REPO_ROOT>/config/requirements.txt (line 30))
+  Using cached cryptography-46.0.3-cp311-abi3-win_amd64.whl (3.5 MB)
+Collecting cffi==2.1.1 (from -r <REPO_ROOT>/config/requirements.txt (line 32))
+  Using cached cffi-2.1.1-cp313-cp313-win_amd64.whl (185 kB)
+Collecting pycparser==3.12 (from -r <REPO_ROOT>/config/requirements.txt (line 34))
+  Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: PyMySQL, pycparser, cryptography, cffi
+
+Successfully installed PyMySQL-1.2.4 cffi-2.1.1 cryptography-46.0.3 pycparser-3.12
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+

@@ -3,38 +3,38 @@
   "ok": true,
   "status": "restored",
   "to_run_id": "restore01",
-  "from_run_id": "review01",
+  "from_run_id": "review02",
   "role": "restore",
-  "source_run_id": "review01",
-  "created_at_utc": "2026-12-28T07:25:51Z",
-  "restored_at_utc": "2026-12-28T07:27:51Z",
-  "restore_seconds": 120.92,
+  "source_run_id": "review02",
+  "created_at_utc": "2026-12-28T12:52:58Z",
+  "restored_at_utc": "2026-12-28T12:55:04Z",
+  "restore_seconds": 127.5,
   "steps_seconds": {
-    "precheck_seconds": 0.74,
-    "initialize_datadir_seconds": 5.12,
-    "bootstrap_ready_seconds": 2.1,
-    "provision_accounts_seconds": 0.13,
-    "bootstrap_shutdown_seconds": 2.74,
-    "mysql_start_seconds": 2.14,
-    "import_seconds": 21.63,
-    "verify_database_seconds": 0.36,
-    "metabase_start_seconds": 21.61,
-    "rebind_seconds": 2.9,
-    "verify_metabase_seconds": 59.19,
-    "rebind_verify_seconds": 59.31,
-    "total_seconds": 120.92
+    "precheck_seconds": 0.7,
+    "initialize_datadir_seconds": 5.15,
+    "bootstrap_ready_seconds": 2.2,
+    "provision_accounts_seconds": 0.12,
+    "bootstrap_shutdown_seconds": 3.02,
+    "mysql_start_seconds": 2.31,
+    "import_seconds": 24.71,
+    "verify_database_seconds": 0.4,
+    "metabase_start_seconds": 21.77,
+    "rebind_seconds": 2.8,
+    "verify_metabase_seconds": 62.15,
+    "rebind_verify_seconds": 62.27,
+    "total_seconds": 127.5
   },
   "backup": {
-    "backup_id": "20261228T072342Z",
-    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z",
-    "manifest": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z\\manifest.json",
-    "manifest_sha256": "26bec75cd65cf3e1613f472f29401e7f4c5051b69bfbd2e0c4bce545ea8c52b3",
-    "created_at_utc": "2026-12-28T07:23:42Z"
+    "backup_id": "20261228T114246Z",
+    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z",
+    "manifest": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z\\manifest.json",
+    "manifest_sha256": "e4ca27f0418d25e22622218a7ee8225911c4f7baecc44b977a7750877fd3ff9a",
+    "created_at_utc": "2026-12-28T11:42:46Z"
   },
   "instance": {
     "run_id": "restore01",
-    "instance_uuid": "ae4f72d1-93ce-4a80-a7f5-8f1a767215fd",
-    "mysql_server_uuid": "ea209dd5-028f-11f2-9194-644ed7084b60",
+    "instance_uuid": "afa472b6-37e0-4a95-99f8-25a3d2995c8c",
+    "mysql_server_uuid": "9c8ae7f5-02bd-11f2-bd88-644ed7084b60",
     "host": "127.0.0.1",
     "db_port": 13327,
     "web_port": 13001,
@@ -53,9 +53,9 @@
     "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426"
   },
   "source_instance": {
-    "run_id": "review01",
-    "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
-    "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+    "run_id": "review02",
+    "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
+    "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
     "ports": {
       "db_port": 13326,
       "web_port": 13000
@@ -68,7 +68,7 @@
     "source_instance_db_read": false,
     "source_instance_datadir_read": false,
     "source_only_from_backup_package": true,
-    "note": "Restore read only the backup package under backups/review01/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online."
+    "note": "Restore read only the backup package under backups/review02/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online."
   },
   "import": {
     "strategy": {
@@ -80,33 +80,51 @@
       "ok": true,
       "error": null
     },
+    "pregrant_view_owner": {
+      "ok": true,
+      "tables": [
+        "dim_site",
+        "dim_team",
+        "import_batch",
+        "ticket_event",
+        "snapshot_version",
+        "published_snapshot",
+        "weekly_period",
+        "weekly_ticket",
+        "snapshot_log",
+        "snapshot_batch"
+      ],
+      "granted": 10,
+      "failures": [],
+      "seconds": 0.08
+    },
     "databases": {
       "ops_dw": {
         "file": "dumps/ops_dw.sql",
-        "bytes": 27111209,
+        "bytes": 27112457,
         "rc": 0,
-        "seconds": 4.54,
+        "seconds": 5.82,
         "account": "root"
       },
       "ops_report": {
         "file": "dumps/ops_report.sql",
-        "bytes": 37642,
+        "bytes": 37794,
         "rc": 0,
-        "seconds": 0.48,
+        "seconds": 0.28,
         "account": "root"
       },
       "mb_app": {
         "file": "dumps/mb_app.sql",
-        "bytes": 5496804,
+        "bytes": 4177345,
         "rc": 0,
-        "seconds": 16.54,
+        "seconds": 18.5,
         "account": "root"
       }
     },
     "grants_replayed": {
       "replayed": {
         "ops_migrate@127.0.0.1": 2,
-        "ops_view_owner@127.0.0.1": 11,
+        "ops_view_owner@127.0.0.1": 20,
         "ops_loader@127.0.0.1": 1,
         "bi_reader@127.0.0.1": 10,
         "mb_runtime@127.0.0.1": 1
@@ -122,12 +140,12 @@
       "view_definers_match_manifest": true,
       "service_account_grants_match_backup": true,
       "row_totals": {
-        "ops_dw": 107011,
+        "ops_dw": 107018,
         "ops_report": 0,
-        "mb_app": 7495
+        "mb_app": 5979
       },
       "table_counts": {
-        "ops_dw": 12,
+        "ops_dw": 13,
         "ops_report": 0,
         "mb_app": 201
       },
@@ -514,7 +532,7 @@
               1
             ]
           ],
-          "rebound_at": "2026-12-28 07:26:52",
+          "rebound_at": "2026-12-28 12:54:02",
           "run_id": "restore01"
         },
         "report_path": "<SERVICE_OPS_HOME>\\evidence\\rebind-restore01.json"
@@ -561,10 +579,10 @@
       "db_port_loopback_only": true,
       "web_port_loopback_only": true,
       "db_port_listener_pid": [
-        30340
+        32036
       ],
       "web_port_listener_pid": [
-        28036
+        31384
       ],
       "datasource_port_after_rebind": 13327,
       "checks": {
@@ -579,13 +597,13 @@
     "metabase_api": {
       "health": {
         "ok": true,
-        "checked_at_utc": "2026-12-28T07:26:49Z",
-        "startup_seconds": 21.47,
+        "checked_at_utc": "2026-12-28T12:53:59Z",
+        "startup_seconds": 21.62,
         "health_attempts": 7,
         "url": "http://127.0.0.1:13001/api/health",
         "http_status": 200,
         "loopback_only": true,
-        "listener_pid": 28036,
+        "listener_pid": 31384,
         "mb_app_table_count": 224,
         "session_properties_ok": true,
         "version_api": {
@@ -595,14 +613,29 @@
         },
         "anon_tracking_enabled": false,
         "check_for_updates": null,
-        "site_name": null
+        "site_name": null,
+        "launch": {
+          "creationflags": 520,
+          "creationflags_hex": "0x00000208",
+          "breakaway_from_job": false,
+          "fallback": true,
+          "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+          "tool": "metabase",
+          "pid": 31384
+        }
       },
-      "startup_seconds": 21.47
+      "startup_seconds": 21.62
     }
   },
   "warnings": [
     "could not grant SET_ANY_DEFINER to root@127.0.0.1 during bootstrap; dump import will fall back to ops_migrate/mb_runtime accounts if root cannot set view DEFINERs"
   ],
   "sanitized": true,
-  "admin_note": "Report contains no passwords, keys or connection strings. The backup recovery pack (service account passwords + Metabase encryption key + admin credentials when present) stays under the backup directory in the runtime backups area and is never copied into the repo. MySQL root passwords are not stored in the backup pack."
+  "admin_note": "Report contains no passwords, keys or connection strings. The backup recovery pack (service account passwords + Metabase encryption key + admin credentials when present) stays under the backup directory in the runtime backups area and is never copied into the repo. MySQL root passwords are not stored in the backup pack.",
+  "repo_evidence": {
+    "requested": true,
+    "written": true,
+    "path": "<REPO_ROOT>\\evidence\\restore-restore01.json",
+    "note": "Repository evidence copy written to <repo>/evidence/restore-restore01.json (paths masked, no secrets)."
+  }
 }

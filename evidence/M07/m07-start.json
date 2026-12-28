@@ -21,14 +21,14 @@
     "seconds": null,
     "run_id": "m07",
     "reused_existing": false,
-    "instance_uuid": "72225295-1597-45b4-98f4-aa610a5b9f43",
-    "mysql_server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+    "instance_uuid": "9fe14581-7476-41b8-968e-9e7fe0bccce3",
+    "mysql_server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
     "db_port": 13329,
     "web_port": 13003,
     "pids": {
-      "mysqld": 16304,
-      "metabase": 4844,
-      "mysqld_launcher": 25192
+      "mysqld": 18276,
+      "metabase": 25160,
+      "mysqld_launcher": 26652
     },
     "versions": {
       "java": "25.0.5.1",
@@ -36,13 +36,13 @@
       "metabase": "v0.66.3.4"
     },
     "timings": {
-      "mysql_start_seconds": 2.41,
-      "metabase_start_seconds": 239.5,
-      "total_seconds": 254.63
+      "mysql_start_seconds": 2.22,
+      "metabase_start_seconds": 176.02,
+      "total_seconds": 190.58
     },
     "migrations": {
       "applied_migrations": {
-        "count": 2,
+        "count": 3,
         "items": [
           {
             "file": "migrations/001_schema.sql",
@@ -53,6 +53,11 @@
             "file": "migrations/002_snapshot_log.sql",
             "statements": 1,
             "sha256": "640f312d5fefc7e1584fad4eb41e9e403757a501d92ee1a7cfc2ecea2a2e4692"
+          },
+          {
+            "file": "migrations/003_snapshot_batch.sql",
+            "statements": 2,
+            "sha256": "05548ba47e0fda94c72343a65d54095926e701c09cf8e542e1ecf81edef1f6d7"
           }
         ]
       },
@@ -71,7 +76,7 @@
           {
             "file": "views/002_followup_views.sql",
             "statements": 5,
-            "sha256": "e3a1230ea26c94217ef4e7c93715d72a97a440474a7af436012c8ae32718ae6d"
+            "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
           }
         ]
       },
@@ -86,8 +91,18 @@
         ]
       },
       "grants": {
-        "count": 20,
+        "count": 30,
         "items": [
+          "SELECT ON ops_dw.dim_site -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.dim_team -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.import_batch -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.ticket_event -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.snapshot_version -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.published_snapshot -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.weekly_period -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.weekly_ticket -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.snapshot_log -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_dw.snapshot_batch -> ops_view_owner@127.0.0.1",
           "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
           "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
           "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
@@ -132,13 +147,13 @@
     },
     "metabase_health": {
       "ok": true,
-      "checked_at_utc": "2026-12-28T08:27:57Z",
-      "startup_seconds": 239.5,
-      "health_attempts": 104,
+      "checked_at_utc": "2026-12-28T12:45:53Z",
+      "startup_seconds": 176.02,
+      "health_attempts": 77,
       "url": "http://127.0.0.1:13003/api/health",
       "http_status": 200,
       "loopback_only": true,
-      "listener_pid": 4844,
+      "listener_pid": 25160,
       "mb_app_table_count": 222,
       "session_properties_ok": true,
       "version_api": {
@@ -148,7 +163,16 @@
       },
       "anon_tracking_enabled": false,
       "check_for_updates": null,
-      "site_name": null
+      "site_name": null,
+      "launch": {
+        "creationflags": 520,
+        "creationflags_hex": "0x00000208",
+        "breakaway_from_job": false,
+        "fallback": true,
+        "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+        "tool": "metabase",
+        "pid": 25160
+      }
     },
     "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json",
     "status_digest": {
@@ -161,12 +185,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 16304,
-        "metabase": 4844,
+        "mysqld": 18276,
+        "metabase": 25160,
         "recorded": {
-          "mysqld": 16304,
-          "metabase": 4844,
-          "mysqld_launcher": 25192
+          "mysqld": 18276,
+          "metabase": 25160,
+          "mysqld_launcher": 26652
         }
       },
       "metabase_ok": true,
@@ -175,14 +199,15 @@
       "mysql_reachable": true,
       "mysql_version": "8.4.7",
       "published_version": null,
+      "published_by_batch": null,
       "active_imports": 0,
       "import_batches": 0,
-      "ops_dw_tables": 12,
+      "ops_dw_tables": 13,
       "ops_report_views": 10,
       "mb_app_tables": 222,
-      "schema_migrations": 5,
+      "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T08:27:57Z",
+      "started_at_utc": "2026-12-28T12:45:53Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
@@ -246,9 +271,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "39067756-ba08-4f1e-86a7-abdd08c8f1a4",
-          "site": "f319290f-d60b-4063-a5d2-d2dfafd40c30",
-          "team": "0425f77f-eefe-4bf4-931a-e075b460e040"
+          "week": "954a2c6a-721e-4b37-8907-634cefe7031d",
+          "site": "3b62d5f2-5951-4aeb-b729-75e1ba423e8a",
+          "team": "03dfcdc5-61d8-4879-86da-78843f3b813b"
         },
         "dashcard_count": 12,
         "mapping_count": 34,
@@ -336,9 +361,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "affa6c24-7c37-475b-9dc5-ffca649d8049",
-          "site": "07379871-6295-46c2-98cc-2d7491b5e333",
-          "team": "6a3bff28-8e5f-469d-bb0f-f83f46723134"
+          "week": "0b468fa4-78fa-40c6-b9dc-1dfda3d7a270",
+          "site": "5cfc2697-8b16-4297-829e-ca429276f0fa",
+          "team": "ef8566a2-005e-4039-b7dd-a125dd841b59"
         },
         "dashcard_count": 9,
         "mapping_count": 22,

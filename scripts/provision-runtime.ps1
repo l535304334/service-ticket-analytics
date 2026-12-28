@@ -8,7 +8,9 @@
   the runtime root: %LOCALAPPDATA%\ServiceOpsBI by default, overridable with SERVICE_OPS_HOME or -Home.
   This script downloads the exact assets recorded in versions.lock into <home>/downloads, verifies
   their SHA256 digests, extracts/copies them into <home>/tools and <home>/metabase, and installs
-  PyMySQL + cryptography into <home>/pydeps with pip --target (the system Python is not modified).
+  the pinned Python dependencies from config/requirements.txt into <home>/pydeps with
+  `pip install --require-hashes --no-deps --index-url https://pypi.org/simple --target`
+  (the system Python is not modified; hashes are enforced).
   Existing, digest-verified assets are left untouched, so reruns are fast.
 .PARAMETER Home
   Optional runtime root. Default: $env:SERVICE_OPS_HOME, else %LOCALAPPDATA%\ServiceOpsBI.
@@ -135,11 +137,14 @@ if (-not (Test-Path -LiteralPath $pymysqlDir -PathType Container)) {
         $failed = $true
     } else {
         if (-not $py) { throw 'python.exe not found; pass -Python or set SERVICE_OPS_PYTHON' }
-        Write-Host ("[pip] PyMySQL==1.2.4 cryptography==46.0.3 -> " + $pydeps)
+        $requirements = Join-Path (Split-Path -Parent $PSScriptRoot) 'config\requirements.txt'
+        if (-not (Test-Path -LiteralPath $requirements -PathType Leaf)) { throw ('requirements file not found: ' + $requirements) }
+        Write-Host ('[pip] hash-verified install from config/requirements.txt -> ' + $pydeps)
         $env:PYTHONUTF8 = '1'
         $env:PYTHONIOENCODING = 'utf-8'
-        & $py -m pip install --disable-pip-version-check --no-warn-script-location --target $pydeps 'PyMySQL==1.2.4' 'cryptography==46.0.3'
-        if ($LASTEXITCODE -ne 0) { throw ("pip install --target failed (exit " + $LASTEXITCODE + ")") }
+        # The pinned wheels were published on PyPI; a machine-wide pip index mirror may not carry them.
+        & $py -m pip install --disable-pip-version-check --no-warn-script-location --require-hashes --no-deps --index-url https://pypi.org/simple --target $pydeps -r $requirements
+        if ($LASTEXITCODE -ne 0) { throw ("pip install --require-hashes failed (exit " + $LASTEXITCODE + ")") }
         $depState = if (Test-Path -LiteralPath $pymysqlDir -PathType Container) { 'provisioned' } else { 'FAILED' }
         if ($depState -eq 'FAILED') { $failed = $true }
     }

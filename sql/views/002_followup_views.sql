@@ -1,9 +1,10 @@
 -- Additional report views in ops_report (bi_reader is granted SELECT on each).
--- v_ticket_timeline is replaced with a real version-membership filter: an event
--- belongs to snapshot v when its batch's snapshot_version <= v and its occurred
--- time is within v's data cutoff. Late events introduced in a later version never
--- leak into an older version's timeline.
-
+-- v_ticket_timeline uses the snapshot_batch membership table: an event belongs
+-- to snapshot v exactly when its batch is a member of v (inherited batches +
+-- the batch that introduced v) and its occurred time is within v's cutoff.
+-- A rollback switches the pointer to an older version's batch set; batches
+-- introduced only in superseded versions never leak into the rolled-back or
+-- later re-published versions.
 CREATE OR REPLACE DEFINER = 'ops_view_owner'@'127.0.0.1' SQL SECURITY DEFINER VIEW ops_report.v_ticket_timeline AS
 SELECT
   ps.snapshot_version AS snapshot_version,
@@ -29,7 +30,8 @@ JOIN ops_dw.dim_site s ON s.site_code = e.site_code
 JOIN ops_dw.dim_team t ON t.team_code = e.team_code
 JOIN ops_dw.published_snapshot ps ON ps.singleton_id = 1
 JOIN ops_dw.snapshot_version cur ON cur.snapshot_version = ps.snapshot_version
-JOIN ops_dw.snapshot_version ev ON ev.batch_id = e.batch_id AND ev.snapshot_version <= ps.snapshot_version
+JOIN ops_dw.snapshot_batch sb ON sb.snapshot_version = ps.snapshot_version AND sb.batch_id = e.batch_id
+JOIN ops_dw.snapshot_version ev ON ev.batch_id = e.batch_id
 WHERE e.occurred_at_utc <= cur.data_cutoff_utc;
 
 -- Versioned event detail rows with their Beijing business week. Card SQL filters
@@ -64,7 +66,8 @@ JOIN ops_dw.dim_site s ON s.site_code = e.site_code
 JOIN ops_dw.dim_team t ON t.team_code = e.team_code
 JOIN ops_dw.published_snapshot ps ON ps.singleton_id = 1
 JOIN ops_dw.snapshot_version cur ON cur.snapshot_version = ps.snapshot_version
-JOIN ops_dw.snapshot_version ev ON ev.batch_id = e.batch_id AND ev.snapshot_version <= ps.snapshot_version
+JOIN ops_dw.snapshot_batch sb ON sb.snapshot_version = ps.snapshot_version AND sb.batch_id = e.batch_id
+JOIN ops_dw.snapshot_version ev ON ev.batch_id = e.batch_id
 WHERE e.occurred_at_utc <= cur.data_cutoff_utc;
 
 -- Tickets created in the selected week (new_tickets), with first-reply outcome

@@ -330,8 +330,17 @@ def validate_batches(c: Checker, cur, expected: dict[str, Any]) -> None:
                         sub_cands.append(e)
                 elif e_fname and e_fname == row.get("file_name"):
                     sub_cands.append(e)
-            if not sub_cands and subs:
-                sub_cands = list(subs)
+            if not sub_cands:
+                # The DB batch reuses a fixture name but carries a different CSV
+                # (sha256 not in the official expected.json): an operator-supplied
+                # CSV or a replayed/renamed copy. Comparing it with the official
+                # oracle would produce false failures; check its audit trail for
+                # self-consistency and record a warning instead (DEF-10).
+                validate_unknown_batch(c, cur, bid, row, row["_rejects"], row["_raw"])
+                c.check(f"history batch {bid} {fix}: external CSV reusing fixture name", True,
+                        f"db sha256={row.get('file_sha256')} not in fixtures/{fix}/expected.json; "
+                        "official expected oracle not applied", "warning")
+                continue
             # Some CSVs have several expected variants (same sha256, different
             # baseline). Pick the variant whose status and row counts match the
             # stored DB batch, exactly like the main matching loop above.
@@ -362,8 +371,8 @@ def validate_unknown_batch(c: Checker, cur, bid: int, row: dict[str, Any],
     example an operator-supplied extra CSV). We cannot compare it with an
     oracle, but its audit trail and version linkage must still be consistent."""
     prefix = f"history batch {bid} {row['fixture_name'] or row['file_name']}"
-    c.check(f"{prefix}: no expected fixture (self-consistency only)", True,
-            f"fixture_name={row['fixture_name']}; accepted without expected.json; "
+    c.check(f"{prefix}: no matching expected (self-consistency only)", True,
+            f"fixture_name={row['fixture_name']}; no expected entry matches this CSV sha256; "
             f"counts input={row['input_rows']} new={row['new_rows']} dup={row['duplicate_rows']} "
             f"rej={row['rejected_rows']} blk={row['blocked_rows']}", "warning")
     n = int(row["input_rows"] or 0)
@@ -580,7 +589,7 @@ def validate_state(c: Checker, cur, expected: dict[str, Any]) -> None:
         # events and no materialised rows behind.
         c.check("state: no published snapshot for empty baseline", True)
         for tbl in ("ticket_event", "snapshot_version", "published_snapshot", "weekly_ticket",
-                    "weekly_period", "snapshot_log"):
+                    "weekly_period", "snapshot_log", "snapshot_batch"):
             cur.execute(f"SELECT COUNT(*) FROM ops_dw.{tbl}")
             c.eq(f"empty state: ops_dw.{tbl} has 0 rows", int(cur.fetchone()[0]), 0)
         return
@@ -719,7 +728,7 @@ def validate_state(c: Checker, cur, expected: dict[str, Any]) -> None:
 def validate_quality(c: Checker, cur, allow_empty: bool = False) -> None:
     if allow_empty:
         for tbl in ("ticket_event", "snapshot_version", "published_snapshot", "weekly_ticket",
-                    "weekly_period", "snapshot_log"):
+                    "weekly_period", "snapshot_log", "snapshot_batch"):
             cur.execute(f"SELECT COUNT(*) FROM ops_dw.{tbl}")
             c.eq(f"empty state: ops_dw.{tbl} has 0 rows", int(cur.fetchone()[0]), 0)
         cur.execute("SELECT COUNT(*) FROM ops_dw.raw_event WHERE parse_status='accepted'")
@@ -750,10 +759,14 @@ def validate_quality(c: Checker, cur, allow_empty: bool = False) -> None:
         cur.execute("SELECT COUNT(*) FROM ops_dw.weekly_ticket WHERE snapshot_version=%s", (v,))
         wt_rows = int(cur.fetchone()[0])
         c.check(f"snapshot v{v}: weekly_ticket rows = sum over weeks of tickets created before week end", wt_rows >= int(tkc))
-        cur.execute("SELECT COUNT(*) FROM ops_dw.ticket_event e JOIN ops_dw.snapshot_version s ON s.batch_id=e.batch_id WHERE s.snapshot_version<=%s AND e.occurred_at_utc<=s.data_cutoff_utc", (v,))
-        # event_count is cumulative events introduced in batches <= v; count by introduced version
-        cur.execute("SELECT COUNT(*) FROM ops_dw.ticket_event e JOIN ops_dw.snapshot_version s ON s.batch_id=e.batch_id WHERE s.snapshot_version<=%s", (v,))
-        c.eq(f"snapshot v{v}: event_count == introduced events", int(evc), int(cur.fetchone()[0]))
+        # event_count == ticket_event rows of the batches that compose this
+        # version (snapshot_batch: inherited batches + the introducing batch).
+        # Counting introduced batches <= v would resurrect rolled-back events.
+        cur.execute("SELECT COUNT(*) FROM ops_dw.ticket_event e JOIN ops_dw.snapshot_batch sb ON sb.batch_id=e.batch_id WHERE sb.snapshot_version=%s", (v,))
+        c.eq(f"snapshot v{v}: event_count == version events (snapshot_batch)", int(evc), int(cur.fetchone()[0]))
+        cur.execute("SELECT COUNT(*), COUNT(DISTINCT e.source, e.event_id) FROM ops_dw.ticket_event e JOIN ops_dw.snapshot_batch sb ON sb.batch_id=e.batch_id WHERE sb.snapshot_version=%s", (v,))
+        tot_v, dis_v = cur.fetchone()
+        c.eq(f"snapshot v{v}: (source,event_id) unique within version", int(tot_v), int(dis_v))
         c.check(f"snapshot v{v}: status valid", status in ("published", "superseded"), str(status))
     cur.execute("SELECT COUNT(*) FROM ops_dw.snapshot_version WHERE status='published'")
     c.eq("exactly one snapshot status=published", int(cur.fetchone()[0]), 1)
@@ -772,9 +785,14 @@ def validate_quality(c: Checker, cur, allow_empty: bool = False) -> None:
     raw_acc = int(cur.fetchone()[0])
     cur.execute("SELECT COUNT(*) FROM ops_dw.ticket_event")
     c.eq("raw_event accepted count == ticket_event count", raw_acc, int(cur.fetchone()[0]))
-    cur.execute("SELECT COUNT(*), COUNT(DISTINCT source, event_id) FROM ops_dw.ticket_event")
-    tot, dis = cur.fetchone()
-    c.eq("ticket_event (source,event_id) unique", int(tot), int(dis))
+    # After a rollback a replayed batch may re-introduce events kept in older
+    # batches for audit, so (source,event_id) is unique per version (checked
+    # above), not globally.  Every stored event must belong to a version's
+    # batch set, and snapshot_batch may only reference committed batches.
+    cur.execute("SELECT COUNT(*) FROM ops_dw.ticket_event e LEFT JOIN ops_dw.snapshot_batch sb ON sb.batch_id=e.batch_id WHERE sb.batch_id IS NULL")
+    c.eq("ticket_event: every row belongs to a snapshot version (snapshot_batch)", int(cur.fetchone()[0]), 0)
+    cur.execute("SELECT COUNT(*) FROM ops_dw.snapshot_batch sb LEFT JOIN ops_dw.import_batch b ON b.batch_id=sb.batch_id LEFT JOIN ops_dw.snapshot_version v ON v.snapshot_version=sb.snapshot_version WHERE b.status <> 'committed' OR v.snapshot_version IS NULL")
+    c.eq("snapshot_batch: only committed batches and existing versions", int(cur.fetchone()[0]), 0)
 
 
 def main(argv: list[str] | None = None) -> int:

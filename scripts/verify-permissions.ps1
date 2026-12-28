@@ -11,22 +11,27 @@
        viewer and maintainer accounts to prove what each role can and cannot do
        in Metabase (collection/data permissions, All Users union, denied edits,
        denied ad-hoc SQL, denied admin/connection/group changes, denied base tables).
-  Exits 0 only when both layers pass.  Reports are written under <home>/logs/ and
-  copied into <repo>/evidence/M08 and <repo>/evidence/permissions/ (they contain
-  no passwords, only account names, SQL text, HTTP status codes and error codes).
+  Exits 0 only when both layers pass.  Reports are written under <home>/logs/ only
+  by default; pass -WriteRepoEvidence to also copy them into <repo>/evidence/M08 and
+  <repo>/evidence/permissions/ (they contain no passwords, only account names, SQL
+  text, HTTP status codes and error codes).
 .PARAMETER RunId
   Running instance id (resolves db/web ports from instances/<RunId>/instance.json).
 .PARAMETER DbPort
   Override the MySQL port.
 .PARAMETER WebPort
   Override the Metabase port.
+.PARAMETER WriteRepoEvidence
+  Also copy the two reports into <repo>/evidence/M08/ and <repo>/evidence/permissions/.
+  Default is false: only <runtime home>/logs/ is written and repo evidence stays untouched.
 .EXAMPLE
   ./scripts/verify-permissions.ps1 -RunId review01
 #>
 param(
     [Parameter(Mandatory = $true)][string]$RunId,
     [int]$DbPort = 0,
-    [int]$WebPort = 0
+    [int]$WebPort = 0,
+    [switch]$WriteRepoEvidence
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -50,18 +55,22 @@ if ($rcSql -eq 0) {
     Write-Output 'MySQL permission matrix failed; skipping Metabase access probes.'
 }
 $copied = @()
-foreach ($pair in @(@($sqlReport, 'verify-permissions.json'), @($mbReport, 'verify-metabase-access.json'))) {
-    if (Test-Path -LiteralPath $pair[0]) {
-        foreach ($sub in @('evidence/M08', 'evidence/permissions')) {
-            $dir = Join-Path $repo $sub
-            if (Test-Path -LiteralPath (Join-Path $repo 'evidence')) {
-                if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
-                Copy-Item -LiteralPath $pair[0] -Destination (Join-Path $dir $pair[1]) -Force
-                $copied += (Join-Path $dir $pair[1])
+if ($WriteRepoEvidence) {
+    foreach ($pair in @(@($sqlReport, 'verify-permissions.json'), @($mbReport, 'verify-metabase-access.json'))) {
+        if (Test-Path -LiteralPath $pair[0]) {
+            foreach ($sub in @('evidence/M08', 'evidence/permissions')) {
+                $dir = Join-Path $repo $sub
+                if (Test-Path -LiteralPath (Join-Path $repo 'evidence')) {
+                    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+                    Copy-Item -LiteralPath $pair[0] -Destination (Join-Path $dir $pair[1]) -Force
+                    $copied += (Join-Path $dir $pair[1])
+                }
             }
         }
     }
 }
-$summary = [ordered]@{ run_id = $RunId; db_port = $DbPort; web_port = $WebPort; mysql_matrix_rc = $rcSql; metabase_access_rc = $rcMb; passed = (($rcSql -eq 0) -and ($rcMb -eq 0)); copied = $copied }
+$summary = [ordered]@{ run_id = $RunId; db_port = $DbPort; web_port = $WebPort; mysql_matrix_rc = $rcSql; metabase_access_rc = $rcMb; passed = (($rcSql -eq 0) -and ($rcMb -eq 0)); repo_evidence_written = [bool]$WriteRepoEvidence; copied = $copied }
 $summary | ConvertTo-Json -Depth 4
+if ($WriteRepoEvidence -and $copied.Count -eq 0) { Write-Output ("NOTE: -WriteRepoEvidence was set but nothing was copied (report missing or repo/evidence missing). Reports stay under " + $logDir) }
+elseif (-not $WriteRepoEvidence) { Write-Output ("NOTE: repo evidence not written (default). Reports under " + $logDir + "; pass -WriteRepoEvidence to also copy into repo evidence/M08 and evidence/permissions.") }
 if ($summary.passed) { exit 0 } else { exit 1 }

@@ -9,8 +9,8 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 6,
-  "started_at_utc": "2026-12-28T08:31:48Z",
-  "before_version": 1,
+  "started_at_utc": "2026-12-28T12:48:47Z",
+  "before_version": 3,
   "outcome": "duplicate",
   "input_rows": 1,
   "new_rows": 0,
@@ -21,8 +21,8 @@
   "error_message": "all rows are duplicates of committed events; no new version published",
   "reject_rows": [],
   "status": "duplicate",
-  "after_version": 1,
-  "finished_at_utc": "2026-12-28T08:31:48Z",
+  "after_version": 3,
+  "finished_at_utc": "2026-12-28T12:48:47Z",
   "published": false,
-  "elapsed_ms": 431
+  "elapsed_ms": 433
 }
