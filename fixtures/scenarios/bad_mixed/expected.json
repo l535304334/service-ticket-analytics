@@ -1,0 +1,719 @@
+{
+  "fixture": "bad_mixed",
+  "profile": "bad_mixed",
+  "kind": "rejected_batch",
+  "title": "Batch bad_mixed：合法新单 H/I + 8 类坏行混在同一批 → 整批 blocked",
+  "source_file": "events.csv",
+  "applies_to": [
+    "bad_mixed"
+  ],
+  "baseline": null,
+  "import_order": "可单独导入，或在任意已入库数据之后作为新批次导入（两种场景均应整批 blocked）",
+  "expected_result": "blocked",
+  "published_rows": 0,
+  "reason": "同一批 18 行含 2 行解析失败（结构/时区）+ 6 条语义校验失败（覆盖 6 类状态机/属性缺陷），整批原子拒绝：0 行入库。",
+  "rules_ref": "fixtures/golden/expected.json 的 rules",
+  "how_to_apply": [
+    "解析阶段：CSV 行 4（缺列）与行 5（无时区）产生 2 条结构错误，整批不得进入校验入库。",
+    "语义校验阶段：行 6 优先级 P3；工单 M 首事件 RESOLVE；工单 N 同刻 RESOLVE+REOPEN；工单 O 已解决后 REPLY；工单 P 开放状态 REOPEN；工单 Q 属性中途变更 → 共 6 条错误。",
+    "整批原子拒绝：published_rows = 0；合法工单 H、I 也不得入库。",
+    "若在已有数据（如 golden）之后导入：旧版本完全不变，库内不出现 H、I、J、K、L、M、N、O、P、Q 任何一行。"
+  ],
+  "standalone": {
+    "parsed_rows": 16,
+    "data_rows": 18,
+    "valid_rows_parsed": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "parse_error_rows": [
+      4,
+      5
+    ],
+    "parse_errors": [
+      "data row 4 (CSV line 5): expected 9 columns, got 8",
+      "data row 5 (CSV line 6): timestamp missing explicit UTC offset: '2026-06-05T12:00:00'"
+    ],
+    "validate_errors": [
+      "row 6: bad priority 'P3'",
+      "ticket ('helpdesk', 'M'): first event is RESOLVE, expected CREATE",
+      "ticket ('helpdesk', 'N'): events EVT-HELPDESK-N-02 and EVT-HELPDESK-N-03 share occurred_at 2026-06-05T15:10:00+08:00 (ambiguous order; two events of one ticket must have distinct occurred_at)",
+      "ticket ('helpdesk', 'O'): illegal transition: REPLY while state=RESOLVED",
+      "ticket ('helpdesk', 'P'): illegal transition: REOPEN while state=OPEN",
+      "ticket ('helpdesk', 'Q'): attribute differs from CREATE at row 18"
+    ]
+  },
+  "row_plan": [
+    {
+      "row": 1,
+      "ticket": "H",
+      "event_id": "EVT-HELPDESK-H-01",
+      "event_type": "CREATE",
+      "status": "valid"
+    },
+    {
+      "row": 2,
+      "ticket": "H",
+      "event_id": "EVT-HELPDESK-H-02",
+      "event_type": "REPLY",
+      "status": "valid"
+    },
+    {
+      "row": 3,
+      "ticket": "I",
+      "event_id": "EVT-HELPDESK-I-01",
+      "event_type": "CREATE",
+      "status": "valid"
+    },
+    {
+      "row": 4,
+      "ticket": "J",
+      "event_id": "EVT-HELPDESK-J-01",
+      "event_type": "CREATE",
+      "status": "defect:missing_column"
+    },
+    {
+      "row": 5,
+      "ticket": "K",
+      "event_id": "EVT-HELPDESK-K-01",
+      "event_type": "CREATE",
+      "status": "defect:missing_timezone"
+    },
+    {
+      "row": 6,
+      "ticket": "L",
+      "event_id": "EVT-HELPDESK-L-01",
+      "event_type": "CREATE",
+      "status": "defect:unknown_priority"
+    },
+    {
+      "row": 7,
+      "ticket": "M",
+      "event_id": "EVT-HELPDESK-M-01",
+      "event_type": "RESOLVE",
+      "status": "defect:resolve_before_create"
+    },
+    {
+      "row": 8,
+      "ticket": "N",
+      "event_id": "EVT-HELPDESK-N-01",
+      "event_type": "CREATE",
+      "status": "context_of_defective_ticket:same_instant_conflict"
+    },
+    {
+      "row": 9,
+      "ticket": "N",
+      "event_id": "EVT-HELPDESK-N-02",
+      "event_type": "RESOLVE",
+      "status": "defect:same_instant_conflict"
+    },
+    {
+      "row": 10,
+      "ticket": "N",
+      "event_id": "EVT-HELPDESK-N-03",
+      "event_type": "REOPEN",
+      "status": "defect:same_instant_conflict"
+    },
+    {
+      "row": 11,
+      "ticket": "O",
+      "event_id": "EVT-HELPDESK-O-01",
+      "event_type": "CREATE",
+      "status": "context_of_defective_ticket:reply_while_resolved"
+    },
+    {
+      "row": 12,
+      "ticket": "O",
+      "event_id": "EVT-HELPDESK-O-02",
+      "event_type": "REPLY",
+      "status": "context_of_defective_ticket:reply_while_resolved"
+    },
+    {
+      "row": 13,
+      "ticket": "O",
+      "event_id": "EVT-HELPDESK-O-03",
+      "event_type": "RESOLVE",
+      "status": "context_of_defective_ticket:reply_while_resolved"
+    },
+    {
+      "row": 14,
+      "ticket": "O",
+      "event_id": "EVT-HELPDESK-O-04",
+      "event_type": "REPLY",
+      "status": "defect:reply_while_resolved"
+    },
+    {
+      "row": 15,
+      "ticket": "P",
+      "event_id": "EVT-HELPDESK-P-01",
+      "event_type": "CREATE",
+      "status": "context_of_defective_ticket:reopen_while_open"
+    },
+    {
+      "row": 16,
+      "ticket": "P",
+      "event_id": "EVT-HELPDESK-P-02",
+      "event_type": "REOPEN",
+      "status": "defect:reopen_while_open"
+    },
+    {
+      "row": 17,
+      "ticket": "Q",
+      "event_id": "EVT-HELPDESK-Q-01",
+      "event_type": "CREATE",
+      "status": "context_of_defective_ticket:attribute_changed"
+    },
+    {
+      "row": 18,
+      "ticket": "Q",
+      "event_id": "EVT-HELPDESK-Q-02",
+      "event_type": "REPLY",
+      "status": "defect:attribute_changed"
+    }
+  ],
+  "defects": [
+    {
+      "class": "missing_column",
+      "rows": [
+        4
+      ],
+      "ticket": "J",
+      "event_id": "EVT-HELPDESK-J-01",
+      "detail": "只有 8 列：缺 ingested_at（行尾直接结束）；CSV 列数必须恰为 9",
+      "why_it_matters": "拒绝畸形行；整批 blocked，不能猜测缺失字段",
+      "detected_by": "parse (column count)",
+      "evidence": [
+        "data row 4 (CSV line 5): expected 9 columns, got 8"
+      ]
+    },
+    {
+      "class": "missing_timezone",
+      "rows": [
+        5
+      ],
+      "ticket": "K",
+      "event_id": "EVT-HELPDESK-K-01",
+      "detail": "occurred_at = '2026-06-05T12:00:00' 没有显式时区偏移；occurred_at/ingested_at 都必须带偏移（+08:00 或 Z 等）",
+      "why_it_matters": "无偏移时间无法唯一映射到绝对时刻，归周/首响不可判定；必须拒绝而不是默认按本地时区补齐",
+      "detected_by": "parse (explicit UTC offset)",
+      "evidence": [
+        "data row 5 (CSV line 6): timestamp missing explicit UTC offset: '2026-06-05T12:00:00'"
+      ]
+    },
+    {
+      "class": "unknown_priority",
+      "rows": [
+        6
+      ],
+      "ticket": "L",
+      "event_id": "EVT-HELPDESK-L-01",
+      "detail": "priority = P3，不在 P1/P2 枚举内；SLA 目标（60/240 分钟）无法确定",
+      "why_it_matters": "优先级枚举必须严格校验",
+      "detected_by": "validate (enum)",
+      "evidence": [
+        "row 6: bad priority 'P3'"
+      ]
+    },
+    {
+      "class": "resolve_before_create",
+      "rows": [
+        7
+      ],
+      "ticket": "M",
+      "event_id": "EVT-HELPDESK-M-01",
+      "detail": "工单 M 的首事件是 RESOLVE，缺 CREATE；状态机必须先 CREATE 才能 REPLY/RESOLVE/REOPEN",
+      "why_it_matters": "无 CREATE 就无法确定 site/team/priority 与创建时间，首响/待定/守恒全部不可算",
+      "detected_by": "validate (state machine: first event)",
+      "evidence": [
+        "ticket ('helpdesk', 'M'): first event is RESOLVE, expected CREATE"
+      ]
+    },
+    {
+      "class": "same_instant_conflict",
+      "rows": [
+        8,
+        9,
+        10
+      ],
+      "ticket": "N",
+      "event_id": "EVT-HELPDESK-N-02/EVT-HELPDESK-N-03",
+      "detail": "N-02 RESOLVE 与 N-03 REOPEN 的 occurred_at 同为 2026-06-05T15:10:00+08:00；同一工单的事件必须按 occurred_at 可严格排序，不允许同刻二义",
+      "why_it_matters": "同刻事件顺序不确定会导致状态机是否合法、解决/重开计数随排序变化；必须拒绝",
+      "detected_by": "validate (distinct occurred_at per ticket)",
+      "evidence": [
+        "ticket ('helpdesk', 'N'): events EVT-HELPDESK-N-02 and EVT-HELPDESK-N-03 share occurred_at 2026-06-05T15:10:00+08:00 (ambiguous order; two events of one ticket must have distinct occurred_at)"
+      ]
+    },
+    {
+      "class": "reply_while_resolved",
+      "rows": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "ticket": "O",
+      "event_id": "EVT-HELPDESK-O-04",
+      "detail": "O-03 RESOLVE 之后 O-04 又 REPLY；REPLY 只允许在 OPEN 状态",
+      "why_it_matters": "已解决工单的回复不是合法状态迁移；若允许，首响/待定/超时的状态判定不确定",
+      "detected_by": "validate (state machine: REPLY while state=RESOLVED)",
+      "evidence": [
+        "ticket ('helpdesk', 'O'): illegal transition: REPLY while state=RESOLVED"
+      ]
+    },
+    {
+      "class": "reopen_while_open",
+      "rows": [
+        15,
+        16
+      ],
+      "ticket": "P",
+      "event_id": "EVT-HELPDESK-P-02",
+      "detail": "P-01 CREATE 后直接 P-02 REOPEN；REOPEN 只允许在 RESOLVED 状态",
+      "why_it_matters": "只有已解决工单才能重开；非法重开会虚增重开计数并破坏守恒",
+      "detected_by": "validate (state machine: REOPEN while state=OPEN)",
+      "evidence": [
+        "ticket ('helpdesk', 'P'): illegal transition: REOPEN while state=OPEN"
+      ]
+    },
+    {
+      "class": "attribute_changed",
+      "rows": [
+        17,
+        18
+      ],
+      "ticket": "Q",
+      "event_id": "EVT-HELPDESK-Q-02",
+      "detail": "Q-01 CREATE 为 华东站点，Q-02 REPLY 改成 华北站点；site/team/priority 必须由 CREATE 唯一确定，后续行必须一致",
+      "why_it_matters": "工单属性中途变化会让同一工单在站点/团队维度被重复或错分，逐站点守恒失真；必须拒绝",
+      "detected_by": "validate (attribute consistency)",
+      "evidence": [
+        "ticket ('helpdesk', 'Q'): attribute differs from CREATE at row 18"
+      ]
+    },
+    {
+      "class": "valid_rows_blocked_by_atomicity",
+      "rows": [
+        1,
+        2,
+        3
+      ],
+      "ticket": "H/I",
+      "event_id": "EVT-HELPDESK-H-01/H-02/I-01",
+      "detail": "H（CREATE 06-05 09:00 华东/一组/P1 + REPLY 09:20）与 I（CREATE 06-05 10:00 华南/三组/P2）本身合法；若入库：H 首响 20 分钟达标，I 无回复且 P2 due 14:00 <= 06-08 00:00 → 超时未响应。",
+      "why_it_matters": "合法行不得因同批坏行而部分入库：整批 blocked 后 H、I、L、M、N、O、P、Q 均不得出现在库中，旧版本不变",
+      "detected_by": "batch atomicity (whole batch blocked when any row is defective)",
+      "evidence": []
+    }
+  ],
+  "defect_classes": [
+    "missing_column",
+    "missing_timezone",
+    "unknown_priority",
+    "resolve_before_create",
+    "same_instant_conflict",
+    "reply_while_resolved",
+    "reopen_while_open",
+    "attribute_changed",
+    "valid_rows_blocked_by_atomicity"
+  ],
+  "valid_rows_that_must_not_publish": [
+    {
+      "row": 1,
+      "event_id": "EVT-HELPDESK-H-01",
+      "ticket": "H",
+      "would_be": "06-01 周新增；首响 09:20 <= due 10:00 → 达标"
+    },
+    {
+      "row": 2,
+      "event_id": "EVT-HELPDESK-H-02",
+      "ticket": "H",
+      "would_be": "H 的 REPLY"
+    },
+    {
+      "row": 3,
+      "event_id": "EVT-HELPDESK-I-01",
+      "ticket": "I",
+      "would_be": "06-01 周新增；P2 无回复、due 06-05 14:00 <= 06-08 00:00 → 超时未响应"
+    }
+  ],
+  "rules": {
+    "week_window": "北京时间周一 00:00 至下周一 00:00，左闭右开 [start, end)",
+    "data_cutoff": "data_cutoff = MAX(occurred_at)；物化周 = 最早事件周 .. data_cutoff 所在周（含），空周不物化",
+    "period_end": "period_end = min(week_end, data_cutoff)；is_complete = (week_end <= data_cutoff)",
+    "ticket_key": "工单唯一键 = (source, ticket_id)；同 ticket_id 不同 source 是两张独立工单，绝不合并",
+    "opening_open": "opening_open = 周初 00:00 之前最后一个状态为 OPEN 的工单数（首事件为 CREATE 且状态机回放结果为 OPEN）",
+    "new_tickets": "new_tickets = 本周 [week_start, week_end) 内 CREATE 的工单数；REOPEN 不算新增",
+    "resolved": "resolved = 本周内 RESOLVE 事件次数（每张工单可多次解决）",
+    "reopened": "reopened = 本周内 REOPEN 事件次数",
+    "closing_open": "closing_open = period_end 时最后状态为 OPEN 的工单数；守恒：opening + new - resolved + reopened = closing",
+    "first_response": "首响 = 最早 REPLY 的 occurred_at（只取 occurred_at < week_end 的事件）；due = CREATE + 60min(P1) / 240min(P2)；分母 = 本周新建 ∧ (已回复 OR due <= period_end)；分子 = 本周新建 ∧ 已回复 ∧ first_reply <= due（相等算达标）；分母为 0 时显示“暂无到期样本”，rate_percent 为 null",
+    "pending": "待定 = 本周新建 ∧ 无 REPLY(occurred < week_end) ∧ due > period_end（与是否已解决无关）",
+    "overdue_unanswered": "超时未响应 = period_end 时 OPEN ∧ 无 REPLY(occurred < week_end) ∧ due <= period_end（含结转工单）；超时长度 = period_end - due；排序：优先级 P1 先，超时小时降序，ticket 升序；已回复但超 SLA 的工单只进首响分母，绝不进本清单",
+    "week_attribution": "事件归周只按 occurred_at（转成北京时间一次）判断；ingested_at 只影响是否已入库，不改变发生时间归属（迟到数据补录后按 occurred_at 回填历史周）",
+    "first_reopen": "重开不重置首响：首响始终是最早 REPLY；跨周重开的工单在重开周不是新增，已有回复 → 不进首响分母/待定/超时未响应清单"
+  },
+  "materialized_weeks": [],
+  "seed": null,
+  "seed_note": "本夹具为手工固定数据，seed 不影响输出；保留 seed 字段（null）以统一 expected.json schema。",
+  "csv": {
+    "file": "events.csv",
+    "path": "fixtures/scenarios/bad_mixed/events.csv",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 18,
+    "parsed_rows": 16,
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "sha256": "8a90d87d6df67b994a8e54b9554a02403299323cbd4ef89cc4cfad8a84b795c6",
+    "bytes": 2153
+  },
+  "batches": [
+    {
+      "file": "fixtures/scenarios/bad_mixed/events.csv",
+      "sha256": "8a90d87d6df67b994a8e54b9554a02403299323cbd4ef89cc4cfad8a84b795c6",
+      "scenario": "standalone",
+      "canonical": true,
+      "applies_to": [
+        "bad_mixed"
+      ],
+      "after": null,
+      "input_rows": 18,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 9,
+      "blocked_rows": 9,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 5,
+          "data_row": 4,
+          "error_code": "MALFORMED_ROW",
+          "field_name": null,
+          "message": "expected 9 columns, got 8; missing: ingested_at"
+        },
+        {
+          "row_no": 6,
+          "data_row": 5,
+          "error_code": "INVALID_OCCURRED_AT",
+          "field_name": "occurred_at",
+          "message": "occurred_at: missing explicit UTC offset: '2026-06-05T12:00:00'"
+        },
+        {
+          "row_no": 7,
+          "data_row": 6,
+          "error_code": "INVALID_PRIORITY",
+          "field_name": "priority",
+          "message": "unknown priority: 'P3'; expected P1 or P2"
+        },
+        {
+          "row_no": 8,
+          "data_row": 7,
+          "error_code": "MISSING_CREATE",
+          "field_name": "event_type",
+          "message": "RESOLVE for ticket helpdesk:M without an earlier CREATE event"
+        },
+        {
+          "row_no": 9,
+          "data_row": 8,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 10,
+          "data_row": 9,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 11,
+          "data_row": 10,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 12,
+          "data_row": 11,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 13,
+          "data_row": 12,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 14,
+          "data_row": 13,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 15,
+          "data_row": 14,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REPLY on ticket helpdesk:O while state=resolved; REPLY requires an open ticket"
+        },
+        {
+          "row_no": 16,
+          "data_row": 15,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 17,
+          "data_row": 16,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REOPEN on ticket helpdesk:P while state=open; REOPEN requires a resolved ticket"
+        },
+        {
+          "row_no": 18,
+          "data_row": 17,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 19,
+          "data_row": 18,
+          "error_code": "ATTRIBUTE_CHANGE",
+          "field_name": null,
+          "message": "ticket helpdesk:Q attribute change is not allowed mid-ticket: got site=north, team=team1, priority=P1; CREATE fixed site=east, team=team1, priority=P1"
+        }
+      ],
+      "note": "bad_mixed 可单独导入，或在任意已入库数据之后作为新批次导入：两种场景均整批 rejected（0 行入库）。reject_rows 为 src/load.py 写入 reject_row 表的完整内容：row_no=0 的 BATCH_REJECTED + 9 行 rejected + 9 行 blocked。"
+    }
+  ],
+  "batch_views": {
+    "standalone": {
+      "file": "fixtures/scenarios/bad_mixed/events.csv",
+      "sha256": "8a90d87d6df67b994a8e54b9554a02403299323cbd4ef89cc4cfad8a84b795c6",
+      "scenario": "standalone",
+      "canonical": true,
+      "applies_to": [
+        "bad_mixed"
+      ],
+      "after": null,
+      "input_rows": 18,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 9,
+      "blocked_rows": 9,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 5,
+          "data_row": 4,
+          "error_code": "MALFORMED_ROW",
+          "field_name": null,
+          "message": "expected 9 columns, got 8; missing: ingested_at"
+        },
+        {
+          "row_no": 6,
+          "data_row": 5,
+          "error_code": "INVALID_OCCURRED_AT",
+          "field_name": "occurred_at",
+          "message": "occurred_at: missing explicit UTC offset: '2026-06-05T12:00:00'"
+        },
+        {
+          "row_no": 7,
+          "data_row": 6,
+          "error_code": "INVALID_PRIORITY",
+          "field_name": "priority",
+          "message": "unknown priority: 'P3'; expected P1 or P2"
+        },
+        {
+          "row_no": 8,
+          "data_row": 7,
+          "error_code": "MISSING_CREATE",
+          "field_name": "event_type",
+          "message": "RESOLVE for ticket helpdesk:M without an earlier CREATE event"
+        },
+        {
+          "row_no": 9,
+          "data_row": 8,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 10,
+          "data_row": 9,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 11,
+          "data_row": 10,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 12,
+          "data_row": 11,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 13,
+          "data_row": 12,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 14,
+          "data_row": 13,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 15,
+          "data_row": 14,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REPLY on ticket helpdesk:O while state=resolved; REPLY requires an open ticket"
+        },
+        {
+          "row_no": 16,
+          "data_row": 15,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 17,
+          "data_row": 16,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REOPEN on ticket helpdesk:P while state=open; REOPEN requires a resolved ticket"
+        },
+        {
+          "row_no": 18,
+          "data_row": 17,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 19,
+          "data_row": 18,
+          "error_code": "ATTRIBUTE_CHANGE",
+          "field_name": null,
+          "message": "ticket helpdesk:Q attribute change is not allowed mid-ticket: got site=north, team=team1, priority=P1; CREATE fixed site=east, team=team1, priority=P1"
+        }
+      ],
+      "note": "bad_mixed 可单独导入，或在任意已入库数据之后作为新批次导入：两种场景均整批 rejected（0 行入库）。reject_rows 为 src/load.py 写入 reject_row 表的完整内容：row_no=0 的 BATCH_REJECTED + 9 行 rejected + 9 行 blocked。"
+    }
+  },
+  "state": {
+    "cutoff_utc": null,
+    "cutoff_local": null,
+    "ticket_count": 0,
+    "distinct_ticket_ids": 0,
+    "event_count": 0,
+    "materialized_weeks": [],
+    "lists_included": true,
+    "weeks": []
+  },
+  "state_source": "empty",
+  "state_equals": "empty",
+  "state_note": "bad_mixed 整批 blocked；若在空库首次导入，状态仍为空态（0 工单/0 事件/0 周）。"
+}

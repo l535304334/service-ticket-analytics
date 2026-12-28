@@ -1,0 +1,31 @@
+import: run_id=m07 fixture=big db_port=13329 crash_stage=before_commit
+CRASH_STAGE=before_commit batch_id=4 candidate_version=v3 holding uncommitted for 20.0s (old pointer v2); exit without commit
+
+===== SUMMARY: import =====
+{
+  "run_id": "m07",
+  "fixture": "big",
+  "file": "events.csv",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "outcome": "interrupted",
+  "status": "started",
+  "batch_id": 4,
+  "published": null,
+  "before_version": 2,
+  "after_version": null,
+  "candidate_version": 3,
+  "input_rows": 29826,
+  "new_rows": 29814,
+  "duplicate_rows": 12,
+  "rejected_rows": 0,
+  "blocked_rows": 0,
+  "error_code": null,
+  "error_message": null,
+  "interrupt_stage": "before_commit",
+  "reject_rows_count": 0,
+  "elapsed_ms": 14523,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-before-commit.json",
+  "report_read_from_file": true
+}
+NOTE: injected interruption at stage 'before_commit' (exit code 3); nothing was published; rerun the same fixture to publish exactly once.

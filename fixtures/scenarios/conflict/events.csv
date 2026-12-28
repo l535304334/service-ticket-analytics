@@ -1,0 +1,4 @@
+source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at
+helpdesk,EVT-HELPDESK-B-02,B,华东站点,实施一组,P1,REPLY,2026-06-01T01:05:00+08:00,2026-06-01T01:05:30+08:00
+helpdesk,EVT-HELPDESK-G-01,G,华东站点,实施一组,P1,CREATE,2026-06-05T10:00:00+08:00,2026-06-05T10:00:20+08:00
+helpdesk,EVT-HELPDESK-E-01,E,华东站点,实施一组,P1,CREATE,2026-06-07T23:30:00+08:00,2026-06-07T23:30:30+08:00

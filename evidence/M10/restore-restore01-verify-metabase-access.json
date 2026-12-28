@@ -1,0 +1,698 @@
+{
+  "run_id": "restore01",
+  "web_port": 13001,
+  "db_port": 13327,
+  "base_url": "http://127.0.0.1:13001",
+  "mode": "access-only",
+  "expect": "auto",
+  "checked_at_utc": "2026-12-28T07:28:34Z",
+  "state": {
+    "empty": false,
+    "snapshot_version": 3,
+    "fixture_name": "big",
+    "data_cutoff_utc": "2026-07-19 16:00:00",
+    "data_cutoff_text": "2026-07-20 00:00",
+    "ticket_count": 10507,
+    "event_count": 29826,
+    "week_count": 9,
+    "latest_week_start": "2026-07-20",
+    "weeks": [
+      "2026-05-25",
+      "2026-06-01",
+      "2026-06-08",
+      "2026-06-15",
+      "2026-06-22",
+      "2026-06-29",
+      "2026-07-06",
+      "2026-07-13",
+      "2026-07-20"
+    ]
+  },
+  "total": 110,
+  "passed": 110,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "group": "health",
+      "name": "Metabase /api/health",
+      "ok": true,
+      "detail": "{\"status\": \"ok\"}"
+    },
+    {
+      "group": "access",
+      "name": "synthetic test users present",
+      "ok": true,
+      "detail": "viewer=viewer@service-ops.local analyst=analyst@service-ops.local"
+    },
+    {
+      "group": "access",
+      "name": "group Administrators exists",
+      "ok": true,
+      "detail": "id=2"
+    },
+    {
+      "group": "access",
+      "name": "group All Users exists",
+      "ok": true,
+      "detail": "id=1"
+    },
+    {
+      "group": "access",
+      "name": "group 分析维护者 exists",
+      "ok": true,
+      "detail": "id=5"
+    },
+    {
+      "group": "access",
+      "name": "group 只读查看者 exists",
+      "ok": true,
+      "detail": "id=6"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: Administrators write root+运营验收",
+      "ok": true,
+      "detail": "{'root': 'write', '5': 'write'}"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: 只读查看者 read 运营验收, no write",
+      "ok": true,
+      "detail": "{'root': 'read', '5': 'read'}"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: 分析维护者 curate (write) 运营验收",
+      "ok": true,
+      "detail": "{'root': 'read', '5': 'write'}"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: All Users none on 运营验收 (union only via custom group)",
+      "ok": true,
+      "detail": "{'root': 'none', '5': 'none'}"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: All Users no read/write anywhere",
+      "ok": true,
+      "detail": "{'root': 'none', '5': 'none'}"
+    },
+    {
+      "group": "access",
+      "name": "collection graph: no access to other collections",
+      "ok": true,
+      "detail": "others=['Examples', '分析 维护者 的个人集合', '只读 查看者 的个人集合', '运营 管理员 的个人集合'] leaks=[]"
+    },
+    {
+      "group": "access",
+      "name": "data graph: All Users no self-service on any database",
+      "ok": true,
+      "detail": "{'1': 'none', '2': 'none'}"
+    },
+    {
+      "group": "access",
+      "name": "data graph: 只读查看者 no self-service (none) on all databases",
+      "ok": true,
+      "detail": "{'1': 'none', '2': 'none'}"
+    },
+    {
+      "group": "access",
+      "name": "data graph: 分析维护者 native only on analysis source",
+      "ok": true,
+      "detail": "{'1': 'none', '2': 'native'}"
+    },
+    {
+      "group": "access",
+      "name": "admin can read /api/setting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "admin reads current analysis source name",
+      "ok": true,
+      "detail": "服务工单运营分析（ops_report 只读）"
+    },
+    {
+      "group": "access",
+      "name": "admin reads current collection name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "viewer groups = All Users + 只读查看者",
+      "ok": true,
+      "detail": "['All Users', '只读查看者']"
+    },
+    {
+      "group": "access",
+      "name": "viewer can read 运营验收 collection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "viewer can open 主管周报 dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "viewer can open 跟进清单 dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "viewer sees both dashboards + 20 cards in collection",
+      "ok": true,
+      "detail": "status=200 items=22"
+    },
+    {
+      "group": "access",
+      "name": "viewer collection list shows 运营验收 and no unauthorized collection",
+      "ok": true,
+      "detail": "status=200 visible=['只读 查看者 的个人集合', '我们的分析', '运营验收'] leaks=[]"
+    },
+    {
+      "group": "access",
+      "name": "viewer can run saved card K1 (dashboard data) with same result as admin",
+      "ok": true,
+      "detail": "viewer=[[4]] admin=[[4]]"
+    },
+    {
+      "group": "access",
+      "name": "viewer can run saved list card F1",
+      "ok": true,
+      "detail": "rows=1473"
+    },
+    {
+      "group": "access",
+      "name": "admin created synthetic canary card+dashboard in 运营验收",
+      "ok": true,
+      "detail": "card=81 dash=20"
+    },
+    {
+      "group": "access",
+      "name": "admin created synthetic canary card in root collection",
+      "ok": true,
+      "detail": "card=82"
+    },
+    {
+      "group": "access",
+      "name": "viewer may update own profile only (Metabase default; recorded, not a data permission)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create card in 运营验收",
+      "ok": true,
+      "detail": "status=403 你无法保存此问题，因为你没有运行其查询的权限。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: edit canary card in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: delete canary card in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create dashboard in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: edit canary dashboard in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: delete canary dashboard in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create collection in root",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create collection in 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: edit collection 运营验收",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: adhoc native SQL",
+      "ok": true,
+      "detail": "status=403 missing-required-permissions 你没有权限运行此查询。 | failed"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: adhoc query-builder",
+      "ok": true,
+      "detail": "status=400 qp 获取 :metadata/table 1 失败：要么它不存在，要么它属于另一个数据库 | failed"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: edit database connection",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: read settings list",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: write setting site-name",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: read permissions graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: write permissions graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: read collection graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: write collection graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create group",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: read membership",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: list users",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: create user",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: edit other user (analyst)",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied: read database metadata",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "viewer database list exposes no databases (no self-service browsing)",
+      "ok": true,
+      "detail": "status=200 dbs=[]"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied edits left canary card intact",
+      "ok": true,
+      "detail": "status=200 name=权限探针卡（运营验收）"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied edits left canary dashboard intact",
+      "ok": true,
+      "detail": "status=200 name=权限探针看板（运营验收）"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied edits left K1 intact",
+      "ok": true,
+      "detail": "status=200 name=K1 本周新增"
+    },
+    {
+      "group": "access",
+      "name": "viewer denied edits left 主管周报 intact",
+      "ok": true,
+      "detail": "status=200 name=主管周报"
+    },
+    {
+      "group": "access",
+      "name": "analyst groups = All Users + 分析维护者",
+      "ok": true,
+      "detail": "['All Users', '分析维护者']"
+    },
+    {
+      "group": "access",
+      "name": "analyst can open 主管周报 dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "analyst can open 跟进清单 dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "analyst can run saved card K1",
+      "ok": true,
+      "detail": "rows=[[1]]"
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: create native card in 运营验收",
+      "ok": true,
+      "detail": "status=200 id=83"
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: edit own card in 运营验收",
+      "ok": true,
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:28:38.530064+08:00\", \"description\": \"temporary verification card (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_type"
+    },
+    {
+      "group": "access",
+      "name": "analyst temp native card executes against ops_report view",
+      "ok": true,
+      "detail": "rows=[[81]]"
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: delete own temp card",
+      "ok": true,
+      "detail": "status=204 "
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: create dashboard in 运营验收",
+      "ok": true,
+      "detail": "status=200 id=21"
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: edit own dashboard in 运营验收",
+      "ok": true,
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"analyst@service-ops.local\", \"first_name\": \"分析\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:28:37+08:00\", \"is_qbnewb\": true, \"is_superuser\""
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: delete own temp dashboard",
+      "ok": true,
+      "detail": "status=204 "
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: edit card in 运营验收 allowed (OSS write=curate)",
+      "ok": true,
+      "detail": "status=200 {\"cache_invalidated_at\": \"2026-12-28T15:28:39.212579+08:00\", \"description\": \"synthetic access probe canary (auto-deleted)\", \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"source_card_id\": null, \"table_id\": null, \"result_metadata\": [{\"name\": \"v\", \"database_type\": \"BIGINT\", \"base_ty"
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: edit dashboard in 运营验收 allowed (OSS write=curate)",
+      "ok": true,
+      "detail": "status=200 {\"description\": null, \"archived\": false, \"view_count\": 0, \"collection_position\": null, \"dashcards\": [], \"embedding_type\": null, \"creator\": {\"email\": \"admin@service-ops.local\", \"first_name\": \"运营\", \"is_data_analyst\": false, \"last_login\": \"2026-12-28T07:28:34+08:00\", \"is_qbnewb\": true, \"is_superuser\": "
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: create sub-collection inside 运营验收 allowed (OSS write=curate)",
+      "ok": true,
+      "detail": "status=200 id=16"
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: create + trash own sub-collection allowed; permanent purge restricted (recorded)",
+      "ok": true,
+      "detail": "trash=200 delete=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: rename 运营验收 allowed (OSS write=curate; restored right after)",
+      "ok": true,
+      "detail": "status=200 {\"authority_level\": null, \"description\": \"服务工单运营分析验收集合：主管周报与跟进清单（看板/卡片/定时同步）。\", \"archived\": false, \"slug\": \"%E6%9D%83%E9%99%90%E6%8E%A2%E9%92%88%E8%BF%90%E8%90%A5%E9%AA%8C%E6%94%B6%E4%B8%B4%E6%97%B6%E5%90%8D\", \"archive_operation_id\": null, \"can_write\": true, \"name\": \"权限探针运营验收临时名\", \"is_remote_synced\""
+    },
+    {
+      "group": "access",
+      "name": "admin restored 运营验收 name after rename probe",
+      "ok": true,
+      "detail": "status=200 name=运营验收"
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: delete card in 运营验收 allowed (OSS write=curate; canary only)",
+      "ok": true,
+      "detail": "delete=204 admin_get=404 archived=None"
+    },
+    {
+      "group": "access",
+      "name": "maintainer curate: delete dashboard in 运营验收 allowed (OSS write=curate; canary only)",
+      "ok": true,
+      "detail": "delete=204 admin_get=404 archived=None"
+    },
+    {
+      "group": "access",
+      "name": "analyst native SELECT on ops_report view allowed",
+      "ok": true,
+      "detail": "err=None rows=[[81]]"
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: read ops_dw base table",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:39.9359317+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: read raw_event base table",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:39.9708971+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"SELECT "
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: update ops_dw table",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0001426+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"UPDATE "
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: insert into ops_dw table",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0325356+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"INSERT "
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: delete from ops_dw table",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0648836+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"DELETE "
+    },
+    {
+      "group": "access",
+      "name": "analyst direct SQL denied: create table in ops_report",
+      "ok": true,
+      "detail": "error={\"database_id\": 2, \"parameterized\": false, \"started_at\": \"2026-12-28T15:28:40.0939579+08:00\", \"via\": [{\"status\": \"failed\", \"class\": \"class org.mariadb.jdbc.internal.util.exceptions.MariaDbSqlException\", \"error\": \"CREATE "
+    },
+    {
+      "group": "access",
+      "name": "analysis source still intact after denied writes",
+      "ok": true,
+      "detail": "rows=[[81]]"
+    },
+    {
+      "group": "access",
+      "name": "analyst sees only the analysis source in /api/database",
+      "ok": true,
+      "detail": "status=200 ids=[2]"
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: read analysis source database metadata (needed by native SQL editor)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "analyst allowed: read analysis source table metadata (ops_report views only)",
+      "ok": true,
+      "detail": "status=200 tables=['v_event_detail', 'v_followup_list', 'v_opening_list', 'v_pending_list', 'v_published_status', 'v_snapshot_log', 'v_ticket_timeline', 'v_week_dim', 'v_weekly_new_list', 'v_weekly_summary']"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: edit database connection",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: read settings list",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: write setting site-name",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: read permissions graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: write permissions graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: read collection graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: write collection graph",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: create group",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: read membership",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: list users",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: create user",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: edit viewer user",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: create collection in root",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: edit admin user",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: edit Examples collection (not owned)",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: edit card in root collection",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: delete card in root collection",
+      "ok": true,
+      "detail": "status=403 你没有权限这么做。"
+    },
+    {
+      "group": "access",
+      "name": "analyst denied: native query on unrelated database",
+      "ok": true,
+      "detail": "status=403 body=missing-required-permissions 你没有权限运行此查询。 | failed"
+    },
+    {
+      "group": "access",
+      "name": "运营验收 collection name restored after probes",
+      "ok": true,
+      "detail": "status=200 name=运营验收"
+    },
+    {
+      "group": "access",
+      "name": "after access probes: 20 cards remain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "after access probes: 2 dashboards remain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "access",
+      "name": "canary cleanup complete",
+      "ok": true,
+      "detail": "removed=['card:82:权限探针卡（根集合）', 'collection:16:权限探针维护者子集合:200']"
+    }
+  ],
+  "report_path": "<SERVICE_OPS_HOME>\\logs\\verify-metabase-access-restore01.json"
+}

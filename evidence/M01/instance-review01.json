@@ -1,0 +1,291 @@
+{
+  "run_id": "review01",
+  "role": "primary",
+  "source_run_id": null,
+  "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
+  "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+  "status": "stopped",
+  "created_at_utc": "2026-12-28T05:59:12Z",
+  "started_at_utc": "2026-12-28T08:48:23Z",
+  "stopped_at_utc": "2026-12-28T08:49:31Z",
+  "first_started_at_utc": "2026-12-28T06:04:04Z",
+  "started_count": 5,
+  "host": "127.0.0.1",
+  "db_port": 13326,
+  "web_port": 13000,
+  "pids": {
+    "mysqld": null,
+    "metabase": null,
+    "mysqld_launcher": 8880
+  },
+  "versions": {
+    "java": "25.0.5.1",
+    "mysql": "8.4.7",
+    "metabase": "v0.66.3.4"
+  },
+  "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+  "mysql_version": "8.4.7",
+  "mysql_version_comment": "MySQL Community Server - GPL",
+  "metabase_version": "v0.66.3.4",
+  "metabase_version_info": {
+    "tag": "v0.66.3.4",
+    "hash": "109866b",
+    "date": "2026-12-24",
+    "source": "jar:version.properties",
+    "raw": "tag=v0.66.3.4\nhash=109866b\ndate=2026-12-24"
+  },
+  "metabase_jar": "<SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+  "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426",
+  "datadir": "<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\data\\",
+  "basedir": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64",
+  "my_ini": "<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\my.ini",
+  "log_paths": {
+    "mysql_log": "<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\mysql.log",
+    "mysql_pid_file": "<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\mysqld.pid",
+    "metabase_out": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\logs\\metabase.out.log",
+    "metabase_err": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\logs\\metabase.err.log",
+    "metabase_env": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\env.json",
+    "runtime_log": "<SERVICE_OPS_HOME>\\instances\\review01\\logs\\runtime.log",
+    "initialize_log": "<SERVICE_OPS_HOME>\\instances\\review01\\logs\\initialize.log"
+  },
+  "metabase_url": "http://127.0.0.1:13000",
+  "server_info": {
+    "version": "8.4.7",
+    "version_comment": "MySQL Community Server - GPL",
+    "port": 13326,
+    "server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+    "datadir": "<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\data\\",
+    "session_time_zone": "+00:00",
+    "global_time_zone": "+00:00",
+    "system_time_zone": "??????b??????"
+  },
+  "mysql_vars": {
+    "skip_name_resolve": 1,
+    "local_infile": 0,
+    "secure_file_priv": "NULL",
+    "performance_schema": 0,
+    "log_bin": 0,
+    "innodb_buffer_pool_size": 268435456,
+    "max_connections": 60,
+    "bind_address": "127.0.0.1",
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_unicode_ci"
+  },
+  "mysqlx_vars": {},
+  "migrations": {
+    "applied_at_utc": "2026-12-28T08:47:50Z",
+    "summary": {
+      "applied_migrations": {
+        "count": 0,
+        "items": []
+      },
+      "skipped_migrations": {
+        "count": 2,
+        "items": [
+          "migrations/001_schema.sql",
+          "migrations/002_snapshot_log.sql"
+        ]
+      },
+      "views": {
+        "count": 2,
+        "items": [
+          {
+            "file": "views/001_report_views.sql",
+            "statements": 6,
+            "sha256": "7c59fb783f622a91473d3d872da3fb1941b2bfba32c1b87438218fe7542b2311"
+          },
+          {
+            "file": "views/002_followup_views.sql",
+            "statements": 5,
+            "sha256": "e3a1230ea26c94217ef4e7c93715d72a97a440474a7af436012c8ae32718ae6d"
+          }
+        ]
+      },
+      "quality_views": {
+        "count": 1,
+        "items": [
+          {
+            "file": "quality/001_quality_views.sql",
+            "statements": 5,
+            "sha256": "ad1301a9d4443cdc86ee7a0b79fcbb972fb927fdd234399d87c625b74052b318"
+          }
+        ]
+      },
+      "grants": {
+        "count": 20,
+        "items": [
+          "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_followup_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_opening_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_opening_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_pending_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_pending_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_published_status -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_published_status -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_snapshot_log -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_snapshot_log -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_ticket_timeline -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_ticket_timeline -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_week_dim -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_week_dim -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_new_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_new_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_summary -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_summary -> bi_reader@127.0.0.1"
+        ]
+      },
+      "views_granted": {
+        "count": 10,
+        "items": [
+          "v_event_detail",
+          "v_followup_list",
+          "v_opening_list",
+          "v_pending_list",
+          "v_published_status",
+          "v_snapshot_log",
+          "v_ticket_timeline",
+          "v_week_dim",
+          "v_weekly_new_list",
+          "v_weekly_summary"
+        ]
+      },
+      "warnings": {
+        "count": 0,
+        "items": []
+      }
+    }
+  },
+  "metabase_health": {
+    "ok": true,
+    "checked_at_utc": "2026-12-28T08:48:23Z",
+    "startup_seconds": 32.17,
+    "health_attempts": 10,
+    "url": "http://127.0.0.1:13000/api/health",
+    "http_status": 200,
+    "loopback_only": true,
+    "listener_pid": 9156,
+    "mb_app_table_count": 224,
+    "session_properties_ok": true,
+    "version_api": {
+      "date": "2026-12-24",
+      "tag": "v0.66.3.4",
+      "hash": "109866b"
+    },
+    "anon_tracking_enabled": false,
+    "check_for_updates": null,
+    "site_name": null
+  },
+  "metabase_stopped_for_backup": false,
+  "last_backup": {
+    "backup_id": "20261228T072342Z",
+    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z",
+    "manifest": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z\\manifest.json",
+    "manifest_sha256": "26bec75cd65cf3e1613f472f29401e7f4c5051b69bfbd2e0c4bce545ea8c52b3",
+    "created_at_utc": "2026-12-28T07:23:42Z",
+    "completed_at_utc": "2026-12-28T07:23:48Z",
+    "row_counts": {
+      "ops_dw": 107011,
+      "ops_report": 0,
+      "mb_app": 7495
+    },
+    "evidence": "<SERVICE_OPS_HOME>\\evidence\\backup-review01-20261228T072342Z.json"
+  },
+  "runtime_home": "<SERVICE_OPS_HOME>",
+  "repo_root": "<REPO_ROOT>",
+  "settings": {
+    "default_db_port": 13326,
+    "default_web_port": 13000,
+    "databases": {
+      "business": "ops_dw",
+      "report": "ops_report",
+      "app": "mb_app"
+    },
+    "memory_mb": 1400
+  },
+  "java_version_info": {
+    "path": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+    "version": "25.0.5.1",
+    "raw": [
+      "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+    ],
+    "rc": 0
+  },
+  "metabase_jar_size_bytes": 757233053,
+  "mysql_init": {
+    "seconds": 5.22,
+    "at_utc": "2026-12-28T05:59:19Z",
+    "log": "<SERVICE_OPS_HOME>\\instances\\review01\\logs\\initialize.log"
+  },
+  "bootstrap": {
+    "at_utc": "2026-12-28T05:59:22Z",
+    "ready_seconds": 2.35,
+    "provision_statements": 17,
+    "shutdown_method": "mysqladmin_shutdown"
+  },
+  "jvm_hosts_override": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\hosts-java",
+  "last_stop": {
+    "at_utc": "2026-12-28T08:49:31Z",
+    "metabase": {
+      "pid": 9156,
+      "web_port": 13000,
+      "already_stopped": false,
+      "graceful_supported": false,
+      "method": "taskkill_force_after_graceful_unsupported",
+      "force_used": true,
+      "alive_after": false,
+      "port_released": true,
+      "listeners_after": [],
+      "ownership": {
+        "owned": true,
+        "pid": 9156,
+        "cmdline": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\hosts-java -jar <SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+        "reason": null
+      },
+      "graceful_attempt": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ERROR: The process with PID 9156 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
+      },
+      "force": {
+        "rc": 0,
+        "stdout": "SUCCESS: The process with PID 9156 has been terminated.",
+        "stderr": ""
+      }
+    },
+    "mysqld": {
+      "pid": 4656,
+      "port": 13326,
+      "already_stopped": false,
+      "method": "mysqladmin_shutdown",
+      "clean_shutdown": true,
+      "mysqladmin": [
+        {
+          "cred": "mysql_root",
+          "rc": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "force_used": false,
+      "alive_after": false,
+      "port_released": true,
+      "listeners_after": [],
+      "ownership": {
+        "owned": true,
+        "pid": 4656,
+        "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\review01\\mysql\\my.ini",
+        "reason": null
+      },
+      "launcher_alive_after": false
+    },
+    "residual_processes": [],
+    "ports_listening_after": {
+      "db": [],
+      "web": []
+    }
+  }
+}

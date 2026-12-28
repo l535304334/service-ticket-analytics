@@ -1,0 +1,545 @@
+{
+  "run_id": "m07",
+  "captured_at_utc": "2026-12-28T08:28:12Z",
+  "rc": 0,
+  "note": "src/setup_metabase.py invoked directly (not via scripts/setup-metabase.ps1) so the shared repo evidence/M08/setup-metabase.json from the primary run is not overwritten",
+  "setup": {
+    "run_id": "m07",
+    "started_at": "2026-12-28T08:28:02+00:00",
+    "web_port": 13003,
+    "db_port": 13329,
+    "base_url": "http://127.0.0.1:13003",
+    "health": {
+      "status": "ok"
+    },
+    "admin": {
+      "action": "setup",
+      "email": "admin@service-ops.local"
+    },
+    "settings": {
+      "applied": {
+        "site-name": "服务工单运营分析",
+        "admin-email": "admin@service-ops.local",
+        "report-timezone": "Asia/Shanghai",
+        "site-locale": "zh",
+        "enable-public-sharing": false,
+        "email-smtp-host": "",
+        "start-of-week": "monday",
+        "unaggregated-query-row-limit": 10000,
+        "aggregated-query-row-limit": 10000,
+        "enable-embedding": false,
+        "enable-embedding-interactive": false,
+        "enable-embedding-modular": false,
+        "enable-embedding-sdk": false,
+        "enable-embedding-sidecar": false,
+        "enable-embedding-simple": false,
+        "enable-embedding-static": false
+      },
+      "skipped": [],
+      "failed": {},
+      "verified": {
+        "site-name": true,
+        "admin-email": true,
+        "report-timezone": true,
+        "site-locale": true,
+        "enable-public-sharing": true,
+        "email-smtp-host": true,
+        "start-of-week": true,
+        "unaggregated-query-row-limit": true,
+        "aggregated-query-row-limit": true,
+        "enable-embedding": true,
+        "enable-embedding-interactive": true,
+        "enable-embedding-modular": true,
+        "enable-embedding-sdk": true,
+        "enable-embedding-sidecar": true,
+        "enable-embedding-simple": true,
+        "enable-embedding-static": true
+      },
+      "after": {
+        "site-name": "服务工单运营分析",
+        "admin-email": "admin@service-ops.local",
+        "report-timezone": "Asia/Shanghai",
+        "site-locale": "zh",
+        "enable-public-sharing": false,
+        "email-smtp-host": null,
+        "start-of-week": "monday",
+        "unaggregated-query-row-limit": 10000,
+        "aggregated-query-row-limit": 10000,
+        "enable-embedding": null,
+        "enable-embedding-interactive": null,
+        "enable-embedding-modular": null,
+        "enable-embedding-sdk": null,
+        "enable-embedding-sidecar": null,
+        "enable-embedding-simple": null,
+        "enable-embedding-static": null
+      },
+      "env_managed": {
+        "site-url": {
+          "env_name": "MB_SITE_URL",
+          "desired": "http://127.0.0.1:13003",
+          "actual_env": "http://127.0.0.1:13003",
+          "verified": true,
+          "readback_is_env_setting": true
+        },
+        "anon-tracking-enabled": {
+          "env_name": "MB_ANON_TRACKING_ENABLED",
+          "desired": false,
+          "actual_env": "false",
+          "verified": true,
+          "readback_is_env_setting": true
+        }
+      }
+    },
+    "collection": {
+      "id": 5,
+      "name": "运营验收",
+      "action": "created"
+    },
+    "database": {
+      "id": 2,
+      "name": "服务工单运营分析（ops_report 只读）",
+      "dbname": "ops_report",
+      "user": "bi_reader",
+      "port": 13329,
+      "action": "created",
+      "initial_sync_status": "complete",
+      "synced_tables": [
+        "v_event_detail",
+        "v_followup_list",
+        "v_opening_list",
+        "v_pending_list",
+        "v_published_status",
+        "v_snapshot_log",
+        "v_ticket_timeline",
+        "v_week_dim",
+        "v_weekly_new_list",
+        "v_weekly_summary"
+      ]
+    },
+    "cards": [
+      {
+        "key": "K1",
+        "id": 40,
+        "name": "K1 本周新增",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K2",
+        "id": 41,
+        "name": "K2 期初积压",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K3",
+        "id": 42,
+        "name": "K3 解决次数",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K4",
+        "id": 43,
+        "name": "K4 重开次数",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K5",
+        "id": 44,
+        "name": "K5 期末积压",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K6",
+        "id": 45,
+        "name": "K6 首响达标率",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K7",
+        "id": 46,
+        "name": "K7 待定工单数",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "K8",
+        "id": 47,
+        "name": "K8 超时未响应数",
+        "action": "created",
+        "display": "scalar"
+      },
+      {
+        "key": "T1",
+        "id": 48,
+        "name": "T1 最近八周新增与积压趋势",
+        "action": "created",
+        "display": "line"
+      },
+      {
+        "key": "T2",
+        "id": 49,
+        "name": "T2 最近八周首响达标率趋势",
+        "action": "created",
+        "display": "line"
+      },
+      {
+        "key": "S1",
+        "id": 50,
+        "name": "S1 站点/团队守恒校验表",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "V1",
+        "id": 51,
+        "name": "V1 数据截至与发布版本",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F0",
+        "id": 52,
+        "name": "F0 清单摘要",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F1",
+        "id": 53,
+        "name": "F1 超时未响应清单",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F2",
+        "id": 54,
+        "name": "F2 期末开放工单",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F3",
+        "id": 55,
+        "name": "F3 本周新增明细",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F4",
+        "id": 56,
+        "name": "F4 本周解决与重开明细",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F5",
+        "id": 57,
+        "name": "F5 期初结转明细",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F6",
+        "id": 58,
+        "name": "F6 待定工单（未到期）",
+        "action": "created",
+        "display": "table"
+      },
+      {
+        "key": "F7",
+        "id": 59,
+        "name": "F7 发布与版本记录",
+        "action": "created",
+        "display": "table"
+      }
+    ],
+    "dashboards": [
+      {
+        "key": "weekly",
+        "id": 2,
+        "name": "主管周报",
+        "url": "/dashboard/2",
+        "parameters": [
+          [
+            "...",
+            "...",
+            "..."
+          ],
+          [
+            "...",
+            "...",
+            "..."
+          ],
+          [
+            "...",
+            "...",
+            "..."
+          ]
+        ],
+        "parameter_ids": {
+          "week": "39067756-ba08-4f1e-86a7-abdd08c8f1a4",
+          "site": "f319290f-d60b-4063-a5d2-d2dfafd40c30",
+          "team": "0425f77f-eefe-4bf4-931a-e075b460e040"
+        },
+        "dashcard_count": 12,
+        "mapping_count": 34,
+        "card_ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "expected_card_ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "links": {
+          "followup": {
+            "target_dashboard": "...",
+            "target_name": "...",
+            "cards": "...",
+            "filters": "..."
+          }
+        },
+        "linked_cards": [
+          "K1",
+          "K2",
+          "K3",
+          "K4",
+          "K5",
+          "K6",
+          "K7",
+          "K8"
+        ],
+        "click_behavior_dashcards": 8
+      },
+      {
+        "key": "followup",
+        "id": 3,
+        "name": "跟进清单",
+        "url": "/dashboard/3",
+        "parameters": [
+          [
+            "...",
+            "...",
+            "..."
+          ],
+          [
+            "...",
+            "...",
+            "..."
+          ],
+          [
+            "...",
+            "...",
+            "..."
+          ]
+        ],
+        "parameter_ids": {
+          "week": "affa6c24-7c37-475b-9dc5-ffca649d8049",
+          "site": "07379871-6295-46c2-98cc-2d7491b5e333",
+          "team": "6a3bff28-8e5f-469d-bb0f-f83f46723134"
+        },
+        "dashcard_count": 9,
+        "mapping_count": 22,
+        "card_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "expected_card_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "links": {},
+        "linked_cards": [],
+        "click_behavior_dashcards": 0
+      }
+    ],
+    "access": {
+      "groups": {
+        "Administrators": 2,
+        "All Users": 1,
+        "分析维护者": 5,
+        "只读查看者": 6
+      },
+      "groups_created": [
+        {
+          "id": 5,
+          "name": "分析维护者"
+        },
+        {
+          "id": 6,
+          "name": "只读查看者"
+        }
+      ],
+      "users": {
+        "analyst": {
+          "email": "analyst@service-ops.local",
+          "user_id": 13371340,
+          "group_ids": [
+            "...",
+            "..."
+          ],
+          "action": "created",
+          "added_groups": [
+            "..."
+          ],
+          "removed_groups": []
+        },
+        "viewer": {
+          "email": "viewer@service-ops.local",
+          "user_id": 13371341,
+          "group_ids": [
+            "...",
+            "..."
+          ],
+          "action": "created",
+          "added_groups": [
+            "..."
+          ],
+          "removed_groups": []
+        }
+      },
+      "collection_graph": {
+        "changed": true,
+        "keys": [
+          "root",
+          "2",
+          "5"
+        ],
+        "permissions": {
+          "2": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "1": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "5": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "6": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          }
+        },
+        "revision": 2,
+        "readback": {
+          "2": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "1": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "5": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          },
+          "6": {
+            "root": "...",
+            "2": "...",
+            "5": "..."
+          }
+        },
+        "verified": true
+      },
+      "data_graph": {
+        "changed": true,
+        "db_ids": [
+          1,
+          2
+        ],
+        "permissions": {
+          "2": {
+            "1": "...",
+            "2": "..."
+          },
+          "1": {
+            "1": "...",
+            "2": "..."
+          },
+          "5": {
+            "1": "...",
+            "2": "..."
+          },
+          "6": {
+            "1": "...",
+            "2": "..."
+          }
+        },
+        "revision": 1,
+        "readback": {
+          "2": {
+            "1": "...",
+            "2": "..."
+          },
+          "1": {
+            "1": "...",
+            "2": "..."
+          },
+          "5": {
+            "1": "...",
+            "2": "..."
+          },
+          "6": {
+            "1": "...",
+            "2": "..."
+          }
+        },
+        "verified": true
+      },
+      "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
+      "ok": true
+    },
+    "finished_at": "2026-12-28T08:28:12+00:00",
+    "ok": true
+  }
+}

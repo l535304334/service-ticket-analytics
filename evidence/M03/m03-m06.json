@@ -1,0 +1,1250 @@
+{
+  "run_id": "review01",
+  "db_port": 13326,
+  "generated_at_utc": "2026-12-28T06:31:10Z",
+  "baseline_pointer": 3,
+  "final_pointer": 3,
+  "pointer_unchanged": true,
+  "final_ticket_event_rows": 29826,
+  "final_weekly_ticket_rows": 47241,
+  "final_snapshot_log_count": 3,
+  "checks": {
+    "duplicate_golden_outcome": "duplicate",
+    "duplicate_golden_rc": 0,
+    "renamed_outcome": "duplicate",
+    "renamed_rc": 0,
+    "conflict_outcome": "rejected",
+    "conflict_rc": 0,
+    "bad_mixed_outcome": "rejected",
+    "bad_mixed_rc": 0
+  },
+  "rejects": {
+    "conflict": {
+      "batch_id": 6,
+      "rows": [
+        {
+          "row_no": 0,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+        }
+      ],
+      "raw": [
+        {
+          "row_no": 2,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 4,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "parse_status": "rejected"
+        }
+      ]
+    },
+    "bad_mixed": {
+      "batch_id": 7,
+      "rows": [
+        {
+          "row_no": 0,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 5,
+          "error_code": "MALFORMED_ROW",
+          "field_name": null,
+          "message": "expected 9 columns, got 8; missing: ingested_at"
+        },
+        {
+          "row_no": 6,
+          "error_code": "INVALID_OCCURRED_AT",
+          "field_name": "occurred_at",
+          "message": "occurred_at: missing explicit UTC offset: '2026-06-05T12:00:00'"
+        },
+        {
+          "row_no": 7,
+          "error_code": "INVALID_PRIORITY",
+          "field_name": "priority",
+          "message": "unknown priority: 'P3'; expected P1 or P2"
+        },
+        {
+          "row_no": 8,
+          "error_code": "MISSING_CREATE",
+          "field_name": "event_type",
+          "message": "RESOLVE for ticket helpdesk:M without an earlier CREATE event"
+        },
+        {
+          "row_no": 9,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 10,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 11,
+          "error_code": "AMBIGUOUS_ORDER",
+          "field_name": "occurred_at",
+          "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+        },
+        {
+          "row_no": 12,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 13,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 14,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 15,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REPLY on ticket helpdesk:O while state=resolved; REPLY requires an open ticket"
+        },
+        {
+          "row_no": 16,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 17,
+          "error_code": "INVALID_TRANSITION",
+          "field_name": "event_type",
+          "message": "REOPEN on ticket helpdesk:P while state=open; REOPEN requires a resolved ticket"
+        },
+        {
+          "row_no": 18,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 19,
+          "error_code": "ATTRIBUTE_CHANGE",
+          "field_name": null,
+          "message": "ticket helpdesk:Q attribute change is not allowed mid-ticket: got site=north, team=team1, priority=P1; CREATE fixed site=east, team=team1, priority=P1"
+        }
+      ],
+      "raw": [
+        {
+          "row_no": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 4,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 5,
+          "error_code": "MALFORMED_ROW",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 6,
+          "error_code": "INVALID_OCCURRED_AT",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 7,
+          "error_code": "INVALID_PRIORITY",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 8,
+          "error_code": "MISSING_CREATE",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 9,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 10,
+          "error_code": "AMBIGUOUS_ORDER",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 11,
+          "error_code": "AMBIGUOUS_ORDER",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 12,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 13,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 14,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 15,
+          "error_code": "INVALID_TRANSITION",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 16,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 17,
+          "error_code": "INVALID_TRANSITION",
+          "parse_status": "rejected"
+        },
+        {
+          "row_no": 18,
+          "error_code": "BLOCKED_BY_BATCH",
+          "parse_status": "blocked"
+        },
+        {
+          "row_no": 19,
+          "error_code": "ATTRIBUTE_CHANGE",
+          "parse_status": "rejected"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": "baseline",
+      "state": {
+        "pointer": 3,
+        "versions": [
+          {
+            "snapshot_version": 1,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 11,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 2,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 12,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 3,
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "event_count": 29826,
+            "ticket_count": 10507,
+            "week_count": 9,
+            "status": "published"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": 1,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 11,
+            "new_rows": 11,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": null,
+            "after_version": 1,
+            "error_code": null
+          },
+          {
+            "batch_id": 2,
+            "fixture_name": "late",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 1,
+            "new_rows": 1,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 1,
+            "after_version": 2,
+            "error_code": null
+          },
+          {
+            "batch_id": 3,
+            "fixture_name": "big",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 29826,
+            "new_rows": 29814,
+            "duplicate_rows": 12,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 2,
+            "after_version": 3,
+            "error_code": null
+          }
+        ],
+        "snapshot_log": [
+          {
+            "log_id": 1,
+            "snapshot_version": 1,
+            "action": "PUBLISH",
+            "from_version": null,
+            "to_version": 1,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #1 (golden)",
+            "batch_id": 1
+          },
+          {
+            "log_id": 2,
+            "snapshot_version": 2,
+            "action": "PUBLISH",
+            "from_version": 1,
+            "to_version": 2,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #2 (late)",
+            "batch_id": 2
+          },
+          {
+            "log_id": 3,
+            "snapshot_version": 3,
+            "action": "PUBLISH",
+            "from_version": 2,
+            "to_version": 3,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #3 (big)",
+            "batch_id": 3
+          }
+        ],
+        "ticket_event_rows": 29826,
+        "weekly_ticket_rows": 47241,
+        "reject_detail_rows": 0
+      }
+    },
+    {
+      "step": "M03-1 duplicate golden",
+      "result": {
+        "returncode": 0,
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m03-duplicate-golden.json",
+        "json": {
+          "run_id": "review01",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "qa_m03",
+          "db_port": 13326,
+          "crash_stage": null,
+          "recovered_stale_batches": [],
+          "batch_id": 4,
+          "started_at_utc": "2026-12-28T06:31:08Z",
+          "before_version": 3,
+          "outcome": "duplicate",
+          "input_rows": 11,
+          "new_rows": 0,
+          "duplicate_rows": 11,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "reject_rows": [],
+          "status": "duplicate",
+          "after_version": 3,
+          "finished_at_utc": "2026-12-28T06:31:08Z",
+          "published": false,
+          "elapsed_ms": 396
+        },
+        "stderr_tail": ""
+      },
+      "state": {
+        "pointer": 3,
+        "versions": [
+          {
+            "snapshot_version": 1,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 11,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 2,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 12,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 3,
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "event_count": 29826,
+            "ticket_count": 10507,
+            "week_count": 9,
+            "status": "published"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": 1,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 11,
+            "new_rows": 11,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": null,
+            "after_version": 1,
+            "error_code": null
+          },
+          {
+            "batch_id": 2,
+            "fixture_name": "late",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 1,
+            "new_rows": 1,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 1,
+            "after_version": 2,
+            "error_code": null
+          },
+          {
+            "batch_id": 3,
+            "fixture_name": "big",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 29826,
+            "new_rows": 29814,
+            "duplicate_rows": 12,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 2,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 4,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          }
+        ],
+        "snapshot_log": [
+          {
+            "log_id": 1,
+            "snapshot_version": 1,
+            "action": "PUBLISH",
+            "from_version": null,
+            "to_version": 1,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #1 (golden)",
+            "batch_id": 1
+          },
+          {
+            "log_id": 2,
+            "snapshot_version": 2,
+            "action": "PUBLISH",
+            "from_version": 1,
+            "to_version": 2,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #2 (late)",
+            "batch_id": 2
+          },
+          {
+            "log_id": 3,
+            "snapshot_version": 3,
+            "action": "PUBLISH",
+            "from_version": 2,
+            "to_version": 3,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #3 (big)",
+            "batch_id": 3
+          }
+        ],
+        "ticket_event_rows": 29826,
+        "weekly_ticket_rows": 47241,
+        "reject_detail_rows": 0
+      }
+    },
+    {
+      "step": "M03-2 renamed copy of golden",
+      "renamed_csv": "<SERVICE_OPS_HOME>\\evidence\\csv\\golden-renamed-copy.csv",
+      "renamed_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+      "result": {
+        "returncode": 0,
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m03-renamed-golden.json",
+        "json": {
+          "run_id": "review01",
+          "fixture_name": "golden",
+          "file_name": "golden-renamed-copy.csv",
+          "file_path": "<SERVICE_OPS_HOME>\\evidence\\csv\\golden-renamed-copy.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "qa_m03",
+          "db_port": 13326,
+          "crash_stage": null,
+          "recovered_stale_batches": [],
+          "batch_id": 5,
+          "started_at_utc": "2026-12-28T06:31:09Z",
+          "before_version": 3,
+          "outcome": "duplicate",
+          "input_rows": 11,
+          "new_rows": 0,
+          "duplicate_rows": 11,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "reject_rows": [],
+          "status": "duplicate",
+          "after_version": 3,
+          "finished_at_utc": "2026-12-28T06:31:09Z",
+          "published": false,
+          "elapsed_ms": 379
+        },
+        "stderr_tail": ""
+      },
+      "state": {
+        "pointer": 3,
+        "versions": [
+          {
+            "snapshot_version": 1,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 11,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 2,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 12,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 3,
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "event_count": 29826,
+            "ticket_count": 10507,
+            "week_count": 9,
+            "status": "published"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": 1,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 11,
+            "new_rows": 11,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": null,
+            "after_version": 1,
+            "error_code": null
+          },
+          {
+            "batch_id": 2,
+            "fixture_name": "late",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 1,
+            "new_rows": 1,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 1,
+            "after_version": 2,
+            "error_code": null
+          },
+          {
+            "batch_id": 3,
+            "fixture_name": "big",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 29826,
+            "new_rows": 29814,
+            "duplicate_rows": 12,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 2,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 4,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 5,
+            "fixture_name": "golden",
+            "file_name": "golden-renamed-copy.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          }
+        ],
+        "snapshot_log": [
+          {
+            "log_id": 1,
+            "snapshot_version": 1,
+            "action": "PUBLISH",
+            "from_version": null,
+            "to_version": 1,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #1 (golden)",
+            "batch_id": 1
+          },
+          {
+            "log_id": 2,
+            "snapshot_version": 2,
+            "action": "PUBLISH",
+            "from_version": 1,
+            "to_version": 2,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #2 (late)",
+            "batch_id": 2
+          },
+          {
+            "log_id": 3,
+            "snapshot_version": 3,
+            "action": "PUBLISH",
+            "from_version": 2,
+            "to_version": 3,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #3 (big)",
+            "batch_id": 3
+          }
+        ],
+        "ticket_event_rows": 29826,
+        "weekly_ticket_rows": 47241,
+        "reject_detail_rows": 0
+      }
+    },
+    {
+      "step": "M03-3 conflict rejected",
+      "result": {
+        "returncode": 0,
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m03-conflict-rejected.json",
+        "json": {
+          "run_id": "review01",
+          "fixture_name": "conflict",
+          "file_name": "events.csv",
+          "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\conflict\\events.csv",
+          "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+          "actor": "qa_m03",
+          "db_port": 13326,
+          "crash_stage": null,
+          "recovered_stale_batches": [],
+          "batch_id": 6,
+          "started_at_utc": "2026-12-28T06:31:09Z",
+          "before_version": 3,
+          "outcome": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 2,
+          "blocked_rows": 1,
+          "error_code": "BATCH_REJECTED",
+          "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+          "reject_rows": [
+            {
+              "row_no": 0,
+              "error_code": "BATCH_REJECTED",
+              "field_name": null,
+              "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+            },
+            {
+              "row_no": 2,
+              "error_code": "CONFLICT_KEY_CONTENT",
+              "field_name": null,
+              "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+            },
+            {
+              "row_no": 3,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 4,
+              "error_code": "CONFLICT_KEY_CONTENT",
+              "field_name": null,
+              "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+            }
+          ],
+          "status": "rejected",
+          "finished_at_utc": "2026-12-28T06:31:09Z",
+          "published": false,
+          "elapsed_ms": 382
+        },
+        "stderr_tail": ""
+      },
+      "state": {
+        "pointer": 3,
+        "versions": [
+          {
+            "snapshot_version": 1,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 11,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 2,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 12,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 3,
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "event_count": 29826,
+            "ticket_count": 10507,
+            "week_count": 9,
+            "status": "published"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": 1,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 11,
+            "new_rows": 11,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": null,
+            "after_version": 1,
+            "error_code": null
+          },
+          {
+            "batch_id": 2,
+            "fixture_name": "late",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 1,
+            "new_rows": 1,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 1,
+            "after_version": 2,
+            "error_code": null
+          },
+          {
+            "batch_id": 3,
+            "fixture_name": "big",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 29826,
+            "new_rows": 29814,
+            "duplicate_rows": 12,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 2,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 4,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 5,
+            "fixture_name": "golden",
+            "file_name": "golden-renamed-copy.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 6,
+            "fixture_name": "conflict",
+            "file_name": "events.csv",
+            "status": "rejected",
+            "input_rows": 3,
+            "new_rows": 0,
+            "duplicate_rows": 0,
+            "rejected_rows": 2,
+            "blocked_rows": 1,
+            "before_version": null,
+            "after_version": null,
+            "error_code": "BATCH_REJECTED"
+          }
+        ],
+        "snapshot_log": [
+          {
+            "log_id": 1,
+            "snapshot_version": 1,
+            "action": "PUBLISH",
+            "from_version": null,
+            "to_version": 1,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #1 (golden)",
+            "batch_id": 1
+          },
+          {
+            "log_id": 2,
+            "snapshot_version": 2,
+            "action": "PUBLISH",
+            "from_version": 1,
+            "to_version": 2,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #2 (late)",
+            "batch_id": 2
+          },
+          {
+            "log_id": 3,
+            "snapshot_version": 3,
+            "action": "PUBLISH",
+            "from_version": 2,
+            "to_version": 3,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #3 (big)",
+            "batch_id": 3
+          }
+        ],
+        "ticket_event_rows": 29826,
+        "weekly_ticket_rows": 47241,
+        "reject_detail_rows": 3
+      }
+    },
+    {
+      "step": "M06 bad_mixed rejected",
+      "result": {
+        "returncode": 0,
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m06-bad-mixed-rejected.json",
+        "json": {
+          "run_id": "review01",
+          "fixture_name": "bad_mixed",
+          "file_name": "events.csv",
+          "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\bad_mixed\\events.csv",
+          "file_sha256": "8a90d87d6df67b994a8e54b9554a02403299323cbd4ef89cc4cfad8a84b795c6",
+          "actor": "qa_m06",
+          "db_port": 13326,
+          "crash_stage": null,
+          "recovered_stale_batches": [],
+          "batch_id": 7,
+          "started_at_utc": "2026-12-28T06:31:10Z",
+          "before_version": 3,
+          "outcome": "rejected",
+          "input_rows": 18,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 9,
+          "blocked_rows": 9,
+          "error_code": "BATCH_REJECTED",
+          "error_message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+          "reject_rows": [
+            {
+              "row_no": 0,
+              "error_code": "BATCH_REJECTED",
+              "field_name": null,
+              "message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+            },
+            {
+              "row_no": 2,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 3,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 4,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 5,
+              "error_code": "MALFORMED_ROW",
+              "field_name": null,
+              "message": "expected 9 columns, got 8; missing: ingested_at"
+            },
+            {
+              "row_no": 6,
+              "error_code": "INVALID_OCCURRED_AT",
+              "field_name": "occurred_at",
+              "message": "occurred_at: missing explicit UTC offset: '2026-06-05T12:00:00'"
+            },
+            {
+              "row_no": 7,
+              "error_code": "INVALID_PRIORITY",
+              "field_name": "priority",
+              "message": "unknown priority: 'P3'; expected P1 or P2"
+            },
+            {
+              "row_no": 8,
+              "error_code": "MISSING_CREATE",
+              "field_name": "event_type",
+              "message": "RESOLVE for ticket helpdesk:M without an earlier CREATE event"
+            },
+            {
+              "row_no": 9,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 10,
+              "error_code": "AMBIGUOUS_ORDER",
+              "field_name": "occurred_at",
+              "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+            },
+            {
+              "row_no": 11,
+              "error_code": "AMBIGUOUS_ORDER",
+              "field_name": "occurred_at",
+              "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+            },
+            {
+              "row_no": 12,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 13,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 14,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 15,
+              "error_code": "INVALID_TRANSITION",
+              "field_name": "event_type",
+              "message": "REPLY on ticket helpdesk:O while state=resolved; REPLY requires an open ticket"
+            },
+            {
+              "row_no": 16,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 17,
+              "error_code": "INVALID_TRANSITION",
+              "field_name": "event_type",
+              "message": "REOPEN on ticket helpdesk:P while state=open; REOPEN requires a resolved ticket"
+            },
+            {
+              "row_no": 18,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 19,
+              "error_code": "ATTRIBUTE_CHANGE",
+              "field_name": null,
+              "message": "ticket helpdesk:Q attribute change is not allowed mid-ticket: got site=north, team=team1, priority=P1; CREATE fixed site=east, team=team1, priority=P1"
+            }
+          ],
+          "status": "rejected",
+          "finished_at_utc": "2026-12-28T06:31:10Z",
+          "published": false,
+          "elapsed_ms": 441
+        },
+        "stderr_tail": ""
+      },
+      "state": {
+        "pointer": 3,
+        "versions": [
+          {
+            "snapshot_version": 1,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 11,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 2,
+            "data_cutoff_utc": "2026-06-07 16:00:00",
+            "event_count": 12,
+            "ticket_count": 6,
+            "week_count": 3,
+            "status": "superseded"
+          },
+          {
+            "snapshot_version": 3,
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "event_count": 29826,
+            "ticket_count": 10507,
+            "week_count": 9,
+            "status": "published"
+          }
+        ],
+        "batches": [
+          {
+            "batch_id": 1,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 11,
+            "new_rows": 11,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": null,
+            "after_version": 1,
+            "error_code": null
+          },
+          {
+            "batch_id": 2,
+            "fixture_name": "late",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 1,
+            "new_rows": 1,
+            "duplicate_rows": 0,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 1,
+            "after_version": 2,
+            "error_code": null
+          },
+          {
+            "batch_id": 3,
+            "fixture_name": "big",
+            "file_name": "events.csv",
+            "status": "committed",
+            "input_rows": 29826,
+            "new_rows": 29814,
+            "duplicate_rows": 12,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 2,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 4,
+            "fixture_name": "golden",
+            "file_name": "events.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 5,
+            "fixture_name": "golden",
+            "file_name": "golden-renamed-copy.csv",
+            "status": "duplicate",
+            "input_rows": 11,
+            "new_rows": 0,
+            "duplicate_rows": 11,
+            "rejected_rows": 0,
+            "blocked_rows": 0,
+            "before_version": 3,
+            "after_version": 3,
+            "error_code": null
+          },
+          {
+            "batch_id": 6,
+            "fixture_name": "conflict",
+            "file_name": "events.csv",
+            "status": "rejected",
+            "input_rows": 3,
+            "new_rows": 0,
+            "duplicate_rows": 0,
+            "rejected_rows": 2,
+            "blocked_rows": 1,
+            "before_version": null,
+            "after_version": null,
+            "error_code": "BATCH_REJECTED"
+          },
+          {
+            "batch_id": 7,
+            "fixture_name": "bad_mixed",
+            "file_name": "events.csv",
+            "status": "rejected",
+            "input_rows": 18,
+            "new_rows": 0,
+            "duplicate_rows": 0,
+            "rejected_rows": 9,
+            "blocked_rows": 9,
+            "before_version": null,
+            "after_version": null,
+            "error_code": "BATCH_REJECTED"
+          }
+        ],
+        "snapshot_log": [
+          {
+            "log_id": 1,
+            "snapshot_version": 1,
+            "action": "PUBLISH",
+            "from_version": null,
+            "to_version": 1,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #1 (golden)",
+            "batch_id": 1
+          },
+          {
+            "log_id": 2,
+            "snapshot_version": 2,
+            "action": "PUBLISH",
+            "from_version": 1,
+            "to_version": 2,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #2 (late)",
+            "batch_id": 2
+          },
+          {
+            "log_id": 3,
+            "snapshot_version": 3,
+            "action": "PUBLISH",
+            "from_version": 2,
+            "to_version": 3,
+            "actor": "service-ops-bi-import",
+            "reason": "import batch #3 (big)",
+            "batch_id": 3
+          }
+        ],
+        "ticket_event_rows": 29826,
+        "weekly_ticket_rows": 47241,
+        "reject_detail_rows": 21
+      }
+    }
+  ],
+  "ok": true
+}

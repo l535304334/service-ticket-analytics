@@ -1,0 +1,2708 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "fixture": "golden",
+  "checked_at_utc": "2026-12-28 08:31:49",
+  "expected_path": "<REPO_ROOT>\\fixtures\\golden\\expected.json",
+  "expected_fixture": "golden",
+  "total": 449,
+  "failures": 0,
+  "warnings": 0,
+  "passed": true,
+  "checks": [
+    {
+      "name": "fixture inferred",
+      "ok": true,
+      "detail": "fixture=golden",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): error_code recorded",
+      "ok": true,
+      "detail": "error_code=INTERRUPTED_BEFORE_COMMIT",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): after_version not published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): reject_row row 0 carries INTERRUPTED_BEFORE_COMMIT",
+      "ok": true,
+      "detail": "rejects=[(0, 'INTERRUPTED_BEFORE_COMMIT')]",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): no raw rows written",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): only batch-level reject row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): no snapshot_version published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[1] interrupted golden (INTERRUPTED_BEFORE_COMMIT): not the published pointer",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[2] golden: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=11 expected=11 min=2 max=12",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): error_code recorded",
+      "ok": true,
+      "detail": "error_code=INTERRUPTED_BEFORE_COMMIT",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): after_version not published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): reject_row row 0 carries INTERRUPTED_BEFORE_COMMIT",
+      "ok": true,
+      "detail": "rejects=[(0, 'INTERRUPTED_BEFORE_COMMIT')]",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): no raw rows written",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): only batch-level reject row",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): no snapshot_version published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[4] interrupted big (INTERRUPTED_BEFORE_COMMIT): not the published pointer",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: input rows > 0",
+      "ok": true,
+      "detail": "input_rows=1",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: duplicate_rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: pointer unchanged (before == after)",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw duplicate == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw accepted",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: no reject_row rows",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "batch[6] duplicate late: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=1 expected=1 min=2 max=2",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 3 late: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=1 expected=1 min=2 max=2",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: outcome",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw rows == input_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw accepted == new_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw duplicate == duplicate_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw rejected == rejected_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw blocked == blocked_rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "history batch 5 big: raw_event row_no sequence contiguous",
+      "ok": true,
+      "detail": "rows=29826 expected=29826 min=2 max=29827",
+      "severity": "error"
+    },
+    {
+      "name": "published snapshot exists",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "state: data_cutoff_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "state: ticket_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "state: event_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "state: materialised week set",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: week_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: period_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: period_end_local",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: is_complete",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: week_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: period_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: period_end_local",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: is_complete",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: week_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: period_end_utc",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: period_end_local",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: is_complete",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: new_tickets_list",
+      "ok": true,
+      "detail": "actual=['A'] expected=['A']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: resolved_list",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: reopened_list",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: closing_open_tickets",
+      "ok": true,
+      "detail": "actual=['A'] expected=['A']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: pending_tickets",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: overdue_tickets",
+      "ok": true,
+      "detail": "actual=['A'] expected=['A']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: met_tickets",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 totals: due_tickets",
+      "ok": true,
+      "detail": "actual=['A'] expected=['A']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site east: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: open_at_end",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site south: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: open_at_end",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 site north: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team1: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: open_at_end",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team2: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: open_at_end",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25 team team3: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: every site/team conservation_ok",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: no rate percent when denominator=0",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: totals met == sum(site met)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: totals due == sum(site due)",
+      "ok": true,
+      "detail": "1 vs 1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: totals met == sum(team met)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: totals due == sum(team due)",
+      "ok": true,
+      "detail": "1 vs 1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(opening_tickets) == open_at_start",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(new_tickets_list) == new_tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(closing_open_tickets) == open_at_end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(pending_tickets) == first_reply_pending",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(overdue_tickets) == overdue_unreplied",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(met_tickets) == first_reply_met",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(due_tickets) == first_reply_due",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(resolved_list) == resolved_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: len(reopened_list) == reopened_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: met_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: due_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: pending_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: overdue_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: resolved_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-05-25: reopened_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: new_tickets",
+      "ok": true,
+      "detail": "actual=4 expected=4",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: resolved_count",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: reopened_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: open_at_end",
+      "ok": true,
+      "detail": "actual=4 expected=4",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: first_reply_met",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: first_reply_due",
+      "ok": true,
+      "detail": "actual=3 expected=3",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: rate numerator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: rate denominator",
+      "ok": true,
+      "detail": "actual=3 expected=3",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: rate_percent",
+      "ok": true,
+      "detail": "actual=33.33 expected=33.33",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: new_tickets_list",
+      "ok": true,
+      "detail": "actual=['B', 'C', 'D', 'E'] expected=['B', 'C', 'D', 'E']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: resolved_list",
+      "ok": true,
+      "detail": "actual=['B', 'C'] expected=['B', 'C']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: reopened_list",
+      "ok": true,
+      "detail": "actual=['C'] expected=['C']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: closing_open_tickets",
+      "ok": true,
+      "detail": "actual=['A', 'C', 'D', 'E'] expected=['A', 'C', 'D', 'E']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: pending_tickets",
+      "ok": true,
+      "detail": "actual=['E'] expected=['E']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: overdue_tickets",
+      "ok": true,
+      "detail": "actual=['A', 'D'] expected=['A', 'D']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: met_tickets",
+      "ok": true,
+      "detail": "actual=['B'] expected=['B']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 totals: due_tickets",
+      "ok": true,
+      "detail": "actual=['B', 'C', 'D'] expected=['B', 'C', 'D']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: new_tickets",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: resolved_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: first_reply_met",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: rate numerator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site east: rate_percent",
+      "ok": true,
+      "detail": "actual=100.0 expected=100.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site south: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: resolved_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: reopened_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 site north: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: new_tickets",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: resolved_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: first_reply_met",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: rate numerator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team1: rate_percent",
+      "ok": true,
+      "detail": "actual=100.0 expected=100.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: resolved_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: reopened_count",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team2: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: open_at_start",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: first_reply_due",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: rate denominator",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01 team team3: rate_percent",
+      "ok": true,
+      "detail": "actual=0.0 expected=0.0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: every site/team conservation_ok",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: no rate percent when denominator=0",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: totals met == sum(site met)",
+      "ok": true,
+      "detail": "1 vs 1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: totals due == sum(site due)",
+      "ok": true,
+      "detail": "3 vs 3",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: totals met == sum(team met)",
+      "ok": true,
+      "detail": "1 vs 1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: totals due == sum(team due)",
+      "ok": true,
+      "detail": "3 vs 3",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(opening_tickets) == open_at_start",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(new_tickets_list) == new_tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(closing_open_tickets) == open_at_end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(pending_tickets) == first_reply_pending",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(overdue_tickets) == overdue_unreplied",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(met_tickets) == first_reply_met",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(due_tickets) == first_reply_due",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(resolved_list) == resolved_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: len(reopened_list) == reopened_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: met_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: due_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: pending_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: overdue_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: resolved_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-01: reopened_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: open_at_start",
+      "ok": true,
+      "detail": "actual=4 expected=4",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: open_at_end",
+      "ok": true,
+      "detail": "actual=5 expected=5",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: new_tickets_list",
+      "ok": true,
+      "detail": "actual=['F'] expected=['F']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: resolved_list",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: reopened_list",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: closing_open_tickets",
+      "ok": true,
+      "detail": "actual=['A', 'C', 'D', 'E', 'F'] expected=['A', 'C', 'D', 'E', 'F']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: pending_tickets",
+      "ok": true,
+      "detail": "actual=['F'] expected=['F']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: overdue_tickets",
+      "ok": true,
+      "detail": "actual=['A', 'D'] expected=['A', 'D']",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: met_tickets",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 totals: due_tickets",
+      "ok": true,
+      "detail": "actual=[] expected=[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: open_at_start",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site east: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site south: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 site north: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: open_at_start",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team1: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: new_tickets",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: open_at_end",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: first_reply_pending",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team2: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: open_at_start",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: new_tickets",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: resolved_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: reopened_count",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: open_at_end",
+      "ok": true,
+      "detail": "actual=2 expected=2",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: first_reply_met",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: first_reply_due",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: first_reply_pending",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: overdue_unreplied",
+      "ok": true,
+      "detail": "actual=1 expected=1",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: rate numerator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08 team team3: rate denominator",
+      "ok": true,
+      "detail": "actual=0 expected=0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: every site/team conservation_ok",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: no rate percent when denominator=0",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: totals met == sum(site met)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: totals due == sum(site due)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: totals met == sum(team met)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: totals due == sum(team due)",
+      "ok": true,
+      "detail": "0 vs 0",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(opening_tickets) == open_at_start",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(new_tickets_list) == new_tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(closing_open_tickets) == open_at_end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(pending_tickets) == first_reply_pending",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(overdue_tickets) == overdue_unreplied",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(met_tickets) == first_reply_met",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(due_tickets) == first_reply_due",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(resolved_list) == resolved_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: len(reopened_list) == reopened_count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: met_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: due_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: pending_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: overdue_tickets subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: resolved_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "week 2026-06-08: reopened_list subset of week tickets",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "state: no unexpected summary weeks",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "state: no unexpected list weeks",
+      "ok": true,
+      "detail": "[]",
+      "severity": "error"
+    },
+    {
+      "name": "q_conservation: has rows to check",
+      "ok": true,
+      "detail": "rows=39",
+      "severity": "error"
+    },
+    {
+      "name": "q_conservation: 0 broken rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "q_ticket_meta: 0 inconsistent rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: week_count == weekly_period rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: ticket_count == distinct weekly tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: weekly_ticket rows = sum over weeks of tickets created before week end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: event_count == introduced events",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v1: status valid",
+      "ok": true,
+      "detail": "published",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: week_count == weekly_period rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: ticket_count == distinct weekly tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: weekly_ticket rows = sum over weeks of tickets created before week end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: event_count == introduced events",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v2: status valid",
+      "ok": true,
+      "detail": "superseded",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: week_count == weekly_period rows",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: ticket_count == distinct weekly tickets",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: weekly_ticket rows = sum over weeks of tickets created before week end",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: event_count == introduced events",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot v3: status valid",
+      "ok": true,
+      "detail": "superseded",
+      "severity": "error"
+    },
+    {
+      "name": "exactly one snapshot status=published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "published pointer -> status=published",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot_log: every entry targets an existing version",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "snapshot_log: last entry targets published pointer",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "raw_event accepted count == ticket_event count",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    },
+    {
+      "name": "ticket_event (source,event_id) unique",
+      "ok": true,
+      "detail": "",
+      "severity": "error"
+    }
+  ]
+}

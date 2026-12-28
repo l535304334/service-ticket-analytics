@@ -1,0 +1,166 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "web_port": 13003,
+  "matrix": {
+    "rc": 0,
+    "groups_total": 13,
+    "groups_failed": 0,
+    "passed": true,
+    "report": "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json",
+    "report_sha256": "009b2380fa5c3d4996a50bb83c020709b7a44ede2d929236c12aa43b417352ea"
+  },
+  "stop": {
+    "command": "stop",
+    "ok": true,
+    "run_id": "m07",
+    "status": "stopped",
+    "db_port": 13329,
+    "web_port": 13003,
+    "metabase": {
+      "pid": 4844,
+      "web_port": 13003,
+      "already_stopped": false,
+      "graceful_supported": false,
+      "method": "taskkill_force_after_graceful_unsupported",
+      "force_used": true,
+      "alive_after": false,
+      "port_released": true,
+      "listeners_after": [],
+      "ownership": {
+        "owned": true,
+        "pid": 4844,
+        "cmdline": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java -jar <SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+        "reason": null
+      },
+      "graceful_attempt": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "ERROR: The process with PID 4844 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
+      },
+      "force": {
+        "rc": 0,
+        "stdout": "SUCCESS: The process with PID 4844 has been terminated.",
+        "stderr": ""
+      }
+    },
+    "mysqld": {
+      "pid": 16304,
+      "port": 13329,
+      "already_stopped": false,
+      "method": "mysqladmin_shutdown",
+      "clean_shutdown": true,
+      "mysqladmin": [
+        {
+          "cred": "mysql_root",
+          "rc": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "force_used": false,
+      "alive_after": false,
+      "port_released": true,
+      "listeners_after": [],
+      "ownership": {
+        "owned": true,
+        "pid": 16304,
+        "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\my.ini",
+        "reason": null
+      },
+      "launcher_alive_after": false
+    },
+    "residual_processes": [],
+    "ports_listening_after": {
+      "db": [],
+      "web": []
+    },
+    "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+  },
+  "stop_again": {
+    "command": "stop",
+    "ok": true,
+    "run_id": "m07",
+    "status": "stopped",
+    "db_port": 13329,
+    "web_port": 13003,
+    "metabase": {
+      "already_stopped": true,
+      "pid": null,
+      "method": "not_running",
+      "alive_after": false,
+      "port_released": true,
+      "web_port": 13003
+    },
+    "mysqld": {
+      "already_stopped": true,
+      "pid": null,
+      "method": "not_running",
+      "alive_after": false,
+      "port_released": true,
+      "port": 13329
+    },
+    "residual_processes": [],
+    "ports_listening_after": {
+      "db": [],
+      "web": []
+    },
+    "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+  },
+  "status_after_stop": {
+    "run_id": "m07",
+    "role": "primary",
+    "recorded_status": "stopped",
+    "live_state": "stopped",
+    "db_port": 13329,
+    "web_port": 13003,
+    "db_port_listening": false,
+    "web_port_listening": false,
+    "pids": {
+      "mysqld": null,
+      "metabase": null,
+      "recorded": {
+        "mysqld": null,
+        "metabase": null,
+        "mysqld_launcher": 25192
+      }
+    },
+    "metabase_ok": null,
+    "metabase_http_status": null,
+    "metabase_url": "http://127.0.0.1:13003",
+    "mysql_reachable": false,
+    "mysql_version": null,
+    "published_version": null,
+    "active_imports": null,
+    "import_batches": null,
+    "ops_dw_tables": null,
+    "ops_report_views": null,
+    "mb_app_tables": null,
+    "schema_migrations": null,
+    "metabase_stopped_for_backup": false,
+    "started_at_utc": "2026-12-28T08:27:57Z",
+    "stopped_at_utc": "2026-12-28T08:33:36Z",
+    "last_backup": null,
+    "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+  },
+  "ports_closed": {
+    "db_port": 13329,
+    "db_open": false,
+    "web_port": 13003,
+    "web_open": false
+  },
+  "isolation": {
+    "sys_before_ok": true,
+    "sys_after_ok": true,
+    "before_process_count": 0,
+    "after_process_count": 0,
+    "home_runtime_processes_before": [],
+    "home_runtime_processes_after": [],
+    "foreign_processes_missing_after": [],
+    "other_managed_instance_tracked_pids_before": [],
+    "other_managed_instance_tracked_pids_missing": [],
+    "system_mysql_processes_after": [],
+    "system_java_processes_after": [],
+    "foreign_processes_after": []
+  }
+}

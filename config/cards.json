@@ -1,0 +1,534 @@
+{
+  "schema_version": 1,
+  "generated_by": "service-ops-bi/src/setup_metabase.py",
+  "filters": [
+    {
+      "key": "week",
+      "name": "周（YYYY-MM-DD，空/latest=最近一周）",
+      "type": "category",
+      "default": "latest",
+      "values": null,
+      "placeholder": "latest 或 2026-06-01"
+    },
+    {
+      "key": "site",
+      "name": "站点",
+      "type": "category",
+      "default": "全部",
+      "values": [
+        "全部",
+        "华东站点",
+        "华南站点",
+        "华北站点"
+      ],
+      "placeholder": "全部"
+    },
+    {
+      "key": "team",
+      "name": "团队",
+      "type": "category",
+      "default": "全部",
+      "values": [
+        "全部",
+        "实施一组",
+        "实施二组",
+        "实施三组"
+      ],
+      "placeholder": "全部"
+    }
+  ],
+  "cards": [
+    {
+      "key": "K1",
+      "name": "K1 本周新增",
+      "file": "sql/cards/K1_new_tickets.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "本周（周一 00:00 至下周一 00:00，北京时间）CREATE 的不同工单数；跨来源同号分别计数，重开不重复计新增。"
+    },
+    {
+      "key": "K2",
+      "name": "K2 期初积压",
+      "file": "sql/cards/K2_opening_backlog.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "周初（周一 00:00）仍处于开放状态的工单数，含更早周结转。"
+    },
+    {
+      "key": "K3",
+      "name": "K3 解决次数",
+      "file": "sql/cards/K3_resolved_count.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "周内合法 RESOLVE 事件次数（次数，不是工单数）；一张工单可在一周内多次解决。"
+    },
+    {
+      "key": "K4",
+      "name": "K4 重开次数",
+      "file": "sql/cards/K4_reopened_count.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "周内合法 REOPEN 事件次数（次数，不是工单数）；重开不重置首响、不改创建时间。"
+    },
+    {
+      "key": "K5",
+      "name": "K5 期末积压",
+      "file": "sql/cards/K5_closing_backlog.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "周末（下周一 00:00 或部分周数据截止点）仍开放的工单数，含结转。"
+    },
+    {
+      "key": "K6",
+      "name": "K6 首响达标率",
+      "file": "sql/cards/K6_first_reply_rate.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "分子/分母 = 百分比；分子=本周新建且首响≤到期；分母=本周新建且已回复或截至期末已到期；零分母显示“暂无到期样本”，不得显示 100%。"
+    },
+    {
+      "key": "K7",
+      "name": "K7 待定工单数",
+      "file": "sql/cards/K7_pending.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "本周新建、尚未回复且截至期末尚未到期；不进首响分母，用于后续跟进。"
+    },
+    {
+      "key": "K8",
+      "name": "K8 超时未响应数",
+      "file": "sql/cards/K8_overdue_unreplied.sql",
+      "display": "scalar",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "scalar.field": "value",
+        "scalar.switch_positive_negative": false
+      },
+      "description": "期末仍开放、无人工回复且已到期（含结转）；等于“超时未响应清单”行数。"
+    },
+    {
+      "key": "T1",
+      "name": "T1 最近八周新增与积压趋势",
+      "file": "sql/cards/T1_trend_volume.sql",
+      "display": "line",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "graph.dimensions": [
+          "周起始"
+        ],
+        "graph.metrics": [
+          "新增工单",
+          "期末积压"
+        ],
+        "graph.x_axis.title_text": "周起始（北京时间）",
+        "graph.y_axis.title_text": "工单数",
+        "graph.show_values": true
+      },
+      "description": "以所选周为终点向前 8 个自然周（含）；无快照周为空点；筛选变化时终点跟随所选周。"
+    },
+    {
+      "key": "T2",
+      "name": "T2 最近八周首响达标率趋势",
+      "file": "sql/cards/T2_trend_rate.sql",
+      "display": "line",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "graph.dimensions": [
+          "周起始"
+        ],
+        "graph.metrics": [
+          "首响达标率"
+        ],
+        "graph.x_axis.title_text": "周起始（北京时间）",
+        "graph.y_axis.title_text": "首响达标率（%）",
+        "graph.y_axis.min": 0,
+        "graph.y_axis.max": 100,
+        "graph.show_values": true
+      },
+      "description": "以所选周为终点向前 8 个自然周（含）；每周独立 分子/分母；零分母/无快照周不画点，不补 0 或 100。"
+    },
+    {
+      "key": "S1",
+      "name": "S1 站点/团队守恒校验表",
+      "file": "sql/cards/S1_conservation.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "全体/按站点/按团队：期初+新增-解决+重开=期末 的差异与是否通过；首响达标率=总分子/总分母。"
+    },
+    {
+      "key": "V1",
+      "name": "V1 数据截至与发布版本",
+      "file": "sql/cards/V1_version_and_cutoff.sql",
+      "display": "table",
+      "params": [
+        "week"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "所选周的数据截至（北京时间）、当前发布版本、快照发布时间、完整性；数据均来自已发布版本。"
+    },
+    {
+      "key": "F0",
+      "name": "F0 清单摘要",
+      "file": "sql/cards/F0_summary_strip.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "跟进清单摘要：期末开放/超时未响应/本周新增/待定/期初结转/解决/重开，与主管周报 KPI 同源。"
+    },
+    {
+      "key": "F1",
+      "name": "F1 超时未响应清单",
+      "file": "sql/cards/F1_overdue_list.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "期末仍开放、无人工回复且已到期（含结转）；行数=K8；按 优先级→超时长度→创建时间→工单代号 排序。"
+    },
+    {
+      "key": "F2",
+      "name": "F2 期末开放工单",
+      "file": "sql/cards/F2_open_at_end_list.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "期末全部开放工单（积压构成：含已回复但未解决、未到期待定等）；带是否超时未响应/是否待定标识。"
+    },
+    {
+      "key": "F3",
+      "name": "F3 本周新增明细",
+      "file": "sql/cards/F3_weekly_new_list.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "本周 CREATE 的工单明细（跨来源同号分别列出）；含首响结果与期末状态。"
+    },
+    {
+      "key": "F4",
+      "name": "F4 本周解决与重开明细",
+      "file": "sql/cards/F4_resolve_reopen_events.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "周内 RESOLVE/REOPEN 事件明细（逐条事件）；解决行数=K3、重开行数=K4。"
+    },
+    {
+      "key": "F5",
+      "name": "F5 期初结转明细",
+      "file": "sql/cards/F5_opening_list.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "周初处于开放状态的工单明细（含更早周结转）；含周初已积压时长与期末状态。"
+    },
+    {
+      "key": "F6",
+      "name": "F6 待定工单（未到期）",
+      "file": "sql/cards/F6_pending_list.sql",
+      "display": "table",
+      "params": [
+        "week",
+        "site",
+        "team"
+      ],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "本周新建、未回复且截至期末未到期；含距到期剩余时长。"
+    },
+    {
+      "key": "F7",
+      "name": "F7 发布与版本记录",
+      "file": "sql/cards/F7_publish_log.sql",
+      "display": "table",
+      "params": [],
+      "visualization_settings": {
+        "table.pivot": false
+      },
+      "description": "PUBLISH/ROLLBACK 指针变化审计（snapshot_log）；最新在上，不随周/站点/团队筛选变化。"
+    }
+  ],
+  "dashboards": [
+    {
+      "key": "weekly",
+      "name": "主管周报",
+      "description": "服务工单运营周报：KPI、最近八周趋势、站点/团队守恒与首响达标率、数据截至与发布版本。周/站点/团队筛选锚定全部卡片与趋势终点。 点击 K1–K8 指标卡片数值，可带当前周/站点/团队筛选直接进入“跟进清单”同条件清单；S1 守恒表不提供点击跳转（可经 KPI 或筛选进入）。",
+      "cards": [
+        {
+          "ref": "K1",
+          "row": 0,
+          "col": 0,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K2",
+          "row": 0,
+          "col": 6,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K3",
+          "row": 0,
+          "col": 12,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K4",
+          "row": 0,
+          "col": 18,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K5",
+          "row": 4,
+          "col": 0,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K6",
+          "row": 4,
+          "col": 6,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K7",
+          "row": 4,
+          "col": 12,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "K8",
+          "row": 4,
+          "col": 18,
+          "size_x": 6,
+          "size_y": 4,
+          "link_to": "followup"
+        },
+        {
+          "ref": "T1",
+          "row": 8,
+          "col": 0,
+          "size_x": 12,
+          "size_y": 7
+        },
+        {
+          "ref": "T2",
+          "row": 8,
+          "col": 12,
+          "size_x": 12,
+          "size_y": 7
+        },
+        {
+          "ref": "S1",
+          "row": 15,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 8
+        },
+        {
+          "ref": "V1",
+          "row": 23,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 4
+        }
+      ]
+    },
+    {
+      "key": "followup",
+      "name": "跟进清单",
+      "description": "与主管周报同源、同筛选、同版本的跟进清单：超时未响应、期末开放、新增、解决/重开、期初结转、待定与发布记录。 从“主管周报”点击 K1–K8 指标卡片数值可带同条件进入本看板；也可在本看板直接调整筛选。",
+      "cards": [
+        {
+          "ref": "F0",
+          "row": 0,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 3
+        },
+        {
+          "ref": "V1",
+          "row": 3,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 4
+        },
+        {
+          "ref": "F1",
+          "row": 7,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 7
+        },
+        {
+          "ref": "F2",
+          "row": 14,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 8
+        },
+        {
+          "ref": "F3",
+          "row": 22,
+          "col": 0,
+          "size_x": 12,
+          "size_y": 7
+        },
+        {
+          "ref": "F4",
+          "row": 22,
+          "col": 12,
+          "size_x": 12,
+          "size_y": 7
+        },
+        {
+          "ref": "F5",
+          "row": 29,
+          "col": 0,
+          "size_x": 12,
+          "size_y": 6
+        },
+        {
+          "ref": "F6",
+          "row": 29,
+          "col": 12,
+          "size_x": 12,
+          "size_y": 5
+        },
+        {
+          "ref": "F7",
+          "row": 35,
+          "col": 0,
+          "size_x": 24,
+          "size_y": 6
+        }
+      ]
+    }
+  ]
+}

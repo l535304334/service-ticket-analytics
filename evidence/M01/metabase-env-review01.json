@@ -1,0 +1,40 @@
+{
+  "note": "Secret values are injected at launch from <home>/secrets/credentials.json and are redacted here.",
+  "run_id": "review01",
+  "home": "<SERVICE_OPS_HOME>",
+  "cwd": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase",
+  "cmd": [
+    "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+    "-Xms256m",
+    "-Xmx1400m",
+    "-Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\hosts-java",
+    "-jar",
+    "<SERVICE_OPS_HOME>\\metabase\\metabase.jar"
+  ],
+  "env": {
+    "MB_ANON_TRACKING_ENABLED": "false",
+    "MB_CHECK_FOR_UPDATES": "false",
+    "MB_DB_CONNECTION_TIMEOUT_MS": "10000",
+    "MB_DB_CONNECTION_URI": "jdbc:mysql://127.0.0.1:13326/mb_app?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+    "MB_DB_DBNAME": "mb_app",
+    "MB_DB_HOST": "127.0.0.1",
+    "MB_DB_PASS": "***REDACTED***",
+    "MB_DB_PORT": "13326",
+    "MB_DB_TYPE": "mysql",
+    "MB_DB_USER": "mb_runtime",
+    "MB_ENCRYPTION_SECRET_KEY": "***REDACTED***",
+    "MB_JETTY_HOST": "127.0.0.1",
+    "MB_JETTY_PORT": "13000",
+    "MB_SITE_URL": "http://127.0.0.1:13000"
+  },
+  "redacted_keys": [
+    "MB_DB_PASS",
+    "MB_ENCRYPTION_SECRET_KEY"
+  ],
+  "pid": 9156,
+  "started_at_utc": "2026-12-28T08:47:50Z",
+  "log_paths": {
+    "stdout": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\logs\\metabase.out.log",
+    "stderr": "<SERVICE_OPS_HOME>\\instances\\review01\\metabase\\logs\\metabase.err.log"
+  }
+}

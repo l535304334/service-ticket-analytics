@@ -1,0 +1,126 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "captured_at_utc": "2026-12-28T08:32:08Z",
+  "note": "complete snapshot_log after the rollback chain and v4; ROLLBACK rows carry actor/reason and batch_id NULL; PUBLISH rows carry the publishing batch_id",
+  "snapshot_log": [
+    {
+      "log_id": 1,
+      "snapshot_version": 1,
+      "action": "PUBLISH",
+      "from_version": null,
+      "to_version": 1,
+      "actor": "service-ops-bi-import",
+      "reason": "import batch #2 (golden)",
+      "batch_id": 2,
+      "created_at_utc": "2026-12-28 08:28:20.246020"
+    },
+    {
+      "log_id": 2,
+      "snapshot_version": 2,
+      "action": "PUBLISH",
+      "from_version": 1,
+      "to_version": 2,
+      "actor": "service-ops-bi-import",
+      "reason": "import batch #3 (late)",
+      "batch_id": 3,
+      "created_at_utc": "2026-12-28 08:28:43.421225"
+    },
+    {
+      "log_id": 4,
+      "snapshot_version": 3,
+      "action": "PUBLISH",
+      "from_version": 2,
+      "to_version": 3,
+      "actor": "service-ops-bi-import",
+      "reason": "import batch #5 (big)",
+      "batch_id": 5,
+      "created_at_utc": "2026-12-28 08:29:49.055062"
+    },
+    {
+      "log_id": 5,
+      "snapshot_version": 2,
+      "action": "ROLLBACK",
+      "from_version": 3,
+      "to_version": 2,
+      "actor": "m07-drill",
+      "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+      "batch_id": null,
+      "created_at_utc": "2026-12-28 08:31:08.095407"
+    },
+    {
+      "log_id": 6,
+      "snapshot_version": 1,
+      "action": "ROLLBACK",
+      "from_version": 2,
+      "to_version": 1,
+      "actor": "m07-drill",
+      "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+      "batch_id": null,
+      "created_at_utc": "2026-12-28 08:31:27.391896"
+    },
+    {
+      "log_id": 7,
+      "snapshot_version": 4,
+      "action": "PUBLISH",
+      "from_version": 1,
+      "to_version": 4,
+      "actor": "service-ops-bi-import",
+      "reason": "import batch #9 (extra)",
+      "batch_id": 9,
+      "created_at_utc": "2026-12-28 08:32:01.691299"
+    }
+  ],
+  "published": {
+    "singleton_id": 1,
+    "snapshot_version": 4,
+    "published_at_utc": "2026-12-28 08:32:01.691299",
+    "published_by_batch": 9
+  },
+  "snapshot_versions": [
+    {
+      "snapshot_version": 1,
+      "data_cutoff_utc": "2026-06-07 16:00:00",
+      "batch_id": 2,
+      "event_count": 11,
+      "ticket_count": 6,
+      "week_count": 3,
+      "status": "superseded",
+      "created_at_utc": "2026-12-28 08:28:20.246020",
+      "superseded_at_utc": "2026-12-28 08:32:01.691299"
+    },
+    {
+      "snapshot_version": 2,
+      "data_cutoff_utc": "2026-06-07 16:00:00",
+      "batch_id": 3,
+      "event_count": 12,
+      "ticket_count": 6,
+      "week_count": 3,
+      "status": "superseded",
+      "created_at_utc": "2026-12-28 08:28:43.421225",
+      "superseded_at_utc": "2026-12-28 08:31:27.391896"
+    },
+    {
+      "snapshot_version": 3,
+      "data_cutoff_utc": "2026-07-19 16:00:00",
+      "batch_id": 5,
+      "event_count": 29826,
+      "ticket_count": 10507,
+      "week_count": 9,
+      "status": "superseded",
+      "created_at_utc": "2026-12-28 08:29:49.055062",
+      "superseded_at_utc": "2026-12-28 08:31:08.095407"
+    },
+    {
+      "snapshot_version": 4,
+      "data_cutoff_utc": "2026-07-19 16:00:00",
+      "batch_id": 9,
+      "event_count": 29827,
+      "ticket_count": 10508,
+      "week_count": 9,
+      "status": "published",
+      "created_at_utc": "2026-12-28 08:32:01.691299",
+      "superseded_at_utc": null
+    }
+  ]
+}

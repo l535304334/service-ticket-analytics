@@ -1,0 +1,52 @@
+argv: "<USERPROFILE>\Programs\Python\Python313\python.exe" -X utf8 "<REPO_ROOT>\src\qa_fixture_matrix.py" --run-id m07-matrix --port 13329 --out "<SERVICE_OPS_HOME>\evidence\qa\fixture-matrix.json"
+rc: 0
+seconds: 77.32
+----- STDOUT -----
+=== golden ===
+  load golden: committed new=11 dup=0 rej=0 blk=0 v=1
+  validate golden: total=374 failures=0 warnings=0 passed=True
+=== golden_late ===
+  load golden: committed new=11 dup=0 rej=0 blk=0 v=1
+  load late: committed new=1 dup=0 rej=0 blk=0 v=2
+  validate late: total=391 failures=0 warnings=0 passed=True
+=== duplicate_reimport ===
+  load golden: committed new=11 dup=0 rej=0 blk=0 v=1
+  load golden: duplicate new=0 dup=11 rej=0 blk=0 v=1
+  validate golden: total=385 failures=0 warnings=0 passed=True
+=== pending_only ===
+  load scenarios/pending_only: committed new=1 dup=0 rej=0 blk=0 v=1
+  validate pending_only: total=144 failures=0 warnings=0 passed=True
+=== boundary ===
+  load scenarios/boundary: committed new=2 dup=0 rej=0 blk=0 v=1
+  validate boundary: total=254 failures=0 warnings=0 passed=True
+=== custom_week ===
+  load scenarios/custom_week: committed new=15 dup=0 rej=0 blk=0 v=1
+  validate custom_week: total=259 failures=0 warnings=0 passed=True
+=== conflict_after_golden ===
+  load golden: committed new=11 dup=0 rej=0 blk=0 v=1
+  load scenarios/conflict: rejected new=0 dup=0 rej=2 blk=1 v=None
+  validate conflict: total=399 failures=0 warnings=0 passed=True
+=== conflict_standalone ===
+  load scenarios/conflict: rejected new=0 dup=0 rej=1 blk=2 v=None
+  assert_no_publish: versions=0 events=0 pointer=0 ok=True
+=== bad_mixed_empty ===
+  load scenarios/bad_mixed: rejected new=0 dup=0 rej=9 blk=9 v=None
+  validate bad_mixed: total=86 failures=0 warnings=1 passed=True
+=== pending ===
+  load pending: committed new=2 dup=0 rej=0 blk=0 v=1
+  validate pending: total=144 failures=0 warnings=0 passed=True
+=== edge ===
+  load edge: committed new=15 dup=0 rej=0 blk=0 v=1
+  validate edge: total=261 failures=0 warnings=0 passed=True
+=== big_standalone ===
+  load big: committed new=29826 dup=0 rej=0 blk=0 v=1
+  validate big: total=1022 failures=0 warnings=0 passed=True
+=== golden_late_big ===
+  load golden: committed new=11 dup=0 rej=0 blk=0 v=1
+  load late: committed new=1 dup=0 rej=0 blk=0 v=2
+  load big: committed new=29814 dup=12 rej=0 blk=0 v=3
+  validate big: total=1056 failures=0 warnings=0 passed=True
+{"groups_total": 13, "groups_failed": 0, "passed": true, "report": "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json"}
+
+----- STDERR -----
+

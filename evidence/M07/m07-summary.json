@@ -1,0 +1,1119 @@
+{
+  "report_schema": "service-ops-bi.m07-drill.v1",
+  "drill": "M07 interruption and rollback drill",
+  "run_id": "m07",
+  "db_port": 13329,
+  "web_port": 13003,
+  "ok": true,
+  "exit_code": 0,
+  "started_at_utc": "2026-12-28T08:23:32Z",
+  "finished_at_utc": "2026-12-28T08:33:42Z",
+  "total_seconds": 610.31,
+  "phase_seconds": {
+    "phase0_bootstrap": 280.14,
+    "phase1_interrupt_started": 29.96,
+    "phase2_late": 22.53,
+    "phase3_before_commit": 121.97,
+    "phase4_rollback_and_extra": 61.47,
+    "phase5_matrix_and_stop": 94.23
+  },
+  "error": null,
+  "traceback": null,
+  "checks": {
+    "total": 1187,
+    "passed": 1187,
+    "failed": 0,
+    "failed_assertions": []
+  },
+  "checkpoints": [
+    {
+      "name": "phase1_after_crash_started",
+      "captured_at_utc": "2026-12-28T08:28:13Z",
+      "published_version": null
+    },
+    {
+      "name": "phase1_after_golden",
+      "captured_at_utc": "2026-12-28T08:28:20Z",
+      "published_version": 1
+    },
+    {
+      "name": "phase2_late",
+      "captured_at_utc": "2026-12-28T08:28:43Z",
+      "published_version": 2
+    },
+    {
+      "name": "phase3_during_hold",
+      "captured_at_utc": "2026-12-28T08:29:22Z",
+      "published_version": 2
+    },
+    {
+      "name": "phase3_after_crash",
+      "captured_at_utc": "2026-12-28T08:29:41Z",
+      "published_version": 2
+    },
+    {
+      "name": "phase3_after_big",
+      "captured_at_utc": "2026-12-28T08:30:01Z",
+      "published_version": 3
+    },
+    {
+      "name": "phase4_rollback_to_v2",
+      "captured_at_utc": "2026-12-28T08:31:08Z",
+      "published_version": 2
+    },
+    {
+      "name": "phase4_rollback_to_v1",
+      "captured_at_utc": "2026-12-28T08:31:27Z",
+      "published_version": 1
+    },
+    {
+      "name": "phase4_renamed_late_duplicate",
+      "captured_at_utc": "2026-12-28T08:31:48Z",
+      "published_version": 1
+    },
+    {
+      "name": "phase4_conflict_rejected",
+      "captured_at_utc": "2026-12-28T08:31:52Z",
+      "published_version": 1
+    },
+    {
+      "name": "phase4_late_again_duplicate",
+      "captured_at_utc": "2026-12-28T08:31:57Z",
+      "published_version": 1
+    },
+    {
+      "name": "phase4_v4_extra",
+      "captured_at_utc": "2026-12-28T08:32:04Z",
+      "published_version": 4
+    }
+  ],
+  "commands": [
+    {
+      "name": "preflight",
+      "phase": "phase0_bootstrap",
+      "rc": 0,
+      "seconds": 7.97,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-preflight.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\preflight.ps1",
+        "-RunId",
+        "m07",
+        "-DbPort",
+        "13329",
+        "-WebPort",
+        "13003",
+        "-NoEvidence",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "start",
+      "phase": "phase0_bootstrap",
+      "rc": 0,
+      "seconds": 257.28,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-start.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\start.ps1",
+        "-RunId",
+        "m07",
+        "-DbPort",
+        "13329",
+        "-WebPort",
+        "13003",
+        "-Fresh",
+        "-ConfirmName",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-start",
+      "phase": "phase0_bootstrap",
+      "rc": 0,
+      "seconds": 2.84,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-start.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "setup-metabase",
+      "phase": "phase0_bootstrap",
+      "rc": 0,
+      "seconds": 10.5,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-setup-metabase.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\setup_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--timeout",
+        "300",
+        "--report",
+        "<SERVICE_OPS_HOME>\\logs\\qa-m07\\setup-metabase-report.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "crash-started-golden",
+      "phase": "phase1_interrupt_started",
+      "rc": 3,
+      "seconds": 0.87,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-started-golden.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "golden",
+        "-CrashStage",
+        "started",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-started.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-crash-started",
+      "phase": "phase1_interrupt_started",
+      "rc": 0,
+      "seconds": 2.7,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-crash-started.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "backup-refused-started",
+      "phase": "phase1_interrupt_started",
+      "rc": 1,
+      "seconds": 2.12,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-backup-refused-started.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\backup.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "golden-v1",
+      "phase": "phase1_interrupt_started",
+      "rc": 0,
+      "seconds": 0.85,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-golden-v1.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "golden",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-import-golden-v1.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-golden-v1",
+      "phase": "phase1_interrupt_started",
+      "rc": 0,
+      "seconds": 2.59,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-golden-v1.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-golden",
+      "phase": "phase1_interrupt_started",
+      "rc": 0,
+      "seconds": 0.21,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "verify-golden",
+      "phase": "phase1_interrupt_started",
+      "rc": 0,
+      "seconds": 18.53,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\verify_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--expect",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-verify-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "late-v2",
+      "phase": "phase2_late",
+      "rc": 0,
+      "seconds": 0.77,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-late-v2.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "late",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-import-late-v2.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-late-v2",
+      "phase": "phase2_late",
+      "rc": 0,
+      "seconds": 2.54,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-late-v2.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-late",
+      "phase": "phase2_late",
+      "rc": 0,
+      "seconds": 0.32,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-late.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "late",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-late.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "verify-late",
+      "phase": "phase2_late",
+      "rc": 0,
+      "seconds": 17.9,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-late.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\verify_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--expect",
+        "late",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-verify-late.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "crash-before-commit-big",
+      "phase": "phase3_before_commit",
+      "rc": 3,
+      "seconds": 35.98,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-before-commit-big.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "big",
+        "-CrashStage",
+        "before_commit",
+        "-HoldSeconds",
+        "20",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-before-commit.json"
+      ],
+      "background": true
+    },
+    {
+      "name": "status-during-hold",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 3.31,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-during-hold.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-crash-before-commit",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 2.67,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-crash-before-commit.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "backup-refused-before_commit",
+      "phase": "phase3_before_commit",
+      "rc": 1,
+      "seconds": 2.1,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-backup-refused-before_commit.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\backup.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "big-v3",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 14.6,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-big-v3.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "big",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-import-big-v3.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-big-v3",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 2.86,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-big-v3.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-big",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 1.61,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-big.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "big",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-big.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "verify-big",
+      "phase": "phase3_before_commit",
+      "rc": 0,
+      "seconds": 59.29,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-big.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\verify_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--expect",
+        "big",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-verify-big.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "rollback-3to2",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.99,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\rollback.ps1",
+        "-RunId",
+        "m07",
+        "-ToVersion",
+        "2",
+        "-Actor",
+        "m07-drill",
+        "-Reason",
+        "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-rollback-to-v2",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 2.88,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-rollback-to-v2.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-rollback-to-v2-late",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.84,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-rollback-to-v2-late.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "late",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-rollback-to-v2-late.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "verify-rollback-to-v2-late",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 13.49,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-rollback-to-v2-late.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\verify_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--expect",
+        "late",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-verify-rollback-to-v2-late.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "rollback-2to1",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.93,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\rollback.ps1",
+        "-RunId",
+        "m07",
+        "-ToVersion",
+        "1",
+        "-Actor",
+        "m07-drill",
+        "-Reason",
+        "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-rollback-to-v1",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 2.76,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-rollback-to-v1.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-rollback-to-v1-golden",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.82,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-rollback-to-v1-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-rollback-to-v1-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "verify-rollback-to-v1-golden",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 14.15,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-rollback-to-v1-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\verify_metabase.py",
+        "--run-id",
+        "m07",
+        "--db-port",
+        "13329",
+        "--web-port",
+        "13003",
+        "--expect",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-verify-rollback-to-v1-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "renamed-late-duplicate",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 1.15,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "late",
+        "-CsvPath",
+        "<SERVICE_OPS_HOME>\\downloads\\renamed-m07\\late\\events-late-renamed.csv",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-renamed-late-golden",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.82,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-renamed-late-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-renamed-late-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "conflict-rejected",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 1.17,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "conflict",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-conflict-golden",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.81,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-conflict-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-conflict-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "late-again-duplicate",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 1.23,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "late",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "validate-late-again-golden",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 0.81,
+      "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-late-again-golden.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\validate.py",
+        "--run-id",
+        "m07",
+        "--port",
+        "13329",
+        "--fixture",
+        "golden",
+        "--report",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-validate-late-again-golden.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "extra-v4",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 3.98,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\import.ps1",
+        "-RunId",
+        "m07",
+        "-Fixture",
+        "extra",
+        "-CsvPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+        "-ReportPath",
+        "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-v4-extra",
+      "phase": "phase4_rollback_and_extra",
+      "rc": 0,
+      "seconds": 2.82,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-v4-extra.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "matrix",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 77.32,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-matrix.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "<REPO_ROOT>\\src\\qa_fixture_matrix.py",
+        "--run-id",
+        "m07-matrix",
+        "--port",
+        "13329",
+        "--out",
+        "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json"
+      ],
+      "background": null
+    },
+    {
+      "name": "stop",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 10.53,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-stop.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\stop.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "status-after-stop",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 1.14,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-stop.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\status.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "stop-again",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 1.54,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-stop-again.log",
+      "argv": [
+        "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "<REPO_ROOT>\\scripts\\stop.ps1",
+        "-RunId",
+        "m07",
+        "-Json"
+      ],
+      "background": null
+    }
+  ],
+  "warnings": [],
+  "deviations": [
+    {
+      "item": "v4 materialization after rollback",
+      "expected_in_plan": "v4 assumed golden+extra (cutoff 2026-06-08, 3 weeks)",
+      "actual": "ticket_event is append-only and rollback only moves published_snapshot; v4 = golden + late + big + extra = 29827 events / 10508 tickets / 9 weeks / cutoff 2026-07-20 00:00 Beijing; 06-08 gains new=1760, open_at_end=705, first_reply_due=1753, overdue=252, rate=57.39%",
+      "why": "src/load.py always computes the next candidate from ALL ticket_event rows; rollback does not delete event history (by design)"
+    },
+    {
+      "item": "validate --fixture golden after v4",
+      "expected_in_plan": "validate golden after extra import",
+      "actual": "not run after v4",
+      "why": "validate_state compares the published state against the expected fixture state; v4 is golden+late+big+extra, so validate would fail on expected-vs-actual even though validate_batches now tolerates unknown fixture names (warning). DB/view assertions cover v4 instead."
+    },
+    {
+      "item": "setup-metabase invoked directly",
+      "expected_in_plan": "scripts/setup-metabase.ps1",
+      "actual": "python src/setup_metabase.py --run-id m07 ... --report <home>/logs/qa-m07/setup-metabase-report.json",
+      "why": "scripts/setup-metabase.ps1 copies its report into repo evidence/M08/setup-metabase.json even when -RunId m07; calling the same Python CLI directly avoids overwriting the primary run M08 evidence"
+    },
+    {
+      "item": "preflight evidence flag",
+      "expected_in_plan": "preflight.ps1 -RunId m07",
+      "actual": "preflight.ps1 -RunId m07 -DbPort 13329 -WebPort 13003 -NoEvidence -Json (summary saved as m07-preflight.json)",
+      "why": "plain preflight would overwrite the shared <home>/evidence/preflight.json that collect_evidence maps to M01/preflight.json"
+    },
+    {
+      "item": "candidate_version in import assertions (attempt 1 fix)",
+      "expected_in_plan": "import report carries candidate_version on every outcome",
+      "actual": "derived in the drill script: committed -> after_version (== publish.to_version); interrupted before_commit -> report candidate_version; rejected -> before_version+1; duplicate -> before_version+1. load.py was not modified.",
+      "why": "load.py only writes candidate_version in the crash_stage=before_commit interrupted report; committed reports use after_version and rejected reports only have before_version. Attempt 1 stopped at the first assertion (golden-v1 candidate_version=None); fixed by deriving the value in the drill script."
+    }
+  ],
+  "records": {
+    "preflight": {
+      "file": "m07-preflight.json",
+      "path": "<SERVICE_OPS_HOME>\\evidence\\m07-preflight.json",
+      "bytes": 24393,
+      "sha256": "60ba8a6d1a460cb3329f65f9dec018c9a108c844538788702e85022496a2a8bc"
+    },
+    "interrupt_started": {
+      "file": "m07-interrupt-started.json",
+      "path": "<SERVICE_OPS_HOME>\\evidence\\m07-interrupt-started.json",
+      "bytes": 19008,
+      "sha256": "863f090454247bcb9a59c68b2b75b052c99f7f7c82bacb91017d32553d0af3be"
+    },
+    "hold_observation": {
+      "file": "m07-hold-observation.json",
+      "path": "<SERVICE_OPS_HOME>\\evidence\\m07-hold-observation.json",
+      "bytes": 21537,
+      "sha256": "51d434399c0094a40e650e2ef86e364f03b1aeeec56bc7433677ad9266fe7292"
+    },
+    "rollback": {
+      "file": "m07-rollback.json",
+      "path": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback.json",
+      "bytes": 88406,
+      "sha256": "5063858cebec88e3d8cd27a1e64f3788311f627557b5f453c0274d297de84ada"
+    },
+    "snapshot_log": {
+      "file": "m07-snapshot-log.json",
+      "path": "<SERVICE_OPS_HOME>\\evidence\\m07-snapshot-log.json",
+      "bytes": 3705,
+      "sha256": "5d65df1ba9e75b983da59f28136d39ff9a3910cdf24b5003ace1a06a4ba799b4"
+    }
+  },
+  "evidence_dir": "<SERVICE_OPS_HOME>\\evidence",
+  "evidence_files": {
+    "preflight": "<SERVICE_OPS_HOME>\\evidence\\m07-preflight.json",
+    "m07-setup-metabase.json": "<SERVICE_OPS_HOME>\\evidence\\m07-setup-metabase.json",
+    "m07-start.json": "<SERVICE_OPS_HOME>\\evidence\\m07-start.json",
+    "interrupt_started": "<SERVICE_OPS_HOME>\\evidence\\m07-interrupt-started.json",
+    "m07-late.json": "<SERVICE_OPS_HOME>\\evidence\\m07-late.json",
+    "hold_observation": "<SERVICE_OPS_HOME>\\evidence\\m07-hold-observation.json",
+    "m07-interrupt-before-commit.json": "<SERVICE_OPS_HOME>\\evidence\\m07-interrupt-before-commit.json",
+    "rollback_extra.csv": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+    "rollback": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback.json",
+    "snapshot_log": "<SERVICE_OPS_HOME>\\evidence\\m07-snapshot-log.json",
+    "m07-fixture-matrix.json": "<SERVICE_OPS_HOME>\\evidence\\m07-fixture-matrix.json",
+    "m07-stop.json": "<SERVICE_OPS_HOME>\\evidence\\m07-stop.json",
+    "run_log": "<SERVICE_OPS_HOME>\\evidence\\m07-run.log",
+    "summary": "<SERVICE_OPS_HOME>\\evidence\\m07-summary.json"
+  },
+  "repo_collection": {
+    "state": "skipped"
+  },
+  "isolation": {
+    "sys_before_ok": true,
+    "sys_after_ok": true,
+    "home_runtime_processes_after": []
+  }
+}

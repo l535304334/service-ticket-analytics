@@ -1,0 +1,1172 @@
+{
+  "fixture": "conflict",
+  "profile": "conflict",
+  "kind": "rejected_batch",
+  "title": "Batch conflict：golden 之后追加同键不同内容 + 合法新单 G → 整批拒绝",
+  "source_file": "events.csv",
+  "applies_to": [
+    "conflict",
+    "golden"
+  ],
+  "baseline": "fixtures/golden",
+  "import_order": "必须在 fixtures/golden 已导入（A–F 共 11 行）之后作为第二批导入",
+  "expected_result": "rejected",
+  "published_rows": 0,
+  "reason": "同批 3 行中有 2 行与已入库 golden 的同 (source, event_id) 事件内容冲突；整批原子拒绝，旧版本保持不变。",
+  "rules_ref": "fixtures/golden/expected.json 的 rules（首响/待定/超时/守恒口径不变）",
+  "how_to_apply": [
+    "先导入 fixtures/golden，得到 A–F 共 11 行基线（06-01：1/3=33.33%，超时 [A,D]，期末 4）。",
+    "再导入 fixtures/conflict 作为第二批：整批 3 行必须被拒绝，published_rows = 0。",
+    "核对失败原因：出现 EVT-HELPDESK-B-02 与 EVT-HELPDESK-E-01 的同键冲突错误（见 merged_with_golden.merged_validate_errors）。",
+    "核对拒绝后状态：库内仍为 golden 11 行；G 不存在；B 的首响仍为 01:00（达标）；E 仍为 P2；06-01 周指标与 golden expected 完全一致。"
+  ],
+  "standalone": {
+    "note": "未经 golden 直接解析/导入本文件：3 行均 9 列且时间带偏移，但 B 的首事件是 REPLY（缺 CREATE 上下文），单独校验即失败，同样不能入库。",
+    "parsed_rows": 3,
+    "parse_errors": [],
+    "validate_errors": [
+      "ticket ('helpdesk', 'B'): first event is REPLY, expected CREATE"
+    ],
+    "g_ticket_alone": {
+      "event_ids": [
+        "EVT-HELPDESK-G-01"
+      ],
+      "parse_errors": [],
+      "validate_errors": [],
+      "verdict": "G 单独导入是合法的（0 错误），但它不得随冲突批次一起入库"
+    }
+  },
+  "merged_with_golden": {
+    "note": "golden 11 行 + conflict 3 行（同 (occurred_at, source, event_id) 时现有 golden 行在前）= 14 行；校验在入库前的整批阶段失败。",
+    "golden_rows": 11,
+    "incoming_rows": 3,
+    "merged_rows": 14,
+    "merged_parse_errors": [],
+    "merged_validate_errors": [
+      "duplicate (source, event_id) ('helpdesk', 'EVT-HELPDESK-B-02') rows 3 and 4",
+      "duplicate (source, event_id) ('helpdesk', 'EVT-HELPDESK-E-01') rows 12 and 13",
+      "ticket ('helpdesk', 'E'): attribute differs from CREATE at row 13",
+      "ticket ('helpdesk', 'E'): multiple CREATE events",
+      "ticket ('helpdesk', 'E'): events EVT-HELPDESK-E-01 and EVT-HELPDESK-E-01 share occurred_at 2026-06-07T23:30:00+08:00 (ambiguous order; two events of one ticket must have distinct occurred_at)",
+      "ticket ('helpdesk', 'E'): illegal transition: CREATE while state=OPEN"
+    ],
+    "merged_error_count": 6,
+    "duplicate_event_keys": [
+      [
+        "helpdesk",
+        "EVT-HELPDESK-B-02"
+      ],
+      [
+        "helpdesk",
+        "EVT-HELPDESK-E-01"
+      ]
+    ],
+    "golden_alone_errors": [],
+    "golden_alone_parse_errors": [],
+    "published_rows": 0,
+    "result": "rejected",
+    "state_after": "与 fixtures/golden 导入完成后的状态完全一致（11 行不变、无 G、B 首响 01:00、E 为 P2）"
+  },
+  "defects": [
+    {
+      "class": "same_event_key_conflicting_content",
+      "rows": [
+        1
+      ],
+      "event_key": [
+        "helpdesk",
+        "EVT-HELPDESK-B-02"
+      ],
+      "ticket_key": [
+        "helpdesk",
+        "B"
+      ],
+      "incoming": "REPLY occurred 2026-06-01T01:05:00+08:00, ingested 01:05:30",
+      "existing": "golden 中同键事件为 REPLY occurred 2026-06-01T01:00:00+08:00, ingested 01:00:30",
+      "why_conflict": "同一 (source, event_id) 只允许一个版本；若按事件键覆盖，B 的首响会从 01:00（= due 01:00，达标）翻成 01:05（> due，未达标），06-01 周首响从 1/3=33.33% 变成 0/3=0.00%；必须报冲突并拒绝整批，不能 last-write-wins",
+      "detected_by": "duplicate (source, event_id) / conflicting row content",
+      "evidence": [
+        "duplicate (source, event_id) ('helpdesk', 'EVT-HELPDESK-B-02') rows 3 and 4"
+      ]
+    },
+    {
+      "class": "same_event_key_conflicting_content",
+      "rows": [
+        3
+      ],
+      "event_key": [
+        "helpdesk",
+        "EVT-HELPDESK-E-01"
+      ],
+      "ticket_key": [
+        "helpdesk",
+        "E"
+      ],
+      "incoming": "CREATE priority=P1 occurred 2026-06-07T23:30:00+08:00, ingested 23:30:30",
+      "existing": "golden 中同键事件为 CREATE priority=P2 occurred 2026-06-07T23:30:00+08:00, ingested 23:30:30",
+      "why_conflict": "priority 由 CREATE 唯一确定（P1 due = +60min、P2 due = +240min）；同一 CREATE 事件出现两个 priority 版本，属性与工单内一致性同时被破坏，不能任选其一",
+      "detected_by": "duplicate (source, event_id) + attribute differs from CREATE + multiple CREATE",
+      "evidence": [
+        "duplicate (source, event_id) ('helpdesk', 'EVT-HELPDESK-E-01') rows 12 and 13",
+        "ticket ('helpdesk', 'E'): events EVT-HELPDESK-E-01 and EVT-HELPDESK-E-01 share occurred_at 2026-06-07T23:30:00+08:00 (ambiguous order; two events of one ticket must have distinct occurred_at)",
+        "ticket ('helpdesk', 'E'): attribute differs from CREATE at row 13",
+        "ticket ('helpdesk', 'E'): multiple CREATE events",
+        "ticket ('helpdesk', 'E'): events EVT-HELPDESK-E-01 and EVT-HELPDESK-E-01 share occurred_at 2026-06-07T23:30:00+08:00 (ambiguous order; two events of one ticket must have distinct occurred_at)",
+        "ticket ('helpdesk', 'E'): illegal transition: CREATE while state=OPEN"
+      ]
+    },
+    {
+      "class": "valid_row_must_not_publish",
+      "rows": [
+        2
+      ],
+      "event_key": [
+        "helpdesk",
+        "EVT-HELPDESK-G-01"
+      ],
+      "ticket_key": [
+        "helpdesk",
+        "G"
+      ],
+      "incoming": "CREATE G 2026-06-05T10:00:00+08:00 华东站点/实施一组/P1, ingested 10:00:20",
+      "why_conflict": "G 本身完全合法（单独校验 0 错误），但同批另有冲突行 → 整批原子拒绝，G 不得入库；只丢冲突行而偷偷保留 G 是错误行为",
+      "detected_by": "batch atomicity (whole batch rejected when any row conflicts)",
+      "evidence": []
+    }
+  ],
+  "row_plan": [
+    {
+      "row": 1,
+      "ticket": "B",
+      "event_id": "EVT-HELPDESK-B-02",
+      "status": "conflict:same_event_key_conflicting_content"
+    },
+    {
+      "row": 2,
+      "ticket": "G",
+      "event_id": "EVT-HELPDESK-G-01",
+      "status": "valid_but_blocked_by_batch"
+    },
+    {
+      "row": 3,
+      "ticket": "E",
+      "event_id": "EVT-HELPDESK-E-01",
+      "status": "conflict:same_event_key_conflicting_content"
+    }
+  ],
+  "rules": {
+    "week_window": "北京时间周一 00:00 至下周一 00:00，左闭右开 [start, end)",
+    "data_cutoff": "data_cutoff = MAX(occurred_at)；物化周 = 最早事件周 .. data_cutoff 所在周（含），空周不物化",
+    "period_end": "period_end = min(week_end, data_cutoff)；is_complete = (week_end <= data_cutoff)",
+    "ticket_key": "工单唯一键 = (source, ticket_id)；同 ticket_id 不同 source 是两张独立工单，绝不合并",
+    "opening_open": "opening_open = 周初 00:00 之前最后一个状态为 OPEN 的工单数（首事件为 CREATE 且状态机回放结果为 OPEN）",
+    "new_tickets": "new_tickets = 本周 [week_start, week_end) 内 CREATE 的工单数；REOPEN 不算新增",
+    "resolved": "resolved = 本周内 RESOLVE 事件次数（每张工单可多次解决）",
+    "reopened": "reopened = 本周内 REOPEN 事件次数",
+    "closing_open": "closing_open = period_end 时最后状态为 OPEN 的工单数；守恒：opening + new - resolved + reopened = closing",
+    "first_response": "首响 = 最早 REPLY 的 occurred_at（只取 occurred_at < week_end 的事件）；due = CREATE + 60min(P1) / 240min(P2)；分母 = 本周新建 ∧ (已回复 OR due <= period_end)；分子 = 本周新建 ∧ 已回复 ∧ first_reply <= due（相等算达标）；分母为 0 时显示“暂无到期样本”，rate_percent 为 null",
+    "pending": "待定 = 本周新建 ∧ 无 REPLY(occurred < week_end) ∧ due > period_end（与是否已解决无关）",
+    "overdue_unanswered": "超时未响应 = period_end 时 OPEN ∧ 无 REPLY(occurred < week_end) ∧ due <= period_end（含结转工单）；超时长度 = period_end - due；排序：优先级 P1 先，超时小时降序，ticket 升序；已回复但超 SLA 的工单只进首响分母，绝不进本清单",
+    "week_attribution": "事件归周只按 occurred_at（转成北京时间一次）判断；ingested_at 只影响是否已入库，不改变发生时间归属（迟到数据补录后按 occurred_at 回填历史周）",
+    "first_reopen": "重开不重置首响：首响始终是最早 REPLY；跨周重开的工单在重开周不是新增，已有回复 → 不进首响分母/待定/超时未响应清单"
+  },
+  "materialized_weeks": [],
+  "seed": null,
+  "seed_note": "本夹具为手工固定数据，seed 不影响输出；保留 seed 字段（null）以统一 expected.json schema。",
+  "csv": {
+    "file": "events.csv",
+    "path": "fixtures/scenarios/conflict/events.csv",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 3,
+    "parsed_rows": 3,
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+    "bytes": 430
+  },
+  "batches": [
+    {
+      "file": "fixtures/scenarios/conflict/events.csv",
+      "sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+      "scenario": "after_golden",
+      "canonical": true,
+      "applies_to": [
+        "golden",
+        "conflict"
+      ],
+      "after": "fixtures/golden",
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 2,
+      "blocked_rows": 1,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+        }
+      ],
+      "note": "推荐流程：先导入 golden，再导入 conflict。B-02 与 E-01 与库内同键事件内容冲突（2 行 rejected）；合法新单 G 被同批阻塞（1 行 blocked）；整批 rejected，published_rows=0，库内状态仍为 golden。"
+    },
+    {
+      "file": "fixtures/scenarios/conflict/events.csv",
+      "sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+      "scenario": "standalone",
+      "canonical": false,
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 1,
+      "blocked_rows": 2,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 1 invalid/conflicting row(s), 2 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 1 invalid/conflicting row(s), 2 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "MISSING_CREATE",
+          "field_name": "event_type",
+          "message": "REPLY for ticket helpdesk:B without an earlier CREATE event"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+        }
+      ],
+      "note": "未导入 golden 时单独导入 conflict：3 行里 B 的首事件是 REPLY（缺 CREATE 上下文）被拒，G 与 E 行被阻塞；同样整批 rejected。"
+    }
+  ],
+  "batch_views": {
+    "after_golden": {
+      "file": "fixtures/scenarios/conflict/events.csv",
+      "sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+      "scenario": "after_golden",
+      "canonical": true,
+      "applies_to": [
+        "golden",
+        "conflict"
+      ],
+      "after": "fixtures/golden",
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 2,
+      "blocked_rows": 1,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+        }
+      ],
+      "note": "推荐流程：先导入 golden，再导入 conflict。B-02 与 E-01 与库内同键事件内容冲突（2 行 rejected）；合法新单 G 被同批阻塞（1 行 blocked）；整批 rejected，published_rows=0，库内状态仍为 golden。"
+    },
+    "standalone": {
+      "file": "fixtures/scenarios/conflict/events.csv",
+      "sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+      "scenario": "standalone",
+      "canonical": false,
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 1,
+      "blocked_rows": 2,
+      "outcome": "rejected",
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 1 invalid/conflicting row(s), 2 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "data_row": null,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 1 invalid/conflicting row(s), 2 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "data_row": 1,
+          "error_code": "MISSING_CREATE",
+          "field_name": "event_type",
+          "message": "REPLY for ticket helpdesk:B without an earlier CREATE event"
+        },
+        {
+          "row_no": 3,
+          "data_row": 2,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "data_row": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+        }
+      ],
+      "note": "未导入 golden 时单独导入 conflict：3 行里 B 的首事件是 REPLY（缺 CREATE 上下文）被拒，G 与 E 行被阻塞；同样整批 rejected。"
+    }
+  },
+  "state": {
+    "cutoff_utc": "2026-06-07T16:00:00Z",
+    "cutoff_local": "2026-06-08 00:00",
+    "ticket_count": 6,
+    "distinct_ticket_ids": 6,
+    "event_count": 11,
+    "materialized_weeks": [
+      "2026-05-25",
+      "2026-06-01",
+      "2026-06-08"
+    ],
+    "lists_included": true,
+    "weeks": [
+      {
+        "week_start": "2026-05-25",
+        "week_end": "2026-06-01",
+        "week_end_utc": "2026-05-31T16:00:00Z",
+        "period_end_utc": "2026-05-31T16:00:00Z",
+        "period_end_local": "2026-06-01 00:00",
+        "is_complete": true,
+        "totals": {
+          "open_at_start": 0,
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_end": 1,
+          "first_reply_met": 0,
+          "first_reply_due": 1,
+          "first_reply_pending": 0,
+          "overdue_unreplied": 1,
+          "first_reply_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate_percent": 0.0,
+            "display": "0/1 = 0.00%"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "A"
+          ],
+          "resolved_list": [],
+          "reopened_list": [],
+          "closing_open_tickets": [
+            "A"
+          ],
+          "pending_tickets": [],
+          "overdue_tickets": [
+            "A"
+          ],
+          "met_tickets": [],
+          "due_tickets": [
+            "A"
+          ]
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "A"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "A"
+            ]
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "A"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "A"
+            ]
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        }
+      },
+      {
+        "week_start": "2026-06-01",
+        "week_end": "2026-06-08",
+        "week_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_local": "2026-06-08 00:00",
+        "is_complete": true,
+        "totals": {
+          "open_at_start": 1,
+          "new_tickets": 4,
+          "resolved_count": 2,
+          "reopened_count": 1,
+          "open_at_end": 4,
+          "first_reply_met": 1,
+          "first_reply_due": 3,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate_percent": 33.33,
+            "display": "1/3 = 33.33%"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "resolved_list": [
+            "B",
+            "C"
+          ],
+          "reopened_list": [
+            "C"
+          ],
+          "closing_open_tickets": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "pending_tickets": [
+            "E"
+          ],
+          "overdue_tickets": [
+            "A",
+            "D"
+          ],
+          "met_tickets": [
+            "B"
+          ],
+          "due_tickets": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 1,
+            "new_tickets": 2,
+            "resolved_count": 1,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 1,
+            "first_reply_due": 1,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate_percent": 100.0,
+              "display": "1/1 = 100.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "B",
+              "E"
+            ],
+            "resolved_list": [
+              "B"
+            ],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [
+              "E"
+            ],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [
+              "B"
+            ],
+            "due_tickets": [
+              "B"
+            ]
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "D"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "D"
+            ]
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 1,
+            "reopened_count": 1,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "C"
+            ],
+            "resolved_list": [
+              "C"
+            ],
+            "reopened_list": [
+              "C"
+            ],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": [
+              "C"
+            ]
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 1,
+            "new_tickets": 2,
+            "resolved_count": 1,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 1,
+            "first_reply_due": 1,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate_percent": 100.0,
+              "display": "1/1 = 100.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "B",
+              "E"
+            ],
+            "resolved_list": [
+              "B"
+            ],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [
+              "E"
+            ],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [
+              "B"
+            ],
+            "due_tickets": [
+              "B"
+            ]
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 1,
+            "reopened_count": 1,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "C"
+            ],
+            "resolved_list": [
+              "C"
+            ],
+            "reopened_list": [
+              "C"
+            ],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": [
+              "C"
+            ]
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "D"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "D"
+            ]
+          }
+        }
+      },
+      {
+        "week_start": "2026-06-08",
+        "week_end": "2026-06-15",
+        "week_end_utc": "2026-06-14T16:00:00Z",
+        "period_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_local": "2026-06-08 00:00",
+        "is_complete": false,
+        "totals": {
+          "open_at_start": 4,
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_end": 5,
+          "first_reply_met": 0,
+          "first_reply_due": 0,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "F"
+          ],
+          "resolved_list": [],
+          "reopened_list": [],
+          "closing_open_tickets": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "pending_tickets": [
+            "F"
+          ],
+          "overdue_tickets": [
+            "A",
+            "D"
+          ],
+          "met_tickets": [],
+          "due_tickets": []
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 2,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 1,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "F"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D",
+              "F"
+            ],
+            "pending_tickets": [
+              "F"
+            ],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 1,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 2,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 1,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 1,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "F"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D",
+              "F"
+            ],
+            "pending_tickets": [
+              "F"
+            ],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        }
+      }
+    ]
+  },
+  "state_source": "fixtures/golden",
+  "state_equals": "golden",
+  "state_note": "conflict 整批被拒绝后库内状态 = golden 导入完成后的状态（完全不变）。"
+}

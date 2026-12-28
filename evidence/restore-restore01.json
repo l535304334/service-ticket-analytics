@@ -1,0 +1,610 @@
+{
+  "report_schema": "service-ops-bi.restore-report.v1",
+  "ok": true,
+  "status": "restored",
+  "to_run_id": "restore01",
+  "from_run_id": "review01",
+  "role": "restore",
+  "source_run_id": "review01",
+  "created_at_utc": "2026-12-28T07:25:51Z",
+  "restored_at_utc": "2026-12-28T07:27:51Z",
+  "restore_seconds": 120.92,
+  "steps_seconds": {
+    "precheck_seconds": 0.74,
+    "initialize_datadir_seconds": 5.12,
+    "bootstrap_ready_seconds": 2.1,
+    "provision_accounts_seconds": 0.13,
+    "bootstrap_shutdown_seconds": 2.74,
+    "mysql_start_seconds": 2.14,
+    "import_seconds": 21.63,
+    "verify_database_seconds": 0.36,
+    "metabase_start_seconds": 21.61,
+    "rebind_seconds": 2.9,
+    "verify_metabase_seconds": 59.19,
+    "rebind_verify_seconds": 59.31,
+    "total_seconds": 120.92
+  },
+  "backup": {
+    "backup_id": "20261228T072342Z",
+    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z",
+    "manifest": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z\\manifest.json",
+    "manifest_sha256": "26bec75cd65cf3e1613f472f29401e7f4c5051b69bfbd2e0c4bce545ea8c52b3",
+    "created_at_utc": "2026-12-28T07:23:42Z"
+  },
+  "instance": {
+    "run_id": "restore01",
+    "instance_uuid": "ae4f72d1-93ce-4a80-a7f5-8f1a767215fd",
+    "mysql_server_uuid": "ea209dd5-028f-11f2-9194-644ed7084b60",
+    "host": "127.0.0.1",
+    "db_port": 13327,
+    "web_port": 13001,
+    "datadir": "<SERVICE_OPS_HOME>\\instances\\restore01\\mysql\\data\\",
+    "instance_json": "<SERVICE_OPS_HOME>\\instances\\restore01\\instance.json",
+    "metabase_url": "http://127.0.0.1:13001",
+    "versions": {
+      "java": "25.0.5.1",
+      "mysql": "8.4.7",
+      "metabase": "v0.66.3.4"
+    },
+    "mysql_version": "8.4.7",
+    "mysql_version_comment": "MySQL Community Server - GPL",
+    "metabase_version": "v0.66.3.4",
+    "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426"
+  },
+  "source_instance": {
+    "run_id": "review01",
+    "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
+    "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+    "ports": {
+      "db_port": 13326,
+      "web_port": 13000
+    },
+    "record_present": true,
+    "recorded_ports": {
+      "db_port": 13326,
+      "web_port": 13000
+    },
+    "source_instance_db_read": false,
+    "source_instance_datadir_read": false,
+    "source_only_from_backup_package": true,
+    "note": "Restore read only the backup package under backups/review01/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online."
+  },
+  "import": {
+    "strategy": {
+      "ops_dw": "root",
+      "ops_report": "root",
+      "mb_app": "root"
+    },
+    "root_definer_probe": {
+      "ok": true,
+      "error": null
+    },
+    "databases": {
+      "ops_dw": {
+        "file": "dumps/ops_dw.sql",
+        "bytes": 27111209,
+        "rc": 0,
+        "seconds": 4.54,
+        "account": "root"
+      },
+      "ops_report": {
+        "file": "dumps/ops_report.sql",
+        "bytes": 37642,
+        "rc": 0,
+        "seconds": 0.48,
+        "account": "root"
+      },
+      "mb_app": {
+        "file": "dumps/mb_app.sql",
+        "bytes": 5496804,
+        "rc": 0,
+        "seconds": 16.54,
+        "account": "root"
+      }
+    },
+    "grants_replayed": {
+      "replayed": {
+        "ops_migrate@127.0.0.1": 2,
+        "ops_view_owner@127.0.0.1": 11,
+        "ops_loader@127.0.0.1": 1,
+        "bi_reader@127.0.0.1": 10,
+        "mb_runtime@127.0.0.1": 1
+      },
+      "failures": []
+    }
+  },
+  "verification": {
+    "db": {
+      "ok": true,
+      "table_row_counts_match_manifest": true,
+      "views_match_manifest": true,
+      "view_definers_match_manifest": true,
+      "service_account_grants_match_backup": true,
+      "row_totals": {
+        "ops_dw": 107011,
+        "ops_report": 0,
+        "mb_app": 7495
+      },
+      "table_counts": {
+        "ops_dw": 12,
+        "ops_report": 0,
+        "mb_app": 201
+      },
+      "view_counts": {
+        "ops_dw": 5,
+        "ops_report": 10,
+        "mb_app": 23
+      },
+      "views": {
+        "ops_dw": {
+          "q_batch_summary": {
+            "definer": null,
+            "security_type": null
+          },
+          "q_conservation": {
+            "definer": null,
+            "security_type": null
+          },
+          "q_rate_totals": {
+            "definer": null,
+            "security_type": null
+          },
+          "q_ticket_meta": {
+            "definer": null,
+            "security_type": null
+          },
+          "q_version_summary": {
+            "definer": null,
+            "security_type": null
+          }
+        },
+        "ops_report": {
+          "v_event_detail": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_followup_list": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_opening_list": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_pending_list": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_published_status": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_snapshot_log": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_ticket_timeline": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_week_dim": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_weekly_new_list": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_weekly_summary": {
+            "definer": null,
+            "security_type": null
+          }
+        },
+        "mb_app": {
+          "v_agent_api_calls": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_ai_usage_log": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_alerts": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_audit_log": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_content": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_dashboardcard": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_databases": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_fields": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_group_members": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_mcp_tool_calls": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_metabot_conversations": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_metabot_messages": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_query_log": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_subscriptions": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_tables": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_task_runs": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_tasks": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_tenants": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_users": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_view_log": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_worktree_field": {
+            "definer": null,
+            "security_type": null
+          },
+          "v_worktree_table": {
+            "definer": null,
+            "security_type": null
+          }
+        }
+      }
+    },
+    "metabase": {
+      "admin_role": "admin",
+      "admin_email": "admin@service-ops.local",
+      "card_count": 59,
+      "dashboard_count": 3,
+      "card_names": [
+        "Aerodynamic Copper Knife trend",
+        "All subscriptions in table view",
+        "Average product rating",
+        "Best selling products",
+        "Checkout funnel",
+        "Checkout funnel - Modified",
+        "Customer satisfaction per category",
+        "Customer survey responses",
+        "Discounts given per quarter",
+        "Enormous Wool Car trend",
+        "F0 清单摘要",
+        "F1 超时未响应清单",
+        "F2 期末开放工单",
+        "F3 本周新增明细",
+        "F4 本周解决与重开明细",
+        "F5 期初结转明细",
+        "F6 待定工单（未到期）",
+        "F7 发布与版本记录",
+        "Heavy-Duty Silk Chair trend",
+        "K1 本周新增",
+        "K2 期初积压",
+        "K3 解决次数",
+        "K4 重开次数",
+        "K5 期末积压",
+        "K6 首响达标率",
+        "K7 待定工单数",
+        "K8 超时未响应数",
+        "Most recent subscription",
+        "Number of Orders",
+        "Number of subscriptions",
+        "Order value distribution by category",
+        "Orders + People",
+        "Orders according to sources per quarter",
+        "Orders by product category",
+        "Orders by source per age group",
+        "Orders by source per individual age",
+        "People with age",
+        "Product breakdown",
+        "Product category orders per age",
+        "Product category orders per age group"
+      ],
+      "dashboard_names": [
+        "E-commerce Insights",
+        "主管周报",
+        "跟进清单"
+      ],
+      "datasource": {
+        "id": 2,
+        "name": "服务工单运营分析（ops_report 只读）",
+        "engine": "mysql",
+        "details": {
+          "host": "127.0.0.1",
+          "port": 13327,
+          "dbname": "ops_report",
+          "user": "bi_reader"
+        },
+        "port": 13327
+      },
+      "datasource_port_after_rebind": 13327,
+      "verify_ok": true,
+      "verify_mode": "full",
+      "verify_total": 291,
+      "verify_passed": 291,
+      "verify_failed": 0,
+      "verify_anchors": [],
+      "verify_failures": [],
+      "verify_state": {
+        "empty": false,
+        "snapshot_version": 3,
+        "fixture_name": "big",
+        "data_cutoff_utc": "2026-07-19 16:00:00",
+        "data_cutoff_text": "2026-07-20 00:00",
+        "ticket_count": 10507,
+        "event_count": 29826,
+        "week_count": 9,
+        "latest_week_start": "2026-07-20",
+        "weeks": [
+          "2026-05-25",
+          "2026-06-01",
+          "2026-06-08",
+          "2026-06-15",
+          "2026-06-22",
+          "2026-06-29",
+          "2026-07-06",
+          "2026-07-13",
+          "2026-07-20"
+        ]
+      },
+      "verify_report_path": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json",
+      "independent_api_state": {
+        "ok": true,
+        "mode": "builtin_minimal",
+        "note": "src/verify_metabase.py was not present; this builtin fallback checks admin role, datasource port, card/dashboard counts and health only. Run verify_metabase.py for M02/M04 card-level assertions.",
+        "run_id": "restore01",
+        "admin_role": "admin",
+        "admin_email": "admin@service-ops.local",
+        "admin_is_superuser": true,
+        "card_count": 59,
+        "dashboard_count": 3,
+        "card_names": [
+          "Aerodynamic Copper Knife trend",
+          "All subscriptions in table view",
+          "Average product rating",
+          "Best selling products",
+          "Checkout funnel",
+          "Checkout funnel - Modified",
+          "Customer satisfaction per category",
+          "Customer survey responses",
+          "Discounts given per quarter",
+          "Enormous Wool Car trend",
+          "F0 清单摘要",
+          "F1 超时未响应清单",
+          "F2 期末开放工单",
+          "F3 本周新增明细",
+          "F4 本周解决与重开明细",
+          "F5 期初结转明细",
+          "F6 待定工单（未到期）",
+          "F7 发布与版本记录",
+          "Heavy-Duty Silk Chair trend",
+          "K1 本周新增",
+          "K2 期初积压",
+          "K3 解决次数",
+          "K4 重开次数",
+          "K5 期末积压",
+          "K6 首响达标率",
+          "K7 待定工单数",
+          "K8 超时未响应数",
+          "Most recent subscription",
+          "Number of Orders",
+          "Number of subscriptions",
+          "Order value distribution by category",
+          "Orders + People",
+          "Orders according to sources per quarter",
+          "Orders by product category",
+          "Orders by source per age group",
+          "Orders by source per individual age",
+          "People with age",
+          "Product breakdown",
+          "Product category orders per age",
+          "Product category orders per age group"
+        ],
+        "dashboard_names": [
+          "E-commerce Insights",
+          "主管周报",
+          "跟进清单"
+        ],
+        "datasource": {
+          "id": 2,
+          "name": "服务工单运营分析（ops_report 只读）",
+          "engine": "mysql",
+          "details": {
+            "host": "127.0.0.1",
+            "port": 13327,
+            "dbname": "ops_report",
+            "user": "bi_reader"
+          }
+        },
+        "datasource_port": 13327,
+        "version": "v0.66.3.4",
+        "checks": [
+          {
+            "name": "admin_login",
+            "ok": true,
+            "detail": "admin@service-ops.local"
+          },
+          {
+            "name": "current_user_is_admin",
+            "ok": true,
+            "detail": "admin"
+          },
+          {
+            "name": "datasource_port_matches_restored_mysql",
+            "ok": true,
+            "detail": {
+              "database_id": 2,
+              "name": "服务工单运营分析（ops_report 只读）",
+              "details_port": 13327,
+              "expected": 13327
+            }
+          },
+          {
+            "name": "cards_listed",
+            "ok": true,
+            "detail": 59
+          },
+          {
+            "name": "dashboards_listed",
+            "ok": true,
+            "detail": 3
+          },
+          {
+            "name": "health_ok",
+            "ok": true,
+            "detail": 200
+          }
+        ]
+      },
+      "rebind": {
+        "status": "ok",
+        "mode": "src/rebind_datasource.py",
+        "report": {
+          "ok": true,
+          "database_id": 2,
+          "database_name": "服务工单运营分析（ops_report 只读）",
+          "old_port": 13326,
+          "new_port": 13327,
+          "host": "127.0.0.1",
+          "sync_status": "complete",
+          "tables": 10,
+          "probe_ok": true,
+          "probe_rows": [
+            [
+              1
+            ]
+          ],
+          "rebound_at": "2026-12-28 07:26:52",
+          "run_id": "restore01"
+        },
+        "report_path": "<SERVICE_OPS_HOME>\\evidence\\rebind-restore01.json"
+      },
+      "verify": {
+        "status": "ok",
+        "mode": "src/verify_metabase.py",
+        "report": {
+          "ok": true,
+          "mode": "full",
+          "total": 291,
+          "passed": 291,
+          "failed": 0,
+          "state": {
+            "empty": false,
+            "snapshot_version": 3,
+            "fixture_name": "big",
+            "data_cutoff_utc": "2026-07-19 16:00:00",
+            "data_cutoff_text": "2026-07-20 00:00",
+            "ticket_count": 10507,
+            "event_count": 29826,
+            "week_count": 9,
+            "latest_week_start": "2026-07-20",
+            "weeks": [
+              "2026-05-25",
+              "2026-06-01",
+              "2026-06-08",
+              "2026-06-15",
+              "2026-06-22",
+              "2026-06-29",
+              "2026-07-06",
+              "2026-07-13",
+              "2026-07-20"
+            ]
+          },
+          "report": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json"
+        },
+        "report_path": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json"
+      }
+    },
+    "ports": {
+      "db_port": 13327,
+      "web_port": 13001,
+      "db_port_loopback_only": true,
+      "web_port_loopback_only": true,
+      "db_port_listener_pid": [
+        30340
+      ],
+      "web_port_listener_pid": [
+        28036
+      ],
+      "datasource_port_after_rebind": 13327,
+      "checks": {
+        "db_port_listening": true,
+        "db_port_loopback_only": true,
+        "db_port_owner_is_instance_mysqld": true,
+        "web_port_listening": true,
+        "web_port_loopback_only": true,
+        "web_port_owner_is_instance_metabase": true
+      }
+    },
+    "metabase_api": {
+      "health": {
+        "ok": true,
+        "checked_at_utc": "2026-12-28T07:26:49Z",
+        "startup_seconds": 21.47,
+        "health_attempts": 7,
+        "url": "http://127.0.0.1:13001/api/health",
+        "http_status": 200,
+        "loopback_only": true,
+        "listener_pid": 28036,
+        "mb_app_table_count": 224,
+        "session_properties_ok": true,
+        "version_api": {
+          "date": "2026-12-24",
+          "tag": "v0.66.3.4",
+          "hash": "109866b"
+        },
+        "anon_tracking_enabled": false,
+        "check_for_updates": null,
+        "site_name": null
+      },
+      "startup_seconds": 21.47
+    }
+  },
+  "warnings": [
+    "could not grant SET_ANY_DEFINER to root@127.0.0.1 during bootstrap; dump import will fall back to ops_migrate/mb_runtime accounts if root cannot set view DEFINERs"
+  ],
+  "sanitized": true,
+  "admin_note": "Report contains no passwords, keys or connection strings. The backup recovery pack (service account passwords + Metabase encryption key + admin credentials when present) stays under the backup directory in the runtime backups area and is never copied into the repo. MySQL root passwords are not stored in the backup pack.",
+  "repo_evidence_note": "Repository copy of the restore report: local absolute paths are masked as <SERVICE_OPS_HOME> / <REPO_ROOT> / <USER_HOME>; no passwords, API keys or connection strings are included. The full report with local paths stays under <SERVICE_OPS_HOME>/evidence/restore-restore01.json in the runtime area.",
+  "sanitized_for_repo": true
+}

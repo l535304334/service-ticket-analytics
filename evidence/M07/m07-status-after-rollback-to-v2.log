@@ -1,0 +1,90 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\status.ps1" -RunId m07 -Json
+rc: 0
+seconds: 2.88
+----- STDOUT -----
+{
+  "command": "status",
+  "generated_at_utc": "2026-12-28T08:31:12Z",
+  "home": "<SERVICE_OPS_HOME>",
+  "instances": [
+    {
+      "run_id": "m07",
+      "role": "primary",
+      "source_run_id": null,
+      "instance_uuid": "72225295-1597-45b4-98f4-aa610a5b9f43",
+      "mysql_server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "host": "127.0.0.1",
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase": {
+        "ok": true,
+        "http_status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql": {
+        "reachable": true,
+        "version": "8.4.7",
+        "port": 13329,
+        "server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+        "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
+        "time_zone": "+00:00",
+        "skip_name_resolve": 1,
+        "log_bin": 0,
+        "ops_dw_tables": 12,
+        "ops_report_views": 10,
+        "mb_app_tables": 224,
+        "schema_migrations": 5,
+        "published": {
+          "snapshot_version": 2,
+          "published_by_batch": 3,
+          "published_at_utc": "2026-12-28T08:31:08Z"
+        },
+        "active_imports": 0,
+        "import_batches": 5
+      },
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "created_at_utc": "2026-12-28T08:23:42Z",
+      "versions": {
+        "java": "25.0.5.1",
+        "mysql": "8.4.7",
+        "metabase": "v0.66.3.4"
+      },
+      "log_paths": {
+        "mysql_log": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysql.log",
+        "mysql_pid_file": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysqld.pid",
+        "metabase_out": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.out.log",
+        "metabase_err": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.err.log",
+        "metabase_env": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\env.json",
+        "runtime_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\runtime.log",
+        "initialize_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\initialize.log"
+      },
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json",
+      "foreign_port_owners": {
+        "db": [],
+        "web": []
+      }
+    }
+  ]
+}
+
+----- STDERR -----
+

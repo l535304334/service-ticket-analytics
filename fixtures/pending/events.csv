@@ -1,0 +1,3 @@
+source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at
+helpdesk,EVT-HELPDESK-PEND-01-01,PEND-01,华东站点,实施一组,P2,CREATE,2025-12-07T23:00:00+08:00,2025-12-07T23:00:25+08:00
+helpdesk,EVT-HELPDESK-PEND-02-01,PEND-02,华东站点,实施一组,P2,CREATE,2025-12-07T23:30:00+08:00,2025-12-07T23:30:30+08:00

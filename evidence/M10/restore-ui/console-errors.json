@@ -1,0 +1,797 @@
+{
+  "run_id": "M09-20261228072800",
+  "generated_at": "2026-12-28T07:30:41.009Z",
+  "metrics": {
+    "screenshots": 22,
+    "console_errors": 2,
+    "exceptions": 0,
+    "log_errors": 33,
+    "http_errors": 11
+  },
+  "entries": {
+    "1366x768/admin/login": {
+      "console": [
+        {
+          "type": "error",
+          "text": "Object",
+          "count": 1
+        }
+      ],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/auth/login",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "url": "http://127.0.0.1:13001/api/user/current",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 401,
+          "url": "http://127.0.0.1:13001/api/user/current",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 1,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [
+          "Object"
+        ],
+        "benign_http_list": [
+          "401 http://127.0.0.1:13001/api/user/current"
+        ]
+      }
+    },
+    "1366x768/admin/supervisor-latest-explicit": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/supervisor-default-no-param": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/supervisor-06-01-all": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/supervisor-filter-south3": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/supervisor-07-20-all": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-07-20&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/supervisor-03-04-empty": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-03-04",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/click-k1-followup": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/click-k5-followup": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/followup-06-01-all": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/13?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/followup-03-04-empty": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/13?week=2026-03-04",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/admin-last-used-reset": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/admin-followup-last-used-reset": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/13?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/viewer/login": {
+      "console": [
+        {
+          "type": "error",
+          "text": "Object",
+          "count": 1
+        }
+      ],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/auth/login",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "url": "http://127.0.0.1:13001/api/user/current",
+          "count": 1
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 401,
+          "url": "http://127.0.0.1:13001/api/user/current",
+          "count": 1
+        },
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 1,
+          "log": 3,
+          "http": 2
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [
+          "Object"
+        ],
+        "benign_http_list": [
+          "401 http://127.0.0.1:13001/api/user/current",
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/supervisor-default-no-param": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/supervisor-filter-south3": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/followup-06-01-all": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/13?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/collection-5": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/collection/5",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/admin-route": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/admin",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/admin-settings-route": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/admin/settings",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/viewer-last-used-reset": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/12?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    },
+    "1366x768/viewer/viewer-followup-last-used-reset": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/13?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "count": 3
+        },
+        {
+          "source": "network",
+          "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "http_errors": [
+        {
+          "status": 403,
+          "url": "http://127.0.0.1:13001/api/setting/version-info",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 2,
+          "http": 1
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": [
+          "403 http://127.0.0.1:13001/api/setting/version-info"
+        ]
+      }
+    }
+  }
+}

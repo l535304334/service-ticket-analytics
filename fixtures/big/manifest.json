@@ -1,0 +1,2054 @@
+{
+  "schema_version": 1,
+  "fixture": "big",
+  "profile": "big",
+  "kind": "clean",
+  "title": "Big 规模夹具：8 个完整周 + 10,500 个随机 ticket key + golden/late 内嵌 + 手工边界单",
+  "description": "Big 规模夹具：8 个完整周 + 10,500 个随机 ticket key + golden/late 内嵌 + 手工边界单",
+  "seed": 20260601,
+  "seed_in_use": true,
+  "default_seed": 20260601,
+  "seed_note": "big 的随机工单/跨来源对/跨周重开/P2 边界样本由 seed 决定；默认 seed=20260601，重复生成字节一致。",
+  "generated_at": "2026-12-28T00:00:00+08:00",
+  "generator": "src/generate.py",
+  "generator_version": "1.0.0",
+  "expected_result": "committed",
+  "baseline": null,
+  "import_sequence": [
+    "golden",
+    "late",
+    "big",
+    "pending",
+    "edge",
+    "pending_only",
+    "conflict",
+    "bad_mixed",
+    "custom_week",
+    "boundary"
+  ],
+  "source_file": "events.csv",
+  "applies_to": [
+    "big"
+  ],
+  "files": {
+    "events.csv": {
+      "sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+      "bytes": 3767078
+    },
+    "expected.json": {
+      "sha256": "2394aa3fd27b045536afd767c820785718898ef0e836687ada66048e37ba2cf7",
+      "bytes": 1348307
+    },
+    "EXPECTED.md": {
+      "sha256": "dfacafae42a7c90274e36fb623c00cf541723a01307a6a06966f54d611016e89",
+      "bytes": 50762
+    }
+  },
+  "csv": {
+    "path": "fixtures/big/events.csv",
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "delimiter": ",",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 29826,
+    "parsed_rows": 29826,
+    "sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+    "bytes": 3767078
+  },
+  "event_rows": 29826,
+  "parsed_rows": 29826,
+  "distinct_tickets": 10447,
+  "distinct_ticket_keys": 10507,
+  "event_type_counts": {
+    "CREATE": 10507,
+    "REPLY": 12691,
+    "RESOLVE": 6477,
+    "REOPEN": 151
+  },
+  "per_week_rows": {
+    "2026-05-25": 1,
+    "2026-06-01": 10,
+    "2026-06-08": 4925,
+    "2026-06-15": 4831,
+    "2026-06-22": 4910,
+    "2026-06-29": 5040,
+    "2026-07-06": 5107,
+    "2026-07-13": 5001,
+    "2026-07-20": 1
+  },
+  "per_week_new_tickets": {
+    "2026-05-25": 1,
+    "2026-06-01": 4,
+    "2026-06-08": 1759,
+    "2026-06-15": 1717,
+    "2026-06-22": 1737,
+    "2026-06-29": 1754,
+    "2026-07-06": 1791,
+    "2026-07-13": 1743,
+    "2026-07-20": 1
+  },
+  "weeks": [
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13"
+  ],
+  "weeks_note": "weeks 为任务要求的 8 个完整周（2026-05-25..2026-07-13）；BIG-BND-01 的 CREATE 恰在 2026-07-20T00:00:00+08:00，使 data_cutoff=2026-07-20 00:00:00、物化周多出部分周 2026-07-20（period_end=cutoff），故 materialized_weeks 共 9 周（8 完整 + 1 部分），required_full_weeks=8。",
+  "full_weeks": [
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13"
+  ],
+  "required_full_weeks": 8,
+  "materialized_weeks": [
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13",
+    "2026-07-20"
+  ],
+  "week_count": 9,
+  "full_week_count": 8,
+  "complete_weeks": [
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13"
+  ],
+  "partial_weeks": [
+    "2026-07-20"
+  ],
+  "period_start": "2026-05-25",
+  "data_cutoff": "2026-07-20T00:00:00+08:00",
+  "occurred_range": {
+    "min": "2026-05-31T22:00:00+08:00",
+    "max": "2026-07-20T00:00:00+08:00"
+  },
+  "ingested_range": {
+    "min": "2026-05-31T22:00:20+08:00",
+    "max": "2026-07-20T00:05:00+08:00"
+  },
+  "site_list": [
+    "华东站点",
+    "华南站点",
+    "华北站点"
+  ],
+  "sites": [
+    "华东站点",
+    "华南站点",
+    "华北站点"
+  ],
+  "team_list": [
+    "实施一组",
+    "实施二组",
+    "实施三组"
+  ],
+  "teams": [
+    "实施一组",
+    "实施二组",
+    "实施三组"
+  ],
+  "source_list": [
+    "helpdesk",
+    "email",
+    "portal"
+  ],
+  "sources": [
+    "helpdesk",
+    "email",
+    "portal"
+  ],
+  "priority_list": [
+    "P1",
+    "P2"
+  ],
+  "priorities": [
+    "P1",
+    "P2"
+  ],
+  "label_style": "source",
+  "golden_late": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows": 11,
+    "late_rows": 1,
+    "golden_rows_present_identical": 11,
+    "late_rows_present_identical": 1,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "golden_included": true,
+    "late_included": true,
+    "requires_golden": false,
+    "golden_rows_identical": true,
+    "late_rows_identical": true,
+    "note": "big 自包含 golden 的 11 行与 late 的 1 行（source/event_id/ticket_id/occurred_at/ingested_at 及全部属性逐字段一致）；另外按 (source,ticket_id) 唯一计数，随机工单使用 T-00001..T-10440，与 A–F 不重叠；BIG-BND-01 为额外手工边界单。顺序导入 golden/late/big 时，重复事件按相同 (source,event_id) 且内容一致跳过（skip），不会重复计数。"
+  },
+  "golden_late_events": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows_present_identical": 11,
+    "late_rows_present_identical": 1,
+    "golden_included": true,
+    "late_included": true,
+    "requires_golden": false,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "note": "big 自包含 golden 的 11 行与 late 的 1 行（source/event_id/ticket_id/occurred_at/ingested_at 及全部属性逐字段一致）；另外按 (source,ticket_id) 唯一计数，随机工单使用 T-00001..T-10440，与 A–F 不重叠；BIG-BND-01 为额外手工边界单。顺序导入 golden/late/big 时，重复事件按相同 (source,event_id) 且内容一致跳过（skip），不会重复计数。"
+  },
+  "boundary_samples": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 60,
+      "ticket_key_count": 120,
+      "ticket_ids": [
+        "T-00001",
+        "T-00002",
+        "T-00003",
+        "T-00004",
+        "T-00005",
+        "T-00006",
+        "T-00007",
+        "T-00008",
+        "T-00009",
+        "T-00010",
+        "T-00011",
+        "T-00012",
+        "T-00013",
+        "T-00014",
+        "T-00015",
+        "T-00016",
+        "T-00017",
+        "T-00018",
+        "T-00019",
+        "T-00020",
+        "T-00021",
+        "T-00022",
+        "T-00023",
+        "T-00024",
+        "T-00025",
+        "T-00026",
+        "T-00027",
+        "T-00028",
+        "T-00029",
+        "T-00030",
+        "T-00031",
+        "T-00032",
+        "T-00033",
+        "T-00034",
+        "T-00035",
+        "T-00036",
+        "T-00037",
+        "T-00038",
+        "T-00039",
+        "T-00040",
+        "T-00041",
+        "T-00042",
+        "T-00043",
+        "T-00044",
+        "T-00045",
+        "T-00046",
+        "T-00047",
+        "T-00048",
+        "T-00049",
+        "T-00050",
+        "T-00051",
+        "T-00052",
+        "T-00053",
+        "T-00054",
+        "T-00055",
+        "T-00056",
+        "T-00057",
+        "T-00058",
+        "T-00059",
+        "T-00060"
+      ]
+    },
+    "cross_week_reopen": {
+      "count": 150,
+      "ticket_ids": [
+        "T-00061",
+        "T-00062",
+        "T-00063",
+        "T-00064",
+        "T-00065",
+        "T-00066",
+        "T-00067",
+        "T-00068",
+        "T-00069",
+        "T-00070",
+        "T-00071",
+        "T-00072",
+        "T-00073",
+        "T-00074",
+        "T-00075",
+        "T-00076",
+        "T-00077",
+        "T-00078",
+        "T-00079",
+        "T-00080",
+        "T-00081",
+        "T-00082",
+        "T-00083",
+        "T-00084",
+        "T-00085",
+        "T-00086",
+        "T-00087",
+        "T-00088",
+        "T-00089",
+        "T-00090",
+        "T-00091",
+        "T-00092",
+        "T-00093",
+        "T-00094",
+        "T-00095",
+        "T-00096",
+        "T-00097",
+        "T-00098",
+        "T-00099",
+        "T-00100",
+        "T-00101",
+        "T-00102",
+        "T-00103",
+        "T-00104",
+        "T-00105",
+        "T-00106",
+        "T-00107",
+        "T-00108",
+        "T-00109",
+        "T-00110",
+        "T-00111",
+        "T-00112",
+        "T-00113",
+        "T-00114",
+        "T-00115",
+        "T-00116",
+        "T-00117",
+        "T-00118",
+        "T-00119",
+        "T-00120",
+        "T-00121",
+        "T-00122",
+        "T-00123",
+        "T-00124",
+        "T-00125",
+        "T-00126",
+        "T-00127",
+        "T-00128",
+        "T-00129",
+        "T-00130",
+        "T-00131",
+        "T-00132",
+        "T-00133",
+        "T-00134",
+        "T-00135",
+        "T-00136",
+        "T-00137",
+        "T-00138",
+        "T-00139",
+        "T-00140",
+        "T-00141",
+        "T-00142",
+        "T-00143",
+        "T-00144",
+        "T-00145",
+        "T-00146",
+        "T-00147",
+        "T-00148",
+        "T-00149",
+        "T-00150",
+        "T-00151",
+        "T-00152",
+        "T-00153",
+        "T-00154",
+        "T-00155",
+        "T-00156",
+        "T-00157",
+        "T-00158",
+        "T-00159",
+        "T-00160",
+        "T-00161",
+        "T-00162",
+        "T-00163",
+        "T-00164",
+        "T-00165",
+        "T-00166",
+        "T-00167",
+        "T-00168",
+        "T-00169",
+        "T-00170",
+        "T-00171",
+        "T-00172",
+        "T-00173",
+        "T-00174",
+        "T-00175",
+        "T-00176",
+        "T-00177",
+        "T-00178",
+        "T-00179",
+        "T-00180",
+        "T-00181",
+        "T-00182",
+        "T-00183",
+        "T-00184",
+        "T-00185",
+        "T-00186",
+        "T-00187",
+        "T-00188",
+        "T-00189",
+        "T-00190",
+        "T-00191",
+        "T-00192",
+        "T-00193",
+        "T-00194",
+        "T-00195",
+        "T-00196",
+        "T-00197",
+        "T-00198",
+        "T-00199",
+        "T-00200",
+        "T-00201",
+        "T-00202",
+        "T-00203",
+        "T-00204",
+        "T-00205",
+        "T-00206",
+        "T-00207",
+        "T-00208",
+        "T-00209",
+        "T-00210"
+      ]
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 24,
+      "ticket_ids": [
+        "T-00211",
+        "T-00212",
+        "T-00213",
+        "T-00214",
+        "T-00215",
+        "T-00216",
+        "T-00217",
+        "T-00218",
+        "T-00219",
+        "T-00220",
+        "T-00221",
+        "T-00222",
+        "T-00223",
+        "T-00224",
+        "T-00225",
+        "T-00226",
+        "T-00227",
+        "T-00228",
+        "T-00229",
+        "T-00230",
+        "T-00231",
+        "T-00232",
+        "T-00233",
+        "T-00234"
+      ]
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 24,
+      "ticket_ids": [
+        "T-00235",
+        "T-00236",
+        "T-00237",
+        "T-00238",
+        "T-00239",
+        "T-00240",
+        "T-00241",
+        "T-00242",
+        "T-00243",
+        "T-00244",
+        "T-00245",
+        "T-00246",
+        "T-00247",
+        "T-00248",
+        "T-00249",
+        "T-00250",
+        "T-00251",
+        "T-00252",
+        "T-00253",
+        "T-00254",
+        "T-00255",
+        "T-00256",
+        "T-00257",
+        "T-00258"
+      ]
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 25,
+      "ticket_ids": [
+        "E",
+        "T-00259",
+        "T-00260",
+        "T-00261",
+        "T-00262",
+        "T-00263",
+        "T-00264",
+        "T-00265",
+        "T-00266",
+        "T-00267",
+        "T-00268",
+        "T-00269",
+        "T-00270",
+        "T-00271",
+        "T-00272",
+        "T-00273",
+        "T-00274",
+        "T-00275",
+        "T-00276",
+        "T-00277",
+        "T-00278",
+        "T-00279",
+        "T-00280",
+        "T-00281",
+        "T-00282"
+      ]
+    }
+  },
+  "boundary_sample_counts": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 60,
+      "ticket_key_count": 120
+    },
+    "cross_week_reopen": {
+      "count": 150
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 24
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 24
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 25
+    },
+    "ticket_ids_included": false
+  },
+  "engineered_samples": {
+    "ticket_id_ranges": {
+      "cross_source_pairs": {
+        "ticket_id_range": "T-00001..T-00060",
+        "ids": 60,
+        "keys": 120,
+        "expected_ids": 60,
+        "expected_keys": 120,
+        "ok": true,
+        "source_pairs": [
+          [
+            "email",
+            "helpdesk"
+          ],
+          [
+            "email",
+            "portal"
+          ],
+          [
+            "helpdesk",
+            "portal"
+          ]
+        ]
+      },
+      "cross_week_reopen": {
+        "ticket_id_range": "T-00061..T-00210",
+        "ids": 150,
+        "keys": 150,
+        "expected_ids": 150,
+        "expected_keys": 150,
+        "ok": true
+      },
+      "p2_exactly_4h_first_reply": {
+        "ticket_id_range": "T-00211..T-00234",
+        "ids": 24,
+        "keys": 24,
+        "expected_ids": 24,
+        "expected_keys": 24,
+        "ok": true,
+        "expected_latency_seconds": 14400
+      },
+      "p2_over_by_1s_first_reply": {
+        "ticket_id_range": "T-00235..T-00258",
+        "ids": 24,
+        "keys": 24,
+        "expected_ids": 24,
+        "expected_keys": 24,
+        "ok": true,
+        "expected_latency_seconds": 14401
+      },
+      "p2_sunday_night_unanswered_pending": {
+        "ticket_id_range": "T-00259..T-00282",
+        "ids": 24,
+        "keys": 24,
+        "expected_ids": 24,
+        "expected_keys": 24,
+        "ok": true
+      },
+      "horizon_boundary": {
+        "ticket_id_range": "T-00283..T-00284",
+        "ids": 2,
+        "keys": 2,
+        "expected_ids": 2,
+        "expected_keys": 2,
+        "ok": true
+      },
+      "normal_random": {
+        "ticket_id_range": "T-00285..T-10440",
+        "ids": 10156,
+        "keys": 10156,
+        "expected_ids": 10156,
+        "expected_keys": 10156,
+        "ok": true
+      }
+    },
+    "horizon_boundary": {
+      "T-00283": "helpdesk/CREATE 2026-07-19 23:59:59 +08:00（ingested 同刻）",
+      "T-00284": "portal/CREATE 2026-07-19 23:59:00 +08:00、REPLY 23:59:30 +08:00",
+      "note": "全库 occurred_at < 2026-07-20 00:00:00 +08:00 的最后两张单（BIG-BND-01 除外）"
+    },
+    "cutoff_boundary": {
+      "ticket_key": "helpdesk:BIG-BND-01",
+      "event_id": "EVT-HELPDESK-BIG-BND-01-01",
+      "event_type": "CREATE",
+      "priority": "P1",
+      "site": "华东站点",
+      "team": "实施一组",
+      "occurred_at": "2026-07-20T00:00:00+08:00",
+      "ingested_at": "2026-07-20T00:00:30+08:00",
+      "role": "唯一发生在 data_cutoff 的事件：使 cutoff = 2026-07-20 00:00:00，从而 05-25..07-13 为 8 个完整周，07-20 为部分周（period_end = cutoff = 周起点）",
+      "ok": true
+    },
+    "golden_rows_in_big": 11,
+    "late_rows_in_big": 1,
+    "sample_counts_summary": {
+      "cross_source_same_ticket_id": {
+        "count": 60,
+        "ticket_key_count": 120,
+        "ok": true
+      },
+      "cross_week_reopen": {
+        "count": 150,
+        "ok": true
+      },
+      "p2_exactly_4h_first_reply": {
+        "count": 24,
+        "ok": true
+      },
+      "p2_over_by_1s_first_reply": {
+        "count": 24,
+        "ok": true
+      },
+      "p2_sunday_night_unanswered_pending": {
+        "count": 25,
+        "ok": true
+      }
+    },
+    "all_ok": true,
+    "problems": []
+  },
+  "self_check": {
+    "passed": true,
+    "check_count": 267,
+    "failed_count": 0,
+    "generator_check_count": 209,
+    "generator_failed_count": 0,
+    "manifest_check_count": 58,
+    "manifest_failed_count": 0,
+    "checks": [
+      {
+        "check": "csv.utf8_no_bom",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.lf_only",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.trailing_newline",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.header",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.column_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.data_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.parsed_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.sha256_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.bytes_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.raw_missing_offset_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.parsed_aware",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_source_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.no_pii",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "enums.parsed_bad_values",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.fixture",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.title",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.rules",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batches",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batch_views",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.state",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.serializable",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_sha",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed_value",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed_is_int",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.materialized",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.data_cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.partial",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-05-25.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-05-25.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-05-25.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-01.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-01.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-01.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-08.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-08.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-08.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-15.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-15.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-15.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-22.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-22.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-22.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-29.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-29.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-06-29.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-06.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-06.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-06.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-13.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-13.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-13.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-20.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-20.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-07-20.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.week_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.big_equal_reference_engine",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.materialized_weeks_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_utc",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_local",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.ticket_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.distinct_ticket_ids",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.event_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.weeks_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-05-25.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-01.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-08.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-15.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-22.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-06-29.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-06.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-13.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-07-20.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.rows_ge_25000",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.distinct_ticket_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.distinct_tickets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.distinct_keys_ge_10000",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.complete_weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.full_week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.partial_weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.materialized_week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.sites",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.teams",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.sources",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.priorities",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.per_week_new_sum",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.per_week_rows_sum",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.random_weeks_new_sum",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.per_week_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_counts_sum",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_priority_mix",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_site_mix",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_source_mix",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.event_type_counts_sum",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.event_type_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.per_week_new_tickets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.per_week_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_priority_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_site_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.create_source_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.occurred_not_before_05-25",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.events_at_or_after_horizon",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.ingested_not_after_cap",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.ingested_ge_occurred",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.all_bj_offset",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.raw_all_+08:00",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.golden_rows_identical",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.late_rows_identical",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.golden_sig_subset",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.late_sig_subset",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.05-25.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.06-01.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.random_ticket_ids",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.random_ticket_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.random_created_weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.cross_source_pairs_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.cross_source_pairs_2_sources",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.engineered.all_ok",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.engineered.samples",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.05-25.hand",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.06-01.hand",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-05-25.per_site.华东站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-05-25.per_site.华南站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-05-25.per_site.华北站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-06-01.per_site.华东站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-06-01.per_site.华南站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.2026-06-01.per_site.华北站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.partial",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.opening_equals_07-13_closing",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.first_response_display",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.pending",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.overdue_same_as_07-13",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.overdue_nonempty",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.per_site.华东新增1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.07-20.per_site.华南新增0",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.golden_late_anchors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.batches.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.batches.duplicates",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.batches",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.state.lists_included",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.state.event_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.state.ticket_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.state.distinct_ticket_ids",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.validate_contract",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "big.parse_errors",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "manifest.csv.header",
+        "ok": true,
+        "detail": "got ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at'], want ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at']"
+      },
+      {
+        "check": "manifest.csv.data_rows_is_physical_rows",
+        "ok": true,
+        "detail": "got 29826, want 29826"
+      },
+      {
+        "check": "manifest.csv.parsed_rows_is_len_parsed",
+        "ok": true,
+        "detail": "got 29826, want 29826"
+      },
+      {
+        "check": "manifest.csv.sha256_matches_files",
+        "ok": true,
+        "detail": "got 'aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859', want 'aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859'"
+      },
+      {
+        "check": "manifest.csv.bytes_matches_files",
+        "ok": true,
+        "detail": "got 3767078, want 3767078"
+      },
+      {
+        "check": "manifest.csv.bytes_is_utf8_len",
+        "ok": true,
+        "detail": "got 3767078, want 3767078"
+      },
+      {
+        "check": "manifest.expected.sha256_matches_files",
+        "ok": true,
+        "detail": "got '2394aa3fd27b045536afd767c820785718898ef0e836687ada66048e37ba2cf7', want '2394aa3fd27b045536afd767c820785718898ef0e836687ada66048e37ba2cf7'"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets",
+        "ok": true,
+        "detail": "got 10447, want 10447"
+      },
+      {
+        "check": "manifest.stats.distinct_ticket_keys",
+        "ok": true,
+        "detail": "got 10507, want 10507"
+      },
+      {
+        "check": "manifest.stats.sum_event_type_counts",
+        "ok": true,
+        "detail": "got 29826, want 29826"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_rows",
+        "ok": true,
+        "detail": "got 29826, want 29826"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_new_tickets",
+        "ok": true,
+        "detail": "got 10507, want 10507"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets_le_keys",
+        "ok": true,
+        "detail": "tickets=10447 keys=10507"
+      },
+      {
+        "check": "manifest.manifest.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20']"
+      },
+      {
+        "check": "manifest.manifest.complete_weeks",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13']"
+      },
+      {
+        "check": "manifest.manifest.partial_weeks",
+        "ok": true,
+        "detail": "got ['2026-07-20'], want ['2026-07-20']"
+      },
+      {
+        "check": "manifest.manifest.week_count",
+        "ok": true,
+        "detail": "got 9, want 9"
+      },
+      {
+        "check": "manifest.manifest.full_week_count",
+        "ok": true,
+        "detail": "got 8, want 8"
+      },
+      {
+        "check": "manifest.manifest.expected_result",
+        "ok": true,
+        "detail": "got 'committed', want 'committed'"
+      },
+      {
+        "check": "manifest.manifest.seed",
+        "ok": true,
+        "detail": "got 20260601, want 20260601"
+      },
+      {
+        "check": "manifest.manifest.generated_at_is_fixed",
+        "ok": true,
+        "detail": "got '2026-12-28T00:00:00+08:00', want '2026-12-28T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.manifest.date_cutoff_matches_state",
+        "ok": true,
+        "detail": "cutoff='2026-07-20T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.stats.weeks_keys",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20']"
+      },
+      {
+        "check": "manifest.stats.per_week_rows_keys",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20']"
+      },
+      {
+        "check": "manifest.stats.per_week_new_keys",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20']"
+      },
+      {
+        "check": "manifest.big.weeks",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13']"
+      },
+      {
+        "check": "manifest.big.full_weeks",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13']"
+      },
+      {
+        "check": "manifest.big.required_full_weeks",
+        "ok": true,
+        "detail": "got 8, want 8"
+      },
+      {
+        "check": "manifest.big.full_week_count",
+        "ok": true,
+        "detail": "got 8, want 8"
+      },
+      {
+        "check": "manifest.big.week_count",
+        "ok": true,
+        "detail": "got 9, want 9"
+      },
+      {
+        "check": "manifest.big.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20'], want ['2026-05-25', '2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22', '2026-06-29', '2026-07-06', '2026-07-13', '2026-07-20']"
+      },
+      {
+        "check": "manifest.big.partial_weeks",
+        "ok": true,
+        "detail": "got ['2026-07-20'], want ['2026-07-20']"
+      },
+      {
+        "check": "manifest.big.data_cutoff",
+        "ok": true,
+        "detail": "got '2026-07-20T00:00:00+08:00', want '2026-07-20T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.big.distinct_ticket_keys",
+        "ok": true,
+        "detail": "got 10507, want 10507"
+      },
+      {
+        "check": "manifest.big.distinct_tickets",
+        "ok": true,
+        "detail": "got 10447, want 10447"
+      },
+      {
+        "check": "manifest.big.event_rows",
+        "ok": true,
+        "detail": "got 29826, want 29826"
+      },
+      {
+        "check": "manifest.big.event_type_counts",
+        "ok": true,
+        "detail": "got {'CREATE': 10507, 'REPLY': 12691, 'RESOLVE': 6477, 'REOPEN': 151}, want {'CREATE': 10507, 'REPLY': 12691, 'RESOLVE': 6477, 'REOPEN': 151}"
+      },
+      {
+        "check": "manifest.big.per_week_rows",
+        "ok": true,
+        "detail": "got {'2026-05-25': 1, '2026-06-01': 10, '2026-06-08': 4925, '2026-06-15': 4831, '2026-06-22': 4910, '2026-06-29': 5040, '2026-07-06': 5107, '2026-07-13': 5001, '2026-07-20': 1}, want {'2026-05-25': 1, '2026-06-01': 10, '2026-06-08': 4925, '2026-06-15': 4831, '2026-06-22': 4910, '2026-06-29': 5040, '2026-07-06': 5107, '2026-07-13': 5001, '2026-07-20': 1}"
+      },
+      {
+        "check": "manifest.big.per_week_new_tickets",
+        "ok": true,
+        "detail": "got {'2026-05-25': 1, '2026-06-01': 4, '2026-06-08': 1759, '2026-06-15': 1717, '2026-06-22': 1737, '2026-06-29': 1754, '2026-07-06': 1791, '2026-07-13': 1743, '2026-07-20': 1}, want {'2026-05-25': 1, '2026-06-01': 4, '2026-06-08': 1759, '2026-06-15': 1717, '2026-06-22': 1737, '2026-06-29': 1754, '2026-07-06': 1791, '2026-07-13': 1743, '2026-07-20': 1}"
+      },
+      {
+        "check": "manifest.big.sites_set",
+        "ok": true,
+        "detail": "got ['华东站点', '华北站点', '华南站点'], want ['华东站点', '华北站点', '华南站点']"
+      },
+      {
+        "check": "manifest.big.teams_set",
+        "ok": true,
+        "detail": "got ['实施一组', '实施三组', '实施二组'], want ['实施一组', '实施三组', '实施二组']"
+      },
+      {
+        "check": "manifest.big.sources_set",
+        "ok": true,
+        "detail": "got ['email', 'helpdesk', 'portal'], want ['email', 'helpdesk', 'portal']"
+      },
+      {
+        "check": "manifest.big.priorities_set",
+        "ok": true,
+        "detail": "got ['P1', 'P2'], want ['P1', 'P2']"
+      },
+      {
+        "check": "manifest.big.random_week_new_sum",
+        "ok": true,
+        "detail": "got 10501, want 10501"
+      },
+      {
+        "check": "manifest.big.golden_rows_present",
+        "ok": true,
+        "detail": "got 11, want 11"
+      },
+      {
+        "check": "manifest.big.late_rows_present",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.big.engineered_all_ok",
+        "ok": true,
+        "detail": "problems=[]"
+      },
+      {
+        "check": "manifest.big.engineered_problems",
+        "ok": true,
+        "detail": "got [], want []"
+      },
+      {
+        "check": "manifest.big.engineered_golden_rows",
+        "ok": true,
+        "detail": "got 11, want 11"
+      },
+      {
+        "check": "manifest.big.engineered_late_rows",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.big.sample_cross_source_count",
+        "ok": true,
+        "detail": "got 60, want 60"
+      },
+      {
+        "check": "manifest.big.sample_cross_source_keys",
+        "ok": true,
+        "detail": "got 120, want 120"
+      },
+      {
+        "check": "manifest.big.sample_cross_week_reopen",
+        "ok": true,
+        "detail": "got 150, want 150"
+      },
+      {
+        "check": "manifest.big.sample_p2_exact_4h",
+        "ok": true,
+        "detail": "got 24, want 24"
+      },
+      {
+        "check": "manifest.big.sample_p2_over_1s",
+        "ok": true,
+        "detail": "got 24, want 24"
+      },
+      {
+        "check": "manifest.big.sample_p2_sunday_pending",
+        "ok": true,
+        "detail": "got 25, want 25"
+      },
+      {
+        "check": "manifest.big.random_ids_within_range",
+        "ok": true,
+        "detail": "ids=10440 keys=10500"
+      },
+      {
+        "check": "manifest.big.occurred_lt_horizon",
+        "ok": true,
+        "detail": "min=2026-05-31T22:00:00+08:00 max=2026-07-20T00:00:00+08:00"
+      }
+    ],
+    "failures": []
+  },
+  "notes": [
+    "self_check 由生成器独立运行：只使用本文件内的 CSV 解析、合同校验、状态机重放与参考周聚合（不 import src/load.py、src/timeutil.py、sql/views）。",
+    "manifest.<check> 项核对本 manifest 的统计数字与 events.csv 实际解析结果一致；generator 项核对 expected 与独立重算结果、手算锚点及各夹具专项断言。",
+    "events.csv 行序：按 (occurred_at 瞬时, source, event_id) 升序；UTF-8 无 BOM、LF、末尾换行、9 列固定表头。",
+    "generated_at 为固定占位值（2026-12-28T00:00:00+08:00），不取当前时间，保证重复生成字节一致。"
+  ]
+}

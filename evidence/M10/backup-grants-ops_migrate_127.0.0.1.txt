@@ -1,0 +1,4 @@
+GRANT USAGE ON *.* TO `ops_migrate`@`127.0.0.1`;
+GRANT SET_ANY_DEFINER ON *.* TO `ops_migrate`@`127.0.0.1`;
+GRANT ALL PRIVILEGES ON `ops_dw`.* TO `ops_migrate`@`127.0.0.1` WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON `ops_report`.* TO `ops_migrate`@`127.0.0.1` WITH GRANT OPTION;

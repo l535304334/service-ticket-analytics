@@ -1,0 +1,2 @@
+GRANT USAGE ON *.* TO `mb_runtime`@`127.0.0.1`;
+GRANT ALL PRIVILEGES ON `mb_app`.* TO `mb_runtime`@`127.0.0.1`;

@@ -1,0 +1,174 @@
+{
+  "evidence_schema": "service-ops-bi.backup-evidence.v1",
+  "ok": true,
+  "run_id": "review01",
+  "backup_id": "20261228T072342Z",
+  "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z",
+  "manifest": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z\\manifest.json",
+  "manifest_sha256": "26bec75cd65cf3e1613f472f29401e7f4c5051b69bfbd2e0c4bce545ea8c52b3",
+  "created_at_utc": "2026-12-28T07:23:42Z",
+  "completed_at_utc": "2026-12-28T07:23:48Z",
+  "total_seconds": 6.17,
+  "steps_seconds": {
+    "metabase_stop_seconds": 2.98,
+    "quiesce_seconds": 0.1,
+    "inventory_seconds": 0.39,
+    "dump_seconds": 2.35,
+    "unquiesce_seconds": 0.09,
+    "manifest_seconds": 0.0
+  },
+  "ports": {
+    "db_port": 13326,
+    "web_port": 13000
+  },
+  "versions": {
+    "mysql": "8.4.7",
+    "mysql_version_comment": "MySQL Community Server - GPL",
+    "mysqldump": {
+      "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqldump.exe",
+      "rc": 0,
+      "version_line": "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "raw": "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+    },
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "metabase": "v0.66.3.4",
+    "metabase_jar": "<SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+    "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426"
+  },
+  "row_counts": {
+    "ops_dw": {
+      "table_count": 12,
+      "view_count": 5,
+      "total_rows": 107011
+    },
+    "ops_report": {
+      "table_count": 0,
+      "view_count": 10,
+      "total_rows": 0
+    },
+    "mb_app": {
+      "table_count": 201,
+      "view_count": 23,
+      "total_rows": 7495
+    }
+  },
+  "files": [
+    {
+      "path": "dumps/ops_dw.sql",
+      "role": "dump",
+      "bytes": 27111209,
+      "sha256": "fadfafb747d19693ff928599d3ee099423b71cceeb3dffd28aa743d7daae9ba4"
+    },
+    {
+      "path": "dumps/ops_report.sql",
+      "role": "dump",
+      "bytes": 37642,
+      "sha256": "2b8d932ace0ed9a1acf40ac2f45d14d32d8a19df175ec19981542c1efb0f1124"
+    },
+    {
+      "path": "dumps/mb_app.sql",
+      "role": "dump",
+      "bytes": 5496804,
+      "sha256": "208fceb599ca31ba83055e2c4e23b0a34d602a1db42c4167121e6393f8642097"
+    },
+    {
+      "path": "grants/root_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 1249,
+      "sha256": "89ca65ae672ff28a5c4abc4f9b2f998787862076742d1a6d01618b9b99e6de33"
+    },
+    {
+      "path": "grants/root_localhost.txt",
+      "role": "grants",
+      "bytes": 1311,
+      "sha256": "e4866eaa14e03c1a790027e8127d7efb8ac1474516435d133da0bda613b48a2b"
+    },
+    {
+      "path": "grants/ops_migrate_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 278,
+      "sha256": "c30d3b7c9c723804af7d45583d45deacd78e2ccf3e741eb11b6a5028bc77d35b"
+    },
+    {
+      "path": "grants/ops_view_owner_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 911,
+      "sha256": "34e5839bf6859c84ae3d64c94ffdf72160ca18485bdce44ccd63667948e0ae7e"
+    },
+    {
+      "path": "grants/ops_loader_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 128,
+      "sha256": "bf62447cd1a57c00992043c989ebc83eabf9c4a7f46bb7727e8164f6f53ada67"
+    },
+    {
+      "path": "grants/bi_reader_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 796,
+      "sha256": "f58a18b1d10da758329809910dcddb22df4d26b84a6317440e57920986a113cd"
+    },
+    {
+      "path": "grants/mb_runtime_127.0.0.1.txt",
+      "role": "grants",
+      "bytes": 112,
+      "sha256": "903fd2641dd2544c9f96418e2dc214d863752aa0494d0e8f3f5b1d2236592774"
+    },
+    {
+      "path": "grants/grants.sql",
+      "role": "grants_index",
+      "bytes": 5188,
+      "sha256": "6b827f52fc873a6775fabe5b01dccb89edf114e14b04bde2e7a88c8bac98169c"
+    },
+    {
+      "path": "recovery/credentials.backup.json",
+      "role": "recovery_credentials",
+      "bytes": 861,
+      "sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1"
+    },
+    {
+      "path": "recovery/account_rebuild.md",
+      "role": "recovery_account_rebuild",
+      "bytes": 7006,
+      "sha256": "10b59e7bf4e6f1560a6525b3c19c5ad7be229500e52155e5fab5ccd5fd436c64"
+    },
+    {
+      "path": "recovery/metabase_admin.backup.json",
+      "role": "recovery_metabase_admin",
+      "bytes": 184,
+      "sha256": "094cdb93cb0347995fb2a4bd36c6088e3ed2081423505007fcadd9afaaa08b36"
+    }
+  ],
+  "quiesce": {
+    "at_utc": "2026-12-28T07:23:45Z",
+    "active_imports_before": 0,
+    "metabase_stopped": true,
+    "read_only_on": true,
+    "read_only_verified": true,
+    "active_imports_after_quiesce": 0,
+    "read_only_released": true,
+    "read_only_released_at_utc": "2026-12-28T07:23:48Z"
+  },
+  "metabase": {
+    "stopped_for_backup": true,
+    "restart_requested": false,
+    "restarted": false,
+    "stop": {
+      "method": "taskkill_force_after_graceful_unsupported",
+      "already_stopped": false,
+      "graceful_supported": false,
+      "alive_after": false,
+      "port_released": true,
+      "pid": 11884
+    }
+  },
+  "recovery": {
+    "credentials_backup": "recovery/credentials.backup.json",
+    "credentials_backup_sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1",
+    "account_rebuild": "recovery/account_rebuild.md",
+    "root_password_included": false,
+    "metabase_encryption_key_present": true,
+    "metabase_encryption_key_sha256": "a941aca04a8c890fa9fd4acac680fcd1e387552df306529a2b1912b958d43ffe",
+    "metabase_admin_backup_present": true
+  },
+  "warnings": []
+}

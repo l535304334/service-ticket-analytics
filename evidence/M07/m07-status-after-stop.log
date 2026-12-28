@@ -1,0 +1,66 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\status.ps1" -RunId m07 -Json
+rc: 0
+seconds: 1.14
+----- STDOUT -----
+{
+  "command": "status",
+  "generated_at_utc": "2026-12-28T08:33:38Z",
+  "home": "<SERVICE_OPS_HOME>",
+  "instances": [
+    {
+      "run_id": "m07",
+      "role": "primary",
+      "source_run_id": null,
+      "instance_uuid": "72225295-1597-45b4-98f4-aa610a5b9f43",
+      "mysql_server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+      "recorded_status": "stopped",
+      "live_state": "stopped",
+      "db_port": 13329,
+      "web_port": 13003,
+      "host": "127.0.0.1",
+      "db_port_listening": false,
+      "web_port_listening": false,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase": null,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql": {
+        "reachable": false
+      },
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": "2026-12-28T08:33:36Z",
+      "created_at_utc": "2026-12-28T08:23:42Z",
+      "versions": {
+        "java": "25.0.5.1",
+        "mysql": "8.4.7",
+        "metabase": "v0.66.3.4"
+      },
+      "log_paths": {
+        "mysql_log": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysql.log",
+        "mysql_pid_file": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysqld.pid",
+        "metabase_out": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.out.log",
+        "metabase_err": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.err.log",
+        "metabase_env": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\env.json",
+        "runtime_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\runtime.log",
+        "initialize_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\initialize.log"
+      },
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json",
+      "foreign_port_owners": {
+        "db": [],
+        "web": []
+      }
+    }
+  ]
+}
+
+----- STDERR -----
+

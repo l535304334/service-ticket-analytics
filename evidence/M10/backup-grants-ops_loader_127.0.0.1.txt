@@ -1,0 +1,2 @@
+GRANT USAGE ON *.* TO `ops_loader`@`127.0.0.1`;
+GRANT SELECT, INSERT, UPDATE, DELETE ON `ops_dw`.* TO `ops_loader`@`127.0.0.1`;

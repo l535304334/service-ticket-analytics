@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "database_id": 2,
+  "database_name": "服务工单运营分析（ops_report 只读）",
+  "old_port": 13326,
+  "new_port": 13327,
+  "host": "127.0.0.1",
+  "sync_status": "complete",
+  "tables": 10,
+  "probe_ok": true,
+  "probe_rows": [
+    [
+      1
+    ]
+  ],
+  "rebound_at": "2026-12-28 07:26:52",
+  "run_id": "restore01"
+}

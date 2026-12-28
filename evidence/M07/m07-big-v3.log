@@ -1,0 +1,91 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture big -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-import-big-v3.json"
+rc: 0
+seconds: 14.6
+----- STDOUT -----
+import: run_id=m07 fixture=big db_port=13329 crash_stage=none
+NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BEFORE_COMMIT
+{
+  "run_id": "m07",
+  "fixture_name": "big",
+  "file_name": "events.csv",
+  "file_path": "<REPO_ROOT>\\fixtures\\big\\events.csv",
+  "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "crash_stage": null,
+  "recovered_stale_batches": [
+    {
+      "batch_id": 4,
+      "run_id": "m07",
+      "fixture_name": "big",
+      "file_name": "events.csv",
+      "orphan_snapshot_rows": 0,
+      "error_code": "INTERRUPTED_BEFORE_COMMIT"
+    }
+  ],
+  "batch_id": 5,
+  "started_at_utc": "2026-12-28T08:29:47Z",
+  "before_version": 2,
+  "outcome": "committed",
+  "input_rows": 29826,
+  "new_rows": 29814,
+  "duplicate_rows": 12,
+  "rejected_rows": 0,
+  "blocked_rows": 0,
+  "error_code": null,
+  "error_message": null,
+  "candidate": {
+    "data_cutoff_utc": "2026-07-19T16:00:00Z",
+    "data_cutoff_local": "2026-07-20T00:00:00Z",
+    "week_count": 9,
+    "ticket_count": 10507,
+    "event_count": 29826,
+    "weekly_ticket_rows": 47217,
+    "reconciliation_errors": []
+  },
+  "status": "committed",
+  "after_version": 3,
+  "published": true,
+  "finished_at_utc": "2026-12-28T08:29:49Z",
+  "publish": {
+    "action": "PUBLISH",
+    "from_version": 2,
+    "to_version": 3,
+    "data_cutoff_utc": "2026-07-19T16:00:00Z",
+    "week_count": 9,
+    "ticket_count": 10507,
+    "event_count": 29826
+  },
+  "elapsed_ms": 13946
+}
+
+===== SUMMARY: import =====
+{
+  "run_id": "m07",
+  "fixture": "big",
+  "file": "events.csv",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "outcome": "committed",
+  "status": "committed",
+  "batch_id": 5,
+  "published": true,
+  "before_version": 2,
+  "after_version": 3,
+  "candidate_version": null,
+  "input_rows": 29826,
+  "new_rows": 29814,
+  "duplicate_rows": 12,
+  "rejected_rows": 0,
+  "blocked_rows": 0,
+  "error_code": null,
+  "error_message": null,
+  "interrupt_stage": null,
+  "reject_rows_count": 1,
+  "elapsed_ms": 13946,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-big-v3.json",
+  "report_read_from_file": false
+}
+
+----- STDERR -----
+

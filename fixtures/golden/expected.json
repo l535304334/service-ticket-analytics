@@ -1,0 +1,1638 @@
+{
+  "fixture": "golden",
+  "profile": "golden",
+  "kind": "clean",
+  "title": "Golden 周 2026-06-01（计划 §5 的 A–F）",
+  "source_file": "events.csv",
+  "applies_to": [
+    "golden"
+  ],
+  "data_cutoff": "2026-06-08T00:00:00+08:00",
+  "data_cutoff_local": "2026-06-08 00:00",
+  "materialized_weeks": [
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08"
+  ],
+  "week_count": 3,
+  "complete_weeks": [
+    "2026-05-25",
+    "2026-06-01"
+  ],
+  "partial_weeks": [
+    "2026-06-08"
+  ],
+  "label_style": "ticket_id",
+  "computed_by": "hand-computed by the fixture author from the plan / acceptance-instruction formulas (see notes and EXPECTED.md for the arithmetic); independent of src/load.py, src/timeutil.py and sql/views",
+  "rules": {
+    "week_window": "北京时间周一 00:00 至下周一 00:00，左闭右开 [start, end)",
+    "data_cutoff": "data_cutoff = MAX(occurred_at)；物化周 = 最早事件周 .. data_cutoff 所在周（含），空周不物化",
+    "period_end": "period_end = min(week_end, data_cutoff)；is_complete = (week_end <= data_cutoff)",
+    "ticket_key": "工单唯一键 = (source, ticket_id)；同 ticket_id 不同 source 是两张独立工单，绝不合并",
+    "opening_open": "opening_open = 周初 00:00 之前最后一个状态为 OPEN 的工单数（首事件为 CREATE 且状态机回放结果为 OPEN）",
+    "new_tickets": "new_tickets = 本周 [week_start, week_end) 内 CREATE 的工单数；REOPEN 不算新增",
+    "resolved": "resolved = 本周内 RESOLVE 事件次数（每张工单可多次解决）",
+    "reopened": "reopened = 本周内 REOPEN 事件次数",
+    "closing_open": "closing_open = period_end 时最后状态为 OPEN 的工单数；守恒：opening + new - resolved + reopened = closing",
+    "first_response": "首响 = 最早 REPLY 的 occurred_at（只取 occurred_at < week_end 的事件）；due = CREATE + 60min(P1) / 240min(P2)；分母 = 本周新建 ∧ (已回复 OR due <= period_end)；分子 = 本周新建 ∧ 已回复 ∧ first_reply <= due（相等算达标）；分母为 0 时显示“暂无到期样本”，rate_percent 为 null",
+    "pending": "待定 = 本周新建 ∧ 无 REPLY(occurred < week_end) ∧ due > period_end（与是否已解决无关）",
+    "overdue_unanswered": "超时未响应 = period_end 时 OPEN ∧ 无 REPLY(occurred < week_end) ∧ due <= period_end（含结转工单）；超时长度 = period_end - due；排序：优先级 P1 先，超时小时降序，ticket 升序；已回复但超 SLA 的工单只进首响分母，绝不进本清单",
+    "week_attribution": "事件归周只按 occurred_at（转成北京时间一次）判断；ingested_at 只影响是否已入库，不改变发生时间归属（迟到数据补录后按 occurred_at 回填历史周）",
+    "first_reopen": "重开不重置首响：首响始终是最早 REPLY；跨周重开的工单在重开周不是新增，已有回复 → 不进首响分母/待定/超时未响应清单"
+  },
+  "key_answers": {
+    "2026-05-25": {
+      "is_complete": true,
+      "period_end": "2026-06-01T00:00:00+08:00",
+      "opening_open": 0,
+      "new_tickets": 1,
+      "resolved": 0,
+      "reopened": 0,
+      "closing_open": 1,
+      "closing_open_tickets": [
+        "A"
+      ],
+      "conservation": "0 + 1 - 0 + 0 = 1",
+      "first_response": "0/1 = 0.00%",
+      "first_response_numerator": 0,
+      "first_response_denominator": 1,
+      "first_response_rate_percent": 0.0,
+      "pending": 0,
+      "pending_tickets": [],
+      "overdue_unanswered_count": 1,
+      "overdue_unanswered_tickets": [
+        "A"
+      ]
+    },
+    "2026-06-01": {
+      "is_complete": true,
+      "period_end": "2026-06-08T00:00:00+08:00",
+      "opening_open": 1,
+      "new_tickets": 4,
+      "resolved": 2,
+      "reopened": 1,
+      "closing_open": 4,
+      "closing_open_tickets": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "conservation": "1 + 4 - 2 + 1 = 4",
+      "first_response": "1/3 = 33.33%",
+      "first_response_numerator": 1,
+      "first_response_denominator": 3,
+      "first_response_rate_percent": 33.33,
+      "pending": 1,
+      "pending_tickets": [
+        "E"
+      ],
+      "overdue_unanswered_count": 2,
+      "overdue_unanswered_tickets": [
+        "A",
+        "D"
+      ]
+    },
+    "2026-06-08": {
+      "is_complete": false,
+      "period_end": "2026-06-08T00:00:00+08:00",
+      "opening_open": 4,
+      "new_tickets": 1,
+      "resolved": 0,
+      "reopened": 0,
+      "closing_open": 5,
+      "closing_open_tickets": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "conservation": "4 + 1 - 0 + 0 = 5",
+      "first_response": "暂无到期样本",
+      "first_response_numerator": 0,
+      "first_response_denominator": 0,
+      "first_response_rate_percent": null,
+      "pending": 1,
+      "pending_tickets": [
+        "F"
+      ],
+      "overdue_unanswered_count": 2,
+      "overdue_unanswered_tickets": [
+        "A",
+        "D"
+      ]
+    }
+  },
+  "weeks": {
+    "2026-05-25": {
+      "week_start": "2026-05-25",
+      "week_end": "2026-06-01",
+      "period_end": "2026-06-01T00:00:00+08:00",
+      "period_end_local": "2026-06-01 00:00",
+      "is_complete": true,
+      "opening_open": 0,
+      "new_tickets": 1,
+      "resolved": 0,
+      "reopened": 0,
+      "closing_open": 1,
+      "closing_open_tickets": [
+        "A"
+      ],
+      "conservation": {
+        "opening_open": 0,
+        "new_tickets": 1,
+        "resolved": 0,
+        "reopened": 0,
+        "closing_open": 1,
+        "balanced": true,
+        "expression": "0 + 1 - 0 + 0 = 1"
+      },
+      "first_response": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate_percent": 0.0,
+        "display": "0/1 = 0.00%",
+        "numerator_tickets": [],
+        "denominator_tickets": [
+          "A"
+        ],
+        "pending": 0,
+        "pending_tickets": []
+      },
+      "pending": 0,
+      "pending_tickets": [],
+      "overdue_unanswered": {
+        "count": 1,
+        "tickets": [
+          "A"
+        ],
+        "details": [
+          {
+            "ticket": "A",
+            "source": "helpdesk",
+            "ticket_id": "A",
+            "priority": "P1",
+            "site": "华东站点",
+            "team": "实施一组",
+            "created": "2026-05-31 22:00",
+            "due": "2026-05-31 23:00",
+            "overdue_hours": 1.0,
+            "overdue_length": "1h"
+          }
+        ]
+      },
+      "per_site": {
+        "华东站点": {
+          "opening_open": 0,
+          "new_tickets": 1,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 1,
+          "closing_open_tickets": [
+            "A"
+          ],
+          "conservation": {
+            "opening_open": 0,
+            "new_tickets": 1,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 1,
+            "balanced": true,
+            "expression": "0 + 1 - 0 + 0 = 1"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate_percent": 0.0,
+            "display": "0/1 = 0.00%",
+            "numerator_tickets": [],
+            "denominator_tickets": [
+              "A"
+            ],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 1,
+            "tickets": [
+              "A"
+            ],
+            "details": [
+              {
+                "ticket": "A",
+                "source": "helpdesk",
+                "ticket_id": "A",
+                "priority": "P1",
+                "site": "华东站点",
+                "team": "实施一组",
+                "created": "2026-05-31 22:00",
+                "due": "2026-05-31 23:00",
+                "overdue_hours": 1.0,
+                "overdue_length": "1h"
+              }
+            ]
+          }
+        },
+        "华南站点": {
+          "opening_open": 0,
+          "new_tickets": 0,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 0,
+          "closing_open_tickets": [],
+          "conservation": {
+            "opening_open": 0,
+            "new_tickets": 0,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 0,
+            "balanced": true,
+            "expression": "0 + 0 - 0 + 0 = 0"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本",
+            "numerator_tickets": [],
+            "denominator_tickets": [],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 0,
+            "tickets": [],
+            "details": []
+          }
+        },
+        "华北站点": {
+          "opening_open": 0,
+          "new_tickets": 0,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 0,
+          "closing_open_tickets": [],
+          "conservation": {
+            "opening_open": 0,
+            "new_tickets": 0,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 0,
+            "balanced": true,
+            "expression": "0 + 0 - 0 + 0 = 0"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本",
+            "numerator_tickets": [],
+            "denominator_tickets": [],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 0,
+            "tickets": [],
+            "details": []
+          }
+        }
+      }
+    },
+    "2026-06-01": {
+      "week_start": "2026-06-01",
+      "week_end": "2026-06-08",
+      "period_end": "2026-06-08T00:00:00+08:00",
+      "period_end_local": "2026-06-08 00:00",
+      "is_complete": true,
+      "opening_open": 1,
+      "new_tickets": 4,
+      "resolved": 2,
+      "reopened": 1,
+      "closing_open": 4,
+      "closing_open_tickets": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "conservation": {
+        "opening_open": 1,
+        "new_tickets": 4,
+        "resolved": 2,
+        "reopened": 1,
+        "closing_open": 4,
+        "balanced": true,
+        "expression": "1 + 4 - 2 + 1 = 4"
+      },
+      "first_response": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate_percent": 33.33,
+        "display": "1/3 = 33.33%",
+        "numerator_tickets": [
+          "B"
+        ],
+        "denominator_tickets": [
+          "B",
+          "C",
+          "D"
+        ],
+        "pending": 1,
+        "pending_tickets": [
+          "E"
+        ]
+      },
+      "pending": 1,
+      "pending_tickets": [
+        "E"
+      ],
+      "overdue_unanswered": {
+        "count": 2,
+        "tickets": [
+          "A",
+          "D"
+        ],
+        "details": [
+          {
+            "ticket": "A",
+            "source": "helpdesk",
+            "ticket_id": "A",
+            "priority": "P1",
+            "site": "华东站点",
+            "team": "实施一组",
+            "created": "2026-05-31 22:00",
+            "due": "2026-05-31 23:00",
+            "overdue_hours": 169.0,
+            "overdue_length": "169h"
+          },
+          {
+            "ticket": "D",
+            "source": "helpdesk",
+            "ticket_id": "D",
+            "priority": "P1",
+            "site": "华南站点",
+            "team": "实施三组",
+            "created": "2026-06-04 09:00",
+            "due": "2026-06-04 10:00",
+            "overdue_hours": 86.0,
+            "overdue_length": "86h"
+          }
+        ]
+      },
+      "per_site": {
+        "华东站点": {
+          "opening_open": 1,
+          "new_tickets": 2,
+          "resolved": 1,
+          "reopened": 0,
+          "closing_open": 2,
+          "closing_open_tickets": [
+            "A",
+            "E"
+          ],
+          "conservation": {
+            "opening_open": 1,
+            "new_tickets": 2,
+            "resolved": 1,
+            "reopened": 0,
+            "closing_open": 2,
+            "balanced": true,
+            "expression": "1 + 2 - 1 + 0 = 2"
+          },
+          "first_response": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate_percent": 100.0,
+            "display": "1/1 = 100.00%",
+            "numerator_tickets": [
+              "B"
+            ],
+            "denominator_tickets": [
+              "B"
+            ],
+            "pending": 1,
+            "pending_tickets": [
+              "E"
+            ]
+          },
+          "pending": 1,
+          "pending_tickets": [
+            "E"
+          ],
+          "overdue_unanswered": {
+            "count": 1,
+            "tickets": [
+              "A"
+            ],
+            "details": [
+              {
+                "ticket": "A",
+                "source": "helpdesk",
+                "ticket_id": "A",
+                "priority": "P1",
+                "site": "华东站点",
+                "team": "实施一组",
+                "created": "2026-05-31 22:00",
+                "due": "2026-05-31 23:00",
+                "overdue_hours": 169.0,
+                "overdue_length": "169h"
+              }
+            ]
+          }
+        },
+        "华南站点": {
+          "opening_open": 0,
+          "new_tickets": 1,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 1,
+          "closing_open_tickets": [
+            "D"
+          ],
+          "conservation": {
+            "opening_open": 0,
+            "new_tickets": 1,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 1,
+            "balanced": true,
+            "expression": "0 + 1 - 0 + 0 = 1"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate_percent": 0.0,
+            "display": "0/1 = 0.00%",
+            "numerator_tickets": [],
+            "denominator_tickets": [
+              "D"
+            ],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 1,
+            "tickets": [
+              "D"
+            ],
+            "details": [
+              {
+                "ticket": "D",
+                "source": "helpdesk",
+                "ticket_id": "D",
+                "priority": "P1",
+                "site": "华南站点",
+                "team": "实施三组",
+                "created": "2026-06-04 09:00",
+                "due": "2026-06-04 10:00",
+                "overdue_hours": 86.0,
+                "overdue_length": "86h"
+              }
+            ]
+          }
+        },
+        "华北站点": {
+          "opening_open": 0,
+          "new_tickets": 1,
+          "resolved": 1,
+          "reopened": 1,
+          "closing_open": 1,
+          "closing_open_tickets": [
+            "C"
+          ],
+          "conservation": {
+            "opening_open": 0,
+            "new_tickets": 1,
+            "resolved": 1,
+            "reopened": 1,
+            "closing_open": 1,
+            "balanced": true,
+            "expression": "0 + 1 - 1 + 1 = 1"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate_percent": 0.0,
+            "display": "0/1 = 0.00%",
+            "numerator_tickets": [],
+            "denominator_tickets": [
+              "C"
+            ],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 0,
+            "tickets": [],
+            "details": []
+          }
+        }
+      }
+    },
+    "2026-06-08": {
+      "week_start": "2026-06-08",
+      "week_end": "2026-06-15",
+      "period_end": "2026-06-08T00:00:00+08:00",
+      "period_end_local": "2026-06-08 00:00",
+      "is_complete": false,
+      "opening_open": 4,
+      "new_tickets": 1,
+      "resolved": 0,
+      "reopened": 0,
+      "closing_open": 5,
+      "closing_open_tickets": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "conservation": {
+        "opening_open": 4,
+        "new_tickets": 1,
+        "resolved": 0,
+        "reopened": 0,
+        "closing_open": 5,
+        "balanced": true,
+        "expression": "4 + 1 - 0 + 0 = 5"
+      },
+      "first_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate_percent": null,
+        "display": "暂无到期样本",
+        "numerator_tickets": [],
+        "denominator_tickets": [],
+        "pending": 1,
+        "pending_tickets": [
+          "F"
+        ]
+      },
+      "pending": 1,
+      "pending_tickets": [
+        "F"
+      ],
+      "overdue_unanswered": {
+        "count": 2,
+        "tickets": [
+          "A",
+          "D"
+        ],
+        "details": [
+          {
+            "ticket": "A",
+            "source": "helpdesk",
+            "ticket_id": "A",
+            "priority": "P1",
+            "site": "华东站点",
+            "team": "实施一组",
+            "created": "2026-05-31 22:00",
+            "due": "2026-05-31 23:00",
+            "overdue_hours": 169.0,
+            "overdue_length": "169h"
+          },
+          {
+            "ticket": "D",
+            "source": "helpdesk",
+            "ticket_id": "D",
+            "priority": "P1",
+            "site": "华南站点",
+            "team": "实施三组",
+            "created": "2026-06-04 09:00",
+            "due": "2026-06-04 10:00",
+            "overdue_hours": 86.0,
+            "overdue_length": "86h"
+          }
+        ]
+      },
+      "per_site": {
+        "华东站点": {
+          "opening_open": 2,
+          "new_tickets": 0,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 2,
+          "closing_open_tickets": [
+            "A",
+            "E"
+          ],
+          "conservation": {
+            "opening_open": 2,
+            "new_tickets": 0,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 2,
+            "balanced": true,
+            "expression": "2 + 0 - 0 + 0 = 2"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本",
+            "numerator_tickets": [],
+            "denominator_tickets": [],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 1,
+            "tickets": [
+              "A"
+            ],
+            "details": [
+              {
+                "ticket": "A",
+                "source": "helpdesk",
+                "ticket_id": "A",
+                "priority": "P1",
+                "site": "华东站点",
+                "team": "实施一组",
+                "created": "2026-05-31 22:00",
+                "due": "2026-05-31 23:00",
+                "overdue_hours": 169.0,
+                "overdue_length": "169h"
+              }
+            ]
+          }
+        },
+        "华南站点": {
+          "opening_open": 1,
+          "new_tickets": 1,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 2,
+          "closing_open_tickets": [
+            "D",
+            "F"
+          ],
+          "conservation": {
+            "opening_open": 1,
+            "new_tickets": 1,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 2,
+            "balanced": true,
+            "expression": "1 + 1 - 0 + 0 = 2"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本",
+            "numerator_tickets": [],
+            "denominator_tickets": [],
+            "pending": 1,
+            "pending_tickets": [
+              "F"
+            ]
+          },
+          "pending": 1,
+          "pending_tickets": [
+            "F"
+          ],
+          "overdue_unanswered": {
+            "count": 1,
+            "tickets": [
+              "D"
+            ],
+            "details": [
+              {
+                "ticket": "D",
+                "source": "helpdesk",
+                "ticket_id": "D",
+                "priority": "P1",
+                "site": "华南站点",
+                "team": "实施三组",
+                "created": "2026-06-04 09:00",
+                "due": "2026-06-04 10:00",
+                "overdue_hours": 86.0,
+                "overdue_length": "86h"
+              }
+            ]
+          }
+        },
+        "华北站点": {
+          "opening_open": 1,
+          "new_tickets": 0,
+          "resolved": 0,
+          "reopened": 0,
+          "closing_open": 1,
+          "closing_open_tickets": [
+            "C"
+          ],
+          "conservation": {
+            "opening_open": 1,
+            "new_tickets": 0,
+            "resolved": 0,
+            "reopened": 0,
+            "closing_open": 1,
+            "balanced": true,
+            "expression": "1 + 0 - 0 + 0 = 1"
+          },
+          "first_response": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本",
+            "numerator_tickets": [],
+            "denominator_tickets": [],
+            "pending": 0,
+            "pending_tickets": []
+          },
+          "pending": 0,
+          "pending_tickets": [],
+          "overdue_unanswered": {
+            "count": 0,
+            "tickets": [],
+            "details": []
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "人工手算依据（仅按计划 §4.1/§4.2/§5 与验收指令公式推导；未调用 src/load.py、src/timeutil.py、sql/views 等被测聚合逻辑，也不 import 它们）。",
+    "周界：北京时间周一 00:00 至下周一 00:00，左闭右开。事件归周只看 occurred_at（转北京时间一次）；ingested_at 只表示入库时刻。",
+    "物化周：data_cutoff = MAX(occurred_at) = 2026-06-08T00:00:00+08:00（F 的 CREATE）；最早事件周 2026-05-25 .. cutoff 所在周 2026-06-08，共 3 周：05-25 完整、06-01 完整、06-08 部分（period_end = cutoff = 06-08 00:00）。",
+    "05-25 周（period_end 06-01 00:00）：期初 0；新增 A(1)；解决 0；重开 0；期末 1 [A]（0+1-0+0=1）。A P1 due 05-31 23:00 <= 06-01 00:00 且无 REPLY：首响分母 1、分子 0 → 0.00%，待定 0，超时未响应 [A]（超时 1h = 06-01 00:00 - 05-31 23:00）。",
+    "06-01 周（period_end 06-08 00:00）：期初 A(1)；新增 B(06-01 00:00)、C(06-02 10:00)、D(06-04 09:00)、E(06-07 23:30) 共 4；解决 B(06-01 02:00)、C(06-02 12:00) 共 2；重开 C(06-03 09:00) 共 1；期末 A、C、D、E 共 4（1+4-2+1=4）。",
+    "06-01 首响：B reply 01:00 = due 01:00 → 达标；C reply 11:01 > due 11:00 → 未达标；D 无 reply 且 P1 due 06-04 10:00 <= 06-08 00:00 → 计入分母、未达标；E P2 due 06-08 03:30 > 06-08 00:00 → 未到期、无回复 → 待定，不计分母。分母 3（B,C,D）、分子 1（B）→ 1/3 = 33.33%。待定 1（E）。",
+    "06-01 超时未响应：期末 OPEN 且无 REPLY 且 due <= 06-08 00:00 → A（06-08 00:00 - 05-31 23:00 = 169h）、D（06-08 00:00 - 06-04 10:00 = 86h）；排序 P1 同优先级按超时小时降序 [A, D]。C 有 REPLY 即使超 SLA 也不进清单；E 未到期不进清单。",
+    "06-08 周（部分，period_end = 06-08 00:00）：期初 4（A,C,D,E）；新增 F(1，06-08 00:00)；解决 0；重开 0；期末 5（A,C,D,E,F）（4+1-0+0=5）。首响分母 0 → 暂无到期样本（不得显示 100%）；待定 1（F，P1 due 06-08 01:00 > period_end 06-08 00:00 且无回复）；超时未响应 [A(169h), D(86h)]。",
+    "另注：2026-05-25 周只有 A 新建；2026-06-08 周只有 F 新建。",
+    "逐站点：05-25 仅华东（A）；06-01 华东 期初1 新增2(B,E) 解决1(B) 重开0 期末2(A,E) 首响 1/1=100% 待定1(E) 超时[A]；华南 期初0 新增1(D) 解决0 重开0 期末1(D) 首响 0/1=0.00% 超时[D]；华北 期初0 新增1(C) 解决1 重开1 期末1(C) 首响 0/1=0.00% 超时[]。06-08 华东 期初2(A,E) 新增0 期末2(A,E) 超时[A]；华南 期初1(D) 新增1(F) 期末2(D,F) 待定1(F) 超时[D]；华北 期初1(C) 期末1(C)。",
+    "导入提示：golden 单独即可导入并通过 M02–M06（06-01 周达标 1/3=33.33%、待定 1、超时 [A,D]）；D 的迟到回复在 fixtures/late 中，补录后 06-01 周变为 2/3=66.67%、超时仅 [A]。"
+  ],
+  "weekly_notes": {
+    "2026-05-25": "只有 A 新建（05-31 22:00，周日）；完整周；首响 0/1=0.00%；超时未响应 [A]（1h）；期末 1。",
+    "2026-06-01": "计划 §5 展示周：新增 4、期初 1、解决 2、重开 1、期末 4（A,C,D,E）；首响 1/3=33.33%；待定 1（E）；超时 [A,D]。",
+    "2026-06-08": "部分周（period_end 06-08 00:00）：只有 F 新建；首响 0/0 暂无到期样本；待定 1（F）；超时 [A,D]；期末 5。"
+  },
+  "ticket_conclusions": {
+    "A": "05-25 新增（05-31 22:00，周日）；无 REPLY；P1 due 05-31 23:00。05-31 周（complete，period_end 06-01 00:00）：计入首响分母 1、分子 0（0.00%），due 已到且无回复 → 超时未响应 [A]，超时 1h = 06-01 00:00 - 05-31 23:00（按 period_end 计，不按全周）；非待定。06-01 与 06-08 周 A 为期初结转的开放工单，仍无回复 → 超时 169h（06-08 00:00 - 05-31 23:00），但不再计入首响分母（只统计本周新建）。",
+    "B": "06-01 新增（06-01 00:00）；REPLY 01:00 = due 01:00 → 达标（相等算达标）；RESOLVE 02:00 → 已解决，期末关闭；不进超时清单；06-01 期末 4 张开放工单不含 B。",
+    "C": "06-01 新增（06-02 10:00，周二）；REPLY 11:01 > due 11:00 → 未达标（仍计入首响分母，已回复故不进超时未响应清单）；RESOLVE 06-02 12:00（解决 1）；REOPEN 06-03 09:00（重开 1）→ 期末 OPEN；重开不重置首响（首响仍为 06-02 11:01）。",
+    "D": "06-01 新增；golden 无 REPLY；P1 due 06-04 10:00 <= period_end 06-08 00:00 → 计入首响分母且未达标；期末 OPEN 且无回复 → 06-01 与 06-08 周超时未响应（06-08 00:00 - 06-04 10:00 = 86h）。",
+    "E": "06-01 新增（06-07 周日 23:30）；P2，due = 06-08 03:30 > period_end 06-08 00:00；无 REPLY → 待定 1；不计入首响分母（未到期）、不进超时清单；期末 OPEN，含在期末 4 张中；06-08 周作为期初结转。",
+    "F": "06-08 周新增（06-08 00:00 创建，恰为 cutoff 与 06-08 周起点）；P1，due 06-08 01:00 > period_end 06-08 00:00；无 REPLY → 待定 1；不计首响分母、不进超时清单、不计入 06-01 周（occurred 不早于 06-01 周末 06-08 00:00）。"
+  },
+  "seed": null,
+  "seed_note": "本夹具为手工固定数据，seed 不影响输出；保留 seed 字段（null）以统一 expected.json schema。",
+  "csv": {
+    "file": "events.csv",
+    "path": "fixtures/golden/events.csv",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 11,
+    "parsed_rows": 11,
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+    "bytes": 1367
+  },
+  "expected_result": "committed",
+  "batches": [
+    {
+      "file": "fixtures/golden/events.csv",
+      "sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+      "scenario": "standalone",
+      "canonical": true,
+      "input_rows": 11,
+      "new_rows": 11,
+      "duplicate_rows": 0,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "outcome": "committed",
+      "error_code": null,
+      "reject_rows": [],
+      "applies_to": [
+        "golden"
+      ],
+      "after": null,
+      "note": "独立夹具：在空库单独导入，全部行新增入库。"
+    }
+  ],
+  "batch_views": {
+    "standalone": {
+      "file": "fixtures/golden/events.csv",
+      "sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+      "scenario": "standalone",
+      "canonical": true,
+      "input_rows": 11,
+      "new_rows": 11,
+      "duplicate_rows": 0,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "outcome": "committed",
+      "error_code": null,
+      "reject_rows": [],
+      "applies_to": [
+        "golden"
+      ],
+      "after": null,
+      "note": "独立夹具：在空库单独导入，全部行新增入库。"
+    }
+  },
+  "state": {
+    "cutoff_utc": "2026-06-07T16:00:00Z",
+    "cutoff_local": "2026-06-08 00:00",
+    "ticket_count": 6,
+    "distinct_ticket_ids": 6,
+    "event_count": 11,
+    "materialized_weeks": [
+      "2026-05-25",
+      "2026-06-01",
+      "2026-06-08"
+    ],
+    "lists_included": true,
+    "weeks": [
+      {
+        "week_start": "2026-05-25",
+        "week_end": "2026-06-01",
+        "week_end_utc": "2026-05-31T16:00:00Z",
+        "period_end_utc": "2026-05-31T16:00:00Z",
+        "period_end_local": "2026-06-01 00:00",
+        "is_complete": true,
+        "totals": {
+          "open_at_start": 0,
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_end": 1,
+          "first_reply_met": 0,
+          "first_reply_due": 1,
+          "first_reply_pending": 0,
+          "overdue_unreplied": 1,
+          "first_reply_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate_percent": 0.0,
+            "display": "0/1 = 0.00%"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "A"
+          ],
+          "resolved_list": [],
+          "reopened_list": [],
+          "closing_open_tickets": [
+            "A"
+          ],
+          "pending_tickets": [],
+          "overdue_tickets": [
+            "A"
+          ],
+          "met_tickets": [],
+          "due_tickets": [
+            "A"
+          ]
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "A"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "A"
+            ]
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "A"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "A"
+            ]
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 0,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 0,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        }
+      },
+      {
+        "week_start": "2026-06-01",
+        "week_end": "2026-06-08",
+        "week_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_local": "2026-06-08 00:00",
+        "is_complete": true,
+        "totals": {
+          "open_at_start": 1,
+          "new_tickets": 4,
+          "resolved_count": 2,
+          "reopened_count": 1,
+          "open_at_end": 4,
+          "first_reply_met": 1,
+          "first_reply_due": 3,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate_percent": 33.33,
+            "display": "1/3 = 33.33%"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "resolved_list": [
+            "B",
+            "C"
+          ],
+          "reopened_list": [
+            "C"
+          ],
+          "closing_open_tickets": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "pending_tickets": [
+            "E"
+          ],
+          "overdue_tickets": [
+            "A",
+            "D"
+          ],
+          "met_tickets": [
+            "B"
+          ],
+          "due_tickets": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 1,
+            "new_tickets": 2,
+            "resolved_count": 1,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 1,
+            "first_reply_due": 1,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate_percent": 100.0,
+              "display": "1/1 = 100.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "B",
+              "E"
+            ],
+            "resolved_list": [
+              "B"
+            ],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [
+              "E"
+            ],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [
+              "B"
+            ],
+            "due_tickets": [
+              "B"
+            ]
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "D"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "D"
+            ]
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 1,
+            "reopened_count": 1,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "C"
+            ],
+            "resolved_list": [
+              "C"
+            ],
+            "reopened_list": [
+              "C"
+            ],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": [
+              "C"
+            ]
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 1,
+            "new_tickets": 2,
+            "resolved_count": 1,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 1,
+            "first_reply_due": 1,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate_percent": 100.0,
+              "display": "1/1 = 100.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "B",
+              "E"
+            ],
+            "resolved_list": [
+              "B"
+            ],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [
+              "E"
+            ],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [
+              "B"
+            ],
+            "due_tickets": [
+              "B"
+            ]
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 1,
+            "reopened_count": 1,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "C"
+            ],
+            "resolved_list": [
+              "C"
+            ],
+            "reopened_list": [
+              "C"
+            ],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": [
+              "C"
+            ]
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 0,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 1,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate_percent": 0.0,
+              "display": "0/1 = 0.00%"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "D"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": [
+              "D"
+            ]
+          }
+        }
+      },
+      {
+        "week_start": "2026-06-08",
+        "week_end": "2026-06-15",
+        "week_end_utc": "2026-06-14T16:00:00Z",
+        "period_end_utc": "2026-06-07T16:00:00Z",
+        "period_end_local": "2026-06-08 00:00",
+        "is_complete": false,
+        "totals": {
+          "open_at_start": 4,
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_end": 5,
+          "first_reply_met": 0,
+          "first_reply_due": 0,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate_percent": null,
+            "display": "暂无到期样本"
+          },
+          "conservation_ok": true,
+          "new_tickets_list": [
+            "F"
+          ],
+          "resolved_list": [],
+          "reopened_list": [],
+          "closing_open_tickets": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "pending_tickets": [
+            "F"
+          ],
+          "overdue_tickets": [
+            "A",
+            "D"
+          ],
+          "met_tickets": [],
+          "due_tickets": []
+        },
+        "per_site": {
+          "east": {
+            "site_name": "华东站点",
+            "open_at_start": 2,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "south": {
+            "site_name": "华南站点",
+            "open_at_start": 1,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "F"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D",
+              "F"
+            ],
+            "pending_tickets": [
+              "F"
+            ],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "north": {
+            "site_name": "华北站点",
+            "open_at_start": 1,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        },
+        "per_team": {
+          "team1": {
+            "team_name": "实施一组",
+            "open_at_start": 2,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "A",
+              "E"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [
+              "A"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team2": {
+            "team_name": "实施二组",
+            "open_at_start": 1,
+            "new_tickets": 0,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 1,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 0,
+            "overdue_unreplied": 0,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "C"
+            ],
+            "pending_tickets": [],
+            "overdue_tickets": [],
+            "met_tickets": [],
+            "due_tickets": []
+          },
+          "team3": {
+            "team_name": "实施三组",
+            "open_at_start": 1,
+            "new_tickets": 1,
+            "resolved_count": 0,
+            "reopened_count": 0,
+            "open_at_end": 2,
+            "first_reply_met": 0,
+            "first_reply_due": 0,
+            "first_reply_pending": 1,
+            "overdue_unreplied": 1,
+            "first_reply_rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate_percent": null,
+              "display": "暂无到期样本"
+            },
+            "conservation_ok": true,
+            "new_tickets_list": [
+              "F"
+            ],
+            "resolved_list": [],
+            "reopened_list": [],
+            "closing_open_tickets": [
+              "D",
+              "F"
+            ],
+            "pending_tickets": [
+              "F"
+            ],
+            "overdue_tickets": [
+              "D"
+            ],
+            "met_tickets": [],
+            "due_tickets": []
+          }
+        }
+      }
+    ]
+  }
+}

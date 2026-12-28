@@ -1,0 +1,81 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture extra -CsvPath "<SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv" -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-extra-v4.json"
+rc: 0
+seconds: 3.98
+----- STDOUT -----
+import: run_id=m07 fixture=extra db_port=13329 crash_stage=none
+{
+  "run_id": "m07",
+  "fixture_name": "extra",
+  "file_name": "rollback_extra.csv",
+  "file_path": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+  "file_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "crash_stage": null,
+  "recovered_stale_batches": [],
+  "batch_id": 9,
+  "started_at_utc": "2026-12-28T08:32:00Z",
+  "before_version": 1,
+  "outcome": "committed",
+  "input_rows": 1,
+  "new_rows": 1,
+  "duplicate_rows": 0,
+  "rejected_rows": 0,
+  "blocked_rows": 0,
+  "error_code": null,
+  "error_message": null,
+  "candidate": {
+    "data_cutoff_utc": "2026-07-19T16:00:00Z",
+    "data_cutoff_local": "2026-07-20T00:00:00Z",
+    "week_count": 9,
+    "ticket_count": 10508,
+    "event_count": 29827,
+    "weekly_ticket_rows": 47224,
+    "reconciliation_errors": []
+  },
+  "status": "committed",
+  "after_version": 4,
+  "published": true,
+  "finished_at_utc": "2026-12-28T08:32:01Z",
+  "publish": {
+    "action": "PUBLISH",
+    "from_version": 1,
+    "to_version": 4,
+    "data_cutoff_utc": "2026-07-19T16:00:00Z",
+    "week_count": 9,
+    "ticket_count": 10508,
+    "event_count": 29827
+  },
+  "elapsed_ms": 3209
+}
+
+===== SUMMARY: import =====
+{
+  "run_id": "m07",
+  "fixture": "extra",
+  "file": "rollback_extra.csv",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "outcome": "committed",
+  "status": "committed",
+  "batch_id": 9,
+  "published": true,
+  "before_version": 1,
+  "after_version": 4,
+  "candidate_version": null,
+  "input_rows": 1,
+  "new_rows": 1,
+  "duplicate_rows": 0,
+  "rejected_rows": 0,
+  "blocked_rows": 0,
+  "error_code": null,
+  "error_message": null,
+  "interrupt_stage": null,
+  "reject_rows_count": 1,
+  "elapsed_ms": 3209,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.json",
+  "report_read_from_file": false
+}
+
+----- STDERR -----
+

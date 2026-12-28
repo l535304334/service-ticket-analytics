@@ -1,0 +1,999 @@
+{
+  "schema_version": 1,
+  "fixture": "edge",
+  "profile": "edge",
+  "kind": "clean",
+  "title": "Edge 边界样本：跨来源同号 / 跨周重开 / P2 4h 与 +1s / 待定 / 时区周界",
+  "description": "Edge 边界样本：跨来源同号、跨周重开、P2 恰 4h/+1s、待定、混合时区与周界",
+  "seed": 20260601,
+  "seed_in_use": false,
+  "default_seed": 20260601,
+  "seed_note": "固定手写夹具：events.csv 不由 seed 决定；seed=20260601 仅记录本次生成调用参数。",
+  "generated_at": "2026-12-28T00:00:00+08:00",
+  "generator": "src/generate.py",
+  "generator_version": "1.0.0",
+  "expected_result": "committed",
+  "baseline": null,
+  "import_sequence": [
+    "golden",
+    "late",
+    "big",
+    "pending",
+    "edge",
+    "pending_only",
+    "conflict",
+    "bad_mixed",
+    "custom_week",
+    "boundary"
+  ],
+  "source_file": "events.csv",
+  "applies_to": [
+    "edge"
+  ],
+  "files": {
+    "events.csv": {
+      "sha256": "8d9f94e3afff86f193fc10ca37bb0e7acd563c94ec0b1c7fe772bb5d8c19e14c",
+      "bytes": 1943
+    },
+    "expected.json": {
+      "sha256": "8ce9dd32d3d68555070c262d3607fca53a69f0b5f5a57795de9db1ce8947cf82",
+      "bytes": 45302
+    },
+    "EXPECTED.md": {
+      "sha256": "9bfecc5269be2088b8ee4e569639e658f373be3170843f4dad928fa0461849f2",
+      "bytes": 28366
+    }
+  },
+  "csv": {
+    "path": "fixtures/edge/events.csv",
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "delimiter": ",",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 15,
+    "parsed_rows": 15,
+    "sha256": "8d9f94e3afff86f193fc10ca37bb0e7acd563c94ec0b1c7fe772bb5d8c19e14c",
+    "bytes": 1943
+  },
+  "event_rows": 15,
+  "parsed_rows": 15,
+  "distinct_tickets": 5,
+  "distinct_ticket_keys": 6,
+  "event_type_counts": {
+    "CREATE": 6,
+    "REPLY": 4,
+    "RESOLVE": 4,
+    "REOPEN": 1
+  },
+  "per_week_rows": {
+    "2026-09-07": 14,
+    "2026-09-14": 1
+  },
+  "per_week_new_tickets": {
+    "2026-09-07": 6,
+    "2026-09-14": 0
+  },
+  "weeks": [
+    "2026-09-07",
+    "2026-09-14"
+  ],
+  "weeks_note": "物化周 = 最早事件所在周 .. data_cutoff 所在周（含），共 2 周：完整 1 周、部分 1 周；period_end = min(week_end, data_cutoff)。",
+  "full_weeks": [
+    "2026-09-07"
+  ],
+  "required_full_weeks": null,
+  "materialized_weeks": [
+    "2026-09-07",
+    "2026-09-14"
+  ],
+  "week_count": 2,
+  "full_week_count": 1,
+  "complete_weeks": [
+    "2026-09-07"
+  ],
+  "partial_weeks": [
+    "2026-09-14"
+  ],
+  "period_start": "2026-09-07",
+  "data_cutoff": "2026-09-14T00:00:00+08:00",
+  "occurred_range": {
+    "min": "2026-09-07T00:30:00+08:00",
+    "max": "2026-09-14T00:00:00+08:00"
+  },
+  "ingested_range": {
+    "min": "2026-09-07T00:30:30+08:00",
+    "max": "2026-09-14T00:00:35+08:00"
+  },
+  "site_list": [
+    "华东站点",
+    "华南站点",
+    "华北站点"
+  ],
+  "sites": [
+    "华东站点",
+    "华南站点",
+    "华北站点"
+  ],
+  "team_list": [
+    "实施一组",
+    "实施二组",
+    "实施三组"
+  ],
+  "teams": [
+    "实施一组",
+    "实施二组",
+    "实施三组"
+  ],
+  "source_list": [
+    "helpdesk",
+    "email",
+    "portal"
+  ],
+  "sources": [
+    "helpdesk",
+    "email",
+    "portal"
+  ],
+  "priority_list": [
+    "P1",
+    "P2"
+  ],
+  "priorities": [
+    "P1",
+    "P2"
+  ],
+  "label_style": "source",
+  "golden_late": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows": 11,
+    "late_rows": 1,
+    "golden_rows_present_identical": 0,
+    "late_rows_present_identical": 0,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "golden_included": false,
+    "late_included": false,
+    "requires_golden": false,
+    "note": "本夹具不含 golden/late 的 A–F 工单。"
+  },
+  "golden_late_events": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows_present_identical": 0,
+    "late_rows_present_identical": 0,
+    "golden_included": false,
+    "late_included": false,
+    "requires_golden": false,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "note": "本夹具不含 golden/late 的 A–F 工单。"
+  },
+  "boundary_samples": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 1,
+      "ticket_key_count": 2,
+      "ticket_ids": [
+        "T-1001"
+      ]
+    },
+    "cross_week_reopen": {
+      "count": 1,
+      "ticket_ids": [
+        "T-1002"
+      ]
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 1,
+      "ticket_ids": [
+        "T-1003"
+      ]
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 1,
+      "ticket_ids": [
+        "T-1004"
+      ]
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 1,
+      "ticket_ids": [
+        "T-1005"
+      ]
+    }
+  },
+  "boundary_sample_counts": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 1,
+      "ticket_key_count": 2
+    },
+    "cross_week_reopen": {
+      "count": 1
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 1
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 1
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 1
+    },
+    "ticket_ids_included": false
+  },
+  "engineered_samples": null,
+  "self_check": {
+    "passed": true,
+    "check_count": 144,
+    "failed_count": 0,
+    "generator_check_count": 112,
+    "generator_failed_count": 0,
+    "manifest_check_count": 32,
+    "manifest_failed_count": 0,
+    "checks": [
+      {
+        "check": "csv.utf8_no_bom",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.lf_only",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.trailing_newline",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.header",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.column_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.data_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.parsed_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.sha256_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.bytes_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.raw_missing_offset_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.parsed_aware",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_source_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.no_pii",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "enums.parsed_bad_values",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.fixture",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.title",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.rules",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batches",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batch_views",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.state",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.serializable",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_sha",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed_value",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.materialized",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.data_cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.partial",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-07.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-07.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-07.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-14.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-14.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2026-09-14.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.week_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.edge_equal_reference_engine",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.materialized_weeks_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_utc",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_local",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.ticket_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.distinct_ticket_ids",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.event_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.weeks_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-07.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2026-09-14.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-07.hand",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-14.hand",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-07.met_tickets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-07.den_tickets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-07.overdue_hours",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.09-14.overdue_hours",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_site.华东站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_site.华南站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_site.华北站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_site.华东站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_site.华南站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_site.华北站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_team.team1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_team.team2",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-07.per_team.team3",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_team.team1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_team.team2",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.2026-09-14.per_team.team3",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.three_teams",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.cross_source.keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.cross_source.email_events",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.cross_source.portal_events",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.cross_source.independent",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.types",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.create_bj",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.reopen_bj",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.create_week",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.reopen_week",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.in_09-14_new",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.09-14.opening",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.09-14.reopened",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.reopen.T-1002.09-14.closing",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.p2.T-1003.latency_seconds",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.p2.T-1004.latency_seconds",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.p2.T-1003.hit",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.p2.T-1004.miss_but_in_den",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.pending.T-1005",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.offsets_used",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-HELPDESK-T-1002-01",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-EMAIL-T-1001-01",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-HELPDESK-T-1004-01",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-HELPDESK-T-1004-02",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-HELPDESK-T-1004-03",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.EVT-HELPDESK-T-1002-04",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.tz.ingested_leaks_next_week_but_attribution_keeps_occurred",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.scenario_checks_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.ticket_conclusions_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "edge.validate_contract",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "manifest.csv.header",
+        "ok": true,
+        "detail": "got ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at'], want ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at']"
+      },
+      {
+        "check": "manifest.csv.data_rows_is_physical_rows",
+        "ok": true,
+        "detail": "got 15, want 15"
+      },
+      {
+        "check": "manifest.csv.parsed_rows_is_len_parsed",
+        "ok": true,
+        "detail": "got 15, want 15"
+      },
+      {
+        "check": "manifest.csv.sha256_matches_files",
+        "ok": true,
+        "detail": "got '8d9f94e3afff86f193fc10ca37bb0e7acd563c94ec0b1c7fe772bb5d8c19e14c', want '8d9f94e3afff86f193fc10ca37bb0e7acd563c94ec0b1c7fe772bb5d8c19e14c'"
+      },
+      {
+        "check": "manifest.csv.bytes_matches_files",
+        "ok": true,
+        "detail": "got 1943, want 1943"
+      },
+      {
+        "check": "manifest.csv.bytes_is_utf8_len",
+        "ok": true,
+        "detail": "got 1943, want 1943"
+      },
+      {
+        "check": "manifest.expected.sha256_matches_files",
+        "ok": true,
+        "detail": "got '8ce9dd32d3d68555070c262d3607fca53a69f0b5f5a57795de9db1ce8947cf82', want '8ce9dd32d3d68555070c262d3607fca53a69f0b5f5a57795de9db1ce8947cf82'"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets",
+        "ok": true,
+        "detail": "got 5, want 5"
+      },
+      {
+        "check": "manifest.stats.distinct_ticket_keys",
+        "ok": true,
+        "detail": "got 6, want 6"
+      },
+      {
+        "check": "manifest.stats.sum_event_type_counts",
+        "ok": true,
+        "detail": "got 15, want 15"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_rows",
+        "ok": true,
+        "detail": "got 15, want 15"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_new_tickets",
+        "ok": true,
+        "detail": "got 6, want 6"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets_le_keys",
+        "ok": true,
+        "detail": "tickets=5 keys=6"
+      },
+      {
+        "check": "manifest.manifest.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2026-09-07', '2026-09-14'], want ['2026-09-07', '2026-09-14']"
+      },
+      {
+        "check": "manifest.manifest.complete_weeks",
+        "ok": true,
+        "detail": "got ['2026-09-07'], want ['2026-09-07']"
+      },
+      {
+        "check": "manifest.manifest.partial_weeks",
+        "ok": true,
+        "detail": "got ['2026-09-14'], want ['2026-09-14']"
+      },
+      {
+        "check": "manifest.manifest.week_count",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.manifest.full_week_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.manifest.expected_result",
+        "ok": true,
+        "detail": "got 'committed', want 'committed'"
+      },
+      {
+        "check": "manifest.manifest.seed",
+        "ok": true,
+        "detail": "got 20260601, want 20260601"
+      },
+      {
+        "check": "manifest.manifest.generated_at_is_fixed",
+        "ok": true,
+        "detail": "got '2026-12-28T00:00:00+08:00', want '2026-12-28T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.manifest.date_cutoff_matches_state",
+        "ok": true,
+        "detail": "cutoff='2026-09-14T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.stats.weeks_keys",
+        "ok": true,
+        "detail": "got ['2026-09-07', '2026-09-14'], want ['2026-09-07', '2026-09-14']"
+      },
+      {
+        "check": "manifest.stats.per_week_rows_keys",
+        "ok": true,
+        "detail": "got ['2026-09-07', '2026-09-14'], want ['2026-09-07', '2026-09-14']"
+      },
+      {
+        "check": "manifest.stats.per_week_new_keys",
+        "ok": true,
+        "detail": "got ['2026-09-07', '2026-09-14'], want ['2026-09-07', '2026-09-14']"
+      },
+      {
+        "check": "manifest.edge.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2026-09-07', '2026-09-14'], want ['2026-09-07', '2026-09-14']"
+      },
+      {
+        "check": "manifest.edge.cross_source_ticket_id_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.edge.cross_source_ticket_key_count",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.edge.cross_week_reopen_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.edge.p2_exact_4h_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.edge.p2_over_1s_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.edge.p2_sunday_pending_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      }
+    ],
+    "failures": []
+  },
+  "notes": [
+    "self_check 由生成器独立运行：只使用本文件内的 CSV 解析、合同校验、状态机重放与参考周聚合（不 import src/load.py、src/timeutil.py、sql/views）。",
+    "manifest.<check> 项核对本 manifest 的统计数字与 events.csv 实际解析结果一致；generator 项核对 expected 与独立重算结果、手算锚点及各夹具专项断言。",
+    "events.csv 行序：按 (occurred_at 瞬时, source, event_id) 升序；UTF-8 无 BOM、LF、末尾换行、9 列固定表头。",
+    "generated_at 为固定占位值（2026-12-28T00:00:00+08:00），不取当前时间，保证重复生成字节一致。"
+  ]
+}

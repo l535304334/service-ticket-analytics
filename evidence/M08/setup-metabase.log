@@ -1,0 +1,372 @@
+{
+  "ok": true,
+  "collection": {
+    "id": 5,
+    "name": "运营验收",
+    "action": "created"
+  },
+  "database": {
+    "id": 2,
+    "name": "服务工单运营分析（ops_report 只读）",
+    "initial_sync_status": "complete",
+    "synced_tables": [
+      "v_event_detail",
+      "v_followup_list",
+      "v_opening_list",
+      "v_pending_list",
+      "v_published_status",
+      "v_snapshot_log",
+      "v_ticket_timeline",
+      "v_week_dim",
+      "v_weekly_new_list",
+      "v_weekly_summary"
+    ]
+  },
+  "cards": 20,
+  "dashboards": [
+    {
+      "key": "weekly",
+      "id": 2,
+      "name": "主管周报",
+      "url": "/dashboard/2",
+      "parameters": [
+        [
+          "week",
+          "category",
+          "latest"
+        ],
+        [
+          "site",
+          "category",
+          "全部"
+        ],
+        [
+          "team",
+          "category",
+          "全部"
+        ]
+      ],
+      "dashcard_count": 12,
+      "mapping_count": 34
+    },
+    {
+      "key": "followup",
+      "id": 3,
+      "name": "跟进清单",
+      "url": "/dashboard/3",
+      "parameters": [
+        [
+          "week",
+          "category",
+          "latest"
+        ],
+        [
+          "site",
+          "category",
+          "全部"
+        ],
+        [
+          "team",
+          "category",
+          "全部"
+        ]
+      ],
+      "dashcard_count": 9,
+      "mapping_count": 22
+    }
+  ],
+  "settings_failed": {},
+  "settings_unverified": [],
+  "access": {
+    "groups": {
+      "Administrators": 2,
+      "All Users": 1,
+      "分析维护者": 5,
+      "只读查看者": 6
+    },
+    "groups_created": [
+      {
+        "id": 5,
+        "name": "分析维护者"
+      },
+      {
+        "id": 6,
+        "name": "只读查看者"
+      }
+    ],
+    "users": {
+      "analyst": {
+        "email": "analyst@service-ops.local",
+        "user_id": 13371340,
+        "group_ids": [
+          1,
+          5
+        ],
+        "action": "created",
+        "added_groups": [
+          5
+        ],
+        "removed_groups": []
+      },
+      "viewer": {
+        "email": "viewer@service-ops.local",
+        "user_id": 13371341,
+        "group_ids": [
+          1,
+          6
+        ],
+        "action": "created",
+        "added_groups": [
+          6
+        ],
+        "removed_groups": []
+      }
+    },
+    "collection_graph": {
+      "changed": true,
+      "keys": [
+        "root",
+        "2",
+        "5"
+      ],
+      "permissions": {
+        "2": {
+          "root": "write",
+          "2": "write",
+          "5": "write"
+        },
+        "1": {
+          "root": "none",
+          "2": "none",
+          "5": "none"
+        },
+        "5": {
+          "root": "read",
+          "2": "none",
+          "5": "write"
+        },
+        "6": {
+          "root": "read",
+          "2": "none",
+          "5": "read"
+        }
+      },
+      "revision": 2,
+      "readback": {
+        "2": {
+          "root": "write",
+          "2": "write",
+          "5": "write"
+        },
+        "1": {
+          "root": "none",
+          "2": "none",
+          "5": "none"
+        },
+        "5": {
+          "root": "read",
+          "2": "none",
+          "5": "write"
+        },
+        "6": {
+          "root": "read",
+          "2": "none",
+          "5": "read"
+        }
+      },
+      "verified": true
+    },
+    "data_graph": {
+      "changed": true,
+      "db_ids": [
+        1,
+        2
+      ],
+      "permissions": {
+        "2": {
+          "1": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          }
+        },
+        "1": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "5": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "6": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        }
+      },
+      "revision": 1,
+      "readback": {
+        "2": {
+          "1": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          }
+        },
+        "1": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "5": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "6": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
+    "ok": true
+  },
+  "report": "<SERVICE_OPS_HOME>\\logs\\setup-metabase-review01.json"
+}

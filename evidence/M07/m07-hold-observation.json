@@ -1,0 +1,717 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "web_port": 13003,
+  "scenario": "crash_stage=before_commit with hold_seconds=20: the candidate transaction stays uncommitted; a second autocommit connection sees started batch + old pointer only; os._exit(3) rolls the transaction back",
+  "crash_report": {
+    "run_id": "m07",
+    "fixture_name": "big",
+    "file_name": "events.csv",
+    "file_path": "<REPO_ROOT>\\fixtures\\big\\events.csv",
+    "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+    "actor": "service-ops-bi-import",
+    "db_port": 13329,
+    "crash_stage": "before_commit",
+    "recovered_stale_batches": [],
+    "batch_id": 4,
+    "started_at_utc": "2026-12-28T08:29:05Z",
+    "before_version": 2,
+    "outcome": "interrupted",
+    "input_rows": 29826,
+    "new_rows": 29814,
+    "duplicate_rows": 12,
+    "rejected_rows": 0,
+    "blocked_rows": 0,
+    "error_code": null,
+    "error_message": null,
+    "reject_rows": [],
+    "candidate": {
+      "data_cutoff_utc": "2026-07-19T16:00:00Z",
+      "data_cutoff_local": "2026-07-20T00:00:00Z",
+      "week_count": 9,
+      "ticket_count": 10507,
+      "event_count": 29826,
+      "weekly_ticket_rows": 47217,
+      "reconciliation_errors": []
+    },
+    "interrupted_stage": "before_commit",
+    "status": "started",
+    "candidate_version": 3,
+    "after_version": null,
+    "hold_seconds": 20.0,
+    "message": "candidate version written but uncommitted; pointer not switched; process will exit",
+    "elapsed_ms": 14523
+  },
+  "background": {
+    "rc": 3,
+    "seconds": 35.98,
+    "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-before-commit-big.log"
+  },
+  "during_hold": {
+    "captured_at_utc": "2026-12-28T08:29:22Z",
+    "import_batch_rows": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "rejected",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT",
+        "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+        "started_at_utc": "2026-12-28 08:28:13.481139",
+        "finished_at_utc": "2026-12-28 08:28:20.232945"
+      },
+      {
+        "batch_id": 2,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "committed",
+        "input_rows": 11,
+        "new_rows": 11,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": 1,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:20.239998",
+        "finished_at_utc": "2026-12-28 08:28:20.246020"
+      },
+      {
+        "batch_id": 3,
+        "run_id": "m07",
+        "fixture_name": "late",
+        "file_name": "events.csv",
+        "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+        "actor": "service-ops-bi-import",
+        "status": "committed",
+        "input_rows": 1,
+        "new_rows": 1,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": 1,
+        "after_version": 2,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:43.417053",
+        "finished_at_utc": "2026-12-28 08:28:43.421225"
+      },
+      {
+        "batch_id": 4,
+        "run_id": "m07",
+        "fixture_name": "big",
+        "file_name": "events.csv",
+        "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+        "actor": "service-ops-bi-import",
+        "status": "started",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:29:05.953036",
+        "finished_at_utc": null
+      }
+    ],
+    "snapshot_versions": [
+      {
+        "snapshot_version": 1,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "batch_id": 2,
+        "event_count": 11,
+        "ticket_count": 6,
+        "week_count": 3,
+        "status": "superseded",
+        "created_at_utc": "2026-12-28 08:28:20.246020",
+        "superseded_at_utc": "2026-12-28 08:28:43.421225"
+      },
+      {
+        "snapshot_version": 2,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "batch_id": 3,
+        "event_count": 12,
+        "ticket_count": 6,
+        "week_count": 3,
+        "status": "published",
+        "created_at_utc": "2026-12-28 08:28:43.421225",
+        "superseded_at_utc": null
+      }
+    ],
+    "snapshot_log": [
+      {
+        "log_id": 1,
+        "snapshot_version": 1,
+        "action": "PUBLISH",
+        "from_version": null,
+        "to_version": 1,
+        "actor": "service-ops-bi-import",
+        "reason": "import batch #2 (golden)",
+        "batch_id": 2,
+        "created_at_utc": "2026-12-28 08:28:20.246020"
+      },
+      {
+        "log_id": 2,
+        "snapshot_version": 2,
+        "action": "PUBLISH",
+        "from_version": 1,
+        "to_version": 2,
+        "actor": "service-ops-bi-import",
+        "reason": "import batch #3 (late)",
+        "batch_id": 3,
+        "created_at_utc": "2026-12-28 08:28:43.421225"
+      }
+    ],
+    "ticket_event_count": 12,
+    "ticket_event_by_batch": [
+      {
+        "batch_id": 2,
+        "n": 11
+      },
+      {
+        "batch_id": 3,
+        "n": 1
+      }
+    ],
+    "raw_event_by_batch": [
+      {
+        "batch_id": 2,
+        "parse_status": "accepted",
+        "n": 11,
+        "min_row_no": 2,
+        "max_row_no": 12
+      },
+      {
+        "batch_id": 3,
+        "parse_status": "accepted",
+        "n": 1,
+        "min_row_no": 2,
+        "max_row_no": 2
+      }
+    ],
+    "weekly_ticket_by_version": [
+      {
+        "snapshot_version": 1,
+        "rows_count": 12,
+        "ticket_keys": 6,
+        "first_week": "2026-05-25",
+        "last_week": "2026-06-08"
+      },
+      {
+        "snapshot_version": 2,
+        "rows_count": 12,
+        "ticket_keys": 6,
+        "first_week": "2026-05-25",
+        "last_week": "2026-06-08"
+      }
+    ],
+    "published_status": [
+      {
+        "snapshot_version": 2,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "data_cutoff_local": "2026-06-08 00:00:00",
+        "data_cutoff_text": "2026-06-08 00:00",
+        "fixture_name": "late",
+        "file_name": "events.csv",
+        "batch_id": 3,
+        "event_count": 12,
+        "ticket_count": 6,
+        "week_count": 3,
+        "latest_week_start_text": "2026-06-08",
+        "latest_week_label": "2026-06-08~2026-06-14",
+        "latest_is_complete": 0
+      }
+    ],
+    "weekly_totals": [
+      {
+        "week_start": "2026-05-25",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 0,
+        "open_at_end": 1,
+        "first_reply_met": 0,
+        "first_reply_due": 1,
+        "first_reply_pending": 0,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": "0.00"
+      },
+      {
+        "week_start": "2026-06-01",
+        "new_tickets": 4,
+        "resolved_count": 2,
+        "reopened_count": 1,
+        "open_at_start": 1,
+        "open_at_end": 4,
+        "first_reply_met": 2,
+        "first_reply_due": 3,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": "66.67"
+      },
+      {
+        "week_start": "2026-06-08",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 4,
+        "open_at_end": 5,
+        "first_reply_met": 0,
+        "first_reply_due": 0,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": null
+      }
+    ],
+    "followup_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:A",
+        "source": "helpdesk",
+        "ticket_id": "A",
+        "priority": "P1",
+        "is_overdue_unreplied": 1,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:C",
+        "source": "helpdesk",
+        "ticket_id": "C",
+        "priority": "P1",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:D",
+        "source": "helpdesk",
+        "ticket_id": "D",
+        "priority": "P1",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "priority": "P2",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 1,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      }
+    ],
+    "pending_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "open_at_end": 1,
+        "last_status_text": "开放",
+        "due_local": "2026-06-08 03:30"
+      }
+    ],
+    "health": {
+      "ok": true,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    "status": {
+      "run_id": "m07",
+      "role": "primary",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase_ok": true,
+      "metabase_http_status": 200,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql_reachable": true,
+      "mysql_version": "8.4.7",
+      "published_version": 2,
+      "active_imports": 1,
+      "import_batches": 4,
+      "ops_dw_tables": 12,
+      "ops_report_views": 10,
+      "mb_app_tables": 224,
+      "schema_migrations": 5,
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+    }
+  },
+  "after_crash_before_recovery": {
+    "captured_at_utc": "2026-12-28T08:29:41Z",
+    "import_batch_rows": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "rejected",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT",
+        "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+        "started_at_utc": "2026-12-28 08:28:13.481139",
+        "finished_at_utc": "2026-12-28 08:28:20.232945"
+      },
+      {
+        "batch_id": 2,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "committed",
+        "input_rows": 11,
+        "new_rows": 11,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": 1,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:20.239998",
+        "finished_at_utc": "2026-12-28 08:28:20.246020"
+      },
+      {
+        "batch_id": 3,
+        "run_id": "m07",
+        "fixture_name": "late",
+        "file_name": "events.csv",
+        "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+        "actor": "service-ops-bi-import",
+        "status": "committed",
+        "input_rows": 1,
+        "new_rows": 1,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": 1,
+        "after_version": 2,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:43.417053",
+        "finished_at_utc": "2026-12-28 08:28:43.421225"
+      },
+      {
+        "batch_id": 4,
+        "run_id": "m07",
+        "fixture_name": "big",
+        "file_name": "events.csv",
+        "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+        "actor": "service-ops-bi-import",
+        "status": "started",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:29:05.953036",
+        "finished_at_utc": null
+      }
+    ],
+    "snapshot_versions": [
+      {
+        "snapshot_version": 1,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "batch_id": 2,
+        "event_count": 11,
+        "ticket_count": 6,
+        "week_count": 3,
+        "status": "superseded",
+        "created_at_utc": "2026-12-28 08:28:20.246020",
+        "superseded_at_utc": "2026-12-28 08:28:43.421225"
+      },
+      {
+        "snapshot_version": 2,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "batch_id": 3,
+        "event_count": 12,
+        "ticket_count": 6,
+        "week_count": 3,
+        "status": "published",
+        "created_at_utc": "2026-12-28 08:28:43.421225",
+        "superseded_at_utc": null
+      }
+    ],
+    "snapshot_log": [
+      {
+        "log_id": 1,
+        "snapshot_version": 1,
+        "action": "PUBLISH",
+        "from_version": null,
+        "to_version": 1,
+        "actor": "service-ops-bi-import",
+        "reason": "import batch #2 (golden)",
+        "batch_id": 2,
+        "created_at_utc": "2026-12-28 08:28:20.246020"
+      },
+      {
+        "log_id": 2,
+        "snapshot_version": 2,
+        "action": "PUBLISH",
+        "from_version": 1,
+        "to_version": 2,
+        "actor": "service-ops-bi-import",
+        "reason": "import batch #3 (late)",
+        "batch_id": 3,
+        "created_at_utc": "2026-12-28 08:28:43.421225"
+      }
+    ],
+    "ticket_event_count": 12,
+    "ticket_event_by_batch": [
+      {
+        "batch_id": 2,
+        "n": 11
+      },
+      {
+        "batch_id": 3,
+        "n": 1
+      }
+    ],
+    "raw_event_by_batch": [
+      {
+        "batch_id": 2,
+        "parse_status": "accepted",
+        "n": 11,
+        "min_row_no": 2,
+        "max_row_no": 12
+      },
+      {
+        "batch_id": 3,
+        "parse_status": "accepted",
+        "n": 1,
+        "min_row_no": 2,
+        "max_row_no": 2
+      }
+    ],
+    "reject_rows": [
+      {
+        "batch_id": 1,
+        "row_no": 0,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT",
+        "field_name": null
+      }
+    ],
+    "weekly_ticket_by_version": [
+      {
+        "snapshot_version": 1,
+        "rows_count": 12,
+        "ticket_keys": 6,
+        "first_week": "2026-05-25",
+        "last_week": "2026-06-08"
+      },
+      {
+        "snapshot_version": 2,
+        "rows_count": 12,
+        "ticket_keys": 6,
+        "first_week": "2026-05-25",
+        "last_week": "2026-06-08"
+      }
+    ],
+    "published_status": [
+      {
+        "snapshot_version": 2,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "data_cutoff_local": "2026-06-08 00:00:00",
+        "data_cutoff_text": "2026-06-08 00:00",
+        "fixture_name": "late",
+        "file_name": "events.csv",
+        "batch_id": 3,
+        "event_count": 12,
+        "ticket_count": 6,
+        "week_count": 3,
+        "latest_week_start_text": "2026-06-08",
+        "latest_week_label": "2026-06-08~2026-06-14",
+        "latest_is_complete": 0
+      }
+    ],
+    "weekly_totals": [
+      {
+        "week_start": "2026-05-25",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 0,
+        "open_at_end": 1,
+        "first_reply_met": 0,
+        "first_reply_due": 1,
+        "first_reply_pending": 0,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": "0.00"
+      },
+      {
+        "week_start": "2026-06-01",
+        "new_tickets": 4,
+        "resolved_count": 2,
+        "reopened_count": 1,
+        "open_at_start": 1,
+        "open_at_end": 4,
+        "first_reply_met": 2,
+        "first_reply_due": 3,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": "66.67"
+      },
+      {
+        "week_start": "2026-06-08",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 4,
+        "open_at_end": 5,
+        "first_reply_met": 0,
+        "first_reply_due": 0,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": null
+      }
+    ],
+    "followup_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:A",
+        "source": "helpdesk",
+        "ticket_id": "A",
+        "priority": "P1",
+        "is_overdue_unreplied": 1,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:C",
+        "source": "helpdesk",
+        "ticket_id": "C",
+        "priority": "P1",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:D",
+        "source": "helpdesk",
+        "ticket_id": "D",
+        "priority": "P1",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "priority": "P2",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 1,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      }
+    ],
+    "pending_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "open_at_end": 1,
+        "last_status_text": "开放",
+        "due_local": "2026-06-08 03:30"
+      }
+    ],
+    "status": {
+      "run_id": "m07",
+      "role": "primary",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase_ok": true,
+      "metabase_http_status": 200,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql_reachable": true,
+      "mysql_version": "8.4.7",
+      "published_version": 2,
+      "active_imports": 1,
+      "import_batches": 4,
+      "ops_dw_tables": 12,
+      "ops_report_views": 10,
+      "mb_app_tables": 224,
+      "schema_migrations": 5,
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+    }
+  }
+}

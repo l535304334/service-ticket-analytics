@@ -1,0 +1,600 @@
+{
+  "system_before": {
+    "ok": true,
+    "process_count": 0,
+    "home_runtime_processes": [],
+    "processes": []
+  },
+  "preflight": {
+    "rc": 0,
+    "ok": true,
+    "summary": {
+      "PASS": 26,
+      "FAIL": 0,
+      "WARN": 0,
+      "INFO": 4
+    },
+    "fail_count": 0
+  },
+  "start": {
+    "rc": 0,
+    "seconds": null,
+    "run_id": "m07",
+    "reused_existing": false,
+    "instance_uuid": "72225295-1597-45b4-98f4-aa610a5b9f43",
+    "mysql_server_uuid": "feb8008d-0297-11f2-b4e0-644ed7084b60",
+    "db_port": 13329,
+    "web_port": 13003,
+    "pids": {
+      "mysqld": 16304,
+      "metabase": 4844,
+      "mysqld_launcher": 25192
+    },
+    "versions": {
+      "java": "25.0.5.1",
+      "mysql": "8.4.7",
+      "metabase": "v0.66.3.4"
+    },
+    "timings": {
+      "mysql_start_seconds": 2.41,
+      "metabase_start_seconds": 239.5,
+      "total_seconds": 254.63
+    },
+    "migrations": {
+      "applied_migrations": {
+        "count": 2,
+        "items": [
+          {
+            "file": "migrations/001_schema.sql",
+            "statements": 13,
+            "sha256": "2e9ff1f4cd04e8c96f62d535a17495bb32d26eea4e7e1e9ec0782208d8a13708"
+          },
+          {
+            "file": "migrations/002_snapshot_log.sql",
+            "statements": 1,
+            "sha256": "640f312d5fefc7e1584fad4eb41e9e403757a501d92ee1a7cfc2ecea2a2e4692"
+          }
+        ]
+      },
+      "skipped_migrations": {
+        "count": 0,
+        "items": []
+      },
+      "views": {
+        "count": 2,
+        "items": [
+          {
+            "file": "views/001_report_views.sql",
+            "statements": 6,
+            "sha256": "7c59fb783f622a91473d3d872da3fb1941b2bfba32c1b87438218fe7542b2311"
+          },
+          {
+            "file": "views/002_followup_views.sql",
+            "statements": 5,
+            "sha256": "e3a1230ea26c94217ef4e7c93715d72a97a440474a7af436012c8ae32718ae6d"
+          }
+        ]
+      },
+      "quality_views": {
+        "count": 1,
+        "items": [
+          {
+            "file": "quality/001_quality_views.sql",
+            "statements": 5,
+            "sha256": "ad1301a9d4443cdc86ee7a0b79fcbb972fb927fdd234399d87c625b74052b318"
+          }
+        ]
+      },
+      "grants": {
+        "count": 20,
+        "items": [
+          "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_followup_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_opening_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_opening_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_pending_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_pending_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_published_status -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_published_status -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_snapshot_log -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_snapshot_log -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_ticket_timeline -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_ticket_timeline -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_week_dim -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_week_dim -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_new_list -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_new_list -> bi_reader@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_summary -> ops_view_owner@127.0.0.1",
+          "SELECT ON ops_report.v_weekly_summary -> bi_reader@127.0.0.1"
+        ]
+      },
+      "views_granted": {
+        "count": 10,
+        "items": [
+          "v_event_detail",
+          "v_followup_list",
+          "v_opening_list",
+          "v_pending_list",
+          "v_published_status",
+          "v_snapshot_log",
+          "v_ticket_timeline",
+          "v_week_dim",
+          "v_weekly_new_list",
+          "v_weekly_summary"
+        ]
+      },
+      "warnings": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "metabase_health": {
+      "ok": true,
+      "checked_at_utc": "2026-12-28T08:27:57Z",
+      "startup_seconds": 239.5,
+      "health_attempts": 104,
+      "url": "http://127.0.0.1:13003/api/health",
+      "http_status": 200,
+      "loopback_only": true,
+      "listener_pid": 4844,
+      "mb_app_table_count": 222,
+      "session_properties_ok": true,
+      "version_api": {
+        "date": "2026-12-24",
+        "tag": "v0.66.3.4",
+        "hash": "109866b"
+      },
+      "anon_tracking_enabled": false,
+      "check_for_updates": null,
+      "site_name": null
+    },
+    "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json",
+    "status_digest": {
+      "run_id": "m07",
+      "role": "primary",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase_ok": true,
+      "metabase_http_status": 200,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql_reachable": true,
+      "mysql_version": "8.4.7",
+      "published_version": null,
+      "active_imports": 0,
+      "import_batches": 0,
+      "ops_dw_tables": 12,
+      "ops_report_views": 10,
+      "mb_app_tables": 222,
+      "schema_migrations": 5,
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+    }
+  },
+  "setup_metabase": {
+    "rc": 0,
+    "ok": true,
+    "admin": {
+      "action": "setup",
+      "email": "admin@service-ops.local"
+    },
+    "database": {
+      "id": 2,
+      "name": "服务工单运营分析（ops_report 只读）",
+      "dbname": "ops_report",
+      "user": "bi_reader",
+      "port": 13329,
+      "action": "created",
+      "initial_sync_status": "complete",
+      "synced_tables": [
+        "v_event_detail",
+        "v_followup_list",
+        "v_opening_list",
+        "v_pending_list",
+        "v_published_status",
+        "v_snapshot_log",
+        "v_ticket_timeline",
+        "v_week_dim",
+        "v_weekly_new_list",
+        "v_weekly_summary"
+      ]
+    },
+    "collection": {
+      "id": 5,
+      "name": "运营验收",
+      "action": "created"
+    },
+    "cards": 20,
+    "dashboards": [
+      {
+        "key": "weekly",
+        "id": 2,
+        "name": "主管周报",
+        "url": "/dashboard/2",
+        "parameters": [
+          [
+            "week",
+            "category",
+            "latest"
+          ],
+          [
+            "site",
+            "category",
+            "全部"
+          ],
+          [
+            "team",
+            "category",
+            "全部"
+          ]
+        ],
+        "parameter_ids": {
+          "week": "39067756-ba08-4f1e-86a7-abdd08c8f1a4",
+          "site": "f319290f-d60b-4063-a5d2-d2dfafd40c30",
+          "team": "0425f77f-eefe-4bf4-931a-e075b460e040"
+        },
+        "dashcard_count": 12,
+        "mapping_count": 34,
+        "card_ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "expected_card_ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "links": {
+          "followup": {
+            "target_dashboard": 3,
+            "target_name": "跟进清单",
+            "cards": [
+              "K1",
+              "K2",
+              "K3",
+              "K4",
+              "K5",
+              "K6",
+              "K7",
+              "K8"
+            ],
+            "filters": [
+              "site",
+              "team",
+              "week"
+            ]
+          }
+        },
+        "linked_cards": [
+          "K1",
+          "K2",
+          "K3",
+          "K4",
+          "K5",
+          "K6",
+          "K7",
+          "K8"
+        ],
+        "click_behavior_dashcards": 8
+      },
+      {
+        "key": "followup",
+        "id": 3,
+        "name": "跟进清单",
+        "url": "/dashboard/3",
+        "parameters": [
+          [
+            "week",
+            "category",
+            "latest"
+          ],
+          [
+            "site",
+            "category",
+            "全部"
+          ],
+          [
+            "team",
+            "category",
+            "全部"
+          ]
+        ],
+        "parameter_ids": {
+          "week": "affa6c24-7c37-475b-9dc5-ffca649d8049",
+          "site": "07379871-6295-46c2-98cc-2d7491b5e333",
+          "team": "6a3bff28-8e5f-469d-bb0f-f83f46723134"
+        },
+        "dashcard_count": 9,
+        "mapping_count": 22,
+        "card_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "expected_card_ids": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "links": {},
+        "linked_cards": [],
+        "click_behavior_dashcards": 0
+      }
+    ],
+    "access": {
+      "groups": {
+        "Administrators": 2,
+        "All Users": 1,
+        "分析维护者": 5,
+        "只读查看者": 6
+      },
+      "groups_created": [
+        {
+          "id": 5,
+          "name": "分析维护者"
+        },
+        {
+          "id": 6,
+          "name": "只读查看者"
+        }
+      ],
+      "users": {
+        "analyst": {
+          "email": "analyst@service-ops.local",
+          "user_id": 13371340,
+          "group_ids": [
+            1,
+            5
+          ],
+          "action": "created",
+          "added_groups": [
+            5
+          ],
+          "removed_groups": []
+        },
+        "viewer": {
+          "email": "viewer@service-ops.local",
+          "user_id": 13371341,
+          "group_ids": [
+            1,
+            6
+          ],
+          "action": "created",
+          "added_groups": [
+            6
+          ],
+          "removed_groups": []
+        }
+      },
+      "collection_graph": {
+        "changed": true,
+        "keys": [
+          "root",
+          "2",
+          "5"
+        ],
+        "permissions": {
+          "2": {
+            "root": "write",
+            "2": "write",
+            "5": "write"
+          },
+          "1": {
+            "root": "none",
+            "2": "none",
+            "5": "none"
+          },
+          "5": {
+            "root": "read",
+            "2": "none",
+            "5": "write"
+          },
+          "6": {
+            "root": "read",
+            "2": "none",
+            "5": "read"
+          }
+        },
+        "revision": 2,
+        "readback": {
+          "2": {
+            "root": "write",
+            "2": "write",
+            "5": "write"
+          },
+          "1": {
+            "root": "none",
+            "2": "none",
+            "5": "none"
+          },
+          "5": {
+            "root": "read",
+            "2": "none",
+            "5": "write"
+          },
+          "6": {
+            "root": "read",
+            "2": "none",
+            "5": "read"
+          }
+        },
+        "verified": true
+      },
+      "data_graph": {
+        "changed": true,
+        "db_ids": [
+          1,
+          2
+        ],
+        "permissions": {
+          "2": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "1": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "5": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "6": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          }
+        },
+        "revision": 1,
+        "readback": {
+          "2": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "1": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "5": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          },
+          "6": {
+            "1": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            },
+            "2": {
+              "view-data": "...",
+              "create-queries": "...",
+              "download": "...",
+              "data-model": "..."
+            }
+          }
+        },
+        "verified": true
+      },
+      "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+command: python -m unittest discover -s tests
+cwd: <REPO_ROOT>
+captured_at_local: 2026-12-28 16:40:26
+exit_code: 0
+---
+generated 2 fixture(s) -> <TEMP>/sobi_cli_k1ku0qui/golden, <TEMP>/sobi_cli_k1ku0qui/scenarios/pending_only
+  self_check: PASS
+.............................................................................................................
+----------------------------------------------------------------------
+Ran 109 tests in 9.268s
+
+OK

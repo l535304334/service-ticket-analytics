@@ -1,0 +1,4512 @@
+{
+  "run_id": "m10-perf-review01-20261228T064414Z",
+  "generated_at_utc": "2026-12-28T06:44:14Z",
+  "fixture": "big",
+  "seed": 20260601,
+  "snapshot_version": 3,
+  "fixture_details": {
+    "name": "big",
+    "seed": 20260601,
+    "kind": "clean",
+    "title": "Big 规模夹具：8 个完整周 + 10,500 个随机 ticket key + golden/late 内嵌 + 手工边界单",
+    "data_cutoff": "2026-07-20T00:00:00+08:00",
+    "data_cutoff_local": "2026-07-20 00:00",
+    "week_count": 9,
+    "complete_weeks": 8,
+    "partial_weeks": [
+      "2026-07-20"
+    ],
+    "materialized_weeks": [
+      "2026-05-25",
+      "2026-06-01",
+      "2026-06-08",
+      "2026-06-15",
+      "2026-06-22",
+      "2026-06-29",
+      "2026-07-06",
+      "2026-07-13",
+      "2026-07-20"
+    ],
+    "csv_rows": 29826,
+    "csv_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+    "applies_to": [
+      "big"
+    ],
+    "sources": {
+      "expected": "fixtures/big/expected.json",
+      "manifest": "fixtures/big/manifest.json",
+      "expected_md": "fixtures/big/EXPECTED.md"
+    }
+  },
+  "target": {
+    "query_week_param": "latest",
+    "resolved_week_start": "2026-07-20",
+    "week_label": "2026-07-20~2026-07-26",
+    "week_is_complete": false,
+    "period_end_local": "2026-07-20 00:00",
+    "site_param": "全部",
+    "team_param": "全部",
+    "note": "Q1/Q2 核心查询按 task 约定使用 latest 周（2026-07-20 部分周）；另以 2026-06-08 完整周做原 S1 基线与探针对照"
+  },
+  "environment": {
+    "host": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64",
+      "logical_processors": 20,
+      "python_version": "3.13.4",
+      "python_implementation": "CPython",
+      "cpu_model": "13th Gen Intel(R) Core(TM) i5-13500HX",
+      "cpu_mhz_nominal": 2688,
+      "memory_total_bytes": 16858472448,
+      "memory_total_gib": 15.7,
+      "memory_available_bytes": 2620035072,
+      "memory_available_gib": 2.44,
+      "pymysql_version": "1.2.4",
+      "pymysql_module_version": "2.2.8",
+      "note": "探针主机单次采样（非受控空闲窗口）；与 Metabase 共享同一台开发机；pymysql_version 取 importlib.metadata 发行版版本（模块 __version__ 为 PyMySQL 为 Django mysqlclient 检查保留的兼容值，不是发行版号）"
+    },
+    "mysql": {
+      "version": "8.4.7",
+      "version_comment": "MySQL Community Server - GPL",
+      "port": 13326,
+      "server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+      "innodb_buffer_pool_size": 268435456,
+      "innodb_buffer_pool_instances": 1,
+      "max_connections": 60,
+      "tmp_table_size": 16777216,
+      "max_heap_table_size": 16777216,
+      "sort_buffer_size": 262144,
+      "join_buffer_size": 262144,
+      "tmpdir": "<temp>",
+      "datadir": "<runtime-home>\\instances\\review01\\mysql\\data\\",
+      "time_zone": "+00:00",
+      "system_time_zone": "??????b??????",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on",
+      "character_set_server": "utf8mb4",
+      "collation_server": "utf8mb4_unicode_ci",
+      "transaction_isolation": "REPEATABLE-READ",
+      "innodb_buffer_pool_size_mib": 256.0,
+      "tmp_table_size_mib": 16.0,
+      "max_heap_table_size_mib": 16.0,
+      "sort_buffer_size_kib": 256.0,
+      "join_buffer_size_kib": 256.0,
+      "global_status": {
+        "Queries": 37640,
+        "Questions": 34848,
+        "Threads_connected": 32,
+        "Threads_running": 2,
+        "Uptime": 1318
+      },
+      "role": "ops_migrate",
+      "note": "SHOW/SELECT @@ 变量（MySQL 8.4.7）；sort_buffer_size/tmp_table_size/join_buffer_size 等为会话默认值，innodb_buffer_pool_size/max_connections 为全局值"
+    },
+    "metabase": {
+      "version": "v0.66.3.4",
+      "version_hash": "109866b",
+      "build_date": "2026-12-24",
+      "version_source": "metabase.jar!/version.properties",
+      "health": {
+        "url": "http://127.0.0.1:13000/api/health",
+        "http_status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "jar_sha256": null,
+      "java_version": "25.0.5.1",
+      "pid": 11884,
+      "note": "版本取自 metabase.jar version.properties，健康检查取自本机 /api/health"
+    },
+    "instance": {
+      "run_id": "review01",
+      "available": true,
+      "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
+      "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+      "status": "running",
+      "host": "127.0.0.1",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": 4284,
+        "metabase": 11884,
+        "mysqld_launcher": 6672
+      },
+      "started_at_utc": "2026-12-28T06:22:35Z",
+      "started_count": 2,
+      "versions": {
+        "java": "25.0.5.1",
+        "mysql": "8.4.7",
+        "metabase": "v0.66.3.4"
+      },
+      "metabase_health_recorded": {
+        "ok": true,
+        "checked_at_utc": "2026-12-28T06:22:35Z",
+        "startup_seconds": 39.24,
+        "health_attempts": 12,
+        "url": "http://127.0.0.1:13000/api/health",
+        "http_status": 200,
+        "loopback_only": true,
+        "listener_pid": 11884,
+        "mb_app_table_count": 224,
+        "session_properties_ok": true,
+        "version_api": {
+          "date": "2026-12-24",
+          "tag": "v0.66.3.4",
+          "hash": "109866b"
+        },
+        "anon_tracking_enabled": false,
+        "check_for_updates": null,
+        "site_name": null
+      },
+      "note": "实例元数据取自 <runtime-home>/instances/<run-id>/instance.json（路径不写入证据）"
+    },
+    "data_snapshot": {
+      "snapshot_version": 3,
+      "published_snapshot": [
+        {
+          "singleton_id": 1,
+          "snapshot_version": 3,
+          "published_at_utc": "2026-12-28T06:04:31.771755",
+          "published_by_batch": 3
+        }
+      ],
+      "weekly_ticket_by_snapshot_version": [
+        {
+          "snapshot_version": 1,
+          "rows": 12
+        },
+        {
+          "snapshot_version": 2,
+          "rows": 12
+        },
+        {
+          "snapshot_version": 3,
+          "rows": 47217
+        }
+      ],
+      "weeks": [
+        {
+          "week_start": "2026-05-25",
+          "week_label": "2026-05-25~2026-05-31",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-06-01",
+          "week_label": "2026-06-01~2026-06-07",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-06-08",
+          "week_label": "2026-06-08~2026-06-14",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-06-15",
+          "week_label": "2026-06-15~2026-06-21",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-06-22",
+          "week_label": "2026-06-22~2026-06-28",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-06-29",
+          "week_label": "2026-06-29~2026-07-05",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-07-06",
+          "week_label": "2026-07-06~2026-07-12",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-07-13",
+          "week_label": "2026-07-13~2026-07-19",
+          "is_complete": true,
+          "is_latest": false
+        },
+        {
+          "week_start": "2026-07-20",
+          "week_label": "2026-07-20~2026-07-26",
+          "is_complete": false,
+          "is_latest": true
+        }
+      ],
+      "week_count": 9,
+      "full_weeks": [
+        "2026-05-25",
+        "2026-06-01",
+        "2026-06-08",
+        "2026-06-15",
+        "2026-06-22",
+        "2026-06-29",
+        "2026-07-06",
+        "2026-07-13"
+      ],
+      "partial_weeks": [
+        "2026-07-20"
+      ],
+      "latest": {
+        "week_start": "2026-07-20",
+        "week_label": "2026-07-20~2026-07-26",
+        "is_complete": false,
+        "is_latest": true
+      },
+      "data_cutoff": "2026-07-20T00:00:00+08:00",
+      "data_cutoff_local": "2026-07-20 00:00",
+      "consistency": {
+        "ticket_event_rows": 29826,
+        "expected_event_count": 29826,
+        "event_count_matches_expected": true,
+        "ticket_keys_distinct": 10507,
+        "expected_ticket_count": 10507,
+        "ticket_count_matches_expected": true,
+        "latest_week_matches_expected": true
+      },
+      "note": "snapshot_version 来自 ops_report.v_week_dim / ops_dw.published_snapshot；fixture 元数据来自 fixtures/<fixture>/expected.json"
+    },
+    "indexes": {
+      "weekly_ticket": {
+        "table": "ops_dw.weekly_ticket",
+        "indexes": [
+          {
+            "name": "PRIMARY",
+            "unique": true,
+            "type": "BTREE",
+            "columns": [
+              "snapshot_version",
+              "week_start",
+              "source",
+              "ticket_id"
+            ],
+            "cardinality": {
+              "snapshot_version": 2,
+              "week_start": 14,
+              "source": 28,
+              "ticket_id": 46586
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "fk_wt_site",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "site_code"
+            ],
+            "cardinality": {
+              "site_code": 2
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "fk_wt_team",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "team_code"
+            ],
+            "cardinality": {
+              "team_code": 2
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_weekly_ticket_followup",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "snapshot_version",
+              "week_start",
+              "is_overdue_unreplied",
+              "site_code",
+              "team_code",
+              "priority"
+            ],
+            "cardinality": {
+              "snapshot_version": 2,
+              "week_start": 14,
+              "is_overdue_unreplied": 26,
+              "site_code": 92,
+              "team_code": 44,
+              "priority": 98
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_weekly_ticket_pending",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "snapshot_version",
+              "week_start",
+              "is_first_reply_pending",
+              "site_code",
+              "team_code"
+            ],
+            "cardinality": {
+              "snapshot_version": 3,
+              "week_start": 15,
+              "is_first_reply_pending": 27,
+              "site_code": 62,
+              "team_code": 64
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_weekly_ticket_summary",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "snapshot_version",
+              "week_start",
+              "site_code",
+              "team_code"
+            ],
+            "cardinality": {
+              "snapshot_version": 2,
+              "week_start": 14,
+              "site_code": 39,
+              "team_code": 40
+            },
+            "visible": "YES"
+          }
+        ]
+      },
+      "weekly_period": {
+        "table": "ops_dw.weekly_period",
+        "indexes": [
+          {
+            "name": "PRIMARY",
+            "unique": true,
+            "type": "BTREE",
+            "columns": [
+              "snapshot_version",
+              "week_start"
+            ],
+            "cardinality": {
+              "snapshot_version": 3,
+              "week_start": 15
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_period_week",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "week_start"
+            ],
+            "cardinality": {
+              "week_start": 9
+            },
+            "visible": "YES"
+          }
+        ]
+      },
+      "ticket_event": {
+        "table": "ops_dw.ticket_event",
+        "indexes": [
+          {
+            "name": "PRIMARY",
+            "unique": true,
+            "type": "BTREE",
+            "columns": [
+              "event_pk"
+            ],
+            "cardinality": {
+              "event_pk": 28653
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "fk_event_site",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "site_code"
+            ],
+            "cardinality": {
+              "site_code": 3
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "fk_event_team",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "team_code"
+            ],
+            "cardinality": {
+              "team_code": 3
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_ticket_event_batch",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "batch_id"
+            ],
+            "cardinality": {
+              "batch_id": 2
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_ticket_event_ticket_time",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "source",
+              "ticket_id",
+              "occurred_at_utc",
+              "event_id"
+            ],
+            "cardinality": {
+              "source": 2,
+              "ticket_id": 11397,
+              "occurred_at_utc": 28653,
+              "event_id": 28264
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "ix_ticket_event_time",
+            "unique": false,
+            "type": "BTREE",
+            "columns": [
+              "occurred_at_utc"
+            ],
+            "cardinality": {
+              "occurred_at_utc": 28406
+            },
+            "visible": "YES"
+          },
+          {
+            "name": "uq_ticket_event_key",
+            "unique": true,
+            "type": "BTREE",
+            "columns": [
+              "source",
+              "event_id"
+            ],
+            "cardinality": {
+              "source": 2,
+              "event_id": 28653
+            },
+            "visible": "YES"
+          }
+        ]
+      }
+    },
+    "table_rows": {
+      "ticket_event": 29826,
+      "weekly_ticket": 47241,
+      "weekly_period": 15,
+      "snapshot_version": 3,
+      "published_snapshot": 1,
+      "dim_site": 3,
+      "dim_team": 3,
+      "ticket_event_distinct_ticket_keys": 10507,
+      "weekly_ticket_by_week": [
+        {
+          "week_start": "2026-05-25",
+          "rows": 3,
+          "open_at_end_sum": 3
+        },
+        {
+          "week_start": "2026-06-01",
+          "rows": 15,
+          "open_at_end_sum": 12
+        },
+        {
+          "week_start": "2026-06-08",
+          "rows": 1776,
+          "open_at_end_sum": 714
+        },
+        {
+          "week_start": "2026-06-15",
+          "rows": 3481,
+          "open_at_end_sum": 1386
+        },
+        {
+          "week_start": "2026-06-22",
+          "rows": 5218,
+          "open_at_end_sum": 2087
+        },
+        {
+          "week_start": "2026-06-29",
+          "rows": 6972,
+          "open_at_end_sum": 2764
+        },
+        {
+          "week_start": "2026-07-06",
+          "rows": 8763,
+          "open_at_end_sum": 3467
+        },
+        {
+          "week_start": "2026-07-13",
+          "rows": 10506,
+          "open_at_end_sum": 4180
+        },
+        {
+          "week_start": "2026-07-20",
+          "rows": 10507,
+          "open_at_end_sum": 4181
+        }
+      ]
+    },
+    "concurrency": {
+      "clients": "单个 bi_reader 连接，顺序执行；无并发压测/负载发生器",
+      "threads_connected": 32,
+      "threads_running": 2,
+      "note": "review01 同时服务 Metabase（13000）；采样时可能有其他只读会话；耗时为单客户端参考值"
+    }
+  },
+  "reproduce": {
+    "command": "cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port 13326 --run-id review01 --out evidence/M10/perf.json",
+    "defaults": {
+      "db_port": 13326,
+      "web_port": 13000,
+      "run_id": "review01",
+      "out": "evidence/M10/perf.json",
+      "fixture": "big",
+      "week": "latest",
+      "full_week": "2026-06-08",
+      "runs": 5,
+      "probe_runs": 3
+    },
+    "prerequisites": "review01 实例运行中（MySQL 13326 + Metabase 13000）；已发布快照 v3（fixture big）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）",
+    "script": "src/perf_probe.py"
+  },
+  "queries": [
+    {
+      "id": "Q1-S1-weekly-summary",
+      "title": "主管周报汇总（S1）：站点/团队守恒校验与首响达标率",
+      "purpose": "周报核心读路径：单周全部站点×全部团队聚合（全体 + 3 站点 + 3 团队 = 7 行）；校验 期初+新增-解决+重开=期末 与首响达标率（总分子/总分母，不对分组率求平均）。",
+      "source": {
+        "file": "sql/cards/S1_conservation.sql",
+        "card": "S1",
+        "sha256": "b7860b3d378ee7e1893693816ffe3739a3573753d2fa6892ac5cd003fef9cd46",
+        "variables": [
+          "{{week}}",
+          "{{site}}",
+          "{{team}}"
+        ]
+      },
+      "sql": "-- S1 站点/团队守恒校验表\n-- S1：全体、按站点、按团队三种分组的守恒校验与首响达标率；达标率=总分子/总分母，不得对分组率求平均。\n-- Variables: 'latest' (YYYY-MM-DD any day of week, empty/latest = latest week), '全部' (全部 or code/name), '全部' (全部 or code/name)\n\nWITH sel AS (\n  SELECT COALESCE(\n    CASE WHEN COALESCE(NULLIF('latest', ''), 'latest') IN ('', 'latest') THEN NULL\n         ELSE DATE_SUB(DATE('latest'), INTERVAL WEEKDAY(DATE('latest')) DAY) END,\n    (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)\n  ) AS week_start\n)\n, f AS (\n  SELECT s.*\n  FROM ops_report.v_weekly_summary s\n  JOIN sel ON s.week_start = sel.week_start\n  WHERE (COALESCE(NULLIF('全部', ''), '全部') = '全部' OR s.site_code = '全部' OR s.site_name = '全部')\n    AND (COALESCE(NULLIF('全部', ''), '全部') = '全部' OR s.team_code = '全部' OR s.team_name = '全部')\n),\ngrp AS (\n  SELECT 0 AS sort_group, 0 AS sort_order, '全体' AS sort_name, '全体' AS grp,\n         COALESCE(SUM(open_at_start), 0) AS open_start, COALESCE(SUM(new_tickets), 0) AS new_cnt,\n         COALESCE(SUM(resolved_count), 0) AS res_cnt, COALESCE(SUM(reopened_count), 0) AS reo_cnt,\n         COALESCE(SUM(open_at_end), 0) AS open_end, COALESCE(SUM(first_reply_met), 0) AS met,\n         COALESCE(SUM(first_reply_due), 0) AS due\n  FROM f\n  UNION ALL\n  SELECT 1, MIN(site_order), MIN(site_name), CONCAT('站点：', site_name),\n         SUM(open_at_start), SUM(new_tickets), SUM(resolved_count), SUM(reopened_count), SUM(open_at_end),\n         SUM(first_reply_met), SUM(first_reply_due)\n  FROM f GROUP BY site_code, site_name\n  UNION ALL\n  SELECT 2, MIN(team_order), MIN(team_name), CONCAT('团队：', team_name),\n         SUM(open_at_start), SUM(new_tickets), SUM(resolved_count), SUM(reopened_count), SUM(open_at_end),\n         SUM(first_reply_met), SUM(first_reply_due)\n  FROM f GROUP BY team_code, team_name\n)\nSELECT grp AS `分组`, open_start AS `期初`, new_cnt AS `新增`, res_cnt AS `解决次数`, reo_cnt AS `重开次数`,\n       open_end AS `期末`, (open_start + new_cnt - res_cnt + reo_cnt) AS `计算期末`,\n       (open_end - (open_start + new_cnt - res_cnt + reo_cnt)) AS `差异`,\n       CASE WHEN open_end = open_start + new_cnt - res_cnt + reo_cnt THEN '是' ELSE '否' END AS `是否通过`,\n       met AS `达标分子`, due AS `到期分母`,\n       CASE WHEN due = 0 THEN '暂无到期样本' ELSE CONCAT(FORMAT(ROUND(met * 100.0 / due, 2), 2), '%') END AS `首响达标率`\nFROM grp\nORDER BY sort_group, sort_order, sort_name",
+      "params": {
+        "week": "latest",
+        "site": "全部",
+        "team": "全部"
+      },
+      "resolved": {
+        "week_start": "2026-07-20",
+        "week_label": "2026-07-20~2026-07-26",
+        "is_complete": false,
+        "period_end_local": "2026-07-20 00:00",
+        "week_is_partial": true
+      },
+      "explain": {
+        "columns": [
+          "id",
+          "select_type",
+          "table",
+          "partitions",
+          "type",
+          "possible_keys",
+          "key",
+          "key_len",
+          "ref",
+          "rows",
+          "filtered",
+          "Extra"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "<derived2>",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 21,
+            "filtered": 100.0,
+            "Extra": "Using filesort"
+          },
+          {
+            "id": 2,
+            "select_type": "DERIVED",
+            "table": "<derived4>",
+            "partitions": null,
+            "type": "system",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 2,
+            "select_type": "DERIVED",
+            "table": "<derived15>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key0>",
+            "key": "<auto_key0>",
+            "key_len": "3",
+            "ref": "const",
+            "rows": 10,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary"
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "<derived16>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key2>",
+            "key": "<auto_key2>",
+            "key_len": "9",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "eq_ref",
+            "possible_keys": "PRIMARY,ix_period_week",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "s",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "t",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 15,
+            "select_type": "DERIVED",
+            "table": "wt",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 3327,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 16,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 16,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 17,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          },
+          {
+            "id": 4,
+            "select_type": "DERIVED",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 5,
+            "select_type": "SUBQUERY",
+            "table": "<derived18>",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 18,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 18,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 19,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          },
+          {
+            "id": 6,
+            "select_type": "UNION",
+            "table": "<derived4>",
+            "partitions": null,
+            "type": "system",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary"
+          },
+          {
+            "id": 6,
+            "select_type": "UNION",
+            "table": "<derived20>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key0>",
+            "key": "<auto_key0>",
+            "key_len": "3",
+            "ref": "const",
+            "rows": 10,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary"
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "<derived21>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key2>",
+            "key": "<auto_key2>",
+            "key_len": "9",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "eq_ref",
+            "possible_keys": "PRIMARY,ix_period_week",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "s",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "t",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 20,
+            "select_type": "DERIVED",
+            "table": "wt",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 3327,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 21,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 21,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 22,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          },
+          {
+            "id": 10,
+            "select_type": "UNION",
+            "table": "<derived4>",
+            "partitions": null,
+            "type": "system",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary"
+          },
+          {
+            "id": 10,
+            "select_type": "UNION",
+            "table": "<derived25>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key0>",
+            "key": "<auto_key0>",
+            "key_len": "3",
+            "ref": "const",
+            "rows": 10,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary"
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "<derived26>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key2>",
+            "key": "<auto_key2>",
+            "key_len": "9",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "eq_ref",
+            "possible_keys": "PRIMARY,ix_period_week",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "s",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "t",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using join buffer (hash join)"
+          },
+          {
+            "id": 25,
+            "select_type": "DERIVED",
+            "table": "wt",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
+            "rows": 3327,
+            "filtered": 100.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 26,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 26,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 27,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          }
+        ],
+        "role": "ops_migrate",
+        "note": "EXPLAIN 以 ops_migrate 执行：bi_reader 仅被授予 ops_report 视图 SELECT，对视图底层表 EXPLAIN 报 ERROR 1345；同 SQL/实例/快照"
+      },
+      "explain_analyze": {
+        "available": true,
+        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=6.21..6.21 rows=1) (actual time=1568..1568 rows=7 loops=1)\n    -> Table scan on grp  (cost=6.11..6.11 rows=1) (actual time=1568..1568 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=3.6..3.6 rows=1) (actual time=1568..1568 rows=7 loops=1)\n            -> Aggregate: sum(ops_report.s.first_reply_due), sum(ops_report.s.first_reply_met), sum(ops_report.s.open_at_end), sum(ops_report.s.reopened_count), sum(ops_report.s.resolved_count), sum(ops_report.s.new_tickets), sum(ops_report.s.open_at_start)  (cost=3.5..3.5 rows=1) (actual time=482..482 rows=1 loops=1)\n                -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=482..482 rows=9 loops=1)\n                    -> Materialize  (cost=0..0 rows=0) (actual time=482..482 rows=81 loops=1)\n                        -> Table scan on <temporary>  (actual time=481..481 rows=81 loops=1)\n                            -> Aggregate using temporary table  (actual time=481..481 rows=81 loops=1)\n                                -> Nested loop left join  (cost=3020 rows=29948) (actual time=0.149..264 rows=47271 loops=1)\n                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.14..0.275 rows=81 loops=1)\n                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0021..0.0079 rows=3 loops=1)\n                                        -> Hash\n                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.125..0.129 rows=27 loops=1)\n                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0039..0.0047 rows=3 loops=1)\n                                                -> Hash\n                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.101..0.112 rows=9 loops=1)\n                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.0974..0.0995 rows=9 loops=1)\n                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.0969..0.0988 rows=9 loops=1)\n                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0957..0.0957 rows=9 loops=1)\n                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0065..0.0076 rows=9 loops=1)\n                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00372..0.00377 rows=1 loops=9)\n                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00156..0.00294 rows=9 loops=9)\n                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00118..0.00122 rows=1 loops=9)\n                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00103..0.00106 rows=1 loops=9)\n                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=39.5 rows=3328) (actual time=2.06..3.23 rows=583 loops=81)\n                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=39.5 rows=3328) (actual time=0.0701..2.69 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=541..541 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=541..541 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=541..541 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=541..541 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=541..541 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=541..541 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3020 rows=29948) (actual time=0.332..304 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.315..0.472 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0048..0.012 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.276..0.281 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.007..0.0086 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.214..0.232 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.208..0.212 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.207..0.209 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.204..0.204 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0342..0.0362 rows=9 loops=1)\n                                                                        -> Select #22 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00736..0.00741 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00313..0.00572 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00198..0.00204 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00177..0.00178 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=39.5 rows=3328) (actual time=2.4..3.71 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=39.5 rows=3328) (actual time=0.0828..3.1 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=545..545 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=545..545 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=545..545 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=545..545 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=545..545 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=545..545 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3020 rows=29948) (actual time=0.206..292 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.191..0.341 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0036..0.0107 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.167..0.171 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0048..0.0056 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.126..0.137 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.121..0.124 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.12..0.122 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.119..0.119 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0155..0.0166 rows=9 loops=1)\n                                                                        -> Select #27 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00404..0.00404 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00167..0.00314 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00123..0.00128 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00108..0.0011 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=39.5 rows=3328) (actual time=2.19..3.57 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=39.5 rows=3328) (actual time=0.0795..2.96 rows=5246 loops=81)\n",
+        "role": "ops_migrate",
+        "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
+      },
+      "explain_json": {
+        "available": true,
+        "json_bytes": 83164,
+        "top_level_keys": [
+          "query_block"
+        ],
+        "query_cost": "25.86",
+        "operations": [
+          {
+            "path": "query_block.ordering_operation",
+            "kind": "ordering_operation",
+            "using_filesort": true,
+            "using_temporary_table": null,
+            "sort_cost": "21.00",
+            "cost_info": {
+              "sort_cost": "21.00"
+            }
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation",
+            "kind": "grouping_operation",
+            "using_filesort": false,
+            "using_temporary_table": true,
+            "sort_cost": null,
+            "cost_info": {}
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation",
+            "kind": "grouping_operation",
+            "using_filesort": false,
+            "using_temporary_table": true,
+            "sort_cost": null,
+            "cost_info": {}
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation",
+            "kind": "grouping_operation",
+            "using_filesort": false,
+            "using_temporary_table": true,
+            "sort_cost": null,
+            "cost_info": {}
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation",
+            "kind": "grouping_operation",
+            "using_filesort": false,
+            "using_temporary_table": true,
+            "sort_cost": null,
+            "cost_info": {}
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation",
+            "kind": "grouping_operation",
+            "using_filesort": false,
+            "using_temporary_table": true,
+            "sort_cost": null,
+            "cost_info": {}
+          }
+        ],
+        "table_node_count": 38,
+        "tables": [
+          {
+            "path": "query_block.ordering_operation",
+            "table_name": "grp",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 21,
+            "rows_produced_per_join": 21,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.76",
+            "eval_cost": "2.10",
+            "prefix_cost": "4.86",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[0]",
+            "table_name": "sel",
+            "access_type": "system",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block",
+            "table_name": "wd0",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.61",
+            "eval_cost": "0.90",
+            "prefix_cost": "3.51",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1]",
+            "table_name": "s",
+            "access_type": "ref",
+            "key": "<auto_key0>",
+            "possible_keys": [
+              "<auto_key0>"
+            ],
+            "key_length": "3",
+            "rows_examined_per_scan": 10,
+            "rows_produced_per_join": 10,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.50",
+            "eval_cost": "1.00",
+            "prefix_cost": "3.50",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1]",
+            "table_name": "wd",
+            "access_type": "ref",
+            "key": "<auto_key2>",
+            "possible_keys": [
+              "<auto_key2>"
+            ],
+            "key_length": "9",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.35",
+            "attached_condition": "((`ops_report`.`wd`.`snapshot_version` is not null) and (`ops_report`.`wd`.`week_start` is not null))",
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[2]",
+            "table_name": "p",
+            "access_type": "eq_ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_period_week"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.70",
+            "attached_condition": "(`ops_dw`.`p`.`snapshot_version` = '3')",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[3]",
+            "table_name": "s",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 3,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.30",
+            "prefix_cost": "1.25",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[4]",
+            "table_name": "t",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "2.40",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[0].query_block.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[5]",
+            "table_name": "wt",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_weekly_ticket_followup",
+              "ix_weekly_ticket_summary",
+              "ix_weekly_ticket_pending",
+              "fk_wt_site",
+              "fk_wt_team"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 3327,
+            "rows_produced_per_join": 29948,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "22.55",
+            "eval_cost": "2994.81",
+            "prefix_cost": "3019.77",
+            "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[0]",
+            "table_name": "sel",
+            "access_type": "system",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1]",
+            "table_name": "s",
+            "access_type": "ref",
+            "key": "<auto_key0>",
+            "possible_keys": [
+              "<auto_key0>"
+            ],
+            "key_length": "3",
+            "rows_examined_per_scan": 10,
+            "rows_produced_per_join": 10,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.50",
+            "eval_cost": "1.00",
+            "prefix_cost": "3.50",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1]",
+            "table_name": "wd",
+            "access_type": "ref",
+            "key": "<auto_key2>",
+            "possible_keys": [
+              "<auto_key2>"
+            ],
+            "key_length": "9",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.35",
+            "attached_condition": "((`ops_report`.`wd`.`snapshot_version` is not null) and (`ops_report`.`wd`.`week_start` is not null))",
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[2]",
+            "table_name": "p",
+            "access_type": "eq_ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_period_week"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.70",
+            "attached_condition": "(`ops_dw`.`p`.`snapshot_version` = '3')",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[3]",
+            "table_name": "s",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 3,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.30",
+            "prefix_cost": "1.25",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[4]",
+            "table_name": "t",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "2.40",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[1].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[5]",
+            "table_name": "wt",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_weekly_ticket_followup",
+              "ix_weekly_ticket_summary",
+              "ix_weekly_ticket_pending",
+              "fk_wt_site",
+              "fk_wt_team"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 3327,
+            "rows_produced_per_join": 29948,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "22.55",
+            "eval_cost": "2994.81",
+            "prefix_cost": "3019.77",
+            "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[0]",
+            "table_name": "sel",
+            "access_type": "system",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1]",
+            "table_name": "s",
+            "access_type": "ref",
+            "key": "<auto_key0>",
+            "possible_keys": [
+              "<auto_key0>"
+            ],
+            "key_length": "3",
+            "rows_examined_per_scan": 10,
+            "rows_produced_per_join": 10,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.50",
+            "eval_cost": "1.00",
+            "prefix_cost": "3.50",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1]",
+            "table_name": "wd",
+            "access_type": "ref",
+            "key": "<auto_key2>",
+            "possible_keys": [
+              "<auto_key2>"
+            ],
+            "key_length": "9",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.35",
+            "attached_condition": "((`ops_report`.`wd`.`snapshot_version` is not null) and (`ops_report`.`wd`.`week_start` is not null))",
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[2]",
+            "table_name": "p",
+            "access_type": "eq_ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_period_week"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.70",
+            "attached_condition": "(`ops_dw`.`p`.`snapshot_version` = '3')",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[3]",
+            "table_name": "s",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 3,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.30",
+            "prefix_cost": "1.25",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[4]",
+            "table_name": "t",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "2.40",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.table.materialized_from_subquery.query_block.union_result.query_specifications[2].query_block.grouping_operation.nested_loop[1].table.materialized_from_subquery.query_block.grouping_operation.nested_loop[5]",
+            "table_name": "wt",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_weekly_ticket_followup",
+              "ix_weekly_ticket_summary",
+              "ix_weekly_ticket_pending",
+              "fk_wt_site",
+              "fk_wt_team"
+            ],
+            "key_length": "11",
+            "rows_examined_per_scan": 3327,
+            "rows_produced_per_join": 29948,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "22.55",
+            "eval_cost": "2994.81",
+            "prefix_cost": "3019.77",
+            "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
+            "materialized_from_subquery": false
+          }
+        ],
+        "raw_json_omitted": true,
+        "note": "仅保留 EXPLAIN FORMAT=JSON 紧凑摘要（表节点/索引/行估计/成本/排序与临时表标志）；原文未落盘，可在同实例重跑获取"
+      },
+      "row_count": 7,
+      "checksum": {
+        "sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
+        "algorithm": "SHA-256 over canonical JSON (ensure_ascii=False, separators=(',',':')) of ordered result rows as list of column-value lists (UTF-8)",
+        "numeric_sums": {
+          "all_group": {
+            "期初": 4180,
+            "新增": 1,
+            "解决次数": 0,
+            "重开次数": 0,
+            "期末": 4181,
+            "计算期末": 4181,
+            "差异": 0,
+            "达标分子": 0,
+            "到期分母": 0
+          },
+          "sum_over_rows": {
+            "期初": 12540,
+            "新增": 3,
+            "解决次数": 0,
+            "重开次数": 0,
+            "期末": 12543,
+            "计算期末": 12543,
+            "差异": 0,
+            "达标分子": 0,
+            "到期分母": 0
+          },
+          "by_group": {
+            "全体": {
+              "期初": 4180,
+              "新增": 1,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 4181,
+              "计算期末": 4181,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "站点：华东站点": {
+              "期初": 1427,
+              "新增": 1,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1428,
+              "计算期末": 1428,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "站点：华南站点": {
+              "期初": 1370,
+              "新增": 0,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1370,
+              "计算期末": 1370,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "站点：华北站点": {
+              "期初": 1383,
+              "新增": 0,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1383,
+              "计算期末": 1383,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "团队：实施一组": {
+              "期初": 1427,
+              "新增": 1,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1428,
+              "计算期末": 1428,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "团队：实施二组": {
+              "期初": 1384,
+              "新增": 0,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1384,
+              "计算期末": 1384,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            },
+            "团队：实施三组": {
+              "期初": 1369,
+              "新增": 0,
+              "解决次数": 0,
+              "重开次数": 0,
+              "期末": 1369,
+              "计算期末": 1369,
+              "差异": 0,
+              "达标分子": 0,
+              "到期分母": 0
+            }
+          },
+          "note": "all_group=全体行数值（核对 expected 用）；sum_over_rows=7 行合计（含全体+站点+团队，仅完整性校验，非业务口径）；by_group=逐组数值"
+        },
+        "first_row": {
+          "分组": "全体",
+          "期初": 4180,
+          "新增": 1,
+          "解决次数": 0,
+          "重开次数": 0,
+          "期末": 4181,
+          "计算期末": 4181,
+          "差异": 0,
+          "是否通过": "是",
+          "达标分子": 0,
+          "到期分母": 0,
+          "首响达标率": "暂无到期样本"
+        },
+        "last_row": {
+          "分组": "团队：实施三组",
+          "期初": 1369,
+          "新增": 0,
+          "解决次数": 0,
+          "重开次数": 0,
+          "期末": 1369,
+          "计算期末": 1369,
+          "差异": 0,
+          "是否通过": "是",
+          "达标分子": 0,
+          "到期分母": 0,
+          "首响达标率": "暂无到期样本"
+        }
+      },
+      "verification": {
+        "status": "pass",
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "checks": [
+          {
+            "name": "返回行数 == 7（全体 + 3 站点 + 3 团队）",
+            "ok": true,
+            "expected": 7,
+            "actual": 7
+          },
+          {
+            "name": "首行分组 == 全体",
+            "ok": true,
+            "expected": "全体",
+            "actual": "全体"
+          },
+          {
+            "name": "站点行（第 2-4 行）覆盖 expected 的 3 个站点",
+            "ok": true,
+            "expected": [
+              "站点：华东站点",
+              "站点：华北站点",
+              "站点：华南站点"
+            ],
+            "actual": [
+              "站点：华东站点",
+              "站点：华南站点",
+              "站点：华北站点"
+            ]
+          },
+          {
+            "name": "团队行（第 5-7 行）为 3 行且以 团队： 开头",
+            "ok": true,
+            "expected": 3,
+            "actual": [
+              "团队：实施一组",
+              "团队：实施二组",
+              "团队：实施三组"
+            ]
+          },
+          {
+            "name": "全体 期初/新增/解决次数/重开次数/期末 == expected",
+            "ok": true,
+            "expected": [
+              4180,
+              1,
+              0,
+              0,
+              4181
+            ],
+            "actual": [
+              "4180",
+              "1",
+              "0",
+              "0",
+              "4181"
+            ]
+          },
+          {
+            "name": "全体 守恒：差异 == 0 且 是否通过 == 是",
+            "ok": true,
+            "expected": {
+              "差异": 0,
+              "是否通过": "是"
+            },
+            "actual": {
+              "差异": "0",
+              "是否通过": "是"
+            }
+          },
+          {
+            "name": "全体 计算期末 == 期初+新增-解决+重开 == 期末",
+            "ok": true,
+            "expected": "4181",
+            "actual": {
+              "计算期末": "4181",
+              "期末": "4181"
+            }
+          },
+          {
+            "name": "全体 达标分子/到期分母/首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              0,
+              0,
+              "暂无到期样本"
+            ],
+            "actual": [
+              "0",
+              "0",
+              "暂无到期样本"
+            ]
+          },
+          {
+            "name": "站点 华东站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              1427,
+              1,
+              0,
+              0,
+              1428
+            ],
+            "actual": [
+              "1427",
+              "1",
+              "0",
+              "0",
+              "1428"
+            ]
+          },
+          {
+            "name": "站点 华东站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华东站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              0,
+              0,
+              "暂无到期样本"
+            ],
+            "actual": [
+              "0",
+              "0",
+              "暂无到期样本"
+            ]
+          },
+          {
+            "name": "站点 华南站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              1370,
+              0,
+              0,
+              0,
+              1370
+            ],
+            "actual": [
+              "1370",
+              "0",
+              "0",
+              "0",
+              "1370"
+            ]
+          },
+          {
+            "name": "站点 华南站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华南站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              0,
+              0,
+              "暂无到期样本"
+            ],
+            "actual": [
+              "0",
+              "0",
+              "暂无到期样本"
+            ]
+          },
+          {
+            "name": "站点 华北站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              1383,
+              0,
+              0,
+              0,
+              1383
+            ],
+            "actual": [
+              "1383",
+              "0",
+              "0",
+              "0",
+              "1383"
+            ]
+          },
+          {
+            "name": "站点 华北站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华北站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              0,
+              0,
+              "暂无到期样本"
+            ],
+            "actual": [
+              "0",
+              "0",
+              "暂无到期样本"
+            ]
+          },
+          {
+            "name": "站点合计 == 全体 期初",
+            "ok": true,
+            "expected": "4180",
+            "actual": "4180"
+          },
+          {
+            "name": "站点合计 == 全体 新增",
+            "ok": true,
+            "expected": "1",
+            "actual": "1"
+          },
+          {
+            "name": "站点合计 == 全体 解决次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "站点合计 == 全体 重开次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "站点合计 == 全体 期末",
+            "ok": true,
+            "expected": "4181",
+            "actual": "4181"
+          },
+          {
+            "name": "站点合计 == 全体 达标分子",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "站点合计 == 全体 到期分母",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队合计 == 全体 期初",
+            "ok": true,
+            "expected": "4180",
+            "actual": "4180"
+          },
+          {
+            "name": "团队合计 == 全体 新增",
+            "ok": true,
+            "expected": "1",
+            "actual": "1"
+          },
+          {
+            "name": "团队合计 == 全体 解决次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队合计 == 全体 重开次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队合计 == 全体 期末",
+            "ok": true,
+            "expected": "4181",
+            "actual": "4181"
+          },
+          {
+            "name": "团队合计 == 全体 达标分子",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队合计 == 全体 到期分母",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队行 团队：实施一组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "团队行 团队：实施二组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "团队行 团队：实施三组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          }
+        ]
+      },
+      "timings_ms": [
+        1392.07,
+        1845.49,
+        1977.58,
+        1875.79,
+        1639.95
+      ],
+      "warmup_ms": 1340.83,
+      "stats": {
+        "runs": 5,
+        "avg": 1746.18,
+        "median": 1845.49,
+        "min": 1392.07,
+        "max": 1977.58,
+        "stdev": 232.86
+      },
+      "session_status_delta": {
+        "ms": 1599.87,
+        "delta": {
+          "Innodb_rows_read": 1275309,
+          "Handler_read_key": 142162,
+          "Handler_read_next": 1275273,
+          "Handler_read_rnd_next": 299,
+          "Handler_read_first": 6,
+          "Created_tmp_tables": 14,
+          "Sort_scan": 1,
+          "Sort_rows": 7,
+          "Select_scan": 4,
+          "Select_full_join": 6,
+          "Questions": 2
+        },
+        "role": "bi_reader",
+        "note": "单次执行；同一 bi_reader 会话前后 SHOW SESSION STATUS 差值；Handler_read_*/Created_tmp_*/Sort_*/Select_* 为会话级计数，Innodb_rows_read 为 InnoDB 全局计数（同实例其他会话的行读也会计入，仅作量级参考）；不计入 timings_ms"
+      },
+      "result_consistency": {
+        "all_runs_same_sha256": true,
+        "run_sha256": [
+          "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
+          "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
+          "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
+          "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
+          "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366"
+        ]
+      },
+      "indexes_used": [
+        {
+          "explain_table": "ps",
+          "alias_role": "已发布快照指针",
+          "underlying_table": "ops_dw.published_snapshot",
+          "index": "PRIMARY",
+          "index_columns": null,
+          "access_type": "const",
+          "key_len": "1",
+          "rows_est": 1,
+          "possible_keys": "PRIMARY,fk_published_snapshot",
+          "extra": "Using temporary"
+        },
+        {
+          "explain_table": "p",
+          "alias_role": "物化周维度",
+          "underlying_table": "ops_dw.weekly_period",
+          "index": "PRIMARY",
+          "index_columns": [
+            "snapshot_version",
+            "week_start"
+          ],
+          "access_type": "eq_ref",
+          "key_len": "11",
+          "rows_est": 1,
+          "possible_keys": "PRIMARY,ix_period_week",
+          "extra": "Using where; Using index"
+        },
+        {
+          "explain_table": "wt",
+          "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
+          "underlying_table": "ops_dw.weekly_ticket",
+          "index": "PRIMARY",
+          "index_columns": [
+            "snapshot_version",
+            "week_start",
+            "source",
+            "ticket_id"
+          ],
+          "access_type": "ref",
+          "key_len": "11",
+          "rows_est": 3327,
+          "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+          "extra": "Using where"
+        },
+        {
+          "explain_table": "p",
+          "alias_role": "物化周维度",
+          "underlying_table": "ops_dw.weekly_period",
+          "index": "PRIMARY",
+          "index_columns": [
+            "snapshot_version",
+            "week_start"
+          ],
+          "access_type": "ref",
+          "key_len": "8",
+          "rows_est": 9,
+          "possible_keys": "PRIMARY",
+          "extra": null
+        },
+        {
+          "explain_table": "w2",
+          "alias_role": "is_latest 相关子查询",
+          "underlying_table": "ops_report.v_week_dim",
+          "index": "PRIMARY",
+          "index_columns": null,
+          "access_type": "ref",
+          "key_len": "8",
+          "rows_est": 5,
+          "possible_keys": "PRIMARY",
+          "extra": "Using index"
+        }
+      ],
+      "findings": [
+        {
+          "query": "Q1",
+          "severity": "medium",
+          "area": "冗余执行：f 视图被 3 路 UNION ALL 各评估一次",
+          "observation": "S1 的 f CTE 是 ops_report.v_weekly_summary 的单周筛选，但 grp 的 3 个 UNION ALL 分支各自引用 f，MySQL 对 f 的视图评估重复 3 次（EXPLAIN 中 id=15/20/25 三组派生表各自物化 81 桶视图并各扫 wt rows_est=3327；EXPLAIN ANALYZE 每组 Materialize 81 行、Nested loop left join 实际约 4.7 万行）；单次视图评估+分组约 0.45-0.7s（单 base 探针实测），3 次叠加即构成约 1.5-2.0s 基线（本次 5 次中位数 1845 ms、范围 1.39-1.98s）。会话级计数 Handler_read_next=1275273（≈3× 单周 425k）、Select_scan=4；Innodb_rows_read（全局计数）=1275309，含实例其他会话并发，仅作量级参考。",
+          "evidence": {
+            "q1_median_ms": 1845.49,
+            "q1_warmup_ms": 1340.83,
+            "session_status_delta": {
+              "Innodb_rows_read": 1275309,
+              "Handler_read_next": 1275273,
+              "Handler_read_key": 142162,
+              "Created_tmp_tables": 14,
+              "Select_scan": 4
+            },
+            "probe_p1_latest_median_ms": 582.74,
+            "probe_p1_latest_speedup": 3.17,
+            "probe_p1_full_median_ms": 526.35,
+            "probe_p1_full_speedup": 2.87,
+            "probe_result_equal": true
+          },
+          "recommendation": "把 f 改为单次评估（单 base 聚合），grp 三路只做轻量输出；探针 V7 在 latest 周中位数约 582.7 ms（约 3.17×），06-08 完整周约 526.4 ms（约 2.87×），结果均与原 S1 逐行逐列一致。",
+          "expected_gain": "latest 约 3.17×（≈1.85s → ≈0.58s）；显式完整周配合下推约 56.92×（见下一条）",
+          "cost": "仅改 sql/cards/S1_conservation.sql 的 SQL 结构；不改 schema/索引/视图/卡片参数；需重跑夹具校验。"
+        },
+        {
+          "query": "Q1",
+          "severity": "medium",
+          "area": "周过滤未下推进视图：sel JOIN + 标量子查询/CASE 使 v_weekly_summary 全量 81 桶物化",
+          "observation": "sel JOIN 让优化器无法把 s.week_start 常量下推到视图内部；无论 week=latest 还是显式日期，视图都按全部 9 周 × 9 站点/团队组合物化后再过滤（EXPLAIN ANALYZE 显示 Materialize 81 行、Nested loop left join 实际扫描约 4.7 万行 weekly_ticket 级数据）。显式周时 S1 的 CASE/标量子查询谓词同样无法下推。",
+          "evidence": {
+            "q1_explain_derived_rows": 21,
+            "q1_wt_index": {
+              "explain_table": "wt",
+              "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
+              "underlying_table": "ops_dw.weekly_ticket",
+              "index": "PRIMARY",
+              "index_columns": [
+                "snapshot_version",
+                "week_start",
+                "source",
+                "ticket_id"
+              ],
+              "access_type": "ref",
+              "key_len": "11",
+              "rows_est": 3327,
+              "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+              "extra": "Using where"
+            },
+            "q1_explain_analyze_available": true,
+            "probe_p2_latest_median_ms": 463.62,
+            "probe_p2_latest_speedup": 3.98,
+            "probe_p2_full_median_ms": 26.53,
+            "probe_p2_full_speedup": 56.92,
+            "probe_p2_full_result_equal": true,
+            "baseline_full_week_single_run_ms": 1510.18,
+            "probe_p2_full_wt_explain": {
+              "type": "ref",
+              "key": "PRIMARY",
+              "key_len": "11",
+              "rows_est": 3327,
+              "rows_est_note": "优化器估计（非实际行数）",
+              "extra": "Using where",
+              "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+            },
+            "probe_p1_full_wt_explain": {
+              "type": "ref",
+              "key": "PRIMARY",
+              "key_len": "11",
+              "rows_est": 3327,
+              "rows_est_note": "优化器估计（非实际行数）",
+              "extra": "Using where",
+              "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+            }
+          },
+          "recommendation": "显式周：把周谓词写成可下推的 DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) 字面量表达式（OR 形式 V10），06-08 完整周从约 1510.2 ms 降到约 26.5 ms（约 56.92×）。latest：V10 约 463.6 ms（约 3.98×）、V7 约 582.7 ms（约 3.17×），二者差异在实例噪声内。推荐统一采用 V10（一套 SQL 同时覆盖 latest 与显式周；显式周收益极大，latest 与 V7 同量级、多次采集互有高低）；若只关心 latest 且希望结构最简/稳定，V7 为备选；两段式（应用层先解析 latest 为具体周）为备选方案。两种探针结果均与原 S1 逐行一致。",
+          "expected_gain": "显式完整周约 56.92×（≈1.51s → ≈0.03s）；latest 约 3.2-4.0×（≈1.85s → ≈0.46-0.58s）",
+          "cost": "仅 S1 卡片 SQL 重写；若做两段式（应用层预解析 latest）需改卡片参数绑定（备选，不在本轮范围）。"
+        },
+        {
+          "query": "Q1",
+          "severity": "low",
+          "area": "视图内 weekly_ticket 的索引选择与中间结果物化（次要）",
+          "observation": "视图在 81 桶全量评估时 weekly_ticket 走 PRIMARY 前缀 (snapshot_version, week_start)（完整列 snapshot_version, week_start, source, ticket_id；EXPLAIN: ref, key_len=11, rows_est=3327）再按 site/team 过滤；已存在的 ix_weekly_ticket_summary 未被选中。早前同实例 inline 等价索引提示实验显示强制 ix_weekly_ticket_summary 对 81 桶视图级 JOIN 仅约 20% 收益（200ms → 158ms），远小于消除 3× 冗余与周下推的收益。",
+          "evidence": {
+            "q1_wt_index": {
+              "explain_table": "wt",
+              "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
+              "underlying_table": "ops_dw.weekly_ticket",
+              "index": "PRIMARY",
+              "index_columns": [
+                "snapshot_version",
+                "week_start",
+                "source",
+                "ticket_id"
+              ],
+              "access_type": "ref",
+              "key_len": "11",
+              "rows_est": 3327,
+              "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+              "extra": "Using where"
+            },
+            "existing_indexes_weekly_ticket": [
+              "PRIMARY(snapshot_version,week_start,source,ticket_id)",
+              "fk_wt_site(site_code)",
+              "fk_wt_team(team_code)",
+              "ix_weekly_ticket_followup(snapshot_version,week_start,is_overdue_unreplied,site_code,team_code,priority)",
+              "ix_weekly_ticket_pending(snapshot_version,week_start,is_first_reply_pending,site_code,team_code)",
+              "ix_weekly_ticket_summary(snapshot_version,week_start,site_code,team_code)"
+            ]
+          },
+          "recommendation": "本轮不改视图/索引；现有 ix_weekly_ticket_summary 已覆盖 Q2，Q1 的 20% 级索引收益不值得引入视图变更与回归风险。若未来数据量 ×10 再评估。",
+          "expected_gain": "约 20%（次要，非本轮建议）",
+          "cost": "需改视图定义并回归，收益有限"
+        },
+        {
+          "query": "Q1",
+          "severity": "info",
+          "area": "临时表与排序",
+          "observation": "S1 每次执行创建约 14 个临时表（3 路 CTE 分支 + 视图物化），无落盘临时文件迹象（Created_tmp_disk_tables=0）；结果仅 7 行，最终排序开销可忽略。",
+          "evidence": {
+            "session_status_delta": {
+              "Created_tmp_tables": 14,
+              "Sort_rows": 7
+            },
+            "rows": 7
+          },
+          "recommendation": "无需单独处理；S1 重写后临时表数量会显著下降。",
+          "expected_gain": "随重写自然减少",
+          "cost": "无"
+        }
+      ]
+    },
+    {
+      "id": "Q2-F2-followup-list",
+      "title": "跟进清单（F2）：期末开放工单明细（含超时未响应口径）",
+      "purpose": "跟进清单核心读路径：按周读取 v_followup_list 全部期末开放工单（4181 行；其中超时未响应 1473 行、待定 1 行），含 weekly_ticket 索引过滤、文本格式化与 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC。",
+      "source": {
+        "file": "sql/cards/F2_open_at_end_list.sql",
+        "card": "F2",
+        "sha256": "3c9616ed706e947f7fcce9d4b0ecc99dfac7706230487ad435fd2cb9f3848665",
+        "variables": [
+          "{{week}}",
+          "{{site}}",
+          "{{team}}"
+        ]
+      },
+      "sql": "-- F2 期末开放工单\n-- F2：周末状态为开放的工单（含结转与本周新增/重开未解决）；不只是超时未响应清单。\n-- Variables: 'latest' (YYYY-MM-DD any day of week, empty/latest = latest week), '全部' (全部 or code/name), '全部' (全部 or code/name)\n\nWITH sel AS (\n  SELECT COALESCE(\n    CASE WHEN COALESCE(NULLIF('latest', ''), 'latest') IN ('', 'latest') THEN NULL\n         ELSE DATE_SUB(DATE('latest'), INTERVAL WEEKDAY(DATE('latest')) DAY) END,\n    (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)\n  ) AS week_start\n)\nSELECT f.ticket_code AS `工单代号`, f.site_name AS `站点`, f.team_name AS `团队`, f.priority AS `优先级`,\n       f.created_local AS `创建时间`, f.due_local AS `到期时间`, f.first_reply_local AS `首响时间`,\n       f.has_reply_text AS `是否已响应`, f.last_status_text AS `最后状态`, f.backlog_age_text AS `积压时长`,\n       f.is_overdue_text AS `是否超时未响应`,\n       CASE WHEN f.is_first_reply_pending = 1 THEN '是' ELSE '否' END AS `是否待定`\nFROM ops_report.v_followup_list f\nJOIN sel ON f.week_start = sel.week_start\nWHERE 1 = 1\n  AND (COALESCE(NULLIF('全部', ''), '全部') = '全部' OR f.site_code = '全部' OR f.site_name = '全部')\n  AND (COALESCE(NULLIF('全部', ''), '全部') = '全部' OR f.team_code = '全部' OR f.team_name = '全部')\nORDER BY f.priority ASC, f.backlog_age_minutes DESC, f.ticket_code ASC",
+      "params": {
+        "week": "latest",
+        "site": "全部",
+        "team": "全部"
+      },
+      "resolved": {
+        "week_start": "2026-07-20",
+        "week_label": "2026-07-20~2026-07-26",
+        "is_complete": false,
+        "period_end_local": "2026-07-20 00:00",
+        "week_is_partial": true
+      },
+      "explain": {
+        "columns": [
+          "id",
+          "select_type",
+          "table",
+          "partitions",
+          "type",
+          "possible_keys",
+          "key",
+          "key_len",
+          "ref",
+          "rows",
+          "filtered",
+          "Extra"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "<derived2>",
+            "partitions": null,
+            "type": "system",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": "Using temporary; Using filesort"
+          },
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "<derived5>",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "<auto_key0>",
+            "key": "<auto_key0>",
+            "key_len": "13",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "s",
+            "partitions": null,
+            "type": "index",
+            "possible_keys": "PRIMARY",
+            "key": "uq_site_name",
+            "key_len": "258",
+            "ref": null,
+            "rows": 3,
+            "filtered": 100.0,
+            "Extra": "Using index; Using join buffer (hash join)"
+          },
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "wt",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+            "key": "ix_weekly_ticket_summary",
+            "key_len": "77",
+            "ref": "const,const,ops_dw.s.site_code",
+            "rows": 1194,
+            "filtered": 10.0,
+            "Extra": "Using where"
+          },
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": "t",
+            "partitions": null,
+            "type": "eq_ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "66",
+            "ref": "ops_dw.wt.team_code",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 5,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 5,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 6,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          },
+          {
+            "id": 2,
+            "select_type": "DERIVED",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 3,
+            "select_type": "SUBQUERY",
+            "table": "<derived7>",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 7,
+            "select_type": "DERIVED",
+            "table": "ps",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY,fk_published_snapshot",
+            "key": "PRIMARY",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 7,
+            "select_type": "DERIVED",
+            "table": "p",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "const",
+            "rows": 9,
+            "filtered": 100.0,
+            "Extra": null
+          },
+          {
+            "id": 8,
+            "select_type": "DEPENDENT SUBQUERY",
+            "table": "w2",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "8",
+            "ref": "ops_dw.p.snapshot_version",
+            "rows": 5,
+            "filtered": 100.0,
+            "Extra": "Using index"
+          }
+        ],
+        "role": "ops_migrate",
+        "note": "EXPLAIN 以 ops_migrate 执行：bi_reader 仅被授予 ops_report 视图 SELECT，对视图底层表 EXPLAIN 报 ERROR 1345；同 SQL/实例/快照"
+      },
+      "explain_analyze": {
+        "available": true,
+        "text": "-> Sort: ops_report.f.`优先级`, ops_report.f.backlog_age_minutes DESC, ops_report.f.`工单代号`  (actual time=67.7..68.2 rows=4181 loops=1)\n    -> Stream results  (cost=4539 rows=3225) (actual time=0.433..47.2 rows=4181 loops=1)\n        -> Nested loop inner join  (cost=4539 rows=3225) (actual time=0.422..36.5 rows=4181 loops=1)\n            -> Nested loop inner join  (cost=4126 rows=3225) (actual time=0.417..35.1 rows=4181 loops=1)\n                -> Inner hash join (no condition)  (cost=5.35 rows=27) (actual time=0.0837..0.0985 rows=3 loops=1)\n                    -> Covering index scan on s using uq_site_name  (cost=0.55 rows=3) (actual time=0.0035..0.0085 rows=3 loops=1)\n                    -> Hash\n                        -> Index lookup on wd using <auto_key0> (snapshot_version='3', week_start='2026-07-20')  (cost=2.4..2.4 rows=1) (actual time=0.0733..0.0736 rows=1 loops=1)\n                            -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0719..0.0719 rows=9 loops=1)\n                                -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0051..0.0059 rows=9 loops=1)\n                                -> Select #6 (subquery in projection; dependent)\n                                    -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00367..0.00369 rows=1 loops=9)\n                                        -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00153..0.00291 rows=9 loops=9)\n                -> Filter: (wt.open_at_end = 1)  (cost=303 rows=119) (actual time=0.448..11.6 rows=1394 loops=3)\n                    -> Index lookup on wt using ix_weekly_ticket_summary (snapshot_version='3', week_start='2026-07-20', site_code=s.site_code)  (cost=303 rows=1195) (actual time=0.447..11.4 rows=3502 loops=3)\n            -> Single-row index lookup on t using PRIMARY (team_code=wt.team_code)  (cost=0.25 rows=1) (actual time=209e-6..229e-6 rows=1 loops=4181)\n",
+        "role": "ops_migrate",
+        "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
+      },
+      "explain_json": {
+        "available": true,
+        "json_bytes": 18073,
+        "top_level_keys": [
+          "query_block"
+        ],
+        "query_cost": "1738.92",
+        "operations": [
+          {
+            "path": "query_block.ordering_operation",
+            "kind": "ordering_operation",
+            "using_filesort": true,
+            "using_temporary_table": true,
+            "sort_cost": "358.35",
+            "cost_info": {
+              "sort_cost": "358.35"
+            }
+          }
+        ],
+        "table_node_count": 13,
+        "tables": [
+          {
+            "path": "query_block.ordering_operation.nested_loop[0]",
+            "table_name": "sel",
+            "access_type": "system",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block",
+            "table_name": "wd0",
+            "access_type": "ALL",
+            "key": null,
+            "possible_keys": null,
+            "key_length": null,
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "2.61",
+            "eval_cost": "0.90",
+            "prefix_cost": "3.51",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[0].table.materialized_from_subquery.query_block.optimized_away_subqueries[0].query_block.table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[1]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[2]",
+            "table_name": "wd",
+            "access_type": "ref",
+            "key": "<auto_key0>",
+            "possible_keys": [
+              "<auto_key0>"
+            ],
+            "key_length": "13",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.35",
+            "attached_condition": null,
+            "materialized_from_subquery": true
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[2].table.materialized_from_subquery.query_block.nested_loop[0]",
+            "table_name": "ps",
+            "access_type": "const",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY",
+              "fk_published_snapshot"
+            ],
+            "key_length": "1",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 1,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.00",
+            "eval_cost": "0.10",
+            "prefix_cost": "0.00",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[2].table.materialized_from_subquery.query_block.nested_loop[1]",
+            "table_name": "p",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 9,
+            "rows_produced_per_join": 9,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.90",
+            "prefix_cost": "1.15",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[2].table.materialized_from_subquery.query_block.select_list_subqueries[0].query_block",
+            "table_name": "w2",
+            "access_type": "ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "8",
+            "rows_examined_per_scan": 5,
+            "rows_produced_per_join": 5,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.50",
+            "prefix_cost": "0.75",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[3]",
+            "table_name": "s",
+            "access_type": "index",
+            "key": "uq_site_name",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "258",
+            "rows_examined_per_scan": 3,
+            "rows_produced_per_join": 3,
+            "filtered": "100.00",
+            "using_index": true,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "0.25",
+            "eval_cost": "0.30",
+            "prefix_cost": "0.90",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[4]",
+            "table_name": "wt",
+            "access_type": "ref",
+            "key": "ix_weekly_ticket_summary",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_weekly_ticket_followup",
+              "ix_weekly_ticket_summary",
+              "ix_weekly_ticket_pending",
+              "fk_wt_site",
+              "fk_wt_team"
+            ],
+            "key_length": "77",
+            "rows_examined_per_scan": 1194,
+            "rows_produced_per_join": 358,
+            "filtered": "10.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "895.88",
+            "eval_cost": "35.84",
+            "prefix_cost": "1255.14",
+            "attached_condition": "(`ops_dw`.`wt`.`open_at_end` = 1)",
+            "materialized_from_subquery": false
+          },
+          {
+            "path": "query_block.ordering_operation.nested_loop[5]",
+            "table_name": "t",
+            "access_type": "eq_ref",
+            "key": "PRIMARY",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key_length": "66",
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 358,
+            "filtered": "100.00",
+            "using_index": null,
+            "using_index_condition": null,
+            "using_filesort": null,
+            "using_temporary_table": null,
+            "read_cost": "89.59",
+            "eval_cost": "35.84",
+            "prefix_cost": "1380.56",
+            "attached_condition": null,
+            "materialized_from_subquery": false
+          }
+        ],
+        "raw_json_omitted": true,
+        "note": "仅保留 EXPLAIN FORMAT=JSON 紧凑摘要（表节点/索引/行估计/成本/排序与临时表标志）；原文未落盘，可在同实例重跑获取"
+      },
+      "row_count": 4181,
+      "checksum": {
+        "sha256": "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e",
+        "algorithm": "SHA-256 over canonical JSON (ensure_ascii=False, separators=(',',':')) of ordered result rows as list of column-value lists (UTF-8)",
+        "numeric_sums": {
+          "row_count": 4181,
+          "overdue_unreplied_yes": 1473,
+          "pending_yes": 1,
+          "replied_yes": 2704,
+          "by_site": {
+            "华东站点": {
+              "rows": 1428,
+              "overdue_yes": 509,
+              "pending_yes": 1
+            },
+            "华北站点": {
+              "rows": 1383,
+              "overdue_yes": 462,
+              "pending_yes": 0
+            },
+            "华南站点": {
+              "rows": 1370,
+              "overdue_yes": 502,
+              "pending_yes": 0
+            }
+          },
+          "by_priority": {
+            "P1": 2503,
+            "P2": 1678
+          }
+        },
+        "first_row": {
+          "工单代号": "helpdesk:A",
+          "站点": "华东站点",
+          "团队": "实施一组",
+          "优先级": "P1",
+          "创建时间": "2026-05-31 22:00",
+          "到期时间": "2026-05-31 23:00",
+          "首响时间": null,
+          "是否已响应": "否",
+          "最后状态": "开放",
+          "积压时长": "49天2小时0分",
+          "是否超时未响应": "是",
+          "是否待定": "否"
+        },
+        "last_row": {
+          "工单代号": "email:T-00259",
+          "站点": "华北站点",
+          "团队": "实施二组",
+          "优先级": "P2",
+          "创建时间": "2026-07-19 22:36",
+          "到期时间": "2026-07-20 02:36",
+          "首响时间": null,
+          "是否已响应": "否",
+          "最后状态": "开放",
+          "积压时长": "0天1小时23分",
+          "是否超时未响应": "否",
+          "是否待定": "否"
+        },
+        "view_count_same_week": 4181
+      },
+      "verification": {
+        "status": "pass",
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "checks": [
+          {
+            "name": "返回行数 == expected closing_open（期末开放工单数）",
+            "ok": true,
+            "expected": 4181,
+            "actual": 4181
+          },
+          {
+            "name": "v_followup_list 该周 COUNT(*) == 返回行数",
+            "ok": true,
+            "expected": 4181,
+            "actual": 4181
+          },
+          {
+            "name": "工单代号唯一（无重复行）",
+            "ok": true,
+            "expected": 4181,
+            "actual": 4181
+          },
+          {
+            "name": "是否超时未响应=是 的行数 == expected overdue_unanswered",
+            "ok": true,
+            "expected": 1473,
+            "actual": 1473
+          },
+          {
+            "name": "是否待定=是 的行数 == expected pending",
+            "ok": true,
+            "expected": 1,
+            "actual": 1
+          },
+          {
+            "name": "站点 华东站点 行数 == expected closing_open",
+            "ok": true,
+            "expected": 1428,
+            "actual": 1428
+          },
+          {
+            "name": "站点 华东站点 超时未响应=是 行数 == expected",
+            "ok": true,
+            "expected": 509,
+            "actual": 509
+          },
+          {
+            "name": "站点 华南站点 行数 == expected closing_open",
+            "ok": true,
+            "expected": 1370,
+            "actual": 1370
+          },
+          {
+            "name": "站点 华南站点 超时未响应=是 行数 == expected",
+            "ok": true,
+            "expected": 502,
+            "actual": 502
+          },
+          {
+            "name": "站点 华北站点 行数 == expected closing_open",
+            "ok": true,
+            "expected": 1383,
+            "actual": 1383
+          },
+          {
+            "name": "站点 华北站点 超时未响应=是 行数 == expected",
+            "ok": true,
+            "expected": 462,
+            "actual": 462
+          },
+          {
+            "name": "排序：优先级非降序（priority ASC）",
+            "ok": true,
+            "expected": "non-decreasing",
+            "actual": "ok"
+          },
+          {
+            "name": "字段取值域：是否超时未响应/是否待定 ∈ {是, 否}",
+            "ok": true
+          }
+        ]
+      },
+      "timings_ms": [
+        103.59,
+        108.17,
+        86.4,
+        97.54,
+        97.16
+      ],
+      "warmup_ms": 114.2,
+      "stats": {
+        "runs": 5,
+        "avg": 98.57,
+        "median": 97.54,
+        "min": 86.4,
+        "max": 108.17,
+        "stdev": 8.19
+      },
+      "session_status_delta": {
+        "ms": 95.85,
+        "delta": {
+          "Innodb_rows_read": 10696,
+          "Handler_read_key": 31,
+          "Handler_read_next": 10691,
+          "Handler_read_rnd_next": 11,
+          "Handler_read_first": 1,
+          "Created_tmp_tables": 3,
+          "Created_tmp_files": 3,
+          "Sort_merge_passes": 4,
+          "Sort_scan": 1,
+          "Sort_rows": 4181,
+          "Select_scan": 1,
+          "Select_full_join": 1,
+          "Questions": 2
+        },
+        "role": "bi_reader",
+        "note": "单次执行；同一 bi_reader 会话前后 SHOW SESSION STATUS 差值；Handler_read_*/Created_tmp_*/Sort_*/Select_* 为会话级计数，Innodb_rows_read 为 InnoDB 全局计数（同实例其他会话的行读也会计入，仅作量级参考）；不计入 timings_ms"
+      },
+      "result_consistency": {
+        "all_runs_same_sha256": true,
+        "run_sha256": [
+          "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e",
+          "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e",
+          "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e",
+          "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e",
+          "890ff8e8a98464d84b236c4ec5700db07d06fb2295a04c1500b4c2036c92413e"
+        ]
+      },
+      "indexes_used": [
+        {
+          "explain_table": "ps",
+          "alias_role": "已发布快照指针",
+          "underlying_table": "ops_dw.published_snapshot",
+          "index": "PRIMARY",
+          "index_columns": null,
+          "access_type": "const",
+          "key_len": "1",
+          "rows_est": 1,
+          "possible_keys": "PRIMARY,fk_published_snapshot",
+          "extra": null
+        },
+        {
+          "explain_table": "s",
+          "alias_role": "站点维度",
+          "underlying_table": "ops_dw.dim_site",
+          "index": "uq_site_name",
+          "index_columns": null,
+          "access_type": "index",
+          "key_len": "258",
+          "rows_est": 3,
+          "possible_keys": "PRIMARY",
+          "extra": "Using index; Using join buffer (hash join)"
+        },
+        {
+          "explain_table": "wt",
+          "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
+          "underlying_table": "ops_dw.weekly_ticket",
+          "index": "ix_weekly_ticket_summary",
+          "index_columns": [
+            "snapshot_version",
+            "week_start",
+            "site_code",
+            "team_code"
+          ],
+          "access_type": "ref",
+          "key_len": "77",
+          "rows_est": 1194,
+          "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+          "extra": "Using where"
+        },
+        {
+          "explain_table": "t",
+          "alias_role": "团队维度",
+          "underlying_table": "ops_dw.dim_team",
+          "index": "PRIMARY",
+          "index_columns": null,
+          "access_type": "eq_ref",
+          "key_len": "66",
+          "rows_est": 1,
+          "possible_keys": "PRIMARY",
+          "extra": null
+        },
+        {
+          "explain_table": "p",
+          "alias_role": "物化周维度",
+          "underlying_table": "ops_dw.weekly_period",
+          "index": "PRIMARY",
+          "index_columns": [
+            "snapshot_version",
+            "week_start"
+          ],
+          "access_type": "ref",
+          "key_len": "8",
+          "rows_est": 9,
+          "possible_keys": "PRIMARY",
+          "extra": null
+        },
+        {
+          "explain_table": "w2",
+          "alias_role": "is_latest 相关子查询",
+          "underlying_table": "ops_report.v_week_dim",
+          "index": "PRIMARY",
+          "index_columns": null,
+          "access_type": "ref",
+          "key_len": "8",
+          "rows_est": 5,
+          "possible_keys": "PRIMARY",
+          "extra": "Using index"
+        }
+      ],
+      "findings": [
+        {
+          "query": "Q2",
+          "severity": "none",
+          "area": "计划合理：ix_weekly_ticket_summary 过滤 + 单周 4181 行排序",
+          "observation": "F2 以 ix_weekly_ticket_summary 过滤 weekly_ticket（EXPLAIN: ref, key_len=77, rows_est≈1194），派生 sel 仅 1 行、视图周过滤生效；会话级 Handler_read_next=10691、Handler_read_rnd_next=11（共约 1.07 万行）。5 次计时中位数 97.5 ms、最大 108.2 ms，远低于 500ms 阈值。",
+          "evidence": {
+            "q2_median_ms": 97.54,
+            "q2_max_ms": 108.17,
+            "q2_warmup_ms": 114.2,
+            "q2_wt_index": {
+              "explain_table": "wt",
+              "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
+              "underlying_table": "ops_dw.weekly_ticket",
+              "index": "ix_weekly_ticket_summary",
+              "index_columns": [
+                "snapshot_version",
+                "week_start",
+                "site_code",
+                "team_code"
+              ],
+              "access_type": "ref",
+              "key_len": "77",
+              "rows_est": 1194,
+              "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
+              "extra": "Using where"
+            },
+            "session_status_delta": {
+              "Innodb_rows_read": 10696,
+              "Handler_read_key": 31,
+              "Handler_read_next": 10691,
+              "Created_tmp_tables": 3,
+              "Created_tmp_files": 3,
+              "Sort_merge_passes": 4,
+              "Sort_scan": 1,
+              "Select_scan": 1
+            }
+          },
+          "recommendation": "无需额外索引/改写；保留基线。",
+          "expected_gain": null,
+          "cost": null
+        },
+        {
+          "query": "Q2",
+          "severity": "info",
+          "area": "filesort 落盘：4181 行排序产生多轮归并与临时文件（可接受）",
+          "observation": "F2 的 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC 无法走索引（backlog_age_minutes 是基于 period_end 的派生值）；EXPLAIN 顶层 Using temporary; Using filesort，会话计数每次约 3 个临时文件、Sort_merge_passes=4，说明默认 sort_buffer_size=256.0 KiB 下发生多轮归并落盘。但服务端总耗时约 97.5 ms（4181 行），可接受。",
+          "evidence": {
+            "session_status_delta": {
+              "Created_tmp_tables": 3,
+              "Created_tmp_files": 3,
+              "Sort_merge_passes": 4,
+              "Sort_scan": 1,
+              "Sort_rows": 4181,
+              "Select_scan": 1
+            },
+            "explain_top_rows": [
+              {
+                "table": "<derived2>",
+                "type": "system",
+                "key": null,
+                "rows": 1,
+                "Extra": "Using temporary; Using filesort"
+              },
+              {
+                "table": "ps",
+                "type": "const",
+                "key": "PRIMARY",
+                "rows": 1,
+                "Extra": null
+              }
+            ]
+          },
+          "recommendation": "不调 sort_buffer_size、不改查询：4MB 档探针实测收益不稳定（约 97-131ms 噪声区间），且需全局/会话级配置变更；4181 行/约 98 ms 在可接受范围。若未来单周工单量 ×10 再评估。",
+          "expected_gain": "不显著（实测噪声内）",
+          "cost": "改配置需重启/会话设置，收益不确定；本轮不改"
+        }
+      ]
+    }
+  ],
+  "supplementary": {
+    "baseline_full_week": {
+      "id": "Q1-S1-weekly-summary@full-week",
+      "title": "原 S1 在完整周 2026-06-08 的基线（单次执行；用于探针对照）",
+      "sql_ref": "Q1-S1-weekly-summary 的同一 SQL，仅 params.week=2026-06-08",
+      "params": {
+        "week": "2026-06-08",
+        "site": "全部",
+        "team": "全部"
+      },
+      "row_count": 7,
+      "single_run_ms": 1510.18,
+      "checksum": {
+        "sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9",
+        "algorithm": "SHA-256 over canonical JSON of ordered result rows (UTF-8)",
+        "numeric_sums": {
+          "all_group": {
+            "期初": 4,
+            "新增": 1759,
+            "解决次数": 1059,
+            "重开次数": 0,
+            "期末": 704,
+            "计算期末": 704,
+            "差异": 0,
+            "达标分子": 1006,
+            "到期分母": 1752
+          },
+          "sum_over_rows": {
+            "期初": 12,
+            "新增": 5277,
+            "解决次数": 3177,
+            "重开次数": 0,
+            "期末": 2112,
+            "计算期末": 2112,
+            "差异": 0,
+            "达标分子": 3018,
+            "到期分母": 5256
+          },
+          "by_group": {
+            "全体": {
+              "期初": 4,
+              "新增": 1759,
+              "解决次数": 1059,
+              "重开次数": 0,
+              "期末": 704,
+              "计算期末": 704,
+              "差异": 0,
+              "达标分子": 1006,
+              "到期分母": 1752
+            },
+            "站点：华东站点": {
+              "期初": 2,
+              "新增": 570,
+              "解决次数": 326,
+              "重开次数": 0,
+              "期末": 246,
+              "计算期末": 246,
+              "差异": 0,
+              "达标分子": 316,
+              "到期分母": 567
+            },
+            "站点：华南站点": {
+              "期初": 1,
+              "新增": 564,
+              "解决次数": 356,
+              "重开次数": 0,
+              "期末": 209,
+              "计算期末": 209,
+              "差异": 0,
+              "达标分子": 321,
+              "到期分母": 562
+            },
+            "站点：华北站点": {
+              "期初": 1,
+              "新增": 625,
+              "解决次数": 377,
+              "重开次数": 0,
+              "期末": 249,
+              "计算期末": 249,
+              "差异": 0,
+              "达标分子": 369,
+              "到期分母": 623
+            },
+            "团队：实施一组": {
+              "期初": 2,
+              "新增": 570,
+              "解决次数": 326,
+              "重开次数": 0,
+              "期末": 246,
+              "计算期末": 246,
+              "差异": 0,
+              "达标分子": 316,
+              "到期分母": 567
+            },
+            "团队：实施二组": {
+              "期初": 1,
+              "新增": 625,
+              "解决次数": 377,
+              "重开次数": 0,
+              "期末": 249,
+              "计算期末": 249,
+              "差异": 0,
+              "达标分子": 369,
+              "到期分母": 623
+            },
+            "团队：实施三组": {
+              "期初": 1,
+              "新增": 564,
+              "解决次数": 356,
+              "重开次数": 0,
+              "期末": 209,
+              "计算期末": 209,
+              "差异": 0,
+              "达标分子": 321,
+              "到期分母": 562
+            }
+          },
+          "note": "all_group=全体行数值（核对 expected 用）；sum_over_rows=7 行合计（含全体+站点+团队，仅完整性校验，非业务口径）；by_group=逐组数值"
+        },
+        "first_row": {
+          "分组": "全体",
+          "期初": 4,
+          "新增": 1759,
+          "解决次数": 1059,
+          "重开次数": 0,
+          "期末": 704,
+          "计算期末": 704,
+          "差异": 0,
+          "是否通过": "是",
+          "达标分子": 1006,
+          "到期分母": 1752,
+          "首响达标率": "57.42%"
+        },
+        "last_row": {
+          "分组": "团队：实施三组",
+          "期初": 1,
+          "新增": 564,
+          "解决次数": 356,
+          "重开次数": 0,
+          "期末": 209,
+          "计算期末": 209,
+          "差异": 0,
+          "是否通过": "是",
+          "达标分子": 321,
+          "到期分母": 562,
+          "首响达标率": "57.12%"
+        }
+      },
+      "verification": {
+        "status": "pass",
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "checks": [
+          {
+            "name": "返回行数 == 7（全体 + 3 站点 + 3 团队）",
+            "ok": true,
+            "expected": 7,
+            "actual": 7
+          },
+          {
+            "name": "首行分组 == 全体",
+            "ok": true,
+            "expected": "全体",
+            "actual": "全体"
+          },
+          {
+            "name": "站点行（第 2-4 行）覆盖 expected 的 3 个站点",
+            "ok": true,
+            "expected": [
+              "站点：华东站点",
+              "站点：华北站点",
+              "站点：华南站点"
+            ],
+            "actual": [
+              "站点：华东站点",
+              "站点：华南站点",
+              "站点：华北站点"
+            ]
+          },
+          {
+            "name": "团队行（第 5-7 行）为 3 行且以 团队： 开头",
+            "ok": true,
+            "expected": 3,
+            "actual": [
+              "团队：实施一组",
+              "团队：实施二组",
+              "团队：实施三组"
+            ]
+          },
+          {
+            "name": "全体 期初/新增/解决次数/重开次数/期末 == expected",
+            "ok": true,
+            "expected": [
+              4,
+              1759,
+              1059,
+              0,
+              704
+            ],
+            "actual": [
+              "4",
+              "1759",
+              "1059",
+              "0",
+              "704"
+            ]
+          },
+          {
+            "name": "全体 守恒：差异 == 0 且 是否通过 == 是",
+            "ok": true,
+            "expected": {
+              "差异": 0,
+              "是否通过": "是"
+            },
+            "actual": {
+              "差异": "0",
+              "是否通过": "是"
+            }
+          },
+          {
+            "name": "全体 计算期末 == 期初+新增-解决+重开 == 期末",
+            "ok": true,
+            "expected": "704",
+            "actual": {
+              "计算期末": "704",
+              "期末": "704"
+            }
+          },
+          {
+            "name": "全体 达标分子/到期分母/首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              1006,
+              1752,
+              "57.42%"
+            ],
+            "actual": [
+              "1006",
+              "1752",
+              "57.42%"
+            ]
+          },
+          {
+            "name": "站点 华东站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              2,
+              570,
+              326,
+              0,
+              246
+            ],
+            "actual": [
+              "2",
+              "570",
+              "326",
+              "0",
+              "246"
+            ]
+          },
+          {
+            "name": "站点 华东站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华东站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              316,
+              567,
+              "55.73%"
+            ],
+            "actual": [
+              "316",
+              "567",
+              "55.73%"
+            ]
+          },
+          {
+            "name": "站点 华南站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              1,
+              564,
+              356,
+              0,
+              209
+            ],
+            "actual": [
+              "1",
+              "564",
+              "356",
+              "0",
+              "209"
+            ]
+          },
+          {
+            "name": "站点 华南站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华南站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              321,
+              562,
+              "57.12%"
+            ],
+            "actual": [
+              "321",
+              "562",
+              "57.12%"
+            ]
+          },
+          {
+            "name": "站点 华北站点 期初/新增/解决/重开/期末 == expected",
+            "ok": true,
+            "expected": [
+              1,
+              625,
+              377,
+              0,
+              249
+            ],
+            "actual": [
+              "1",
+              "625",
+              "377",
+              "0",
+              "249"
+            ]
+          },
+          {
+            "name": "站点 华北站点 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "站点 华北站点 首响达标率 == expected",
+            "ok": true,
+            "expected": [
+              369,
+              623,
+              "59.23%"
+            ],
+            "actual": [
+              "369",
+              "623",
+              "59.23%"
+            ]
+          },
+          {
+            "name": "站点合计 == 全体 期初",
+            "ok": true,
+            "expected": "4",
+            "actual": "4"
+          },
+          {
+            "name": "站点合计 == 全体 新增",
+            "ok": true,
+            "expected": "1759",
+            "actual": "1759"
+          },
+          {
+            "name": "站点合计 == 全体 解决次数",
+            "ok": true,
+            "expected": "1059",
+            "actual": "1059"
+          },
+          {
+            "name": "站点合计 == 全体 重开次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "站点合计 == 全体 期末",
+            "ok": true,
+            "expected": "704",
+            "actual": "704"
+          },
+          {
+            "name": "站点合计 == 全体 达标分子",
+            "ok": true,
+            "expected": "1006",
+            "actual": "1006"
+          },
+          {
+            "name": "站点合计 == 全体 到期分母",
+            "ok": true,
+            "expected": "1752",
+            "actual": "1752"
+          },
+          {
+            "name": "团队合计 == 全体 期初",
+            "ok": true,
+            "expected": "4",
+            "actual": "4"
+          },
+          {
+            "name": "团队合计 == 全体 新增",
+            "ok": true,
+            "expected": "1759",
+            "actual": "1759"
+          },
+          {
+            "name": "团队合计 == 全体 解决次数",
+            "ok": true,
+            "expected": "1059",
+            "actual": "1059"
+          },
+          {
+            "name": "团队合计 == 全体 重开次数",
+            "ok": true,
+            "expected": "0",
+            "actual": 0
+          },
+          {
+            "name": "团队合计 == 全体 期末",
+            "ok": true,
+            "expected": "704",
+            "actual": "704"
+          },
+          {
+            "name": "团队合计 == 全体 达标分子",
+            "ok": true,
+            "expected": "1006",
+            "actual": "1006"
+          },
+          {
+            "name": "团队合计 == 全体 到期分母",
+            "ok": true,
+            "expected": "1752",
+            "actual": "1752"
+          },
+          {
+            "name": "团队行 团队：实施一组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "团队行 团队：实施二组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          },
+          {
+            "name": "团队行 团队：实施三组 守恒通过且差异 == 0",
+            "ok": true,
+            "expected": {
+              "是否通过": "是",
+              "差异": 0
+            },
+            "actual": {
+              "是否通过": "是",
+              "差异": "0"
+            }
+          }
+        ]
+      },
+      "note": "单次执行（非 5 次重复）；同日同实例；用于与 V7/V10 探针在完整周上的逐行对比与加速比计算"
+    }
+  },
+  "recommendation_probes": [
+    {
+      "id": "P1-single-base::latest",
+      "variant": "P1-single-base",
+      "title": "S1 单次视图评估（V7）：单 base + COALESCE(CASE, 标量子查询) 周谓词",
+      "kind": "单次 base（latest 最快）",
+      "source": "src/perf_probe.py 内联探针 SQL（与 S1 同列同排序；仅测量，未修改 sql/cards/S1_conservation.sql）",
+      "week_param": "latest",
+      "week_start": "2026-07-20",
+      "row_count": 7,
+      "result_equal_to_baseline": true,
+      "baseline_median_ms": 1845.49,
+      "speedup_vs_baseline": 3.17,
+      "timings_ms": [
+        579.06,
+        582.74,
+        737.11
+      ],
+      "stats": {
+        "runs": 3,
+        "avg": 632.97,
+        "median": 582.74,
+        "min": 579.06,
+        "max": 737.11,
+        "stdev": 90.2
+      },
+      "wt_explain": {
+        "type": "ref",
+        "key": "PRIMARY",
+        "key_len": "11",
+        "rows_est": 3327,
+        "rows_est_note": "优化器估计（非实际行数）",
+        "extra": "Using where",
+        "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+      },
+      "note": "bi_reader 执行（与卡片同路径）；warm-up 1 次（不计入）+ 3 次计时；仅测量"
+    },
+    {
+      "id": "P1-single-base::2026-06-08",
+      "variant": "P1-single-base",
+      "title": "S1 单次视图评估（V7）：单 base + COALESCE(CASE, 标量子查询) 周谓词",
+      "kind": "单次 base（latest 最快）",
+      "source": "src/perf_probe.py 内联探针 SQL（与 S1 同列同排序；仅测量，未修改 sql/cards/S1_conservation.sql）",
+      "week_param": "2026-06-08",
+      "week_start": "2026-06-08",
+      "row_count": 7,
+      "result_equal_to_baseline": true,
+      "baseline_median_ms": 1510.18,
+      "speedup_vs_baseline": 2.87,
+      "timings_ms": [
+        766.15,
+        526.35,
+        477.27
+      ],
+      "stats": {
+        "runs": 3,
+        "avg": 589.93,
+        "median": 526.35,
+        "min": 477.27,
+        "max": 766.15,
+        "stdev": 154.58
+      },
+      "wt_explain": {
+        "type": "ref",
+        "key": "PRIMARY",
+        "key_len": "11",
+        "rows_est": 3327,
+        "rows_est_note": "优化器估计（非实际行数）",
+        "extra": "Using where",
+        "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+      },
+      "note": "bi_reader 执行（与卡片同路径）；warm-up 1 次（不计入）+ 3 次计时；仅测量"
+    },
+    {
+      "id": "P2-single-base-week-pushdown::latest",
+      "variant": "P2-single-base-week-pushdown",
+      "title": "S1 单次视图评估 + 显式周下推（V10）：单 base + OR 形式字面量周谓词",
+      "kind": "单次 base + 显式周下推（explicit week 最快）",
+      "source": "src/perf_probe.py 内联探针 SQL（与 S1 同列同排序；仅测量，未修改 sql/cards/S1_conservation.sql）",
+      "week_param": "latest",
+      "week_start": "2026-07-20",
+      "row_count": 7,
+      "result_equal_to_baseline": true,
+      "baseline_median_ms": 1845.49,
+      "speedup_vs_baseline": 3.98,
+      "timings_ms": [
+        443.18,
+        463.62,
+        550.77
+      ],
+      "stats": {
+        "runs": 3,
+        "avg": 485.86,
+        "median": 463.62,
+        "min": 443.18,
+        "max": 550.77,
+        "stdev": 57.14
+      },
+      "wt_explain": {
+        "type": "ref",
+        "key": "PRIMARY",
+        "key_len": "11",
+        "rows_est": 3327,
+        "rows_est_note": "优化器估计（非实际行数）",
+        "extra": "Using where",
+        "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+      },
+      "note": "bi_reader 执行（与卡片同路径）；warm-up 1 次（不计入）+ 3 次计时；仅测量"
+    },
+    {
+      "id": "P2-single-base-week-pushdown::2026-06-08",
+      "variant": "P2-single-base-week-pushdown",
+      "title": "S1 单次视图评估 + 显式周下推（V10）：单 base + OR 形式字面量周谓词",
+      "kind": "单次 base + 显式周下推（explicit week 最快）",
+      "source": "src/perf_probe.py 内联探针 SQL（与 S1 同列同排序；仅测量，未修改 sql/cards/S1_conservation.sql）",
+      "week_param": "2026-06-08",
+      "week_start": "2026-06-08",
+      "row_count": 7,
+      "result_equal_to_baseline": true,
+      "baseline_median_ms": 1510.18,
+      "speedup_vs_baseline": 56.92,
+      "timings_ms": [
+        22.05,
+        26.53,
+        26.97
+      ],
+      "stats": {
+        "runs": 3,
+        "avg": 25.18,
+        "median": 26.53,
+        "min": 22.05,
+        "max": 26.97,
+        "stdev": 2.72
+      },
+      "wt_explain": {
+        "type": "ref",
+        "key": "PRIMARY",
+        "key_len": "11",
+        "rows_est": 3327,
+        "rows_est_note": "优化器估计（非实际行数）",
+        "extra": "Using where",
+        "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
+      },
+      "note": "bi_reader 执行（与卡片同路径）；warm-up 1 次（不计入）+ 3 次计时；仅测量"
+    }
+  ],
+  "recommendation": {
+    "schema_or_index_changes": "none",
+    "statement": "本轮只记录基线，未新增/修改任何索引、视图、schema、卡片 SQL 或服务配置。Q2 计划合理、无需额外索引；Q1 的唯一明确瓶颈是 S1 查询结构（3× 视图评估 + 周过滤未下推），优化方式是改写 S1 卡片 SQL（无需新索引）。",
+    "q2_no_action": "无需额外索引/改写，保留基线（中位数 97.5 ms，4181 行，走 ix_weekly_ticket_summary）。",
+    "q1_primary": {
+      "target": "sql/cards/S1_conservation.sql（仅此卡片 SQL；不改 schema/索引/视图）",
+      "change": "单次评估 f（单 base 聚合 + 3 路输出）；显式周使用可下推的字面量周表达式。推荐统一采用 V10（一套 SQL 覆盖 latest 与显式周）；若只关心 latest 且希望结构最简，V7 为备选。",
+      "probes": {
+        "V7_single_base": {
+          "latest": {
+            "median_ms": 582.74,
+            "speedup": 3.17,
+            "equal_to_baseline": true
+          },
+          "2026-06-08": {
+            "median_ms": 526.35,
+            "speedup": 2.87,
+            "equal_to_baseline": true
+          }
+        },
+        "V10_single_base_or_pushdown": {
+          "latest": {
+            "median_ms": 463.62,
+            "speedup": 3.98,
+            "equal_to_baseline": true
+          },
+          "2026-06-08": {
+            "median_ms": 26.53,
+            "speedup": 56.92,
+            "equal_to_baseline": true
+          }
+        }
+      },
+      "baseline_latest_median_ms": 1845.49,
+      "baseline_full_week_single_run_ms": 1510.18,
+      "selection_guidance": "显式周必须用可下推表达式（V10：显式周 ≈0.03s，约 56.92×；V7 显式周仍 ≈0.53s，约 2.87×）。latest：V10 ≈0.46s（3.98×）、V7 ≈0.58s（3.17×），二者差异在实例噪声内。推荐统一用 V10（显式周收益极大；latest 同量级，多次采集互有高低）；若只关心 latest 且偏好最简结构可选 V7；两段式（应用层先解析 latest 为具体周）为备选。",
+      "verification_required": "改卡片后重跑 fixtures/big 与 golden/late 的 S1 对照（本探针已验证 latest 与 06-08 两周逐行一致，其余参数组合由回归测试覆盖）。",
+      "not_done_in_this_task": "未改 sql/cards/S1_conservation.sql；探针 SQL 仅内联在 src/perf_probe.py 中测量。"
+    },
+    "q1_secondary_not_recommended_now": [
+      "视图内 weekly_ticket 在 81 桶全量评估时走 PRIMARY 而非 ix_weekly_ticket_summary：强制索引约 20% 收益，需改视图，不建议本轮做。",
+      "调整 sort_buffer_size 对 Q2 filesort 收益不稳定且需全局配置变更，不建议。",
+      "绕过视图直接聚合 ops_dw.weekly_ticket：探针显示并不更快（≈282-475ms 且需迁移/新授权），不支持。"
+    ],
+    "decision_request_to_lead": "是否在 M10 之后单独立项重写 S1 卡片 SQL（推荐统一 V10；仅 latest 场景可用更简的 V7）？本任务不自行修改；如需立即改，请 lead 指示与验收口径。"
+  },
+  "summary": {
+    "verdict": "Q1 周报汇总存在明确但非阻断的瓶颈（S1 基线中位数 1845 ms：3× 冗余视图评估 + 周过滤未下推）；Q2 跟进清单计划合理、延迟低（中位数 98 ms，走 ix_weekly_ticket_summary，filesort 落盘但可接受）。结论：Q2 满足 <500ms 预期；Q1 约 1.85s 超出 500ms 但为纯只读分析卡片，无需新增索引/改视图，仅重写 S1 卡片 SQL 即可显著改善（探针 latest ≈464-583 ms、完整显式周 ≈27 ms，逐行一致）。",
+    "queries": {
+      "Q1-S1-weekly-summary": {
+        "row_count": 7,
+        "median_ms": 1845.49,
+        "avg_ms": 1746.18,
+        "min_ms": 1392.07,
+        "max_ms": 1977.58,
+        "verification": "pass",
+        "bottleneck": true,
+        "bottleneck_level": "moderate",
+        "indexes_used": "wt: PRIMARY(snapshot_version, week_start[, source, ticket_id]), ref, key_len=11, rows_est=3327（81 桶全量评估）；建议单次评估 + 显式周下推"
+      },
+      "Q2-F2-followup-list": {
+        "row_count": 4181,
+        "median_ms": 97.54,
+        "avg_ms": 98.57,
+        "min_ms": 86.4,
+        "max_ms": 108.17,
+        "verification": "pass",
+        "bottleneck": false,
+        "bottleneck_level": "none",
+        "indexes_used": "wt: ix_weekly_ticket_summary key_len=77, ref, rows_est=1194；顶层 Using temporary; Using filesort（4181 行）"
+      }
+    },
+    "bottleneck": {
+      "Q1": "S1 的 f（v_weekly_summary 单周筛选）被 3 路 UNION ALL 各评估一次；sel JOIN + 标量子查询/CASE 使周过滤无法下推进视图，单周也要物化 81 桶（9 周 × 9 站点/团队）。二者叠加构成 1845 ms 基线（会话级 Handler_read_next≈1275273 ≈ 3× 单周 425k 行；Innodb_rows_read 为全局计数≈1275309，含其他会话并发）。",
+      "Q2": "无明确瓶颈：ix_weekly_ticket_summary 过滤单周，会话级 Handler_read_next≈10691、Handler_read_rnd_next≈11（共约 1.07 万行）；4181 行 filesort 有落盘归并（Sort_merge_passes≈4）但耗时约 98 ms，可接受。",
+      "threshold_note": "参考阈值：两条查询均 <500ms 视为可接受；Q1 约 1.85s 超出 500ms，但为纯只读分析卡片且可通过 SQL 重写降至约 0.58s（latest）/ 0.03s（显式完整周），非阻断。"
+    },
+    "findings": [
+      "Q1: 3× 视图评估（f 被 3 路 UNION ALL 各算一次）→ 单 base 重写：V7 latest 约 583 ms（约 3.17×）、V10 latest 约 464 ms（约 3.98×），结果逐行一致。",
+      "Q1: 周过滤未下推 → 显式周用字面量表达式 V10 下推后，06-08 完整周约 27 ms（基线单次约 1510 ms，约 56.92×），结果逐行一致。",
+      "Q1: 视图内 wt 走 PRIMARY（81 桶全量评估），现有 ix_weekly_ticket_summary 可用但仅约 20% 级次要收益，不建议本轮改视图/索引。",
+      "Q2: 走 ix_weekly_ticket_summary；顶层 Using temporary; Using filesort；4181 行 filesort 多轮归并落临时文件，但约 98 ms，可接受，不建议调 sort_buffer_size 或加索引。",
+      "总体：无需新增索引；保留基线；S1 的 SQL 重写建议已写入 recommendation，待 lead 决定是否立项。"
+    ],
+    "recommendation": "保留基线证据；不新增索引、不改 schema/视图/服务；Q1 优化仅需重写 S1 卡片 SQL（推荐统一 V10，latest 与显式周兼顾；仅 latest 场景可用更简 V7），探针均与基线结果逐行一致；Q2 无需改动。",
+    "schema_or_index_changes": "none",
+    "verification": "pass",
+    "target_week": {
+      "query_week_param": "latest",
+      "resolved_week_start": "2026-07-20",
+      "week_label": "2026-07-20~2026-07-26",
+      "week_is_complete": false,
+      "period_end_local": "2026-07-20 00:00",
+      "site_param": "全部",
+      "team_param": "全部",
+      "note": "Q1/Q2 核心查询按 task 约定使用 latest 周（2026-07-20 部分周）；另以 2026-06-08 完整周做原 S1 基线与探针对照"
+    }
+  },
+  "notes": [
+    "只读采集：未写库、未改 schema/索引/视图/卡片 SQL、未重启服务；仅写 src/perf_probe.py 与 evidence/M10/perf.json、perf.md。",
+    "计时口径：单客户端 bi_reader 顺序执行；每条查询 1 次 warm-up（记录、不计入 stats）+ 5 次计时（perf_counter；含 execute + fetchall；毫秒）；会话计数增量单独执行 1 次（不计入 timings_ms）。",
+    "EXPLAIN 角色：bi_reader 对视图底层表无 EXPLAIN 权限（ERROR 1345: EXPLAIN/SHOW can not be issued; lacking privileges for underlying table），EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（同 SQL/实例/快照）；实际计时与结果校验以 bi_reader 执行。EXPLAIN ANALYZE 的耗时含 instrumentation 且会预热缓存，不用于耗时统计。",
+    "结果校验：对照 fixtures/big/expected.json；big 夹具 lists_included=false，Q2 采用行数/分站点计数/超时计数/待定计数/唯一性/优先级排序校验收敛，不逐行比对工单清单。",
+    "Q1 目标周为 latest（2026-07-20 部分周，按 task 约定）；另对 2026-06-08 完整周运行一次原 S1 基线（单次）并校验，用于与 V7/V10 探针逐行对比。",
+    "探针 V7/V10 为 src/perf_probe.py 内联的测量用 SQL，SELECT 列/顺序/排序与原 S1 一致；未修改 sql/cards/S1_conservation.sql。探针结果仅用于支撑 recommendation，不改变基线。",
+    "Q2 选择 F2（期末开放工单明细，4181 行）作为跟进清单核心读路径；F1（超时未响应清单，1473 行）为同一 v_followup_list 视图加 is_overdue_unreplied=1 过滤的子集，Q2 已覆盖并校验该 1473 行计数，故未单独计时。",
+    "脱敏：落盘前对所有字符串递归替换绝对路径（runtime home/仓库/用户目录/盘符路径）为 <runtime-home>/<repo>/<user-home>/<path>；未写入密码、凭据、token、连接串。",
+    "共享实例噪声：同实例多次完整采集（14:39Z-14:45Z，共 4 次）波动明显（共享开发机负载影响）：Q1 基线中位数约 1.4-1.9s、Q2 约 78-98 ms；V7 latest 约 0.46-0.67s、V10 latest 约 0.45-0.69s、V10 显式完整周约 0.018-0.030s（V7 显式周约 0.48-0.53s）。多次采集方向一致：单 base 重写 latest 约 2-4×、显式周下推约 47-125×；latest 的 V7/V10 差异在实例噪声内。",
+    "Innodb_rows_read 口径：MySQL 8.4 的 Innodb_rows_read 为 InnoDB 全局计数（实测另一会话执行 47241 行查询会使本会话差值增加 47241），个别采集窗口 Q1 的该值会高于会话级 Handler_read_next（如 1,592,313 vs 1,275,273），含实例其他会话并发；本文件 Q1 该值 1,275,309 ≈ Handler_read_next=1,275,273，与会话级一致。会话级行读证据以 Handler_read_next（≈3× 单周 425k 行）为准。",
+    "环境噪声：开发机与 Metabase 共享；采样非受控空闲窗口；耗时仅代表本实例本次运行，用于基线对照而非 SLA。"
+  ]
+}

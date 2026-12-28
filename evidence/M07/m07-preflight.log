@@ -1,0 +1,766 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\preflight.ps1" -RunId m07 -DbPort 13329 -WebPort 13003 -NoEvidence -Json
+rc: 0
+seconds: 7.97
+----- STDOUT -----
+{
+  "command": "preflight",
+  "ok": true,
+  "generated_at_utc": "2026-12-28T08:23:40Z",
+  "home": "<SERVICE_OPS_HOME>",
+  "repo_root": "<REPO_ROOT>",
+  "summary": {
+    "PASS": 26,
+    "FAIL": 0,
+    "WARN": 0,
+    "INFO": 4
+  },
+  "checks": [
+    {
+      "category": "system",
+      "status": "PASS",
+      "message": "OS: Windows 11 (AMD64), build=10.0.26200, python=3.13.4",
+      "detail": {
+        "system": "Windows",
+        "release": "11",
+        "version": "10.0.26200",
+        "machine": "AMD64",
+        "python": "3.13.4",
+        "python_executable": "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "windows_build": "10.0.26200"
+      }
+    },
+    {
+      "category": "system",
+      "status": "PASS",
+      "message": "memory available 3105 MB / 16078 MB (load 80%)",
+      "detail": {
+        "total_mb": 16077.5,
+        "available_mb": 3105.0,
+        "load_pct": 80,
+        "total_pagefile_mb": 27949.3,
+        "available_pagefile_mb": 4176.0
+      }
+    },
+    {
+      "category": "system",
+      "status": "PASS",
+      "message": "disk free on runtime home (<SERVICE_OPS_HOME>): 82.18 GB free of 475.46 GB",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>",
+        "total_gb": 475.46,
+        "free_gb": 82.18,
+        "used_pct": 82.7
+      }
+    },
+    {
+      "category": "system",
+      "status": "PASS",
+      "message": "disk free on repo (<REPO_ROOT>): 82.18 GB free of 475.46 GB",
+      "detail": {
+        "path": "<REPO_ROOT>",
+        "total_gb": 475.46,
+        "free_gb": 82.18,
+        "used_pct": 82.7
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "runtime Java 25: <SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -> openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "detail": {
+        "exists": true,
+        "path": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+        "rc": 0,
+        "text": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\r\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+        "output": [
+          "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+          "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+          "OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "runtime Java is under runtime home (not system Java 17): True",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe"
+      }
+    },
+    {
+      "category": "tools",
+      "status": "INFO",
+      "message": "system java on PATH (unused): C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.EXE -> openjdk version \"17.0.19\" 2026-04-21",
+      "detail": {
+        "exists": true,
+        "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot\\bin\\java.EXE",
+        "rc": 0,
+        "text": "openjdk version \"17.0.19\" 2026-04-21\r\nOpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)\r\nOpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode, sharing)",
+        "output": [
+          "openjdk version \"17.0.19\" 2026-04-21",
+          "OpenJDK Runtime Environment Temurin-17.0.19+10 (build 17.0.19+10)",
+          "OpenJDK 64-Bit Server VM Temurin-17.0.19+10 (build 17.0.19+10, mixed mode, sharing)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "INFO",
+      "message": "JAVA_HOME=C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.19.10-hotspot (ignored: runtime launches the JDK 25 java.exe by absolute path)",
+      "detail": null
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "MySQL 8.4.7 tool mysqld.exe: <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe -> <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe",
+        "exists": true,
+        "rc": 0,
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "MySQL 8.4.7 tool mysql.exe: <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe -> <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe",
+        "exists": true,
+        "rc": 0,
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "MySQL 8.4.7 tool mysqladmin.exe: <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe -> <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe",
+        "exists": true,
+        "rc": 0,
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "MySQL 8.4.7 tool mysqldump.exe: <SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqldump.exe -> mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqldump.exe",
+        "exists": true,
+        "rc": 0,
+        "output": [
+          "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "metabase.jar: <SERVICE_OPS_HOME>\\metabase\\metabase.jar (722.2 MB, version=v0.66.3.4 tag=109866b hash=2026-12-24)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+        "size_bytes": 757233053,
+        "size_mb": 722.2,
+        "sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426",
+        "version": {
+          "tag": "v0.66.3.4",
+          "hash": "109866b",
+          "date": "2026-12-24",
+          "source": "jar:version.properties",
+          "raw": "tag=v0.66.3.4\nhash=109866b\ndate=2026-12-24"
+        }
+      }
+    },
+    {
+      "category": "tools",
+      "status": "PASS",
+      "message": "pydeps importable: pymysql=2.2.8 cryptography=46.0.3 (root=<SERVICE_OPS_HOME>\\pydeps)",
+      "detail": {
+        "pymysql": "2.2.8",
+        "cryptography": "46.0.3"
+      }
+    },
+    {
+      "category": "runtime",
+      "status": "PASS",
+      "message": "runtime dirs writable: home=<SERVICE_OPS_HOME>, instances=<SERVICE_OPS_HOME>\\instances, backups=<SERVICE_OPS_HOME>\\backups, secrets=<SERVICE_OPS_HOME>\\secrets, evidence=<SERVICE_OPS_HOME>\\evidence, logs=<SERVICE_OPS_HOME>\\logs",
+      "detail": {
+        "home": {
+          "path": "<SERVICE_OPS_HOME>",
+          "writable": true
+        },
+        "instances": {
+          "path": "<SERVICE_OPS_HOME>\\instances",
+          "writable": true
+        },
+        "backups": {
+          "path": "<SERVICE_OPS_HOME>\\backups",
+          "writable": true
+        },
+        "secrets": {
+          "path": "<SERVICE_OPS_HOME>\\secrets",
+          "writable": true
+        },
+        "evidence": {
+          "path": "<SERVICE_OPS_HOME>\\evidence",
+          "writable": true
+        },
+        "logs": {
+          "path": "<SERVICE_OPS_HOME>\\logs",
+          "writable": true
+        }
+      }
+    },
+    {
+      "category": "runtime",
+      "status": "PASS",
+      "message": "runtime home (<SERVICE_OPS_HOME>) and repo (<REPO_ROOT>) are separate",
+      "detail": {
+        "home": "<SERVICE_OPS_HOME>",
+        "repo": "<REPO_ROOT>"
+      }
+    },
+    {
+      "category": "credentials",
+      "status": "PASS",
+      "message": "credentials file present: <SERVICE_OPS_HOME>\\secrets\\credentials.json; required keys all present",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\secrets\\credentials.json",
+        "present": true,
+        "missing": [],
+        "weak": [],
+        "key_count": 11
+      }
+    },
+    {
+      "category": "credentials",
+      "status": "PASS",
+      "message": "Metabase admin credentials present: <SERVICE_OPS_HOME>\\secrets\\metabase_admin.json (email/password keys ok)",
+      "detail": {
+        "path": "<SERVICE_OPS_HOME>\\secrets\\metabase_admin.json",
+        "present": true,
+        "keys": [
+          "email",
+          "first_name",
+          "last_name",
+          "password",
+          "site_name"
+        ]
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13000 is free",
+      "detail": {
+        "port": 13000,
+        "owners": [],
+        "managed": {
+          "run_id": "review01",
+          "service": "metabase",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13001 is free",
+      "detail": {
+        "port": 13001,
+        "owners": [],
+        "managed": {
+          "run_id": "restore01",
+          "service": "metabase",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13003 is free",
+      "detail": {
+        "port": 13003,
+        "owners": [],
+        "managed": {
+          "run_id": "m07",
+          "service": "metabase",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13326 is free",
+      "detail": {
+        "port": 13326,
+        "owners": [],
+        "managed": {
+          "run_id": "review01",
+          "service": "mysqld",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13327 is free",
+      "detail": {
+        "port": 13327,
+        "owners": [],
+        "managed": {
+          "run_id": "restore01",
+          "service": "mysqld",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "ports",
+      "status": "PASS",
+      "message": "port 13329 is free",
+      "detail": {
+        "port": 13329,
+        "owners": [],
+        "managed": {
+          "run_id": "m07",
+          "service": "mysqld",
+          "pid": null,
+          "owned": false
+        }
+      }
+    },
+    {
+      "category": "isolation",
+      "status": "INFO",
+      "message": "no mysqld.exe process currently running (system MySQL 8.0 not running or not visible)",
+      "detail": []
+    },
+    {
+      "category": "isolation",
+      "status": "PASS",
+      "message": "runtime mysqld/java live under the runtime home (<SERVICE_OPS_HOME>); system tools are never reused",
+      "detail": {
+        "runtime_owned_processes": []
+      }
+    },
+    {
+      "category": "repo",
+      "status": "PASS",
+      "message": "core assets: settings=True, migrations=['001_schema.sql', '002_snapshot_log.sql'], views=['001_report_views.sql', '002_followup_views.sql'], quality=['001_quality_views.sql']",
+      "detail": {
+        "settings_json": true,
+        "sql_migrations": [
+          "001_schema.sql",
+          "002_snapshot_log.sql"
+        ],
+        "sql_views": [
+          "001_report_views.sql",
+          "002_followup_views.sql"
+        ],
+        "sql_quality": [
+          "001_quality_views.sql"
+        ],
+        "src_load": true,
+        "src_snapshot": true,
+        "src_verify_metabase": true,
+        "src_rebind_datasource": true,
+        "src_setup_metabase": true,
+        "fixtures_dir": true,
+        "scripts_dir": true
+      }
+    },
+    {
+      "category": "repo",
+      "status": "PASS",
+      "message": "optional/companion assets: all present",
+      "detail": {
+        "settings_json": true,
+        "sql_migrations": [
+          "001_schema.sql",
+          "002_snapshot_log.sql"
+        ],
+        "sql_views": [
+          "001_report_views.sql",
+          "002_followup_views.sql"
+        ],
+        "sql_quality": [
+          "001_quality_views.sql"
+        ],
+        "src_load": true,
+        "src_snapshot": true,
+        "src_verify_metabase": true,
+        "src_rebind_datasource": true,
+        "src_setup_metabase": true,
+        "fixtures_dir": true,
+        "scripts_dir": true
+      }
+    },
+    {
+      "category": "repo",
+      "status": "PASS",
+      "message": "repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=140",
+      "detail": {
+        "forbidden_dirs": [],
+        "forbidden_files": [],
+        "secret_value_hits": [],
+        "gitignore_missing": [],
+        "files_scanned": 140,
+        "tracked_forbidden": [],
+        "git_dirty_count": 13
+      }
+    },
+    {
+      "category": "instances",
+      "status": "INFO",
+      "message": "5 existing instance(s) under <SERVICE_OPS_HOME>\\instances",
+      "detail": [
+        {
+          "run_id": "dev01",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13326,
+          "web_port": 13000,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 32584
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "lead01",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13328,
+          "web_port": 13002,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": 22176,
+              "metabase": 29844,
+              "mysqld_launcher": 3360
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "m07",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13329,
+          "web_port": 13003,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 14256
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "restore01",
+          "role": "restore",
+          "live_state": "stopped",
+          "db_port": 13327,
+          "web_port": 13001,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 10920
+            }
+          },
+          "health_ok": null
+        },
+        {
+          "run_id": "review01",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13326,
+          "web_port": 13000,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 16864
+            }
+          },
+          "health_ok": null
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "port": 13000,
+      "status": "PASS",
+      "message": "port 13000 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "review01",
+        "service": "metabase",
+        "pid": null,
+        "owned": false
+      }
+    },
+    {
+      "port": 13001,
+      "status": "PASS",
+      "message": "port 13001 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "restore01",
+        "service": "metabase",
+        "pid": null,
+        "owned": false
+      }
+    },
+    {
+      "port": 13003,
+      "status": "PASS",
+      "message": "port 13003 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "m07",
+        "service": "metabase",
+        "pid": null,
+        "owned": false
+      }
+    },
+    {
+      "port": 13326,
+      "status": "PASS",
+      "message": "port 13326 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "review01",
+        "service": "mysqld",
+        "pid": null,
+        "owned": false
+      }
+    },
+    {
+      "port": 13327,
+      "status": "PASS",
+      "message": "port 13327 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "restore01",
+        "service": "mysqld",
+        "pid": null,
+        "owned": false
+      }
+    },
+    {
+      "port": 13329,
+      "status": "PASS",
+      "message": "port 13329 is free",
+      "owners": [],
+      "managed": {
+        "run_id": "m07",
+        "service": "mysqld",
+        "pid": null,
+        "owned": false
+      }
+    }
+  ],
+  "versions": {
+    "java": {
+      "path": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+      "version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "raw": [
+        "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+        "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+      ]
+    },
+    "mysql_tools": {
+      "mysqld.exe": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe",
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      },
+      "mysql.exe": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe",
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysql.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      },
+      "mysqladmin.exe": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe",
+        "output": [
+          "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqladmin.exe  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      },
+      "mysqldump.exe": {
+        "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqldump.exe",
+        "output": [
+          "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+        ]
+      }
+    },
+    "metabase": {
+      "tag": "v0.66.3.4",
+      "hash": "109866b",
+      "date": "2026-12-24",
+      "source": "jar:version.properties",
+      "raw": "tag=v0.66.3.4\nhash=109866b\ndate=2026-12-24"
+    },
+    "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426",
+    "pydeps": {
+      "pymysql": "2.2.8",
+      "cryptography": "46.0.3"
+    }
+  },
+  "system": {
+    "os": {
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "machine": "AMD64",
+      "python": "3.13.4",
+      "python_executable": "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+      "windows_build": "10.0.26200"
+    },
+    "memory": {
+      "total_mb": 16077.5,
+      "available_mb": 3105.0,
+      "load_pct": 80,
+      "total_pagefile_mb": 27949.3,
+      "available_pagefile_mb": 4176.0
+    },
+    "disk_home": {
+      "path": "<SERVICE_OPS_HOME>",
+      "total_gb": 475.46,
+      "free_gb": 82.18,
+      "used_pct": 82.7
+    },
+    "disk_repo": {
+      "path": "<REPO_ROOT>",
+      "total_gb": 475.46,
+      "free_gb": 82.18,
+      "used_pct": 82.7
+    }
+  },
+  "existing_instances": [
+    {
+      "run_id": "dev01",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 32584
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "lead01",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13328,
+      "web_port": 13002,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": 22176,
+          "metabase": 29844,
+          "mysqld_launcher": 3360
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "m07",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13329,
+      "web_port": 13003,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 14256
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "restore01",
+      "role": "restore",
+      "live_state": "stopped",
+      "db_port": 13327,
+      "web_port": 13001,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 10920
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "review01",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 16864
+        }
+      },
+      "health_ok": null
+    }
+  ],
+  "evidence": null
+}
+
+----- STDERR -----
+

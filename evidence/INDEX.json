@@ -1,0 +1,1191 @@
+{
+  "generated_at_utc": "2026-12-28T08:56:02Z",
+  "run_id": "review01",
+  "restore_run": "restore01",
+  "copied_this_run": [
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/preflight.json",
+      "dest": "evidence/M01/preflight.json",
+      "bytes": 20777
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/preflight-20261228T055904Z.txt",
+      "dest": "evidence/M01/preflight.txt",
+      "bytes": 4218
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/instances/review01/instance.json",
+      "dest": "evidence/M01/instance-review01.json",
+      "bytes": 10787
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/instances/review01/logs/runtime.log",
+      "dest": "evidence/M01/runtime-log-review01.txt",
+      "bytes": 5042
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/instances/review01/metabase/env.json",
+      "dest": "evidence/M01/metabase-env-review01.json",
+      "bytes": 1621
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/instances/review01/mysql/my.ini",
+      "dest": "evidence/M01/my-review01.ini",
+      "bytes": 811
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/lead-start-review01.log",
+      "dest": "evidence/M01/start-review01.log",
+      "bytes": 11362
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/lead-restart-review01-2.log",
+      "dest": "evidence/M01/restart-review01.log",
+      "bytes": 4264
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/setup-metabase-review01.json",
+      "dest": "evidence/M08/setup-metabase.json",
+      "bytes": 15905
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/setup-metabase-review01.log",
+      "dest": "evidence/M08/setup-metabase.log",
+      "bytes": 8588
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/verify-permissions-review01.json",
+      "dest": "evidence/M08/verify-permissions.json",
+      "bytes": 35658
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/verify-permissions-review01.log",
+      "dest": "evidence/M08/verify-permissions.txt",
+      "bytes": 1394
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/verify-metabase-access-review01.json",
+      "dest": "evidence/M08/verify-metabase-access.json",
+      "bytes": 23551
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/import-review01-big-20261228T060430Z.json",
+      "dest": "evidence/M02/import-big-20261228T060430Z.json",
+      "bytes": 1303
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/import-review01-golden-20261228T060415Z.json",
+      "dest": "evidence/M02/import-golden-20261228T060415Z.json",
+      "bytes": 1289
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/import-review01-late-20261228T060429Z.json",
+      "dest": "evidence/M02/import-late-20261228T060429Z.json",
+      "bytes": 1277
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/validate-review01-big.json",
+      "dest": "evidence/M02/validate-big.json",
+      "bytes": 437195
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/validate-review01-golden.json",
+      "dest": "evidence/M02/validate-golden.json",
+      "bytes": 59531
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/validate-review01-late.json",
+      "dest": "evidence/M02/validate-late.json",
+      "bytes": 62025
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/verify-metabase-review01.json",
+      "dest": "evidence/M02/verify-metabase-big.json",
+      "bytes": 54964
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/qa/fixture-matrix.json",
+      "dest": "evidence/qa/fixture-matrix.json",
+      "bytes": 18653
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m03-conflict-rejected.json",
+      "dest": "evidence/M03/m03-conflict-rejected.json",
+      "bytes": 1854
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m03-duplicate-golden.json",
+      "dest": "evidence/M03/m03-duplicate-golden.json",
+      "bytes": 887
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m03-m06.json",
+      "dest": "evidence/M03/m03-m06.json",
+      "bytes": 41684
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m03-renamed-golden.json",
+      "dest": "evidence/M03/m03-renamed-golden.json",
+      "bytes": 866
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m05-b10-filter-empty.json",
+      "dest": "evidence/M05/m05-b10-filter-empty.json",
+      "bytes": 20370
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m06-bad-mixed-rejected.json",
+      "dest": "evidence/M06/m06-bad-mixed-rejected.json",
+      "bytes": 4933
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-conflict-rejected.json",
+      "dest": "evidence/M07/m07-conflict-rejected.json",
+      "bytes": 1864
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-extra-v4.json",
+      "dest": "evidence/M07/m07-extra-v4.json",
+      "bytes": 1268
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-fixture-matrix.json",
+      "dest": "evidence/M07/m07-fixture-matrix.json",
+      "bytes": 21465
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-hold-observation.json",
+      "dest": "evidence/M07/m07-hold-observation.json",
+      "bytes": 21537
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-import-big-v3.json",
+      "dest": "evidence/M07/m07-import-big-v3.json",
+      "bytes": 1500
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-import-crash-before-commit.json",
+      "dest": "evidence/M07/m07-import-crash-before-commit.json",
+      "bytes": 1226
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-import-crash-started.json",
+      "dest": "evidence/M07/m07-import-crash-started.json",
+      "bytes": 686
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-import-golden-v1.json",
+      "dest": "evidence/M07/m07-import-golden-v1.json",
+      "bytes": 1489
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-import-late-v2.json",
+      "dest": "evidence/M07/m07-import-late-v2.json",
+      "bytes": 1271
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-interrupt-before-commit.json",
+      "dest": "evidence/M07/m07-interrupt-before-commit.json",
+      "bytes": 22524
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-interrupt-started.json",
+      "dest": "evidence/M07/m07-interrupt-started.json",
+      "bytes": 19008
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-late-again-duplicate.json",
+      "dest": "evidence/M07/m07-late-again-duplicate.json",
+      "bytes": 891
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-late.json",
+      "dest": "evidence/M07/m07-late.json",
+      "bytes": 13336
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-preflight.json",
+      "dest": "evidence/M07/m07-preflight.json",
+      "bytes": 24393
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-renamed-late-duplicate.json",
+      "dest": "evidence/M07/m07-renamed-late-duplicate.json",
+      "bytes": 887
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-rollback-2to1.json",
+      "dest": "evidence/M07/m07-rollback-2to1.json",
+      "bytes": 256
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-rollback-3to2.json",
+      "dest": "evidence/M07/m07-rollback-3to2.json",
+      "bytes": 272
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-rollback.json",
+      "dest": "evidence/M07/m07-rollback.json",
+      "bytes": 88406
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-setup-metabase.json",
+      "dest": "evidence/M07/m07-setup-metabase.json",
+      "bytes": 13104
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-snapshot-log.json",
+      "dest": "evidence/M07/m07-snapshot-log.json",
+      "bytes": 3705
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-start.json",
+      "dest": "evidence/M07/m07-start.json",
+      "bytes": 15730
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-stop.json",
+      "dest": "evidence/M07/m07-stop.json",
+      "bytes": 5065
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-summary.json",
+      "dest": "evidence/M07/m07-summary.json",
+      "bytes": 39176
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-big.json",
+      "dest": "evidence/M07/m07-validate-big.json",
+      "bytes": 424929
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-conflict-golden.json",
+      "dest": "evidence/M07/m07-validate-conflict-golden.json",
+      "bytes": 75397
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-golden.json",
+      "dest": "evidence/M07/m07-validate-golden.json",
+      "bytes": 62332
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-late-again-golden.json",
+      "dest": "evidence/M07/m07-validate-late-again-golden.json",
+      "bytes": 77036
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-late.json",
+      "dest": "evidence/M07/m07-validate-late.json",
+      "bytes": 64826
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-renamed-late-golden.json",
+      "dest": "evidence/M07/m07-validate-renamed-late-golden.json",
+      "bytes": 71739
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-rollback-to-v1-golden.json",
+      "dest": "evidence/M07/m07-validate-rollback-to-v1-golden.json",
+      "bytes": 70100
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-validate-rollback-to-v2-late.json",
+      "dest": "evidence/M07/m07-validate-rollback-to-v2-late.json",
+      "bytes": 70090
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-verify-big.json",
+      "dest": "evidence/M07/m07-verify-big.json",
+      "bytes": 54947
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-verify-golden.json",
+      "dest": "evidence/M07/m07-verify-golden.json",
+      "bytes": 65861
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-verify-late.json",
+      "dest": "evidence/M07/m07-verify-late.json",
+      "bytes": 63835
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-verify-rollback-to-v1-golden.json",
+      "dest": "evidence/M07/m07-verify-rollback-to-v1-golden.json",
+      "bytes": 65880
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-verify-rollback-to-v2-late.json",
+      "dest": "evidence/M07/m07-verify-rollback-to-v2-late.json",
+      "bytes": 63854
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-backup-refused-before_commit.log",
+      "dest": "evidence/M07/m07-backup-refused-before_commit.log",
+      "bytes": 935
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-backup-refused-started.log",
+      "dest": "evidence/M07/m07-backup-refused-started.log",
+      "bytes": 942
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-big-v3.log",
+      "dest": "evidence/M07/m07-big-v3.log",
+      "bytes": 2846
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-conflict-rejected.log",
+      "dest": "evidence/M07/m07-conflict-rejected.log",
+      "bytes": 3591
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-crash-before-commit-big.log",
+      "dest": "evidence/M07/m07-crash-before-commit-big.log",
+      "bytes": 1066
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-crash-started-golden.log",
+      "dest": "evidence/M07/m07-crash-started-golden.log",
+      "bytes": 1412
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-extra-v4.log",
+      "dest": "evidence/M07/m07-extra-v4.log",
+      "bytes": 2585
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-golden-v1.log",
+      "dest": "evidence/M07/m07-golden-v1.log",
+      "bytes": 2844
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-late-again-duplicate.log",
+      "dest": "evidence/M07/m07-late-again-duplicate.log",
+      "bytes": 2246
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-late-v2.log",
+      "dest": "evidence/M07/m07-late-v2.log",
+      "bytes": 2498
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-matrix.log",
+      "dest": "evidence/M07/m07-matrix.log",
+      "bytes": 2760
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-preflight.log",
+      "dest": "evidence/M07/m07-preflight.log",
+      "bytes": 25479
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-renamed-late-duplicate.log",
+      "dest": "evidence/M07/m07-renamed-late-duplicate.log",
+      "bytes": 2361
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-rollback-2to1.log",
+      "dest": "evidence/M07/m07-rollback-2to1.log",
+      "bytes": 1316
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-rollback-3to2.log",
+      "dest": "evidence/M07/m07-rollback-3to2.log",
+      "bytes": 1364
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-run.log",
+      "dest": "evidence/M07/m07-run.log",
+      "bytes": 162118
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-setup-metabase.log",
+      "dest": "evidence/M07/m07-setup-metabase.log",
+      "bytes": 9370
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-start.log",
+      "dest": "evidence/M07/m07-start.log",
+      "bytes": 5791
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-big-v3.log",
+      "dest": "evidence/M07/m07-status-after-big-v3.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-crash-before-commit.log",
+      "dest": "evidence/M07/m07-status-after-crash-before-commit.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-crash-started.log",
+      "dest": "evidence/M07/m07-status-after-crash-started.log",
+      "bytes": 3247
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-golden-v1.log",
+      "dest": "evidence/M07/m07-status-after-golden-v1.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-late-v2.log",
+      "dest": "evidence/M07/m07-status-after-late-v2.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-rollback-to-v1.log",
+      "dest": "evidence/M07/m07-status-after-rollback-to-v1.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-rollback-to-v2.log",
+      "dest": "evidence/M07/m07-status-after-rollback-to-v2.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-start.log",
+      "dest": "evidence/M07/m07-status-after-start.log",
+      "bytes": 3248
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-stop.log",
+      "dest": "evidence/M07/m07-status-after-stop.log",
+      "bytes": 2616
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-after-v4-extra.log",
+      "dest": "evidence/M07/m07-status-after-v4-extra.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-status-during-hold.log",
+      "dest": "evidence/M07/m07-status-during-hold.log",
+      "bytes": 3384
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-stop-again.log",
+      "dest": "evidence/M07/m07-stop-again.log",
+      "bytes": 979
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/m07-stop.log",
+      "dest": "evidence/M07/m07-stop.log",
+      "bytes": 2454
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/backup-review01-20261228T072342Z.json",
+      "dest": "evidence/M10/backup-20261228T072342Z.json",
+      "bytes": 5636
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/restore-restore01.json",
+      "dest": "evidence/M10/restore-restore01.json",
+      "bytes": 18465
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/rebind-restore01.json",
+      "dest": "evidence/M10/restore-restore01-rebind.json",
+      "bytes": 360
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/verify-metabase-restore01.json",
+      "dest": "evidence/M10/restore-restore01-verify-metabase.json",
+      "bytes": 54966
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/evidence/validate-restore01-big.json",
+      "dest": "evidence/M10/restore-restore01-validate-big.json",
+      "bytes": 437196
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/verify-permissions-restore01.json",
+      "dest": "evidence/M10/restore-restore01-verify-permissions.json",
+      "bytes": 35659
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/verify-metabase-access-restore01.json",
+      "dest": "evidence/M10/restore-restore01-verify-metabase-access.json",
+      "bytes": 23553
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/logs/lead-restore-restore01.log",
+      "dest": "evidence/M10/restore-restore01-run.log",
+      "bytes": 7352
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/manifest.json",
+      "dest": "evidence/M10/backup-manifest.json",
+      "bytes": 29945
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/grants.sql",
+      "dest": "evidence/M10/backup-grants-grants.sql",
+      "bytes": 5188
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/bi_reader_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-bi_reader_127.0.0.1.txt",
+      "bytes": 796
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/mb_runtime_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-mb_runtime_127.0.0.1.txt",
+      "bytes": 112
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/ops_loader_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-ops_loader_127.0.0.1.txt",
+      "bytes": 128
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/ops_migrate_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-ops_migrate_127.0.0.1.txt",
+      "bytes": 278
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/ops_view_owner_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-ops_view_owner_127.0.0.1.txt",
+      "bytes": 911
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/root_127.0.0.1.txt",
+      "dest": "evidence/M10/backup-grants-root_127.0.0.1.txt",
+      "bytes": 1249
+    },
+    {
+      "source": "<SERVICE_OPS_HOME>/backups/review01/20261228T072342Z/grants/root_localhost.txt",
+      "dest": "evidence/M10/backup-grants-root_localhost.txt",
+      "bytes": 1311
+    }
+  ],
+  "sanitized_files": 125,
+  "sanitized_changed": 95,
+  "redactions": {
+    "paths": 922,
+    "secrets": 0,
+    "fields": 0
+  },
+  "files": [
+    {
+      "path": "evidence/M01/instance-review01.json",
+      "bytes": 10086,
+      "sha256": "bf3d7ccb11ad36b70eb6bfb19472a7a48f55a5d945eb877ab69b8d088672b484"
+    },
+    {
+      "path": "evidence/M01/metabase-env-review01.json",
+      "bytes": 1439,
+      "sha256": "49c1a26b9ed6cc940074827a30baa8ed2cd16cdd18bae00b45632581abe27631"
+    },
+    {
+      "path": "evidence/M01/my-review01.ini",
+      "bytes": 727,
+      "sha256": "97f4510c7ed00c3071952b8edf7e350196d09bf06e4306cecdf2d140d04d0e22"
+    },
+    {
+      "path": "evidence/M01/preflight.json",
+      "bytes": 18851,
+      "sha256": "a6143fac0a690d7cbe488c108f55c38129f66ab0cb91606a1427b84b9953de5a"
+    },
+    {
+      "path": "evidence/M01/preflight.txt",
+      "bytes": 3614,
+      "sha256": "35334e74a468c4c42861d0876be82ac83d7f92b906bb96b4234f8e687ee67347"
+    },
+    {
+      "path": "evidence/M01/restart-review01.log",
+      "bytes": 4238,
+      "sha256": "ccd9cede6274ec0f98500a05b057288c661f9032cd8f7bf3c4229c2be2f50a88"
+    },
+    {
+      "path": "evidence/M01/runtime-log-review01.txt",
+      "bytes": 4344,
+      "sha256": "98ed300dea91a29e52878381052106de1c426a7f769a2056e5b1929e30019d38"
+    },
+    {
+      "path": "evidence/M01/start-review01.log",
+      "bytes": 11310,
+      "sha256": "b80dd2d77d481757cc62a287408451774bbbb02d1340f82b66eac5200e43ba6a"
+    },
+    {
+      "path": "evidence/M02/import-big-20261228T060430Z.json",
+      "bytes": 1226,
+      "sha256": "6f3f120cfc6f67626c88331c87317e054cd306c4089243cd44057410d76fd815"
+    },
+    {
+      "path": "evidence/M02/import-golden-20261228T060415Z.json",
+      "bytes": 1212,
+      "sha256": "ee8e181c92a59edefbc19fc3fc8a7a459028089ebea796113cedd25bd00767e9"
+    },
+    {
+      "path": "evidence/M02/import-late-20261228T060429Z.json",
+      "bytes": 1200,
+      "sha256": "3241d17bd51cda7405436f80a4b580dac3e95246ed58c854875b473242dca521"
+    },
+    {
+      "path": "evidence/M02/validate-big.json",
+      "bytes": 437118,
+      "sha256": "87e85e45ac05237958fb0b85c2e199cfd4d15ad00a490c314a486e5b617afe81"
+    },
+    {
+      "path": "evidence/M02/validate-golden.json",
+      "bytes": 59454,
+      "sha256": "b7a29ed62b99e1d128250b155652fe42f4c7b0ca9ed3a72291711ab6c90966ed"
+    },
+    {
+      "path": "evidence/M02/validate-late.json",
+      "bytes": 61948,
+      "sha256": "c5ab3d3b7b6bbb74cef237a870bd99dcb6a0d5bd4fa30204861a2f70064b949e"
+    },
+    {
+      "path": "evidence/M02/verify-metabase-big.json",
+      "bytes": 54938,
+      "sha256": "a0bee054c047ab867979c181163740bb8c04ea684ee60697e04df2c410abd65f"
+    },
+    {
+      "path": "evidence/M03/m03-conflict-rejected.json",
+      "bytes": 1777,
+      "sha256": "8a089cc4481d9cf2546cacd91f8c4b0a18851ccab908e9a852ff0e13330e51fe"
+    },
+    {
+      "path": "evidence/M03/m03-duplicate-golden.json",
+      "bytes": 810,
+      "sha256": "2fad864181506407aae2fdcad41d567a7cad310b795188479b658e82a91e3fa6"
+    },
+    {
+      "path": "evidence/M03/m03-m06.json",
+      "bytes": 41297,
+      "sha256": "b4325acfc8de7995be6837de59d5db23902d07feea1b7255cadc9ba24835c15a"
+    },
+    {
+      "path": "evidence/M03/m03-renamed-golden.json",
+      "bytes": 840,
+      "sha256": "3a952973c4e0b784ca150a39c9b86940d3f24c49a21511b7247ecab98aaa7bc8"
+    },
+    {
+      "path": "evidence/M05/m05-b10-filter-empty.json",
+      "bytes": 20370,
+      "sha256": "d0208254dc6f0464c248ad9e3d6a9d57575e2f415608b4eb933dff403e2eb92e"
+    },
+    {
+      "path": "evidence/M06/m06-bad-mixed-rejected.json",
+      "bytes": 4856,
+      "sha256": "f14a5ff7b9e9d98c6b297f8394aa35d936c33cb01c3e1c2be3d4cf0f618fe600"
+    },
+    {
+      "path": "evidence/M07/m07-backup-refused-before_commit.log",
+      "bytes": 864,
+      "sha256": "96799b2e6871cd56daf38322eb0f5e6d0450190589f884b81e7a82c80fae2c3f"
+    },
+    {
+      "path": "evidence/M07/m07-backup-refused-started.log",
+      "bytes": 871,
+      "sha256": "1e4de6890bc3e935ccc56bdc6cb12d450ad4adb39f8f9eddbd22e57bbd636adb"
+    },
+    {
+      "path": "evidence/M07/m07-big-v3.log",
+      "bytes": 2651,
+      "sha256": "364232d906218c41d5974647ef73d82d4a60b192e4a736b688c31ddaa563dcac"
+    },
+    {
+      "path": "evidence/M07/m07-conflict-rejected.json",
+      "bytes": 1787,
+      "sha256": "5c6460e8adfda48d1ca4eddbb1f66988f300292d20d85cc151fe0675c1c79a6c"
+    },
+    {
+      "path": "evidence/M07/m07-conflict-rejected.log",
+      "bytes": 3396,
+      "sha256": "8265236cf91574f1508908f035b1fcbd02bfd5ce73ce08819b1439237cb07233"
+    },
+    {
+      "path": "evidence/M07/m07-crash-before-commit-big.log",
+      "bytes": 1040,
+      "sha256": "e7f13de8b8e5b7a0fc995c0024fb1001b51163a8da0eb0082cee0bbc3afbfd55"
+    },
+    {
+      "path": "evidence/M07/m07-crash-started-golden.log",
+      "bytes": 1294,
+      "sha256": "54b86cb21ab4cf572a7f9464e67c29d7372b6a6c60fa7af089f922dd6c750547"
+    },
+    {
+      "path": "evidence/M07/m07-extra-v4.json",
+      "bytes": 1242,
+      "sha256": "de252fc88fda7cc0da35191246d09eec2ea9521ca7cc5312d085c06e84db191e"
+    },
+    {
+      "path": "evidence/M07/m07-extra-v4.log",
+      "bytes": 2420,
+      "sha256": "f787d440277142713e2dad623f2cfd3d31e71e2fcb3c74b52cd37205f68bdc85"
+    },
+    {
+      "path": "evidence/M07/m07-fixture-matrix.json",
+      "bytes": 21439,
+      "sha256": "a4e1f165d416beb90ee09171b8144329a13dce6d8fdd911f34cf817ea0c24d13"
+    },
+    {
+      "path": "evidence/M07/m07-golden-v1.log",
+      "bytes": 2649,
+      "sha256": "024db5bc7175aa7e297631825298f6a094984b5b9bf79f90892dbf56ba8d98bf"
+    },
+    {
+      "path": "evidence/M07/m07-hold-observation.json",
+      "bytes": 21382,
+      "sha256": "a34641854578a28dc4575be3ede40fa4ea807a40e0873c9bcfa905218b02601e"
+    },
+    {
+      "path": "evidence/M07/m07-import-big-v3.json",
+      "bytes": 1423,
+      "sha256": "753c0471a9f7cb8c473eddde6a324d11f7c95947ca327761c2b6687c9ad141e9"
+    },
+    {
+      "path": "evidence/M07/m07-import-crash-before-commit.json",
+      "bytes": 1149,
+      "sha256": "e3c64a25fd89d9bb875cce68271c9fa6ed50153a104824dca31d936967fb55bd"
+    },
+    {
+      "path": "evidence/M07/m07-import-crash-started.json",
+      "bytes": 609,
+      "sha256": "0f8cd51bb76fc7fbe1e5c4c9e17b948cd60a4e939f9f5bd2f7f375db9c5f3c20"
+    },
+    {
+      "path": "evidence/M07/m07-import-golden-v1.json",
+      "bytes": 1412,
+      "sha256": "1efd719ab28773cbb6e01461816e85b4a70ad78a1a65e5af8b7728f669829bbd"
+    },
+    {
+      "path": "evidence/M07/m07-import-late-v2.json",
+      "bytes": 1194,
+      "sha256": "8d8d3c7b8024399d231cafba8cbcfd335df2c241658909bde526444dc1605317"
+    },
+    {
+      "path": "evidence/M07/m07-interrupt-before-commit.json",
+      "bytes": 22214,
+      "sha256": "0374262e27886dcd316beb303591093e29bda9c6b75516b42b8c104941425c09"
+    },
+    {
+      "path": "evidence/M07/m07-interrupt-started.json",
+      "bytes": 18646,
+      "sha256": "900b5cbb104f5afbdfff61c98ed2a7f60bf97d7223cebbced6953c39438c48a9"
+    },
+    {
+      "path": "evidence/M07/m07-late-again-duplicate.json",
+      "bytes": 814,
+      "sha256": "05b3fe06586bd91e285df2ad88510d8d033447aa326e1e4137c34be25a8ff983"
+    },
+    {
+      "path": "evidence/M07/m07-late-again-duplicate.log",
+      "bytes": 2051,
+      "sha256": "967b4a9ba1b2f1febe5e58c7549201071d8e00ad2a4cdb74ca9ca8d688498e1b"
+    },
+    {
+      "path": "evidence/M07/m07-late-v2.log",
+      "bytes": 2303,
+      "sha256": "b8f2a6f9a7582bdd63465bf8528c9c3d314504b4dfa9ddc589f93ef23ab1d438"
+    },
+    {
+      "path": "evidence/M07/m07-late.json",
+      "bytes": 13129,
+      "sha256": "62d47a9873b2f8ef3a843008ce629e702f8756566e483e3efb8710734c5e9d98"
+    },
+    {
+      "path": "evidence/M07/m07-matrix.log",
+      "bytes": 2629,
+      "sha256": "6bf2195744b77f363133251b852340411d6305fd66d805c0f718848bc3b076e8"
+    },
+    {
+      "path": "evidence/M07/m07-preflight.json",
+      "bytes": 22648,
+      "sha256": "ccff5336da4fe0cc71a38772addcddd93558fa3506d50fa4f8d72521a1d13eab"
+    },
+    {
+      "path": "evidence/M07/m07-preflight.log",
+      "bytes": 23560,
+      "sha256": "480b6d5c390fe3b6ecb246d7cd5f8ccd14f879e0a01c6b97db7a36196a4386b4"
+    },
+    {
+      "path": "evidence/M07/m07-renamed-late-duplicate.json",
+      "bytes": 861,
+      "sha256": "9f3337793836cde27440c324bad3c065cb6b05c47713559e7e7ae40b4ae45c73"
+    },
+    {
+      "path": "evidence/M07/m07-renamed-late-duplicate.log",
+      "bytes": 2196,
+      "sha256": "5e73119988d7cefba5c3a9e05080eab88f1dc9be07435c49696d646e9f88cd86"
+    },
+    {
+      "path": "evidence/M07/m07-rollback-2to1.json",
+      "bytes": 256,
+      "sha256": "262f43f30552f63eec5253465036ca606fcfb371f86a442141a406a507d36ad0"
+    },
+    {
+      "path": "evidence/M07/m07-rollback-2to1.log",
+      "bytes": 1095,
+      "sha256": "514beeed9e49b7872b3755d0b3615249044d8e80dbfd8bf59e679b6e47d3ce43"
+    },
+    {
+      "path": "evidence/M07/m07-rollback-3to2.json",
+      "bytes": 272,
+      "sha256": "2d0c5a2dc587c8db2c99683389d8f7f328e7103c96237dd8e5280bf58269671a"
+    },
+    {
+      "path": "evidence/M07/m07-rollback-3to2.log",
+      "bytes": 1143,
+      "sha256": "d08122cc7b0bf8661ed6f4bdbef1d850822928a6a1402dfa69a64e22439025d1"
+    },
+    {
+      "path": "evidence/M07/m07-rollback.json",
+      "bytes": 87318,
+      "sha256": "386e5c05fd5a8b99fa4d46d0434264475c83482585814546cb6a9350bf63aec6"
+    },
+    {
+      "path": "evidence/M07/m07-run.log",
+      "bytes": 156825,
+      "sha256": "c671045d565194f43d6c895f01ef317f0005619ae2550a65334728debec98132"
+    },
+    {
+      "path": "evidence/M07/m07-setup-metabase.json",
+      "bytes": 13078,
+      "sha256": "ee36e833f7747e86dcb223e19283646e313aa63ecefa8fb8dd46c20ecf06aa18"
+    },
+    {
+      "path": "evidence/M07/m07-setup-metabase.log",
+      "bytes": 9213,
+      "sha256": "c06a0df6a521c78c601b41184969fa394f9ec6cd190a2d8703b92e2b9f3d6eac"
+    },
+    {
+      "path": "evidence/M07/m07-snapshot-log.json",
+      "bytes": 3705,
+      "sha256": "5d65df1ba9e75b983da59f28136d39ff9a3910cdf24b5003ace1a06a4ba799b4"
+    },
+    {
+      "path": "evidence/M07/m07-start.json",
+      "bytes": 15652,
+      "sha256": "044ef9e0cd9e8d71b90cf35c452ca3647af1c87a7ffcf4141f99925911f73cf1"
+    },
+    {
+      "path": "evidence/M07/m07-start.log",
+      "bytes": 5668,
+      "sha256": "8d8889f1ae407fa122455fa0ff87da9b5b47d63f55813ecd62da95eadcfc7869"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-big-v3.log",
+      "bytes": 3053,
+      "sha256": "2000ace141e9ac32937971ee8be871ad6756fbe9fd883c862e5583684af8e315"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-crash-before-commit.log",
+      "bytes": 3053,
+      "sha256": "22b97c163d708dec6b8d917687cab50bbf18b9fe9a5d67468ffb17bac668c2ec"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-crash-started.log",
+      "bytes": 2916,
+      "sha256": "b8c5cace3208088884d3622266ef15f97818efd032694a6e5aae034ad4cbee82"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-golden-v1.log",
+      "bytes": 3053,
+      "sha256": "e690281842b873a4a95fe57bd4ea972fe26d52cb75d62593655764dfdaf5ea21"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-late-v2.log",
+      "bytes": 3053,
+      "sha256": "277587764e3d181e5ca090c827cb17ed68c28834c1f66dee1bfd545c17c1780d"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-rollback-to-v1.log",
+      "bytes": 3053,
+      "sha256": "e36e3883a4c3b9a98d9330543df929d3dcee6bdb107fc65f47af52a8cb0a9dbf"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-rollback-to-v2.log",
+      "bytes": 3053,
+      "sha256": "c44f716f6b63a4df80743d1d6822859d3b21af0cd5daf5a7ff976377c583ce71"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-start.log",
+      "bytes": 2917,
+      "sha256": "da8e827c9cc1efd73acc8bbe6c2d0bd2dde9f784ed9766979e7d3603f12dc7bb"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-stop.log",
+      "bytes": 2311,
+      "sha256": "bf8112d099f598def0e1eaa61c76e53b63f9602d7f63dc639843c1f4a2fe0b8f"
+    },
+    {
+      "path": "evidence/M07/m07-status-after-v4-extra.log",
+      "bytes": 3053,
+      "sha256": "5a20c5f2b504b53ad3f62edecc10147be21edd019b9fdee8c14bfe921a8c4946"
+    },
+    {
+      "path": "evidence/M07/m07-status-during-hold.log",
+      "bytes": 3053,
+      "sha256": "c6f7687fc93a034d3fc33f3cc0c13d9d7cf4169945bc8fd013a6c37dfc515342"
+    },
+    {
+      "path": "evidence/M07/m07-stop-again.log",
+      "bytes": 882,
+      "sha256": "8c919aa7f4d8b1a1c902a2350797081182ce9158af2e477779603e437724c916"
+    },
+    {
+      "path": "evidence/M07/m07-stop.json",
+      "bytes": 4831,
+      "sha256": "78ec58505fe00ad10a0c0db4e015d8b107fadec9fb5a073f7f528752fc5e8200"
+    },
+    {
+      "path": "evidence/M07/m07-stop.log",
+      "bytes": 2227,
+      "sha256": "524978420fbc78ab3cdb365e111c9ddb55c5057a325b94917cb652f452ce49c7"
+    },
+    {
+      "path": "evidence/M07/m07-summary.json",
+      "bytes": 33244,
+      "sha256": "1e6e3fac8d8a8eb51b09933c4487b8ec634f8cbcd4927e183f850b48eda86e5f"
+    },
+    {
+      "path": "evidence/M07/m07-validate-big.json",
+      "bytes": 424852,
+      "sha256": "8a14d5275515868c83a1d57daeedbea8ab1753eb55eb75443211c35e10b156b5"
+    },
+    {
+      "path": "evidence/M07/m07-validate-conflict-golden.json",
+      "bytes": 75320,
+      "sha256": "d5c71dc5afcf6a7823e4a6ffabd4b8e9b868fc6a3ce142f6c7b7b5a6e6b59cd5"
+    },
+    {
+      "path": "evidence/M07/m07-validate-golden.json",
+      "bytes": 62255,
+      "sha256": "dee853fdf4dcd7b8b63db52eaacf4a375dfd46a028e44be0c3ea4128c5d6a026"
+    },
+    {
+      "path": "evidence/M07/m07-validate-late-again-golden.json",
+      "bytes": 76959,
+      "sha256": "be5fc3a583dc51166f7650a4a0beecd0ce6ae3876b648f12e927b02948d4de77"
+    },
+    {
+      "path": "evidence/M07/m07-validate-late.json",
+      "bytes": 64749,
+      "sha256": "66c99bc0c77a253278a3819b0bf201213e123c0b33f9dc08ee18f32901b25419"
+    },
+    {
+      "path": "evidence/M07/m07-validate-renamed-late-golden.json",
+      "bytes": 71662,
+      "sha256": "5d94a8c044a1b4b3a2ec99c432070b2f1e88fdadd301179db02e73048241d5b5"
+    },
+    {
+      "path": "evidence/M07/m07-validate-rollback-to-v1-golden.json",
+      "bytes": 70023,
+      "sha256": "3b0a753ce72094f275d828c873906355feb5bfe59c0abde9c3470113c49dc091"
+    },
+    {
+      "path": "evidence/M07/m07-validate-rollback-to-v2-late.json",
+      "bytes": 70013,
+      "sha256": "f29a23eed756d3605c0027f454681a7787cfe34920102cff31e6049b0c670123"
+    },
+    {
+      "path": "evidence/M07/m07-verify-big.json",
+      "bytes": 54921,
+      "sha256": "afc53b1e1251a34cbb0521d74c6fcd768acd0e8386a10cb15c4a2543135eb4e3"
+    },
+    {
+      "path": "evidence/M07/m07-verify-golden.json",
+      "bytes": 65835,
+      "sha256": "6d4bd40de11843be8fa60bab28f2e94441bac8b6d6e0f69f9f297ef3a10c632a"
+    },
+    {
+      "path": "evidence/M07/m07-verify-late.json",
+      "bytes": 63809,
+      "sha256": "77ebc3839311231f4da187a4514fe1d4a3dbcb8af1bae2fe3732a797b8c1844d"
+    },
+    {
+      "path": "evidence/M07/m07-verify-rollback-to-v1-golden.json",
+      "bytes": 65854,
+      "sha256": "7b7ba911508ce5110ae8e82d5dbb35a3ccc674d30ca97eb23e90b4402e4e3c75"
+    },
+    {
+      "path": "evidence/M07/m07-verify-rollback-to-v2-late.json",
+      "bytes": 63828,
+      "sha256": "a05c4954446e7f779ce2cf6e41f51645f9dd6db2e966b4435d5661374c8ba2bd"
+    },
+    {
+      "path": "evidence/M07/rollback_extra.csv",
+      "bytes": 200,
+      "sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9"
+    },
+    {
+      "path": "evidence/M08/setup-metabase.json",
+      "bytes": 15879,
+      "sha256": "a10a102f2363dfca7c8dc665dd7db1e84cc804d7697f1dcb48fc24f71b5ffe04"
+    },
+    {
+      "path": "evidence/M08/setup-metabase.log",
+      "bytes": 8536,
+      "sha256": "b8132cfa57c7795f8d559bcfcd21438507d6ceb3a4076fc6d4c7b93daeb7076c"
+    },
+    {
+      "path": "evidence/M08/verify-metabase-access.json",
+      "bytes": 23525,
+      "sha256": "f2a63882c9dbeb1555ef479580cf85a86980efab38f947254c6b55d230ae7816"
+    },
+    {
+      "path": "evidence/M08/verify-permissions.json",
+      "bytes": 35658,
+      "sha256": "1cc35e9c9812242c9849c710d5d488daafd8a22d0111aab7cd7dc3f274e0192f"
+    },
+    {
+      "path": "evidence/M08/verify-permissions.txt",
+      "bytes": 1060,
+      "sha256": "632e890b835462f90ca03738639c3840ef94ca2a324cdbbcbb431340f2b7be07"
+    },
+    {
+      "path": "evidence/M09/browser-qa.json",
+      "bytes": 525964,
+      "sha256": "78200ea7d8f1fec6fadb02956dfeed392a43fd3e8fe560a9a91a2ab5cbbcb29d"
+    },
+    {
+      "path": "evidence/M09/console-errors.json",
+      "bytes": 85480,
+      "sha256": "cfe8382ed1f49503f22257bf111f94fc4bfcf8bdc7878aaad20d936ba0714102"
+    },
+    {
+      "path": "evidence/M09/run.log",
+      "bytes": 66367,
+      "sha256": "757c4e763f83fcb326acace5502b9a18fe475001f672da29d5075f3881c927cd"
+    },
+    {
+      "path": "evidence/M10/backup-20261228T072342Z.json",
+      "bytes": 5532,
+      "sha256": "a9b15866c545bf123043cc511e81a124f5fc7d7932739eeba2a47422dada9ca8"
+    },
+    {
+      "path": "evidence/M10/backup-grants-bi_reader_127.0.0.1.txt",
+      "bytes": 796,
+      "sha256": "f58a18b1d10da758329809910dcddb22df4d26b84a6317440e57920986a113cd"
+    },
+    {
+      "path": "evidence/M10/backup-grants-grants.sql",
+      "bytes": 5188,
+      "sha256": "6b827f52fc873a6775fabe5b01dccb89edf114e14b04bde2e7a88c8bac98169c"
+    },
+    {
+      "path": "evidence/M10/backup-grants-mb_runtime_127.0.0.1.txt",
+      "bytes": 112,
+      "sha256": "903fd2641dd2544c9f96418e2dc214d863752aa0494d0e8f3f5b1d2236592774"
+    },
+    {
+      "path": "evidence/M10/backup-grants-ops_loader_127.0.0.1.txt",
+      "bytes": 128,
+      "sha256": "bf62447cd1a57c00992043c989ebc83eabf9c4a7f46bb7727e8164f6f53ada67"
+    },
+    {
+      "path": "evidence/M10/backup-grants-ops_migrate_127.0.0.1.txt",
+      "bytes": 278,
+      "sha256": "c30d3b7c9c723804af7d45583d45deacd78e2ccf3e741eb11b6a5028bc77d35b"
+    },
+    {
+      "path": "evidence/M10/backup-grants-ops_view_owner_127.0.0.1.txt",
+      "bytes": 911,
+      "sha256": "34e5839bf6859c84ae3d64c94ffdf72160ca18485bdce44ccd63667948e0ae7e"
+    },
+    {
+      "path": "evidence/M10/backup-grants-root_127.0.0.1.txt",
+      "bytes": 1249,
+      "sha256": "89ca65ae672ff28a5c4abc4f9b2f998787862076742d1a6d01618b9b99e6de33"
+    },
+    {
+      "path": "evidence/M10/backup-grants-root_localhost.txt",
+      "bytes": 1311,
+      "sha256": "e4866eaa14e03c1a790027e8127d7efb8ac1474516435d133da0bda613b48a2b"
+    },
+    {
+      "path": "evidence/M10/backup-manifest.json",
+      "bytes": 29893,
+      "sha256": "7baa25040eaa64bc3281c23af83a496bb3151f855bafccaeef8c6b1384822aa4"
+    },
+    {
+      "path": "evidence/M10/perf.json",
+      "bytes": 180518,
+      "sha256": "f517389663b0a65ef8f7813897c5f6dacf2afd63104a9f5747b4c02c830dbd74"
+    },
+    {
+      "path": "evidence/M10/perf.md",
+      "bytes": 20257,
+      "sha256": "ce563ccbb20ca7ef4b14e563d2e23c043a08714429f64ed915ba4e327d1a8bc8"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-rebind.json",
+      "bytes": 360,
+      "sha256": "6e03aee85daff7572eb212ef7a5549e601d5a6d1c382391173515f471d5539fa"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-run.log",
+      "bytes": 6908,
+      "sha256": "ec1acd7f9475a0f764c924edfc4a62ba6c0fa01e4759f8255ef6e370c6e2fe45"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-validate-big.json",
+      "bytes": 437119,
+      "sha256": "b14cc1599ec9676a60c95d1eafe1fb32809bdefe86587bc509b0b041c02253aa"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-verify-metabase-access.json",
+      "bytes": 23527,
+      "sha256": "b377e7175a1bbed2d36b02ff3537f37d9d8f6511890af5877451a45e15a8b5d5"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-verify-metabase.json",
+      "bytes": 54940,
+      "sha256": "743293df9c401f75c80ffa56cd33a667647f25ed67a784ce392899250f8eddc7"
+    },
+    {
+      "path": "evidence/M10/restore-restore01-verify-permissions.json",
+      "bytes": 35659,
+      "sha256": "676eb5d9b28217ca5b74a700866fd9ea31de63b8f0d16cc56fdece77dd043f3b"
+    },
+    {
+      "path": "evidence/M10/restore-restore01.json",
+      "bytes": 18257,
+      "sha256": "22735066c2a7413a25f0a2f3e61f78ea3afcd81691567e072d23ffed48071c84"
+    },
+    {
+      "path": "evidence/M10/restore-ui/browser-qa.json",
+      "bytes": 259212,
+      "sha256": "9baa6ed0e021b03ba672c88835306174c9ba02daef0199452ada9b73f235c47e"
+    },
+    {
+      "path": "evidence/M10/restore-ui/console-errors.json",
+      "bytes": 33639,
+      "sha256": "264b063d4543d2d0c32bb11e877e154b45e787b51c741ea80871f0ae1410c233"
+    },
+    {
+      "path": "evidence/M10/restore-ui/run.log",
+      "bytes": 30763,
+      "sha256": "c33b1bfb335de052d772683a2c254fd4b37f33a841bf8fb036be96d1d43ea632"
+    },
+    {
+      "path": "evidence/permissions/verify-metabase-access.json",
+      "bytes": 23525,
+      "sha256": "f2a63882c9dbeb1555ef479580cf85a86980efab38f947254c6b55d230ae7816"
+    },
+    {
+      "path": "evidence/permissions/verify-permissions.json",
+      "bytes": 35658,
+      "sha256": "1cc35e9c9812242c9849c710d5d488daafd8a22d0111aab7cd7dc3f274e0192f"
+    },
+    {
+      "path": "evidence/qa/fixture-matrix.json",
+      "bytes": 18653,
+      "sha256": "009b2380fa5c3d4996a50bb83c020709b7a44ede2d929236c12aa43b417352ea"
+    },
+    {
+      "path": "evidence/restore-restore01.json",
+      "bytes": 18612,
+      "sha256": "0ea101df78694629a5a9c880fa56ce5ee24883b1d82cc1e4fced0bb72802ed59"
+    },
+    {
+      "path": "evidence/tests/offline-unittest.txt",
+      "bytes": 466,
+      "sha256": "ca3fbfa649ac66f84c2d5997a8074d53e68b1d721fc93f9257545f3862a40378"
+    }
+  ]
+}

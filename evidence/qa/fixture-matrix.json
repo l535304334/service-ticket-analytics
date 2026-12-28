@@ -1,0 +1,641 @@
+{
+  "run_id": "m07-matrix",
+  "db_port": 13329,
+  "checked_at_utc": "2026-12-28 08:33:26",
+  "groups_total": 13,
+  "groups_failed": 0,
+  "passed": true,
+  "results": [
+    {
+      "group": "golden",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 118,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "golden",
+          "rc": 0,
+          "total": 374,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "golden_late",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 121,
+          "ok": true
+        },
+        {
+          "cmd": "load",
+          "fixture": "late",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 2,
+          "elapsed_ms": 140,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "late",
+          "rc": 0,
+          "total": 391,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "duplicate_reimport",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 113,
+          "ok": true
+        },
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "duplicate",
+          "status": "duplicate",
+          "input_rows": 11,
+          "new_rows": 0,
+          "duplicate_rows": 11,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 150,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "golden",
+          "rc": 0,
+          "total": 385,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "pending_only",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "scenarios/pending_only",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 134,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "pending_only",
+          "rc": 0,
+          "total": 144,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "boundary",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "scenarios/boundary",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 2,
+          "new_rows": 2,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 125,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "boundary",
+          "rc": 0,
+          "total": 254,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "custom_week",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "scenarios/custom_week",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 15,
+          "new_rows": 15,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 130,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "custom_week",
+          "rc": 0,
+          "total": 259,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "conflict_after_golden",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 125,
+          "ok": true
+        },
+        {
+          "cmd": "load",
+          "fixture": "scenarios/conflict",
+          "rc": 0,
+          "outcome": "rejected",
+          "status": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 2,
+          "blocked_rows": 1,
+          "after_version": null,
+          "elapsed_ms": 155,
+          "ok": true,
+          "reject_rows": [
+            {
+              "row_no": 0,
+              "error_code": "BATCH_REJECTED",
+              "field_name": null,
+              "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+            },
+            {
+              "row_no": 2,
+              "error_code": "CONFLICT_KEY_CONTENT",
+              "field_name": null,
+              "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+            },
+            {
+              "row_no": 3,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 4,
+              "error_code": "CONFLICT_KEY_CONTENT",
+              "field_name": null,
+              "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+            }
+          ]
+        },
+        {
+          "cmd": "validate",
+          "fixture": "conflict",
+          "rc": 0,
+          "total": 399,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "conflict_standalone",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "scenarios/conflict",
+          "rc": 0,
+          "outcome": "rejected",
+          "status": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 1,
+          "blocked_rows": 2,
+          "after_version": null,
+          "elapsed_ms": 139,
+          "ok": true,
+          "reject_rows": [
+            {
+              "row_no": 0,
+              "error_code": "BATCH_REJECTED",
+              "field_name": null,
+              "message": "whole batch rejected: 1 invalid/conflicting row(s), 2 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+            },
+            {
+              "row_no": 2,
+              "error_code": "MISSING_CREATE",
+              "field_name": "event_type",
+              "message": "REPLY for ticket helpdesk:B without an earlier CREATE event"
+            },
+            {
+              "row_no": 3,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 4,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 1 invalid row(s); nothing was published"
+            }
+          ]
+        },
+        {
+          "cmd": "assert_no_publish",
+          "snapshot_versions": 0,
+          "ticket_events": 0,
+          "published_pointer_rows": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "bad_mixed_empty",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "scenarios/bad_mixed",
+          "rc": 0,
+          "outcome": "rejected",
+          "status": "rejected",
+          "input_rows": 18,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 9,
+          "blocked_rows": 9,
+          "after_version": null,
+          "elapsed_ms": 112,
+          "ok": true,
+          "reject_rows": [
+            {
+              "row_no": 0,
+              "error_code": "BATCH_REJECTED",
+              "field_name": null,
+              "message": "whole batch rejected: 9 invalid/conflicting row(s), 9 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+            },
+            {
+              "row_no": 2,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 3,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 4,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 5,
+              "error_code": "MALFORMED_ROW",
+              "field_name": null,
+              "message": "expected 9 columns, got 8; missing: ingested_at"
+            },
+            {
+              "row_no": 6,
+              "error_code": "INVALID_OCCURRED_AT",
+              "field_name": "occurred_at",
+              "message": "occurred_at: missing explicit UTC offset: '2026-06-05T12:00:00'"
+            },
+            {
+              "row_no": 7,
+              "error_code": "INVALID_PRIORITY",
+              "field_name": "priority",
+              "message": "unknown priority: 'P3'; expected P1 or P2"
+            },
+            {
+              "row_no": 8,
+              "error_code": "MISSING_CREATE",
+              "field_name": "event_type",
+              "message": "RESOLVE for ticket helpdesk:M without an earlier CREATE event"
+            },
+            {
+              "row_no": 9,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 10,
+              "error_code": "AMBIGUOUS_ORDER",
+              "field_name": "occurred_at",
+              "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+            },
+            {
+              "row_no": 11,
+              "error_code": "AMBIGUOUS_ORDER",
+              "field_name": "occurred_at",
+              "message": "ticket helpdesk:N has 2 events at 2026-06-05 15:10:00 (Asia/Shanghai); ordering is ambiguous"
+            },
+            {
+              "row_no": 12,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 13,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 14,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 15,
+              "error_code": "INVALID_TRANSITION",
+              "field_name": "event_type",
+              "message": "REPLY on ticket helpdesk:O while state=resolved; REPLY requires an open ticket"
+            },
+            {
+              "row_no": 16,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 17,
+              "error_code": "INVALID_TRANSITION",
+              "field_name": "event_type",
+              "message": "REOPEN on ticket helpdesk:P while state=open; REOPEN requires a resolved ticket"
+            },
+            {
+              "row_no": 18,
+              "error_code": "BLOCKED_BY_BATCH",
+              "field_name": null,
+              "message": "valid row withheld: the batch was rejected because of 9 invalid row(s); nothing was published"
+            },
+            {
+              "row_no": 19,
+              "error_code": "ATTRIBUTE_CHANGE",
+              "field_name": null,
+              "message": "ticket helpdesk:Q attribute change is not allowed mid-ticket: got site=north, team=team1, priority=P1; CREATE fixed site=east, team=team1, priority=P1"
+            }
+          ]
+        },
+        {
+          "cmd": "validate",
+          "fixture": "bad_mixed",
+          "rc": 0,
+          "total": 86,
+          "failures": 0,
+          "warnings": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "pending",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "pending",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 2,
+          "new_rows": 2,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 117,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "pending",
+          "rc": 0,
+          "total": 144,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "edge",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "edge",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 15,
+          "new_rows": 15,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 124,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "edge",
+          "rc": 0,
+          "total": 261,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "big_standalone",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "big",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29826,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 21103,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "big",
+          "rc": 0,
+          "total": 1022,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "group": "golden_late_big",
+      "ok": true,
+      "steps": [
+        {
+          "cmd": "load",
+          "fixture": "golden",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 1,
+          "elapsed_ms": 140,
+          "ok": true
+        },
+        {
+          "cmd": "load",
+          "fixture": "late",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 2,
+          "elapsed_ms": 143,
+          "ok": true
+        },
+        {
+          "cmd": "load",
+          "fixture": "big",
+          "rc": 0,
+          "outcome": "committed",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29814,
+          "duplicate_rows": 12,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "after_version": 3,
+          "elapsed_ms": 21789,
+          "ok": true
+        },
+        {
+          "cmd": "validate",
+          "fixture": "big",
+          "rc": 0,
+          "total": 1056,
+          "failures": 0,
+          "warnings": 0,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

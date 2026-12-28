@@ -1,0 +1,2596 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "web_port": 13003,
+  "actor": "m07-drill",
+  "rollback_3_to_2": {
+    "step": {
+      "rc": 0,
+      "to_version": 2,
+      "actor": "m07-drill",
+      "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+      "result": {
+        "command": "rollback",
+        "ok": true,
+        "run_id": "m07",
+        "db_port": 13329,
+        "to_version": 2,
+        "actor": "m07-drill",
+        "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+        "snapshot": {
+          "action": "ROLLBACK",
+          "run_id": "m07",
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "from_version": 3,
+          "to_version": 2,
+          "rolled_back_at_utc": "2026-12-28T08:31:08Z",
+          "db_port": 13329
+        },
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json",
+        "script": "<REPO_ROOT>\\src\\snapshot.py",
+        "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+      },
+      "snapshot_result": {
+        "action": "ROLLBACK",
+        "run_id": "m07",
+        "actor": "m07-drill",
+        "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+        "from_version": 3,
+        "to_version": 2,
+        "rolled_back_at_utc": "2026-12-28T08:31:08Z",
+        "db_port": 13329
+      },
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json"
+    },
+    "validate": {
+      "tag": "rollback-to-v2-late",
+      "fixture": "late",
+      "rc": 0,
+      "passed": true,
+      "total": 438,
+      "failures": 0,
+      "warnings": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-rollback-to-v2-late.json"
+    },
+    "verify": {
+      "tag": "rollback-to-v2-late",
+      "expect": "late",
+      "rc": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-verify-rollback-to-v2-late.json",
+      "digest": {
+        "ok": true,
+        "total": 343,
+        "passed": 343,
+        "failed": 0,
+        "mode": "full",
+        "state": {
+          "snapshot_version": 2,
+          "fixture_name": "late",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "ticket_count": 6,
+          "event_count": 12,
+          "week_count": 3
+        },
+        "anchors": [
+          {
+            "label": "late 06-01 全部",
+            "week": "2026-06-01",
+            "site": "全部",
+            "team": "全部",
+            "k": {
+              "K1": 4,
+              "K2": 1,
+              "K3": 2,
+              "K4": 1,
+              "K5": 4,
+              "K6": "2/3 = 66.67%",
+              "K7": 1,
+              "K8": 1
+            },
+            "s1": [
+              "全体",
+              1,
+              4,
+              2,
+              1,
+              4,
+              4,
+              0,
+              "是",
+              2,
+              3,
+              "66.67%"
+            ]
+          },
+          {
+            "label": "late 06-01 华南站点/实施三组",
+            "week": "2026-06-01",
+            "site": "华南站点",
+            "team": "实施三组",
+            "k": {
+              "K1": 1,
+              "K2": 0,
+              "K3": 0,
+              "K4": 0,
+              "K5": 1,
+              "K6": "1/1 = 100.00%",
+              "K7": 0,
+              "K8": 0
+            }
+          },
+          {
+            "label": "late 06-01 华北站点/实施二组",
+            "week": "2026-06-01",
+            "site": "华北站点",
+            "team": "实施二组",
+            "k": {
+              "K1": 1,
+              "K2": 0,
+              "K3": 1,
+              "K4": 1,
+              "K5": 1,
+              "K6": "0/1 = 0.00%",
+              "K7": 0,
+              "K8": 0
+            }
+          },
+          {
+            "label": "late 06-08 全部（部分周）",
+            "week": "2026-06-08",
+            "site": "全部",
+            "team": "全部",
+            "k": {
+              "K1": 1,
+              "K2": 4,
+              "K3": 0,
+              "K4": 0,
+              "K5": 5,
+              "K6": "暂无到期样本",
+              "K7": 1,
+              "K8": 1
+            }
+          }
+        ],
+        "failed_checks": []
+      }
+    },
+    "state": {
+      "published_version": 2,
+      "status": {
+        "run_id": "m07",
+        "role": "primary",
+        "recorded_status": "running",
+        "live_state": "running",
+        "db_port": 13329,
+        "web_port": 13003,
+        "db_port_listening": true,
+        "web_port_listening": true,
+        "pids": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "recorded": {
+            "mysqld": 16304,
+            "metabase": 4844,
+            "mysqld_launcher": 25192
+          }
+        },
+        "metabase_ok": true,
+        "metabase_http_status": 200,
+        "metabase_url": "http://127.0.0.1:13003",
+        "mysql_reachable": true,
+        "mysql_version": "8.4.7",
+        "published_version": 2,
+        "active_imports": 0,
+        "import_batches": 5,
+        "ops_dw_tables": 12,
+        "ops_report_views": 10,
+        "mb_app_tables": 224,
+        "schema_migrations": 5,
+        "metabase_stopped_for_backup": false,
+        "started_at_utc": "2026-12-28T08:27:57Z",
+        "stopped_at_utc": null,
+        "last_backup": null,
+        "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+      },
+      "snapshot_versions": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:28:20.246020",
+          "superseded_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "snapshot_version": 2,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 3,
+          "event_count": 12,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "published",
+          "created_at_utc": "2026-12-28 08:28:43.421225",
+          "superseded_at_utc": null
+        },
+        {
+          "snapshot_version": 3,
+          "data_cutoff_utc": "2026-07-19 16:00:00",
+          "batch_id": 5,
+          "event_count": 29826,
+          "ticket_count": 10507,
+          "week_count": 9,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:29:49.055062",
+          "superseded_at_utc": "2026-12-28 08:31:08.095407"
+        }
+      ],
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 2,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "data_cutoff_local": "2026-06-08 00:00:00",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "batch_id": 3,
+          "event_count": 12,
+          "ticket_count": 6,
+          "week_count": 3,
+          "latest_week_start_text": "2026-06-08",
+          "latest_week_label": "2026-06-08~2026-06-14",
+          "latest_is_complete": 0
+        }
+      ],
+      "weekly_totals": [
+        {
+          "week_start": "2026-05-25",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 0,
+          "open_at_end": 1,
+          "first_reply_met": 0,
+          "first_reply_due": 1,
+          "first_reply_pending": 0,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": "0.00"
+        },
+        {
+          "week_start": "2026-06-01",
+          "new_tickets": 4,
+          "resolved_count": 2,
+          "reopened_count": 1,
+          "open_at_start": 1,
+          "open_at_end": 4,
+          "first_reply_met": 2,
+          "first_reply_due": 3,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": "66.67"
+        },
+        {
+          "week_start": "2026-06-08",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 4,
+          "open_at_end": 5,
+          "first_reply_met": 0,
+          "first_reply_due": 0,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": null
+        }
+      ],
+      "followup_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:A",
+          "source": "helpdesk",
+          "ticket_id": "A",
+          "priority": "P1",
+          "is_overdue_unreplied": 1,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:C",
+          "source": "helpdesk",
+          "ticket_id": "C",
+          "priority": "P1",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:D",
+          "source": "helpdesk",
+          "ticket_id": "D",
+          "priority": "P1",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "priority": "P2",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 1,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        }
+      ],
+      "pending_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "open_at_end": 1,
+          "last_status_text": "开放",
+          "due_local": "2026-06-08 03:30"
+        }
+      ]
+    }
+  },
+  "rollback_2_to_1": {
+    "step": {
+      "rc": 0,
+      "to_version": 1,
+      "actor": "m07-drill",
+      "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+      "result": {
+        "command": "rollback",
+        "ok": true,
+        "run_id": "m07",
+        "db_port": 13329,
+        "to_version": 1,
+        "actor": "m07-drill",
+        "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+        "snapshot": {
+          "action": "ROLLBACK",
+          "run_id": "m07",
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "from_version": 2,
+          "to_version": 1,
+          "rolled_back_at_utc": "2026-12-28T08:31:27Z",
+          "db_port": 13329
+        },
+        "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json",
+        "script": "<REPO_ROOT>\\src\\snapshot.py",
+        "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+      },
+      "snapshot_result": {
+        "action": "ROLLBACK",
+        "run_id": "m07",
+        "actor": "m07-drill",
+        "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+        "from_version": 2,
+        "to_version": 1,
+        "rolled_back_at_utc": "2026-12-28T08:31:27Z",
+        "db_port": 13329
+      },
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json"
+    },
+    "validate": {
+      "tag": "rollback-to-v1-golden",
+      "fixture": "golden",
+      "rc": 0,
+      "passed": true,
+      "total": 438,
+      "failures": 0,
+      "warnings": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-rollback-to-v1-golden.json"
+    },
+    "verify": {
+      "tag": "rollback-to-v1-golden",
+      "expect": "golden",
+      "rc": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-verify-rollback-to-v1-golden.json",
+      "digest": {
+        "ok": true,
+        "total": 352,
+        "passed": 352,
+        "failed": 0,
+        "mode": "full",
+        "state": {
+          "snapshot_version": 1,
+          "fixture_name": "golden",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "ticket_count": 6,
+          "event_count": 11,
+          "week_count": 3
+        },
+        "anchors": [
+          {
+            "label": "golden 06-01 全部",
+            "week": "2026-06-01",
+            "site": "全部",
+            "team": "全部",
+            "k": {
+              "K1": 4,
+              "K2": 1,
+              "K3": 2,
+              "K4": 1,
+              "K5": 4,
+              "K6": "1/3 = 33.33%",
+              "K7": 1,
+              "K8": 2
+            },
+            "s1": [
+              "全体",
+              1,
+              4,
+              2,
+              1,
+              4,
+              4,
+              0,
+              "是",
+              1,
+              3,
+              "33.33%"
+            ]
+          },
+          {
+            "label": "golden 06-01 华东站点/实施一组",
+            "week": "2026-06-01",
+            "site": "华东站点",
+            "team": "实施一组",
+            "k": {
+              "K1": 2,
+              "K2": 1,
+              "K3": 1,
+              "K4": 0,
+              "K5": 2,
+              "K6": "1/1 = 100.00%",
+              "K7": 1,
+              "K8": 1
+            }
+          },
+          {
+            "label": "golden 06-01 华北站点/实施二组",
+            "week": "2026-06-01",
+            "site": "华北站点",
+            "team": "实施二组",
+            "k": {
+              "K1": 1,
+              "K2": 0,
+              "K3": 1,
+              "K4": 1,
+              "K5": 1,
+              "K6": "0/1 = 0.00%",
+              "K7": 0,
+              "K8": 0
+            }
+          },
+          {
+            "label": "golden 06-01 华南站点/实施三组",
+            "week": "2026-06-01",
+            "site": "华南站点",
+            "team": "实施三组",
+            "k": {
+              "K1": 1,
+              "K2": 0,
+              "K3": 0,
+              "K4": 0,
+              "K5": 1,
+              "K6": "0/1 = 0.00%",
+              "K7": 0,
+              "K8": 1
+            }
+          },
+          {
+            "label": "golden 06-08 全部（部分周）",
+            "week": "2026-06-08",
+            "site": "全部",
+            "team": "全部",
+            "k": {
+              "K1": 1,
+              "K2": 4,
+              "K3": 0,
+              "K4": 0,
+              "K5": 5,
+              "K6": "暂无到期样本",
+              "K7": 1,
+              "K8": 2
+            },
+            "s1": [
+              "全体",
+              4,
+              1,
+              0,
+              0,
+              5,
+              5,
+              0,
+              "是",
+              0,
+              0,
+              "暂无到期样本"
+            ]
+          }
+        ],
+        "failed_checks": []
+      }
+    },
+    "state": {
+      "published_version": 1,
+      "status": {
+        "run_id": "m07",
+        "role": "primary",
+        "recorded_status": "running",
+        "live_state": "running",
+        "db_port": 13329,
+        "web_port": 13003,
+        "db_port_listening": true,
+        "web_port_listening": true,
+        "pids": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "recorded": {
+            "mysqld": 16304,
+            "metabase": 4844,
+            "mysqld_launcher": 25192
+          }
+        },
+        "metabase_ok": true,
+        "metabase_http_status": 200,
+        "metabase_url": "http://127.0.0.1:13003",
+        "mysql_reachable": true,
+        "mysql_version": "8.4.7",
+        "published_version": 1,
+        "active_imports": 0,
+        "import_batches": 5,
+        "ops_dw_tables": 12,
+        "ops_report_views": 10,
+        "mb_app_tables": 224,
+        "schema_migrations": 5,
+        "metabase_stopped_for_backup": false,
+        "started_at_utc": "2026-12-28T08:27:57Z",
+        "stopped_at_utc": null,
+        "last_backup": null,
+        "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+      },
+      "snapshot_versions": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "published",
+          "created_at_utc": "2026-12-28 08:28:20.246020",
+          "superseded_at_utc": null
+        },
+        {
+          "snapshot_version": 2,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 3,
+          "event_count": 12,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:28:43.421225",
+          "superseded_at_utc": "2026-12-28 08:31:27.391896"
+        },
+        {
+          "snapshot_version": 3,
+          "data_cutoff_utc": "2026-07-19 16:00:00",
+          "batch_id": 5,
+          "event_count": 29826,
+          "ticket_count": 10507,
+          "week_count": 9,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:29:49.055062",
+          "superseded_at_utc": "2026-12-28 08:31:08.095407"
+        }
+      ],
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "log_id": 6,
+          "snapshot_version": 1,
+          "action": "ROLLBACK",
+          "from_version": 2,
+          "to_version": 1,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:27.391896"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "data_cutoff_local": "2026-06-08 00:00:00",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "latest_week_start_text": "2026-06-08",
+          "latest_week_label": "2026-06-08~2026-06-14",
+          "latest_is_complete": 0
+        }
+      ],
+      "weekly_totals": [
+        {
+          "week_start": "2026-05-25",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 0,
+          "open_at_end": 1,
+          "first_reply_met": 0,
+          "first_reply_due": 1,
+          "first_reply_pending": 0,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": "0.00"
+        },
+        {
+          "week_start": "2026-06-01",
+          "new_tickets": 4,
+          "resolved_count": 2,
+          "reopened_count": 1,
+          "open_at_start": 1,
+          "open_at_end": 4,
+          "first_reply_met": 1,
+          "first_reply_due": 3,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate_pct": "33.33"
+        },
+        {
+          "week_start": "2026-06-08",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 4,
+          "open_at_end": 5,
+          "first_reply_met": 0,
+          "first_reply_due": 0,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 2,
+          "first_reply_rate_pct": null
+        }
+      ],
+      "followup_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:A",
+          "source": "helpdesk",
+          "ticket_id": "A",
+          "priority": "P1",
+          "is_overdue_unreplied": 1,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:C",
+          "source": "helpdesk",
+          "ticket_id": "C",
+          "priority": "P1",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:D",
+          "source": "helpdesk",
+          "ticket_id": "D",
+          "priority": "P1",
+          "is_overdue_unreplied": 1,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "priority": "P2",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 1,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        }
+      ],
+      "pending_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "open_at_end": 1,
+          "last_status_text": "开放",
+          "due_local": "2026-06-08 03:30"
+        }
+      ]
+    }
+  },
+  "renamed_late_duplicate": {
+    "import": {
+      "label": "renamed-late-duplicate",
+      "fixture": "late",
+      "csv": "<SERVICE_OPS_HOME>\\downloads\\renamed-m07\\late\\events-late-renamed.csv",
+      "crash_stage": null,
+      "rc": 0,
+      "outcome": "duplicate",
+      "status": "duplicate",
+      "batch_id": 6,
+      "before_version": 1,
+      "after_version": 1,
+      "candidate_version": 2,
+      "published": false,
+      "input_rows": 1,
+      "new_rows": 0,
+      "duplicate_rows": 1,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "interrupted_stage": null,
+      "recovered_stale_batches": [],
+      "reject_rows": [],
+      "file_name": "events-late-renamed.csv",
+      "fixture_name": "late",
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.json",
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.log"
+    },
+    "report": {
+      "run_id": "m07",
+      "fixture_name": "late",
+      "file_name": "events-late-renamed.csv",
+      "file_path": "<SERVICE_OPS_HOME>\\downloads\\renamed-m07\\late\\events-late-renamed.csv",
+      "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+      "actor": "service-ops-bi-import",
+      "db_port": 13329,
+      "crash_stage": null,
+      "recovered_stale_batches": [],
+      "batch_id": 6,
+      "started_at_utc": "2026-12-28T08:31:48Z",
+      "before_version": 1,
+      "outcome": "duplicate",
+      "input_rows": 1,
+      "new_rows": 0,
+      "duplicate_rows": 1,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "error_message": "all rows are duplicates of committed events; no new version published",
+      "reject_rows": [],
+      "status": "duplicate",
+      "after_version": 1,
+      "finished_at_utc": "2026-12-28T08:31:48Z",
+      "published": false,
+      "elapsed_ms": 431
+    },
+    "csv": "<SERVICE_OPS_HOME>\\downloads\\renamed-m07\\late\\events-late-renamed.csv",
+    "csv_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+    "validate": {
+      "tag": "renamed-late-golden",
+      "fixture": "golden",
+      "rc": 0,
+      "passed": true,
+      "total": 449,
+      "failures": 0,
+      "warnings": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-renamed-late-golden.json"
+    },
+    "state": {
+      "published_version": 1,
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "log_id": 6,
+          "snapshot_version": 1,
+          "action": "ROLLBACK",
+          "from_version": 2,
+          "to_version": 1,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:27.391896"
+        }
+      ],
+      "import_batches": [
+        {
+          "batch_id": 1,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:28:13.481139",
+          "finished_at_utc": "2026-12-28 08:28:20.232945"
+        },
+        {
+          "batch_id": 2,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:20.239998",
+          "finished_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "batch_id": 3,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 2,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:43.417053",
+          "finished_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "batch_id": 4,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:29:05.953036",
+          "finished_at_utc": "2026-12-28 08:29:47.902370"
+        },
+        {
+          "batch_id": 5,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29814,
+          "duplicate_rows": 12,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 2,
+          "after_version": 3,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:29:47.908225",
+          "finished_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "batch_id": 6,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events-late-renamed.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:48.495930",
+          "finished_at_utc": "2026-12-28 08:31:48.506631"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "data_cutoff_local": "2026-06-08 00:00:00",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "latest_week_start_text": "2026-06-08",
+          "latest_week_label": "2026-06-08~2026-06-14",
+          "latest_is_complete": 0
+        }
+      ]
+    }
+  },
+  "conflict_rejected": {
+    "import": {
+      "label": "conflict-rejected",
+      "fixture": "conflict",
+      "csv": null,
+      "crash_stage": null,
+      "rc": 0,
+      "outcome": "rejected",
+      "status": "rejected",
+      "batch_id": 7,
+      "before_version": 1,
+      "after_version": null,
+      "candidate_version": 2,
+      "published": false,
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 2,
+      "blocked_rows": 1,
+      "error_code": "BATCH_REJECTED",
+      "interrupted_stage": null,
+      "recovered_stale_batches": [],
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+        }
+      ],
+      "file_name": "events.csv",
+      "fixture_name": "conflict",
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.json",
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.log"
+    },
+    "report": {
+      "run_id": "m07",
+      "fixture_name": "conflict",
+      "file_name": "events.csv",
+      "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\conflict\\events.csv",
+      "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+      "actor": "service-ops-bi-import",
+      "db_port": 13329,
+      "crash_stage": null,
+      "recovered_stale_batches": [],
+      "batch_id": 7,
+      "started_at_utc": "2026-12-28T08:31:52Z",
+      "before_version": 1,
+      "outcome": "rejected",
+      "input_rows": 3,
+      "new_rows": 0,
+      "duplicate_rows": 0,
+      "rejected_rows": 2,
+      "blocked_rows": 1,
+      "error_code": "BATCH_REJECTED",
+      "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+      "reject_rows": [
+        {
+          "row_no": 0,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null,
+          "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+        },
+        {
+          "row_no": 2,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+        },
+        {
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null,
+          "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+        },
+        {
+          "row_no": 4,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null,
+          "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+        }
+      ],
+      "status": "rejected",
+      "finished_at_utc": "2026-12-28T08:31:52Z",
+      "published": false,
+      "elapsed_ms": 397
+    },
+    "validate": {
+      "tag": "conflict-golden",
+      "fixture": "golden",
+      "rc": 0,
+      "passed": true,
+      "total": 473,
+      "failures": 0,
+      "warnings": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-conflict-golden.json"
+    },
+    "expected_reject_rows": [
+      {
+        "row_no": 0,
+        "error_code": "BATCH_REJECTED"
+      },
+      {
+        "row_no": 2,
+        "error_code": "CONFLICT_KEY_CONTENT"
+      },
+      {
+        "row_no": 3,
+        "error_code": "BLOCKED_BY_BATCH"
+      },
+      {
+        "row_no": 4,
+        "error_code": "CONFLICT_KEY_CONTENT"
+      }
+    ],
+    "state": {
+      "published_version": 1,
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "log_id": 6,
+          "snapshot_version": 1,
+          "action": "ROLLBACK",
+          "from_version": 2,
+          "to_version": 1,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:27.391896"
+        }
+      ],
+      "import_batches": [
+        {
+          "batch_id": 1,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:28:13.481139",
+          "finished_at_utc": "2026-12-28 08:28:20.232945"
+        },
+        {
+          "batch_id": 2,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:20.239998",
+          "finished_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "batch_id": 3,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 2,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:43.417053",
+          "finished_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "batch_id": 4,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:29:05.953036",
+          "finished_at_utc": "2026-12-28 08:29:47.902370"
+        },
+        {
+          "batch_id": 5,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29814,
+          "duplicate_rows": 12,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 2,
+          "after_version": 3,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:29:47.908225",
+          "finished_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "batch_id": 6,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events-late-renamed.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:48.495930",
+          "finished_at_utc": "2026-12-28 08:31:48.506631"
+        },
+        {
+          "batch_id": 7,
+          "run_id": "m07",
+          "fixture_name": "conflict",
+          "file_name": "events.csv",
+          "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 2,
+          "blocked_rows": 1,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "BATCH_REJECTED",
+          "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+          "started_at_utc": "2026-12-28 08:31:52.719744",
+          "finished_at_utc": "2026-12-28 08:31:52.750499"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "data_cutoff_local": "2026-06-08 00:00:00",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "latest_week_start_text": "2026-06-08",
+          "latest_week_label": "2026-06-08~2026-06-14",
+          "latest_is_complete": 0
+        }
+      ],
+      "conflict_ticket_event_count": 0,
+      "reject_rows": [
+        {
+          "batch_id": 7,
+          "row_no": 0,
+          "error_code": "BATCH_REJECTED",
+          "field_name": null
+        },
+        {
+          "batch_id": 7,
+          "row_no": 2,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null
+        },
+        {
+          "batch_id": 7,
+          "row_no": 3,
+          "error_code": "BLOCKED_BY_BATCH",
+          "field_name": null
+        },
+        {
+          "batch_id": 7,
+          "row_no": 4,
+          "error_code": "CONFLICT_KEY_CONTENT",
+          "field_name": null
+        }
+      ]
+    }
+  },
+  "late_again_duplicate": {
+    "import": {
+      "label": "late-again-duplicate",
+      "fixture": "late",
+      "csv": null,
+      "crash_stage": null,
+      "rc": 0,
+      "outcome": "duplicate",
+      "status": "duplicate",
+      "batch_id": 8,
+      "before_version": 1,
+      "after_version": 1,
+      "candidate_version": 2,
+      "published": false,
+      "input_rows": 1,
+      "new_rows": 0,
+      "duplicate_rows": 1,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "interrupted_stage": null,
+      "recovered_stale_batches": [],
+      "reject_rows": [],
+      "file_name": "events.csv",
+      "fixture_name": "late",
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.json",
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.log"
+    },
+    "report": {
+      "run_id": "m07",
+      "fixture_name": "late",
+      "file_name": "events.csv",
+      "file_path": "<REPO_ROOT>\\fixtures\\late\\events.csv",
+      "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+      "actor": "service-ops-bi-import",
+      "db_port": 13329,
+      "crash_stage": null,
+      "recovered_stale_batches": [],
+      "batch_id": 8,
+      "started_at_utc": "2026-12-28T08:31:56Z",
+      "before_version": 1,
+      "outcome": "duplicate",
+      "input_rows": 1,
+      "new_rows": 0,
+      "duplicate_rows": 1,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "error_message": "all rows are duplicates of committed events; no new version published",
+      "reject_rows": [],
+      "status": "duplicate",
+      "after_version": 1,
+      "finished_at_utc": "2026-12-28T08:31:56Z",
+      "published": false,
+      "elapsed_ms": 490
+    },
+    "validate": {
+      "tag": "late-again-golden",
+      "fixture": "golden",
+      "rc": 0,
+      "passed": true,
+      "total": 484,
+      "failures": 0,
+      "warnings": 0,
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-late-again-golden.json"
+    },
+    "state": {
+      "published_version": 1,
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "log_id": 6,
+          "snapshot_version": 1,
+          "action": "ROLLBACK",
+          "from_version": 2,
+          "to_version": 1,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:27.391896"
+        }
+      ],
+      "import_batches": [
+        {
+          "batch_id": 1,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:28:13.481139",
+          "finished_at_utc": "2026-12-28 08:28:20.232945"
+        },
+        {
+          "batch_id": 2,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:20.239998",
+          "finished_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "batch_id": 3,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 2,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:43.417053",
+          "finished_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "batch_id": 4,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:29:05.953036",
+          "finished_at_utc": "2026-12-28 08:29:47.902370"
+        },
+        {
+          "batch_id": 5,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29814,
+          "duplicate_rows": 12,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 2,
+          "after_version": 3,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:29:47.908225",
+          "finished_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "batch_id": 6,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events-late-renamed.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:48.495930",
+          "finished_at_utc": "2026-12-28 08:31:48.506631"
+        },
+        {
+          "batch_id": 7,
+          "run_id": "m07",
+          "fixture_name": "conflict",
+          "file_name": "events.csv",
+          "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 2,
+          "blocked_rows": 1,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "BATCH_REJECTED",
+          "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+          "started_at_utc": "2026-12-28 08:31:52.719744",
+          "finished_at_utc": "2026-12-28 08:31:52.750499"
+        },
+        {
+          "batch_id": 8,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:56.831723",
+          "finished_at_utc": "2026-12-28 08:31:56.844731"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "data_cutoff_local": "2026-06-08 00:00:00",
+          "data_cutoff_text": "2026-06-08 00:00",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "latest_week_start_text": "2026-06-08",
+          "latest_week_label": "2026-06-08~2026-06-14",
+          "latest_is_complete": 0
+        }
+      ]
+    }
+  },
+  "extra_v4": {
+    "import": {
+      "label": "extra-v4",
+      "fixture": "extra",
+      "csv": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+      "crash_stage": null,
+      "rc": 0,
+      "outcome": "committed",
+      "status": "committed",
+      "batch_id": 9,
+      "before_version": 1,
+      "after_version": 4,
+      "candidate_version": 4,
+      "published": true,
+      "input_rows": 1,
+      "new_rows": 1,
+      "duplicate_rows": 0,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "interrupted_stage": null,
+      "recovered_stale_batches": [],
+      "reject_rows": [],
+      "file_name": "rollback_extra.csv",
+      "fixture_name": "extra",
+      "report": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.json",
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.log"
+    },
+    "report": {
+      "run_id": "m07",
+      "fixture_name": "extra",
+      "file_name": "rollback_extra.csv",
+      "file_path": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+      "file_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
+      "actor": "service-ops-bi-import",
+      "db_port": 13329,
+      "crash_stage": null,
+      "recovered_stale_batches": [],
+      "batch_id": 9,
+      "started_at_utc": "2026-12-28T08:32:00Z",
+      "before_version": 1,
+      "outcome": "committed",
+      "input_rows": 1,
+      "new_rows": 1,
+      "duplicate_rows": 0,
+      "rejected_rows": 0,
+      "blocked_rows": 0,
+      "error_code": null,
+      "error_message": null,
+      "reject_rows": [],
+      "candidate": {
+        "data_cutoff_utc": "2026-07-19T16:00:00Z",
+        "data_cutoff_local": "2026-07-20T00:00:00Z",
+        "week_count": 9,
+        "ticket_count": 10508,
+        "event_count": 29827,
+        "weekly_ticket_rows": 47224,
+        "reconciliation_errors": []
+      },
+      "status": "committed",
+      "after_version": 4,
+      "published": true,
+      "finished_at_utc": "2026-12-28T08:32:01Z",
+      "publish": {
+        "action": "PUBLISH",
+        "from_version": 1,
+        "to_version": 4,
+        "data_cutoff_utc": "2026-07-19T16:00:00Z",
+        "week_count": 9,
+        "ticket_count": 10508,
+        "event_count": 29827
+      },
+      "elapsed_ms": 3209
+    },
+    "csv": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
+    "csv_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
+    "csv_content": "source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at\nhelpdesk,EXTRA-CREATE-1,EXTRA-1,华东站点,实施一组,P2,CREATE,2026-06-08T09:00:00+08:00,2026-06-08T09:00:30+08:00\n",
+    "state": {
+      "published_version": 4,
+      "status": {
+        "run_id": "m07",
+        "role": "primary",
+        "recorded_status": "running",
+        "live_state": "running",
+        "db_port": 13329,
+        "web_port": 13003,
+        "db_port_listening": true,
+        "web_port_listening": true,
+        "pids": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "recorded": {
+            "mysqld": 16304,
+            "metabase": 4844,
+            "mysqld_launcher": 25192
+          }
+        },
+        "metabase_ok": true,
+        "metabase_http_status": 200,
+        "metabase_url": "http://127.0.0.1:13003",
+        "mysql_reachable": true,
+        "mysql_version": "8.4.7",
+        "published_version": 4,
+        "active_imports": 0,
+        "import_batches": 9,
+        "ops_dw_tables": 12,
+        "ops_report_views": 10,
+        "mb_app_tables": 224,
+        "schema_migrations": 5,
+        "metabase_stopped_for_backup": false,
+        "started_at_utc": "2026-12-28T08:27:57Z",
+        "stopped_at_utc": null,
+        "last_backup": null,
+        "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+      },
+      "import_batches": [
+        {
+          "batch_id": 1,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:28:13.481139",
+          "finished_at_utc": "2026-12-28 08:28:20.232945"
+        },
+        {
+          "batch_id": 2,
+          "run_id": "m07",
+          "fixture_name": "golden",
+          "file_name": "events.csv",
+          "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 11,
+          "new_rows": 11,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:20.239998",
+          "finished_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "batch_id": 3,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 2,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:28:43.417053",
+          "finished_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "batch_id": 4,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 0,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "INTERRUPTED_BEFORE_COMMIT",
+          "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
+          "started_at_utc": "2026-12-28 08:29:05.953036",
+          "finished_at_utc": "2026-12-28 08:29:47.902370"
+        },
+        {
+          "batch_id": 5,
+          "run_id": "m07",
+          "fixture_name": "big",
+          "file_name": "events.csv",
+          "file_sha256": "aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 29826,
+          "new_rows": 29814,
+          "duplicate_rows": 12,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 2,
+          "after_version": 3,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:29:47.908225",
+          "finished_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "batch_id": 6,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events-late-renamed.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:48.495930",
+          "finished_at_utc": "2026-12-28 08:31:48.506631"
+        },
+        {
+          "batch_id": 7,
+          "run_id": "m07",
+          "fixture_name": "conflict",
+          "file_name": "events.csv",
+          "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+          "actor": "service-ops-bi-import",
+          "status": "rejected",
+          "input_rows": 3,
+          "new_rows": 0,
+          "duplicate_rows": 0,
+          "rejected_rows": 2,
+          "blocked_rows": 1,
+          "before_version": null,
+          "after_version": null,
+          "error_code": "BATCH_REJECTED",
+          "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+          "started_at_utc": "2026-12-28 08:31:52.719744",
+          "finished_at_utc": "2026-12-28 08:31:52.750499"
+        },
+        {
+          "batch_id": 8,
+          "run_id": "m07",
+          "fixture_name": "late",
+          "file_name": "events.csv",
+          "file_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
+          "actor": "service-ops-bi-import",
+          "status": "duplicate",
+          "input_rows": 1,
+          "new_rows": 0,
+          "duplicate_rows": 1,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 1,
+          "error_code": null,
+          "error_message": "all rows are duplicates of committed events; no new version published",
+          "started_at_utc": "2026-12-28 08:31:56.831723",
+          "finished_at_utc": "2026-12-28 08:31:56.844731"
+        },
+        {
+          "batch_id": 9,
+          "run_id": "m07",
+          "fixture_name": "extra",
+          "file_name": "rollback_extra.csv",
+          "file_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
+          "actor": "service-ops-bi-import",
+          "status": "committed",
+          "input_rows": 1,
+          "new_rows": 1,
+          "duplicate_rows": 0,
+          "rejected_rows": 0,
+          "blocked_rows": 0,
+          "before_version": 1,
+          "after_version": 4,
+          "error_code": null,
+          "error_message": null,
+          "started_at_utc": "2026-12-28 08:32:00.994479",
+          "finished_at_utc": "2026-12-28 08:32:01.691299"
+        }
+      ],
+      "snapshot_versions": [
+        {
+          "snapshot_version": 1,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 2,
+          "event_count": 11,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:28:20.246020",
+          "superseded_at_utc": "2026-12-28 08:32:01.691299"
+        },
+        {
+          "snapshot_version": 2,
+          "data_cutoff_utc": "2026-06-07 16:00:00",
+          "batch_id": 3,
+          "event_count": 12,
+          "ticket_count": 6,
+          "week_count": 3,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:28:43.421225",
+          "superseded_at_utc": "2026-12-28 08:31:27.391896"
+        },
+        {
+          "snapshot_version": 3,
+          "data_cutoff_utc": "2026-07-19 16:00:00",
+          "batch_id": 5,
+          "event_count": 29826,
+          "ticket_count": 10507,
+          "week_count": 9,
+          "status": "superseded",
+          "created_at_utc": "2026-12-28 08:29:49.055062",
+          "superseded_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "snapshot_version": 4,
+          "data_cutoff_utc": "2026-07-19 16:00:00",
+          "batch_id": 9,
+          "event_count": 29827,
+          "ticket_count": 10508,
+          "week_count": 9,
+          "status": "published",
+          "created_at_utc": "2026-12-28 08:32:01.691299",
+          "superseded_at_utc": null
+        }
+      ],
+      "snapshot_log": [
+        {
+          "log_id": 1,
+          "snapshot_version": 1,
+          "action": "PUBLISH",
+          "from_version": null,
+          "to_version": 1,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #2 (golden)",
+          "batch_id": 2,
+          "created_at_utc": "2026-12-28 08:28:20.246020"
+        },
+        {
+          "log_id": 2,
+          "snapshot_version": 2,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 2,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #3 (late)",
+          "batch_id": 3,
+          "created_at_utc": "2026-12-28 08:28:43.421225"
+        },
+        {
+          "log_id": 4,
+          "snapshot_version": 3,
+          "action": "PUBLISH",
+          "from_version": 2,
+          "to_version": 3,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #5 (big)",
+          "batch_id": 5,
+          "created_at_utc": "2026-12-28 08:29:49.055062"
+        },
+        {
+          "log_id": 5,
+          "snapshot_version": 2,
+          "action": "ROLLBACK",
+          "from_version": 3,
+          "to_version": 2,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:08.095407"
+        },
+        {
+          "log_id": 6,
+          "snapshot_version": 1,
+          "action": "ROLLBACK",
+          "from_version": 2,
+          "to_version": 1,
+          "actor": "m07-drill",
+          "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+          "batch_id": null,
+          "created_at_utc": "2026-12-28 08:31:27.391896"
+        },
+        {
+          "log_id": 7,
+          "snapshot_version": 4,
+          "action": "PUBLISH",
+          "from_version": 1,
+          "to_version": 4,
+          "actor": "service-ops-bi-import",
+          "reason": "import batch #9 (extra)",
+          "batch_id": 9,
+          "created_at_utc": "2026-12-28 08:32:01.691299"
+        }
+      ],
+      "ticket_event_count": 29827,
+      "ticket_event_by_batch": [
+        {
+          "batch_id": 2,
+          "n": 11
+        },
+        {
+          "batch_id": 3,
+          "n": 1
+        },
+        {
+          "batch_id": 5,
+          "n": 29814
+        },
+        {
+          "batch_id": 9,
+          "n": 1
+        }
+      ],
+      "extra_ticket_event": [
+        {
+          "event_pk": 59641,
+          "source": "helpdesk",
+          "event_id": "EXTRA-CREATE-1",
+          "ticket_id": "EXTRA-1",
+          "site_code": "east",
+          "team_code": "team1",
+          "priority": "P2",
+          "event_type": "CREATE",
+          "occurred_at_utc": "2026-06-08 01:00:00"
+        }
+      ],
+      "published_status": [
+        {
+          "snapshot_version": 4,
+          "data_cutoff_utc": "2026-07-19 16:00:00",
+          "data_cutoff_local": "2026-07-20 00:00:00",
+          "data_cutoff_text": "2026-07-20 00:00",
+          "fixture_name": "extra",
+          "file_name": "rollback_extra.csv",
+          "batch_id": 9,
+          "event_count": 29827,
+          "ticket_count": 10508,
+          "week_count": 9,
+          "latest_week_start_text": "2026-07-20",
+          "latest_week_label": "2026-07-20~2026-07-26",
+          "latest_is_complete": 0
+        }
+      ],
+      "weekly_totals": [
+        {
+          "week_start": "2026-05-25",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 0,
+          "open_at_end": 1,
+          "first_reply_met": 0,
+          "first_reply_due": 1,
+          "first_reply_pending": 0,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": "0.00"
+        },
+        {
+          "week_start": "2026-06-01",
+          "new_tickets": 4,
+          "resolved_count": 2,
+          "reopened_count": 1,
+          "open_at_start": 1,
+          "open_at_end": 4,
+          "first_reply_met": 2,
+          "first_reply_due": 3,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 1,
+          "first_reply_rate_pct": "66.67"
+        },
+        {
+          "week_start": "2026-06-08",
+          "new_tickets": 1760,
+          "resolved_count": 1059,
+          "reopened_count": 0,
+          "open_at_start": 4,
+          "open_at_end": 705,
+          "first_reply_met": 1006,
+          "first_reply_due": 1753,
+          "first_reply_pending": 7,
+          "overdue_unreplied": 252,
+          "first_reply_rate_pct": "57.39"
+        },
+        {
+          "week_start": "2026-06-15",
+          "new_tickets": 1717,
+          "resolved_count": 1047,
+          "reopened_count": 12,
+          "open_at_start": 705,
+          "open_at_end": 1387,
+          "first_reply_met": 975,
+          "first_reply_due": 1709,
+          "first_reply_pending": 8,
+          "overdue_unreplied": 492,
+          "first_reply_rate_pct": "57.05"
+        },
+        {
+          "week_start": "2026-06-22",
+          "new_tickets": 1737,
+          "resolved_count": 1069,
+          "reopened_count": 33,
+          "open_at_start": 1387,
+          "open_at_end": 2088,
+          "first_reply_met": 1022,
+          "first_reply_due": 1728,
+          "first_reply_pending": 9,
+          "overdue_unreplied": 755,
+          "first_reply_rate_pct": "59.14"
+        },
+        {
+          "week_start": "2026-06-29",
+          "new_tickets": 1754,
+          "resolved_count": 1102,
+          "reopened_count": 25,
+          "open_at_start": 2088,
+          "open_at_end": 2765,
+          "first_reply_met": 1056,
+          "first_reply_due": 1751,
+          "first_reply_pending": 3,
+          "overdue_unreplied": 974,
+          "first_reply_rate_pct": "60.31"
+        },
+        {
+          "week_start": "2026-07-06",
+          "new_tickets": 1791,
+          "resolved_count": 1122,
+          "reopened_count": 34,
+          "open_at_start": 2765,
+          "open_at_end": 3468,
+          "first_reply_met": 1049,
+          "first_reply_due": 1785,
+          "first_reply_pending": 6,
+          "overdue_unreplied": 1233,
+          "first_reply_rate_pct": "58.77"
+        },
+        {
+          "week_start": "2026-07-13",
+          "new_tickets": 1743,
+          "resolved_count": 1076,
+          "reopened_count": 46,
+          "open_at_start": 3468,
+          "open_at_end": 4181,
+          "first_reply_met": 1027,
+          "first_reply_due": 1740,
+          "first_reply_pending": 3,
+          "overdue_unreplied": 1474,
+          "first_reply_rate_pct": "59.02"
+        },
+        {
+          "week_start": "2026-07-20",
+          "new_tickets": 1,
+          "resolved_count": 0,
+          "reopened_count": 0,
+          "open_at_start": 4181,
+          "open_at_end": 4182,
+          "first_reply_met": 0,
+          "first_reply_due": 0,
+          "first_reply_pending": 1,
+          "overdue_unreplied": 1474,
+          "first_reply_rate_pct": null
+        }
+      ],
+      "followup_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:A",
+          "source": "helpdesk",
+          "ticket_id": "A",
+          "priority": "P1",
+          "is_overdue_unreplied": 1,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:C",
+          "source": "helpdesk",
+          "ticket_id": "C",
+          "priority": "P1",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:D",
+          "source": "helpdesk",
+          "ticket_id": "D",
+          "priority": "P1",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        },
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "priority": "P2",
+          "is_overdue_unreplied": 0,
+          "is_first_reply_pending": 1,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        }
+      ],
+      "pending_0601": [
+        {
+          "week_start": "2026-06-01",
+          "ticket_code": "helpdesk:E",
+          "source": "helpdesk",
+          "ticket_id": "E",
+          "open_at_end": 1,
+          "last_status_text": "开放",
+          "due_local": "2026-06-08 03:30"
+        }
+      ],
+      "followup_extra": [
+        {
+          "week_start": "2026-06-08",
+          "ticket_code": "helpdesk:EXTRA-1",
+          "is_overdue_unreplied": 1,
+          "is_first_reply_pending": 0,
+          "open_at_end": 1,
+          "last_status_text": "开放"
+        }
+      ],
+      "pending_extra": [],
+      "extra_weekly_ticket": [
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-06-08",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 1,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 1,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-06-15",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-06-22",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-06-29",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-07-06",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-07-13",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        },
+        {
+          "snapshot_version": 4,
+          "week_start": "2026-07-20",
+          "source": "helpdesk",
+          "ticket_id": "EXTRA-1",
+          "priority": "P2",
+          "is_new": 0,
+          "open_at_end": 1,
+          "is_overdue_unreplied": 1,
+          "is_first_reply_met": 0,
+          "is_first_reply_due": 0,
+          "is_first_reply_pending": 0
+        }
+      ],
+      "weekly_new_counts": [
+        {
+          "week_start": "2026-05-25",
+          "n": 1
+        },
+        {
+          "week_start": "2026-06-01",
+          "n": 4
+        },
+        {
+          "week_start": "2026-06-08",
+          "n": 1760
+        },
+        {
+          "week_start": "2026-06-15",
+          "n": 1717
+        },
+        {
+          "week_start": "2026-06-22",
+          "n": 1737
+        },
+        {
+          "week_start": "2026-06-29",
+          "n": 1754
+        },
+        {
+          "week_start": "2026-07-06",
+          "n": 1791
+        },
+        {
+          "week_start": "2026-07-13",
+          "n": 1743
+        },
+        {
+          "week_start": "2026-07-20",
+          "n": 1
+        }
+      ],
+      "weekly_new_0601": [
+        "helpdesk:B",
+        "helpdesk:C",
+        "helpdesk:D",
+        "helpdesk:E"
+      ],
+      "weekly_new_extra_week_count": 1760
+    }
+  },
+  "deviations": [
+    {
+      "item": "v4 materialization after rollback",
+      "expected_in_plan": "v4 assumed golden+extra (cutoff 2026-06-08, 3 weeks)",
+      "actual": "ticket_event is append-only and rollback only moves published_snapshot; v4 = golden + late + big + extra = 29827 events / 10508 tickets / 9 weeks / cutoff 2026-07-20 00:00 Beijing; 06-08 gains new=1760, open_at_end=705, first_reply_due=1753, overdue=252, rate=57.39%",
+      "why": "src/load.py always computes the next candidate from ALL ticket_event rows; rollback does not delete event history (by design)"
+    },
+    {
+      "item": "validate --fixture golden after v4",
+      "expected_in_plan": "validate golden after extra import",
+      "actual": "not run after v4",
+      "why": "validate_state compares the published state against the expected fixture state; v4 is golden+late+big+extra, so validate would fail on expected-vs-actual even though validate_batches now tolerates unknown fixture names (warning). DB/view assertions cover v4 instead."
+    },
+    {
+      "item": "setup-metabase invoked directly",
+      "expected_in_plan": "scripts/setup-metabase.ps1",
+      "actual": "python src/setup_metabase.py --run-id m07 ... --report <home>/logs/qa-m07/setup-metabase-report.json",
+      "why": "scripts/setup-metabase.ps1 copies its report into repo evidence/M08/setup-metabase.json even when -RunId m07; calling the same Python CLI directly avoids overwriting the primary run M08 evidence"
+    },
+    {
+      "item": "preflight evidence flag",
+      "expected_in_plan": "preflight.ps1 -RunId m07",
+      "actual": "preflight.ps1 -RunId m07 -DbPort 13329 -WebPort 13003 -NoEvidence -Json (summary saved as m07-preflight.json)",
+      "why": "plain preflight would overwrite the shared <home>/evidence/preflight.json that collect_evidence maps to M01/preflight.json"
+    },
+    {
+      "item": "candidate_version in import assertions (attempt 1 fix)",
+      "expected_in_plan": "import report carries candidate_version on every outcome",
+      "actual": "derived in the drill script: committed -> after_version (== publish.to_version); interrupted before_commit -> report candidate_version; rejected -> before_version+1; duplicate -> before_version+1. load.py was not modified.",
+      "why": "load.py only writes candidate_version in the crash_stage=before_commit interrupted report; committed reports use after_version and rejected reports only have before_version. Attempt 1 stopped at the first assertion (golden-v1 candidate_version=None); fixed by deriving the value in the drill script."
+    }
+  ]
+}

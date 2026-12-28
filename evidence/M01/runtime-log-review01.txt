@@ -1,0 +1,24 @@
+[2026-12-28T05:59:19Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.bootstrap.ini
+[2026-12-28T05:59:24Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T05:59:27Z] launch metabase pid=16508 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T06:01:41Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T06:01:45Z] launch metabase pid=28544 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T06:04:06Z] start complete: {"db_port": 13326, "web_port": 13000, "pids": {"mysqld": 11768, "metabase": 28544, "mysqld_launcher": 7712}}
+[2026-12-28T06:21:40Z] stop: {"ok": true, "metabase": "taskkill_force_after_graceful_unsupported", "mysqld": "not_running", "residual": []}
+[2026-12-28T06:21:51Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T06:21:56Z] launch metabase pid=11884 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T06:22:38Z] start complete: {"db_port": 13326, "web_port": 13000, "pids": {"mysqld": 4284, "metabase": 11884, "mysqld_launcher": 6672}}
+[2026-12-28T07:23:48Z] backup complete: {"backup_id": "20261228T072342Z", "dir": "<SERVICE_OPS_HOME>\\backups\\review01\\20261228T072342Z", "manifest_sha256": "26bec75cd65cf3e1613f472f29401e7f4c5051b69bfbd2e0c4bce545ea8c52b3", "restarted": false}
+[2026-12-28T07:24:07Z] stop: {"ok": true, "metabase": "not_running", "mysqld": "mysqladmin_shutdown", "residual": []}
+[2026-12-28T07:31:47Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T07:31:50Z] launch metabase pid=21436 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T07:32:13Z] start complete: {"db_port": 13326, "web_port": 13000, "pids": {"mysqld": 27424, "metabase": 21436, "mysqld_launcher": 16864}}
+[2026-12-28T07:40:05Z] stop: {"ok": true, "metabase": "taskkill_force_after_graceful_unsupported", "mysqld": "mysqladmin_shutdown", "residual": []}
+[2026-12-28T08:34:43Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T08:34:46Z] launch metabase pid=19184 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T08:35:21Z] start complete: {"db_port": 13326, "web_port": 13000, "pids": {"mysqld": 20352, "metabase": 19184, "mysqld_launcher": 7348}}
+[2026-12-28T08:35:59Z] stop: {"ok": true, "metabase": "taskkill_force_after_graceful_unsupported", "mysqld": "mysqladmin_shutdown", "residual": []}
+[2026-12-28T08:47:48Z] launch mysqld: <SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\review01\mysql\my.ini
+[2026-12-28T08:47:50Z] launch metabase pid=9156 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\review01\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-28T08:48:25Z] start complete: {"db_port": 13326, "web_port": 13000, "pids": {"mysqld": 4656, "metabase": 9156, "mysqld_launcher": 8880}}
+[2026-12-28T08:49:31Z] stop: {"ok": true, "metabase": "taskkill_force_after_graceful_unsupported", "mysqld": "mysqladmin_shutdown", "residual": []}

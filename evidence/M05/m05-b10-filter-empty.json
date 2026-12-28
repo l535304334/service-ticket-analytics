@@ -1,0 +1,826 @@
+{
+  "checked_at_utc": "2026-12-28T08:49:03Z",
+  "run_id": "review01",
+  "web_port": 13000,
+  "base_url": "http://127.0.0.1:13000",
+  "dashboards": {
+    "主管周报": 12,
+    "跟进清单": 13
+  },
+  "purpose": "B10 nonexistent site/team filter returns empty state without error (read-only)",
+  "scenarios": [
+    {
+      "scenario": "nonexistent_team",
+      "params": {
+        "week": "latest",
+        "site": "全部",
+        "team": "不存在的团队"
+      },
+      "cards": {
+        "K1 本周新增": {
+          "card_id": 40,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K2 期初积压": {
+          "card_id": 41,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K3 解决次数": {
+          "card_id": 42,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K4 重开次数": {
+          "card_id": 43,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K5 期末积压": {
+          "card_id": 44,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K6 首响达标率": {
+          "card_id": 45,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "暂无到期样本"
+            ]
+          ],
+          "error": null
+        },
+        "K7 待定工单数": {
+          "card_id": 46,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K8 超时未响应数": {
+          "card_id": 47,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "S1 站点/团队守恒校验表": {
+          "card_id": 50,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "全体",
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              "是",
+              0,
+              0,
+              "暂无到期样本"
+            ]
+          ],
+          "error": null
+        },
+        "T1 最近八周新增与积压趋势": {
+          "card_id": 48,
+          "status": "completed",
+          "row_count": 8,
+          "rows_head": [
+            [
+              "2026-06-01",
+              0,
+              0
+            ],
+            [
+              "2026-06-08",
+              0,
+              0
+            ],
+            [
+              "2026-06-15",
+              0,
+              0
+            ],
+            [
+              "2026-06-22",
+              0,
+              0
+            ],
+            [
+              "2026-06-29",
+              0,
+              0
+            ],
+            [
+              "2026-07-06",
+              0,
+              0
+            ],
+            [
+              "2026-07-13",
+              0,
+              0
+            ],
+            [
+              "2026-07-20",
+              0,
+              0
+            ]
+          ],
+          "error": null
+        },
+        "T2 最近八周首响达标率趋势": {
+          "card_id": 49,
+          "status": "completed",
+          "row_count": 8,
+          "rows_head": [
+            [
+              "2026-06-01",
+              null
+            ],
+            [
+              "2026-06-08",
+              null
+            ],
+            [
+              "2026-06-15",
+              null
+            ],
+            [
+              "2026-06-22",
+              null
+            ],
+            [
+              "2026-06-29",
+              null
+            ],
+            [
+              "2026-07-06",
+              null
+            ],
+            [
+              "2026-07-13",
+              null
+            ],
+            [
+              "2026-07-20",
+              null
+            ]
+          ],
+          "error": null
+        },
+        "V1 数据截至与发布版本": {
+          "card_id": 51,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "v3",
+              "2026-07-20~2026-07-26",
+              "2026-07-20 00:00",
+              "部分周（截至数据时间）",
+              "2026-12-28 14:04:31",
+              "2026-07-20 00:00"
+            ]
+          ],
+          "error": null
+        },
+        "F0 清单摘要": {
+          "card_id": 52,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "error": null
+        },
+        "F1 超时未响应清单": {
+          "card_id": 53,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F2 期末开放工单": {
+          "card_id": 54,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F3 本周新增明细": {
+          "card_id": 55,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F4 本周解决与重开明细": {
+          "card_id": 56,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F5 期初结转明细": {
+          "card_id": 57,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F6 待定工单（未到期）": {
+          "card_id": 58,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F7 发布与版本记录": {
+          "card_id": 59,
+          "status": "completed",
+          "row_count": 3,
+          "rows_head": [
+            [
+              "2026-12-28 14:04:31",
+              "PUBLISH v2 -> v3",
+              "2026-07-20 00:00",
+              "big",
+              "service-ops-bi-import",
+              "import batch #3 (big)",
+              "是"
+            ],
+            [
+              "2026-12-28 14:04:29",
+              "PUBLISH v1 -> v2",
+              "2026-06-08 00:00",
+              "late",
+              "service-ops-bi-import",
+              "import batch #2 (late)",
+              "否"
+            ],
+            [
+              "2026-12-28 14:04:15",
+              "PUBLISH v- -> v1",
+              "2026-06-08 00:00",
+              "golden",
+              "service-ops-bi-import",
+              "import batch #1 (golden)",
+              "否"
+            ]
+          ],
+          "error": null
+        }
+      },
+      "checks": [
+        {
+          "name": "all cards completed without error",
+          "ok": true,
+          "detail": "bad=[]"
+        },
+        {
+          "name": "K1 new tickets = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K2 opening backlog = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K6 shows zero-denominator text",
+          "ok": true,
+          "detail": "row=['暂无到期样本']"
+        },
+        {
+          "name": "K7 pending = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K8 overdue = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "S1 one all-zero row with zero-denominator text",
+          "ok": true,
+          "detail": "row=['全体', 0, 0, 0, 0, 0, 0, 0, '是', 0, 0, '暂无到期样本']"
+        },
+        {
+          "name": "T1 eight weeks of zeros",
+          "ok": true,
+          "detail": "rows=[['2026-06-01', 0, 0], ['2026-06-08', 0, 0], ['2026-06-15', 0, 0], ['2026-06-22', 0, 0], ['2026-06-29', 0, 0], ['2026-07-06', 0, 0], ['2026-07-13', 0, 0], ['2026-07-20', 0, 0]]"
+        },
+        {
+          "name": "T2 eight NULL rates",
+          "ok": true,
+          "detail": "rows=[['2026-06-01', None], ['2026-06-08', None], ['2026-06-15', None], ['2026-06-22', None], ['2026-06-29', None], ['2026-07-06', None], ['2026-07-13', None], ['2026-07-20', None]]"
+        },
+        {
+          "name": "F0 strip all zeros",
+          "ok": true,
+          "detail": "row=[0, 0, 0, 0, 0, 0, 0]"
+        },
+        {
+          "name": "F1 overdue list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F2 open list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F3 weekly new empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F4 resolve/reopen events empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F5 opening list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F6 pending list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F7 publish log unaffected (rows > 0)",
+          "ok": true,
+          "detail": "rows=3"
+        }
+      ]
+    },
+    {
+      "scenario": "nonexistent_site",
+      "params": {
+        "week": "latest",
+        "site": "不存在的站点",
+        "team": "全部"
+      },
+      "cards": {
+        "K1 本周新增": {
+          "card_id": 40,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K2 期初积压": {
+          "card_id": 41,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K3 解决次数": {
+          "card_id": 42,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K4 重开次数": {
+          "card_id": 43,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K5 期末积压": {
+          "card_id": 44,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K6 首响达标率": {
+          "card_id": 45,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "暂无到期样本"
+            ]
+          ],
+          "error": null
+        },
+        "K7 待定工单数": {
+          "card_id": 46,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "K8 超时未响应数": {
+          "card_id": 47,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0
+            ]
+          ],
+          "error": null
+        },
+        "S1 站点/团队守恒校验表": {
+          "card_id": 50,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "全体",
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              "是",
+              0,
+              0,
+              "暂无到期样本"
+            ]
+          ],
+          "error": null
+        },
+        "T1 最近八周新增与积压趋势": {
+          "card_id": 48,
+          "status": "completed",
+          "row_count": 8,
+          "rows_head": [
+            [
+              "2026-06-01",
+              0,
+              0
+            ],
+            [
+              "2026-06-08",
+              0,
+              0
+            ],
+            [
+              "2026-06-15",
+              0,
+              0
+            ],
+            [
+              "2026-06-22",
+              0,
+              0
+            ],
+            [
+              "2026-06-29",
+              0,
+              0
+            ],
+            [
+              "2026-07-06",
+              0,
+              0
+            ],
+            [
+              "2026-07-13",
+              0,
+              0
+            ],
+            [
+              "2026-07-20",
+              0,
+              0
+            ]
+          ],
+          "error": null
+        },
+        "T2 最近八周首响达标率趋势": {
+          "card_id": 49,
+          "status": "completed",
+          "row_count": 8,
+          "rows_head": [
+            [
+              "2026-06-01",
+              null
+            ],
+            [
+              "2026-06-08",
+              null
+            ],
+            [
+              "2026-06-15",
+              null
+            ],
+            [
+              "2026-06-22",
+              null
+            ],
+            [
+              "2026-06-29",
+              null
+            ],
+            [
+              "2026-07-06",
+              null
+            ],
+            [
+              "2026-07-13",
+              null
+            ],
+            [
+              "2026-07-20",
+              null
+            ]
+          ],
+          "error": null
+        },
+        "V1 数据截至与发布版本": {
+          "card_id": 51,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              "v3",
+              "2026-07-20~2026-07-26",
+              "2026-07-20 00:00",
+              "部分周（截至数据时间）",
+              "2026-12-28 14:04:31",
+              "2026-07-20 00:00"
+            ]
+          ],
+          "error": null
+        },
+        "F0 清单摘要": {
+          "card_id": 52,
+          "status": "completed",
+          "row_count": 1,
+          "rows_head": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "error": null
+        },
+        "F1 超时未响应清单": {
+          "card_id": 53,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F2 期末开放工单": {
+          "card_id": 54,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F3 本周新增明细": {
+          "card_id": 55,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F4 本周解决与重开明细": {
+          "card_id": 56,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F5 期初结转明细": {
+          "card_id": 57,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F6 待定工单（未到期）": {
+          "card_id": 58,
+          "status": "completed",
+          "row_count": 0,
+          "rows_head": [],
+          "error": null
+        },
+        "F7 发布与版本记录": {
+          "card_id": 59,
+          "status": "completed",
+          "row_count": 3,
+          "rows_head": [
+            [
+              "2026-12-28 14:04:31",
+              "PUBLISH v2 -> v3",
+              "2026-07-20 00:00",
+              "big",
+              "service-ops-bi-import",
+              "import batch #3 (big)",
+              "是"
+            ],
+            [
+              "2026-12-28 14:04:29",
+              "PUBLISH v1 -> v2",
+              "2026-06-08 00:00",
+              "late",
+              "service-ops-bi-import",
+              "import batch #2 (late)",
+              "否"
+            ],
+            [
+              "2026-12-28 14:04:15",
+              "PUBLISH v- -> v1",
+              "2026-06-08 00:00",
+              "golden",
+              "service-ops-bi-import",
+              "import batch #1 (golden)",
+              "否"
+            ]
+          ],
+          "error": null
+        }
+      },
+      "checks": [
+        {
+          "name": "all cards completed without error",
+          "ok": true,
+          "detail": "bad=[]"
+        },
+        {
+          "name": "K1 new tickets = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K2 opening backlog = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K6 shows zero-denominator text",
+          "ok": true,
+          "detail": "row=['暂无到期样本']"
+        },
+        {
+          "name": "K7 pending = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "K8 overdue = 0",
+          "ok": true,
+          "detail": "row=[0]"
+        },
+        {
+          "name": "S1 one all-zero row with zero-denominator text",
+          "ok": true,
+          "detail": "row=['全体', 0, 0, 0, 0, 0, 0, 0, '是', 0, 0, '暂无到期样本']"
+        },
+        {
+          "name": "T1 eight weeks of zeros",
+          "ok": true,
+          "detail": "rows=[['2026-06-01', 0, 0], ['2026-06-08', 0, 0], ['2026-06-15', 0, 0], ['2026-06-22', 0, 0], ['2026-06-29', 0, 0], ['2026-07-06', 0, 0], ['2026-07-13', 0, 0], ['2026-07-20', 0, 0]]"
+        },
+        {
+          "name": "T2 eight NULL rates",
+          "ok": true,
+          "detail": "rows=[['2026-06-01', None], ['2026-06-08', None], ['2026-06-15', None], ['2026-06-22', None], ['2026-06-29', None], ['2026-07-06', None], ['2026-07-13', None], ['2026-07-20', None]]"
+        },
+        {
+          "name": "F0 strip all zeros",
+          "ok": true,
+          "detail": "row=[0, 0, 0, 0, 0, 0, 0]"
+        },
+        {
+          "name": "F1 overdue list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F2 open list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F3 weekly new empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F4 resolve/reopen events empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F5 opening list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F6 pending list empty",
+          "ok": true,
+          "detail": "rows=0"
+        },
+        {
+          "name": "F7 publish log unaffected (rows > 0)",
+          "ok": true,
+          "detail": "rows=3"
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "total": 34,
+  "failed": 0
+}

@@ -1,0 +1,37 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\stop.ps1" -RunId m07 -Json
+rc: 0
+seconds: 1.54
+----- STDOUT -----
+{
+  "command": "stop",
+  "ok": true,
+  "run_id": "m07",
+  "status": "stopped",
+  "db_port": 13329,
+  "web_port": 13003,
+  "metabase": {
+    "already_stopped": true,
+    "pid": null,
+    "method": "not_running",
+    "alive_after": false,
+    "port_released": true,
+    "web_port": 13003
+  },
+  "mysqld": {
+    "already_stopped": true,
+    "pid": null,
+    "method": "not_running",
+    "alive_after": false,
+    "port_released": true,
+    "port": 13329
+  },
+  "residual_processes": [],
+  "ports_listening_after": {
+    "db": [],
+    "web": []
+  },
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+}
+
+----- STDERR -----
+

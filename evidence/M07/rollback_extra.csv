@@ -1,0 +1,2 @@
+source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at
+helpdesk,EXTRA-CREATE-1,EXTRA-1,华东站点,实施一组,P2,CREATE,2026-06-08T09:00:00+08:00,2026-06-08T09:00:30+08:00

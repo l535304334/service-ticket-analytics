@@ -1,0 +1,683 @@
+{
+  "run_id": "review01",
+  "started_at": "2026-12-28T06:33:35+00:00",
+  "web_port": 13000,
+  "db_port": 13326,
+  "base_url": "http://127.0.0.1:13000",
+  "health": {
+    "status": "ok"
+  },
+  "admin": {
+    "action": "login",
+    "email": "admin@service-ops.local"
+  },
+  "settings": {
+    "applied": {
+      "site-name": "服务工单运营分析",
+      "admin-email": "admin@service-ops.local",
+      "report-timezone": "Asia/Shanghai",
+      "site-locale": "zh",
+      "enable-public-sharing": false,
+      "email-smtp-host": "",
+      "start-of-week": "monday",
+      "unaggregated-query-row-limit": 10000,
+      "aggregated-query-row-limit": 10000,
+      "enable-embedding": false,
+      "enable-embedding-interactive": false,
+      "enable-embedding-modular": false,
+      "enable-embedding-sdk": false,
+      "enable-embedding-sidecar": false,
+      "enable-embedding-simple": false,
+      "enable-embedding-static": false
+    },
+    "skipped": [],
+    "failed": {},
+    "verified": {
+      "site-name": true,
+      "admin-email": true,
+      "report-timezone": true,
+      "site-locale": true,
+      "enable-public-sharing": true,
+      "email-smtp-host": true,
+      "start-of-week": true,
+      "unaggregated-query-row-limit": true,
+      "aggregated-query-row-limit": true,
+      "enable-embedding": true,
+      "enable-embedding-interactive": true,
+      "enable-embedding-modular": true,
+      "enable-embedding-sdk": true,
+      "enable-embedding-sidecar": true,
+      "enable-embedding-simple": true,
+      "enable-embedding-static": true
+    },
+    "after": {
+      "site-name": "服务工单运营分析",
+      "admin-email": "admin@service-ops.local",
+      "report-timezone": "Asia/Shanghai",
+      "site-locale": "zh",
+      "enable-public-sharing": false,
+      "email-smtp-host": null,
+      "start-of-week": "monday",
+      "unaggregated-query-row-limit": 10000,
+      "aggregated-query-row-limit": 10000,
+      "enable-embedding": null,
+      "enable-embedding-interactive": null,
+      "enable-embedding-modular": null,
+      "enable-embedding-sdk": null,
+      "enable-embedding-sidecar": null,
+      "enable-embedding-simple": null,
+      "enable-embedding-static": null
+    },
+    "env_managed": {
+      "site-url": {
+        "env_name": "MB_SITE_URL",
+        "desired": "http://127.0.0.1:13000",
+        "actual_env": "http://127.0.0.1:13000",
+        "verified": true,
+        "readback_is_env_setting": true
+      },
+      "anon-tracking-enabled": {
+        "env_name": "MB_ANON_TRACKING_ENABLED",
+        "desired": false,
+        "actual_env": "false",
+        "verified": true,
+        "readback_is_env_setting": true
+      }
+    }
+  },
+  "collection": {
+    "id": 5,
+    "name": "运营验收",
+    "action": "reused"
+  },
+  "database": {
+    "id": 2,
+    "name": "服务工单运营分析（ops_report 只读）",
+    "dbname": "ops_report",
+    "user": "bi_reader",
+    "port": 13326,
+    "action": "updated",
+    "initial_sync_status": "complete",
+    "synced_tables": [
+      "v_event_detail",
+      "v_followup_list",
+      "v_opening_list",
+      "v_pending_list",
+      "v_published_status",
+      "v_snapshot_log",
+      "v_ticket_timeline",
+      "v_week_dim",
+      "v_weekly_new_list",
+      "v_weekly_summary"
+    ]
+  },
+  "cards": [
+    {
+      "key": "K1",
+      "id": 40,
+      "name": "K1 本周新增",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K2",
+      "id": 41,
+      "name": "K2 期初积压",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K3",
+      "id": 42,
+      "name": "K3 解决次数",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K4",
+      "id": 43,
+      "name": "K4 重开次数",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K5",
+      "id": 44,
+      "name": "K5 期末积压",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K6",
+      "id": 45,
+      "name": "K6 首响达标率",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K7",
+      "id": 46,
+      "name": "K7 待定工单数",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "K8",
+      "id": 47,
+      "name": "K8 超时未响应数",
+      "action": "updated",
+      "display": "scalar"
+    },
+    {
+      "key": "T1",
+      "id": 48,
+      "name": "T1 最近八周新增与积压趋势",
+      "action": "updated",
+      "display": "line"
+    },
+    {
+      "key": "T2",
+      "id": 49,
+      "name": "T2 最近八周首响达标率趋势",
+      "action": "updated",
+      "display": "line"
+    },
+    {
+      "key": "S1",
+      "id": 50,
+      "name": "S1 站点/团队守恒校验表",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "V1",
+      "id": 51,
+      "name": "V1 数据截至与发布版本",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F0",
+      "id": 52,
+      "name": "F0 清单摘要",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F1",
+      "id": 53,
+      "name": "F1 超时未响应清单",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F2",
+      "id": 54,
+      "name": "F2 期末开放工单",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F3",
+      "id": 55,
+      "name": "F3 本周新增明细",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F4",
+      "id": 56,
+      "name": "F4 本周解决与重开明细",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F5",
+      "id": 57,
+      "name": "F5 期初结转明细",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F6",
+      "id": 58,
+      "name": "F6 待定工单（未到期）",
+      "action": "updated",
+      "display": "table"
+    },
+    {
+      "key": "F7",
+      "id": 59,
+      "name": "F7 发布与版本记录",
+      "action": "updated",
+      "display": "table"
+    }
+  ],
+  "dashboards": [
+    {
+      "key": "weekly",
+      "id": 12,
+      "name": "主管周报",
+      "url": "/dashboard/12",
+      "parameters": [
+        [
+          "week",
+          "category",
+          "latest"
+        ],
+        [
+          "site",
+          "category",
+          "全部"
+        ],
+        [
+          "team",
+          "category",
+          "全部"
+        ]
+      ],
+      "parameter_ids": {
+        "week": "8f47eed5-8597-4684-94f1-bca406d7785a",
+        "site": "bea8d7b4-f13f-4273-ba92-566dbb00b44e",
+        "team": "31e3858a-b9fd-495f-a411-3c2a0f656925"
+      },
+      "dashcard_count": 12,
+      "mapping_count": 34,
+      "card_ids": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "expected_card_ids": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "links": {
+        "followup": {
+          "target_dashboard": 13,
+          "target_name": "跟进清单",
+          "cards": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6",
+            "K7",
+            "K8"
+          ],
+          "filters": [
+            "site",
+            "team",
+            "week"
+          ]
+        }
+      },
+      "linked_cards": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "click_behavior_dashcards": 8
+    },
+    {
+      "key": "followup",
+      "id": 13,
+      "name": "跟进清单",
+      "url": "/dashboard/13",
+      "parameters": [
+        [
+          "week",
+          "category",
+          "latest"
+        ],
+        [
+          "site",
+          "category",
+          "全部"
+        ],
+        [
+          "team",
+          "category",
+          "全部"
+        ]
+      ],
+      "parameter_ids": {
+        "week": "2bac0925-ee55-475c-8042-74668351bc31",
+        "site": "1a8cc444-595f-43e8-8cf0-db0392a44421",
+        "team": "4d7cc8bf-2fd9-401f-aced-b6f6e473105e"
+      },
+      "dashcard_count": 9,
+      "mapping_count": 22,
+      "card_ids": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "expected_card_ids": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "links": {},
+      "linked_cards": [],
+      "click_behavior_dashcards": 0
+    }
+  ],
+  "access": {
+    "groups": {
+      "Administrators": 2,
+      "All Users": 1,
+      "分析维护者": 5,
+      "只读查看者": 6
+    },
+    "groups_created": [],
+    "users": {
+      "analyst": {
+        "email": "analyst@service-ops.local",
+        "user_id": 13371340,
+        "group_ids": [
+          1,
+          5
+        ],
+        "action": "reused",
+        "added_groups": [],
+        "removed_groups": []
+      },
+      "viewer": {
+        "email": "viewer@service-ops.local",
+        "user_id": 13371341,
+        "group_ids": [
+          1,
+          6
+        ],
+        "action": "reused",
+        "added_groups": [],
+        "removed_groups": []
+      }
+    },
+    "collection_graph": {
+      "changed": false,
+      "keys": [
+        "root",
+        "2",
+        "5"
+      ],
+      "permissions": {
+        "2": {
+          "root": "write",
+          "2": "write",
+          "5": "write"
+        },
+        "1": {
+          "root": "none",
+          "2": "none",
+          "5": "none"
+        },
+        "5": {
+          "root": "read",
+          "2": "none",
+          "5": "write"
+        },
+        "6": {
+          "root": "read",
+          "2": "none",
+          "5": "read"
+        }
+      },
+      "revision": 6,
+      "readback": {
+        "2": {
+          "root": "write",
+          "2": "write",
+          "5": "write"
+        },
+        "1": {
+          "root": "none",
+          "2": "none",
+          "5": "none"
+        },
+        "5": {
+          "root": "read",
+          "2": "none",
+          "5": "write"
+        },
+        "6": {
+          "root": "read",
+          "2": "none",
+          "5": "read"
+        }
+      },
+      "verified": true
+    },
+    "data_graph": {
+      "changed": false,
+      "db_ids": [
+        1,
+        2
+      ],
+      "permissions": {
+        "2": {
+          "1": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          }
+        },
+        "1": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "5": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "6": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        }
+      },
+      "revision": 1,
+      "readback": {
+        "2": {
+          "1": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "full"
+            },
+            "data-model": {
+              "schemas": "all"
+            }
+          }
+        },
+        "1": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "5": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "query-builder-and-native",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        },
+        "6": {
+          "1": {
+            "view-data": "legacy-no-self-service",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          },
+          "2": {
+            "view-data": "unrestricted",
+            "create-queries": "no",
+            "download": {
+              "schemas": "none"
+            },
+            "data-model": {
+              "schemas": "none"
+            }
+          }
+        }
+      },
+      "verified": true
+    },
+    "users_file": "<SERVICE_OPS_HOME>\\secrets\\metabase_users.json",
+    "ok": true
+  },
+  "finished_at": "2026-12-28T06:33:39+00:00",
+  "ok": true
+}

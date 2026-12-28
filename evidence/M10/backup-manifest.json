@@ -1,0 +1,861 @@
+{
+  "manifest_schema": "service-ops-bi.backup.v1",
+  "ok": true,
+  "run_id": "review01",
+  "backup_id": "20261228T072342Z",
+  "created_at_utc": "2026-12-28T07:23:42Z",
+  "completed_at_utc": "2026-12-28T07:23:48Z",
+  "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
+  "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+  "host": "127.0.0.1",
+  "ports": {
+    "db_port": 13326,
+    "web_port": 13000
+  },
+  "versions": {
+    "mysql": "8.4.7",
+    "mysql_version_comment": "MySQL Community Server - GPL",
+    "mysqldump": {
+      "path": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqldump.exe",
+      "rc": 0,
+      "version_line": "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "raw": "mysqldump  Ver 8.4.7 for Win64 on x86_64 (MySQL Community Server - GPL)"
+    },
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "metabase": "v0.66.3.4",
+    "metabase_jar": "<SERVICE_OPS_HOME>\\metabase\\metabase.jar",
+    "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426"
+  },
+  "files": [
+    {
+      "path": "dumps/ops_dw.sql",
+      "role": "dump",
+      "database": "ops_dw",
+      "bytes": 27111209,
+      "sha256": "fadfafb747d19693ff928599d3ee099423b71cceeb3dffd28aa743d7daae9ba4",
+      "seconds": 0.45
+    },
+    {
+      "path": "dumps/ops_report.sql",
+      "role": "dump",
+      "database": "ops_report",
+      "bytes": 37642,
+      "sha256": "2b8d932ace0ed9a1acf40ac2f45d14d32d8a19df175ec19981542c1efb0f1124",
+      "seconds": 0.11
+    },
+    {
+      "path": "dumps/mb_app.sql",
+      "role": "dump",
+      "database": "mb_app",
+      "bytes": 5496804,
+      "sha256": "208fceb599ca31ba83055e2c4e23b0a34d602a1db42c4167121e6393f8642097",
+      "seconds": 1.79
+    },
+    {
+      "path": "grants/root_127.0.0.1.txt",
+      "role": "grants",
+      "account": "root@127.0.0.1",
+      "statements": 2,
+      "bytes": 1249,
+      "sha256": "89ca65ae672ff28a5c4abc4f9b2f998787862076742d1a6d01618b9b99e6de33"
+    },
+    {
+      "path": "grants/root_localhost.txt",
+      "role": "grants",
+      "account": "root@localhost",
+      "statements": 3,
+      "bytes": 1311,
+      "sha256": "e4866eaa14e03c1a790027e8127d7efb8ac1474516435d133da0bda613b48a2b"
+    },
+    {
+      "path": "grants/ops_migrate_127.0.0.1.txt",
+      "role": "grants",
+      "account": "ops_migrate@127.0.0.1",
+      "statements": 4,
+      "bytes": 278,
+      "sha256": "c30d3b7c9c723804af7d45583d45deacd78e2ccf3e741eb11b6a5028bc77d35b"
+    },
+    {
+      "path": "grants/ops_view_owner_127.0.0.1.txt",
+      "role": "grants",
+      "account": "ops_view_owner@127.0.0.1",
+      "statements": 12,
+      "bytes": 911,
+      "sha256": "34e5839bf6859c84ae3d64c94ffdf72160ca18485bdce44ccd63667948e0ae7e"
+    },
+    {
+      "path": "grants/ops_loader_127.0.0.1.txt",
+      "role": "grants",
+      "account": "ops_loader@127.0.0.1",
+      "statements": 2,
+      "bytes": 128,
+      "sha256": "bf62447cd1a57c00992043c989ebc83eabf9c4a7f46bb7727e8164f6f53ada67"
+    },
+    {
+      "path": "grants/bi_reader_127.0.0.1.txt",
+      "role": "grants",
+      "account": "bi_reader@127.0.0.1",
+      "statements": 11,
+      "bytes": 796,
+      "sha256": "f58a18b1d10da758329809910dcddb22df4d26b84a6317440e57920986a113cd"
+    },
+    {
+      "path": "grants/mb_runtime_127.0.0.1.txt",
+      "role": "grants",
+      "account": "mb_runtime@127.0.0.1",
+      "statements": 2,
+      "bytes": 112,
+      "sha256": "903fd2641dd2544c9f96418e2dc214d863752aa0494d0e8f3f5b1d2236592774"
+    },
+    {
+      "path": "grants/grants.sql",
+      "role": "grants_index",
+      "accounts": 7,
+      "bytes": 5188,
+      "sha256": "6b827f52fc873a6775fabe5b01dccb89edf114e14b04bde2e7a88c8bac98169c"
+    },
+    {
+      "path": "recovery/credentials.backup.json",
+      "role": "recovery_credentials",
+      "bytes": 861,
+      "sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1"
+    },
+    {
+      "path": "recovery/account_rebuild.md",
+      "role": "recovery_account_rebuild",
+      "bytes": 7006,
+      "sha256": "10b59e7bf4e6f1560a6525b3c19c5ad7be229500e52155e5fab5ccd5fd436c64"
+    },
+    {
+      "path": "recovery/metabase_admin.backup.json",
+      "role": "recovery_metabase_admin",
+      "bytes": 184,
+      "sha256": "094cdb93cb0347995fb2a4bd36c6088e3ed2081423505007fcadd9afaaa08b36"
+    }
+  ],
+  "databases": {
+    "ops_dw": {
+      "tables": {
+        "dim_site": 3,
+        "dim_team": 3,
+        "import_batch": 7,
+        "published_snapshot": 1,
+        "raw_event": 29881,
+        "reject_row": 23,
+        "schema_migration": 5,
+        "snapshot_log": 3,
+        "snapshot_version": 3,
+        "ticket_event": 29826,
+        "weekly_period": 15,
+        "weekly_ticket": 47241
+      },
+      "table_count": 12,
+      "views": {
+        "q_batch_summary": {
+          "definer": null,
+          "security_type": null
+        },
+        "q_conservation": {
+          "definer": null,
+          "security_type": null
+        },
+        "q_rate_totals": {
+          "definer": null,
+          "security_type": null
+        },
+        "q_ticket_meta": {
+          "definer": null,
+          "security_type": null
+        },
+        "q_version_summary": {
+          "definer": null,
+          "security_type": null
+        }
+      },
+      "view_count": 5,
+      "total_rows": 107011
+    },
+    "ops_report": {
+      "tables": {},
+      "table_count": 0,
+      "views": {
+        "v_event_detail": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_followup_list": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_opening_list": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_pending_list": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_published_status": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_snapshot_log": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_ticket_timeline": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_week_dim": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_weekly_new_list": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_weekly_summary": {
+          "definer": null,
+          "security_type": null
+        }
+      },
+      "view_count": 10,
+      "total_rows": 0
+    },
+    "mb_app": {
+      "tables": {
+        "action": 0,
+        "action_test": 0,
+        "agent_api_call_log": 0,
+        "ai_usage_log": 0,
+        "analysis_finding": 0,
+        "analysis_finding_error": 0,
+        "analysis_finding_status": 0,
+        "api_key": 0,
+        "api_key_usage_log": 0,
+        "application_permissions_revision": 0,
+        "audit_log": 0,
+        "auth_identity": 5,
+        "bookmark_ordering": 0,
+        "cache_config": 0,
+        "card_bookmark": 0,
+        "card_label": 0,
+        "card_test": 0,
+        "change_log": 0,
+        "channel": 0,
+        "channel_template": 8,
+        "cloud_migration": 0,
+        "collection": 7,
+        "collection_bookmark": 0,
+        "collection_permission_graph_revision": 8,
+        "comment": 0,
+        "comment_reaction": 0,
+        "connection_impersonations": 0,
+        "content_diagnostics_finding": 0,
+        "content_translation": 0,
+        "core_session": 124,
+        "core_user": 4,
+        "custom_viz_plugin": 0,
+        "dashboard_bookmark": 0,
+        "dashboard_favorite": 0,
+        "dashboard_tab": 3,
+        "dashboardcard_series": 0,
+        "data_app": 0,
+        "data_complexity_score": 0,
+        "data_edit_undo_chain": 0,
+        "data_permissions": 41,
+        "data_test_run": 0,
+        "databasechangelog": 2366,
+        "databasechangelog_first_run": 0,
+        "databasechangelog_version": 2,
+        "db_router": 0,
+        "dependency": 0,
+        "dependency_status": 40,
+        "dimension": 6,
+        "document": 0,
+        "document_bookmark": 0,
+        "embedding_sdk_react_18_host": 0,
+        "embedding_theme": 0,
+        "exploration": 0,
+        "exploration_block": 0,
+        "exploration_bookmark": 0,
+        "exploration_page": 0,
+        "exploration_query": 0,
+        "exploration_query_result": 0,
+        "exploration_thread": 0,
+        "exploration_thread_timeline": 0,
+        "glossary": 0,
+        "health_inspector_runs": 0,
+        "impersonation_query_cache": 0,
+        "implicit_action": 0,
+        "label": 0,
+        "login_history": 124,
+        "mcp_feedback": 0,
+        "mcp_group_permission": 3,
+        "mcp_query_handle": 0,
+        "mcp_session_log": 0,
+        "mcp_tool_call_log": 0,
+        "measure": 0,
+        "measure_test": 0,
+        "metabase_cluster_lock": 6,
+        "metabase_database": 2,
+        "metabase_field": 304,
+        "metabase_field_user_settings": 0,
+        "metabase_fieldvalues": 0,
+        "metabase_table": 18,
+        "metabase_table_indexes": 0,
+        "metabase_table_user_settings": 0,
+        "metabot": 2,
+        "metabot_conversation": 0,
+        "metabot_feedback": 0,
+        "metabot_group_limit": 0,
+        "metabot_instance_limit": 0,
+        "metabot_llm_call": 0,
+        "metabot_message": 0,
+        "metabot_permissions": 16,
+        "metabot_prompt": 0,
+        "metabot_source_feedback": 0,
+        "metabot_tool_call": 0,
+        "metabot_used_table": 0,
+        "metric": 0,
+        "metric_important_field": 0,
+        "model_index": 0,
+        "model_index_value": 0,
+        "moderation_review": 0,
+        "native_query_snippet": 0,
+        "notification": 8,
+        "notification_card": 0,
+        "notification_handler": 8,
+        "notification_recipient": 9,
+        "notification_subscription": 8,
+        "oauth_access_token": 0,
+        "oauth_authorization_code": 0,
+        "oauth_client": 1,
+        "oauth_client_event": 0,
+        "oauth_refresh_token": 0,
+        "osi_ai_context": 0,
+        "parameter_card": 0,
+        "permissions": 10,
+        "permissions_group": 6,
+        "permissions_group_membership": 7,
+        "permissions_revision": 1,
+        "persisted_info": 0,
+        "premium_features_token_cache": 0,
+        "pulse": 0,
+        "pulse_card": 0,
+        "pulse_channel": 0,
+        "pulse_channel_recipient": 0,
+        "python_library": 1,
+        "qrtz_blob_triggers": 0,
+        "qrtz_calendars": 0,
+        "qrtz_cron_triggers": 23,
+        "qrtz_fired_triggers": 0,
+        "qrtz_job_details": 39,
+        "qrtz_locks": 2,
+        "qrtz_paused_trigger_grps": 0,
+        "qrtz_scheduler_state": 1,
+        "qrtz_simple_triggers": 2,
+        "qrtz_simprop_triggers": 6,
+        "qrtz_triggers": 31,
+        "query": 758,
+        "query_action": 0,
+        "query_cache": 0,
+        "query_execution": 2901,
+        "query_field": 0,
+        "query_table": 0,
+        "queue_message_outbox": 0,
+        "recent_views": 42,
+        "remote_sync_object": 0,
+        "remote_sync_object_for_downgrade": 0,
+        "remote_sync_task": 0,
+        "remote_sync_worktree": 1,
+        "remote_sync_worktree_user": 0,
+        "report_card": 59,
+        "report_cardfavorite": 0,
+        "report_dashboard": 3,
+        "report_dashboardcard": 57,
+        "result_metadata_status": 0,
+        "revision": 44,
+        "sandboxes": 0,
+        "search_index__6tctjuywath41ezwbg2se": 89,
+        "search_index__pv1eowfhgpgfxnf2mmks5": 89,
+        "search_index__zua5v8ebq4b66ns76fzrx": 52,
+        "search_index_metadata": 3,
+        "secret": 0,
+        "security_advisory": 0,
+        "segment": 0,
+        "segment_test": 0,
+        "semantic_search_token_tracking": 0,
+        "sequences": 0,
+        "setting": 17,
+        "source_dimension_daily": 0,
+        "source_dimension_profile_daily": 0,
+        "source_metric_daily": 0,
+        "source_replacement_run": 0,
+        "source_segment_composite_daily": 0,
+        "source_segment_daily": 0,
+        "sql_parsing_shadow_difference": 0,
+        "sso_relay_state": 0,
+        "stored_result": 0,
+        "stored_result_use": 0,
+        "support_access_grant_log": 0,
+        "table_privileges": 0,
+        "table_remapping": 0,
+        "task_history": 87,
+        "task_run": 11,
+        "tenant": 0,
+        "test_fixture": 0,
+        "test_suite": 0,
+        "test_suite_member": 0,
+        "test_suite_run": 0,
+        "timeline": 0,
+        "timeline_event": 0,
+        "transform": 0,
+        "transform_dag_run": 0,
+        "transform_job": 4,
+        "transform_job_run": 0,
+        "transform_job_transform_tag": 4,
+        "transform_run": 0,
+        "transform_run_cancelation": 0,
+        "transform_tag": 4,
+        "transform_test": 0,
+        "transform_transform_tag": 0,
+        "user_key_value": 0,
+        "user_parameter_value": 18,
+        "view_log": 0,
+        "workspace": 0,
+        "workspace_database": 0
+      },
+      "table_count": 201,
+      "views": {
+        "v_agent_api_calls": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_ai_usage_log": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_alerts": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_api_key_usage": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_audit_log": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_content": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_dashboardcard": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_databases": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_fields": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_group_members": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_mcp_tool_calls": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_metabot_conversations": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_metabot_messages": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_query_log": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_subscriptions": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_tables": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_task_runs": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_tasks": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_tenants": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_users": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_view_log": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_worktree_field": {
+          "definer": null,
+          "security_type": null
+        },
+        "v_worktree_table": {
+          "definer": null,
+          "security_type": null
+        }
+      },
+      "view_count": 23,
+      "total_rows": 7495
+    }
+  },
+  "row_counts": {
+    "ops_dw": {
+      "tables": {
+        "dim_site": 3,
+        "dim_team": 3,
+        "import_batch": 7,
+        "published_snapshot": 1,
+        "raw_event": 29881,
+        "reject_row": 23,
+        "schema_migration": 5,
+        "snapshot_log": 3,
+        "snapshot_version": 3,
+        "ticket_event": 29826,
+        "weekly_period": 15,
+        "weekly_ticket": 47241
+      },
+      "total_rows": 107011
+    },
+    "ops_report": {
+      "tables": {},
+      "total_rows": 0
+    },
+    "mb_app": {
+      "tables": {
+        "action": 0,
+        "action_test": 0,
+        "agent_api_call_log": 0,
+        "ai_usage_log": 0,
+        "analysis_finding": 0,
+        "analysis_finding_error": 0,
+        "analysis_finding_status": 0,
+        "api_key": 0,
+        "api_key_usage_log": 0,
+        "application_permissions_revision": 0,
+        "audit_log": 0,
+        "auth_identity": 5,
+        "bookmark_ordering": 0,
+        "cache_config": 0,
+        "card_bookmark": 0,
+        "card_label": 0,
+        "card_test": 0,
+        "change_log": 0,
+        "channel": 0,
+        "channel_template": 8,
+        "cloud_migration": 0,
+        "collection": 7,
+        "collection_bookmark": 0,
+        "collection_permission_graph_revision": 8,
+        "comment": 0,
+        "comment_reaction": 0,
+        "connection_impersonations": 0,
+        "content_diagnostics_finding": 0,
+        "content_translation": 0,
+        "core_session": 124,
+        "core_user": 4,
+        "custom_viz_plugin": 0,
+        "dashboard_bookmark": 0,
+        "dashboard_favorite": 0,
+        "dashboard_tab": 3,
+        "dashboardcard_series": 0,
+        "data_app": 0,
+        "data_complexity_score": 0,
+        "data_edit_undo_chain": 0,
+        "data_permissions": 41,
+        "data_test_run": 0,
+        "databasechangelog": 2366,
+        "databasechangelog_first_run": 0,
+        "databasechangelog_version": 2,
+        "db_router": 0,
+        "dependency": 0,
+        "dependency_status": 40,
+        "dimension": 6,
+        "document": 0,
+        "document_bookmark": 0,
+        "embedding_sdk_react_18_host": 0,
+        "embedding_theme": 0,
+        "exploration": 0,
+        "exploration_block": 0,
+        "exploration_bookmark": 0,
+        "exploration_page": 0,
+        "exploration_query": 0,
+        "exploration_query_result": 0,
+        "exploration_thread": 0,
+        "exploration_thread_timeline": 0,
+        "glossary": 0,
+        "health_inspector_runs": 0,
+        "impersonation_query_cache": 0,
+        "implicit_action": 0,
+        "label": 0,
+        "login_history": 124,
+        "mcp_feedback": 0,
+        "mcp_group_permission": 3,
+        "mcp_query_handle": 0,
+        "mcp_session_log": 0,
+        "mcp_tool_call_log": 0,
+        "measure": 0,
+        "measure_test": 0,
+        "metabase_cluster_lock": 6,
+        "metabase_database": 2,
+        "metabase_field": 304,
+        "metabase_field_user_settings": 0,
+        "metabase_fieldvalues": 0,
+        "metabase_table": 18,
+        "metabase_table_indexes": 0,
+        "metabase_table_user_settings": 0,
+        "metabot": 2,
+        "metabot_conversation": 0,
+        "metabot_feedback": 0,
+        "metabot_group_limit": 0,
+        "metabot_instance_limit": 0,
+        "metabot_llm_call": 0,
+        "metabot_message": 0,
+        "metabot_permissions": 16,
+        "metabot_prompt": 0,
+        "metabot_source_feedback": 0,
+        "metabot_tool_call": 0,
+        "metabot_used_table": 0,
+        "metric": 0,
+        "metric_important_field": 0,
+        "model_index": 0,
+        "model_index_value": 0,
+        "moderation_review": 0,
+        "native_query_snippet": 0,
+        "notification": 8,
+        "notification_card": 0,
+        "notification_handler": 8,
+        "notification_recipient": 9,
+        "notification_subscription": 8,
+        "oauth_access_token": 0,
+        "oauth_authorization_code": 0,
+        "oauth_client": 1,
+        "oauth_client_event": 0,
+        "oauth_refresh_token": 0,
+        "osi_ai_context": 0,
+        "parameter_card": 0,
+        "permissions": 10,
+        "permissions_group": 6,
+        "permissions_group_membership": 7,
+        "permissions_revision": 1,
+        "persisted_info": 0,
+        "premium_features_token_cache": 0,
+        "pulse": 0,
+        "pulse_card": 0,
+        "pulse_channel": 0,
+        "pulse_channel_recipient": 0,
+        "python_library": 1,
+        "qrtz_blob_triggers": 0,
+        "qrtz_calendars": 0,
+        "qrtz_cron_triggers": 23,
+        "qrtz_fired_triggers": 0,
+        "qrtz_job_details": 39,
+        "qrtz_locks": 2,
+        "qrtz_paused_trigger_grps": 0,
+        "qrtz_scheduler_state": 1,
+        "qrtz_simple_triggers": 2,
+        "qrtz_simprop_triggers": 6,
+        "qrtz_triggers": 31,
+        "query": 758,
+        "query_action": 0,
+        "query_cache": 0,
+        "query_execution": 2901,
+        "query_field": 0,
+        "query_table": 0,
+        "queue_message_outbox": 0,
+        "recent_views": 42,
+        "remote_sync_object": 0,
+        "remote_sync_object_for_downgrade": 0,
+        "remote_sync_task": 0,
+        "remote_sync_worktree": 1,
+        "remote_sync_worktree_user": 0,
+        "report_card": 59,
+        "report_cardfavorite": 0,
+        "report_dashboard": 3,
+        "report_dashboardcard": 57,
+        "result_metadata_status": 0,
+        "revision": 44,
+        "sandboxes": 0,
+        "search_index__6tctjuywath41ezwbg2se": 89,
+        "search_index__pv1eowfhgpgfxnf2mmks5": 89,
+        "search_index__zua5v8ebq4b66ns76fzrx": 52,
+        "search_index_metadata": 3,
+        "secret": 0,
+        "security_advisory": 0,
+        "segment": 0,
+        "segment_test": 0,
+        "semantic_search_token_tracking": 0,
+        "sequences": 0,
+        "setting": 17,
+        "source_dimension_daily": 0,
+        "source_dimension_profile_daily": 0,
+        "source_metric_daily": 0,
+        "source_replacement_run": 0,
+        "source_segment_composite_daily": 0,
+        "source_segment_daily": 0,
+        "sql_parsing_shadow_difference": 0,
+        "sso_relay_state": 0,
+        "stored_result": 0,
+        "stored_result_use": 0,
+        "support_access_grant_log": 0,
+        "table_privileges": 0,
+        "table_remapping": 0,
+        "task_history": 87,
+        "task_run": 11,
+        "tenant": 0,
+        "test_fixture": 0,
+        "test_suite": 0,
+        "test_suite_member": 0,
+        "test_suite_run": 0,
+        "timeline": 0,
+        "timeline_event": 0,
+        "transform": 0,
+        "transform_dag_run": 0,
+        "transform_job": 4,
+        "transform_job_run": 0,
+        "transform_job_transform_tag": 4,
+        "transform_run": 0,
+        "transform_run_cancelation": 0,
+        "transform_tag": 4,
+        "transform_test": 0,
+        "transform_transform_tag": 0,
+        "user_key_value": 0,
+        "user_parameter_value": 18,
+        "view_log": 0,
+        "workspace": 0,
+        "workspace_database": 0
+      },
+      "total_rows": 7495
+    }
+  },
+  "grants": {
+    "accounts": {
+      "root@127.0.0.1": [
+        "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`127.0.0.1` WITH GRANT OPTION",
+        "GRANT ALLOW_NONEXISTENT_DEFINER,APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_PRIVILEGES,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,OPTIMIZE_LOCAL_TABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_ANY_DEFINER,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,TRANSACTION_GTID_TAG,XA_RECOVER_ADMIN ON *.* TO `root`@`127.0.0.1` WITH GRANT OPTION"
+      ],
+      "root@localhost": [
+        "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`localhost` WITH GRANT OPTION",
+        "GRANT ALLOW_NONEXISTENT_DEFINER,APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_PRIVILEGES,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,OPTIMIZE_LOCAL_TABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_ANY_DEFINER,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,TRANSACTION_GTID_TAG,XA_RECOVER_ADMIN ON *.* TO `root`@`localhost` WITH GRANT OPTION",
+        "GRANT PROXY ON ``@`` TO `root`@`localhost` WITH GRANT OPTION"
+      ],
+      "ops_migrate@127.0.0.1": [
+        "GRANT USAGE ON *.* TO `ops_migrate`@`127.0.0.1`",
+        "GRANT SET_ANY_DEFINER ON *.* TO `ops_migrate`@`127.0.0.1`",
+        "GRANT ALL PRIVILEGES ON `ops_dw`.* TO `ops_migrate`@`127.0.0.1` WITH GRANT OPTION",
+        "GRANT ALL PRIVILEGES ON `ops_report`.* TO `ops_migrate`@`127.0.0.1` WITH GRANT OPTION"
+      ],
+      "ops_view_owner@127.0.0.1": [
+        "GRANT USAGE ON *.* TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_dw`.* TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_event_detail` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_followup_list` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_opening_list` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_pending_list` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_published_status` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_week_dim` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `ops_view_owner`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `ops_view_owner`@`127.0.0.1`"
+      ],
+      "ops_loader@127.0.0.1": [
+        "GRANT USAGE ON *.* TO `ops_loader`@`127.0.0.1`",
+        "GRANT SELECT, INSERT, UPDATE, DELETE ON `ops_dw`.* TO `ops_loader`@`127.0.0.1`"
+      ],
+      "bi_reader@127.0.0.1": [
+        "GRANT USAGE ON *.* TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_event_detail` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_followup_list` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_opening_list` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_pending_list` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_published_status` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_week_dim` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `bi_reader`@`127.0.0.1`",
+        "GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `bi_reader`@`127.0.0.1`"
+      ],
+      "mb_runtime@127.0.0.1": [
+        "GRANT USAGE ON *.* TO `mb_runtime`@`127.0.0.1`",
+        "GRANT ALL PRIVILEGES ON `mb_app`.* TO `mb_runtime`@`127.0.0.1`"
+      ]
+    },
+    "files": [
+      "grants/root_127.0.0.1.txt",
+      "grants/root_localhost.txt",
+      "grants/ops_migrate_127.0.0.1.txt",
+      "grants/ops_view_owner_127.0.0.1.txt",
+      "grants/ops_loader_127.0.0.1.txt",
+      "grants/bi_reader_127.0.0.1.txt",
+      "grants/mb_runtime_127.0.0.1.txt",
+      "grants/grants.sql"
+    ]
+  },
+  "quiesce": {
+    "at_utc": "2026-12-28T07:23:45Z",
+    "active_imports_before": 0,
+    "metabase_stopped": true,
+    "read_only_on": true,
+    "read_only_verified": true,
+    "active_imports_after_quiesce": 0,
+    "read_only_released": true,
+    "read_only_released_at_utc": "2026-12-28T07:23:48Z"
+  },
+  "metabase": {
+    "stopped_for_backup": true,
+    "restart_requested": false,
+    "restarted": false,
+    "stop": {
+      "method": "taskkill_force_after_graceful_unsupported",
+      "already_stopped": false,
+      "graceful_supported": false,
+      "alive_after": false,
+      "port_released": true,
+      "pid": 11884
+    }
+  },
+  "recovery": {
+    "credentials_backup": "recovery/credentials.backup.json",
+    "credentials_backup_sha256": "b8a73f231b345f6c18c7d9039a2c9733d26f0ee85aad3456c20abf3634504ea1",
+    "account_rebuild": "recovery/account_rebuild.md",
+    "root_password_included": false,
+    "metabase_encryption_key_present": true,
+    "metabase_encryption_key_sha256": "a941aca04a8c890fa9fd4acac680fcd1e387552df306529a2b1912b958d43ffe",
+    "metabase_admin_backup_present": true,
+    "metabase_admin_backup": "recovery/metabase_admin.backup.json",
+    "metabase_admin_backup_sha256": "094cdb93cb0347995fb2a4bd36c6088e3ed2081423505007fcadd9afaaa08b36",
+    "account_rebuild_sha256": "10b59e7bf4e6f1560a6525b3c19c5ad7be229500e52155e5fab5ccd5fd436c64"
+  },
+  "metabase_encryption_key_present": true,
+  "metabase_encryption_key_sha256": "a941aca04a8c890fa9fd4acac680fcd1e387552df306529a2b1912b958d43ffe",
+  "admin_note": "Backup taken while writes were quiesced (Metabase stopped, @@global.read_only=1 verified, 0 imports in status='started'); Metabase is left stopped after the backup by default. MySQL stays running. Start it again with scripts/start.ps1 -RunId review01 (or re-run backup.ps1 with -RestartMetabase).",
+  "warnings": []
+}

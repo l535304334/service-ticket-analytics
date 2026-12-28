@@ -1,0 +1,637 @@
+{
+  "run_id": "m07",
+  "db_port": 13329,
+  "web_port": 13003,
+  "scenario": "crash_stage=started -> stale started batch is visible, backup refused, rerun recovers and publishes v1",
+  "crash_import": {
+    "label": "crash-started-golden",
+    "fixture": "golden",
+    "csv": null,
+    "crash_stage": "started",
+    "rc": 3,
+    "outcome": "interrupted",
+    "status": null,
+    "batch_id": 1,
+    "before_version": null,
+    "after_version": null,
+    "candidate_version": null,
+    "published": null,
+    "input_rows": null,
+    "new_rows": null,
+    "duplicate_rows": null,
+    "rejected_rows": null,
+    "blocked_rows": null,
+    "error_code": null,
+    "interrupted_stage": "started",
+    "recovered_stale_batches": [],
+    "reject_rows": null,
+    "file_name": "events.csv",
+    "fixture_name": "golden",
+    "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-started.json",
+    "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-started-golden.log"
+  },
+  "crash_report": {
+    "run_id": "m07",
+    "fixture_name": "golden",
+    "file_name": "events.csv",
+    "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
+    "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+    "actor": "service-ops-bi-import",
+    "db_port": 13329,
+    "crash_stage": "started",
+    "recovered_stale_batches": [],
+    "batch_id": 1,
+    "started_at_utc": "2026-12-28T08:28:13Z",
+    "before_version": null,
+    "outcome": "interrupted",
+    "interrupted_stage": "started",
+    "message": "process exited right after the started batch row committed; candidate never built",
+    "elapsed_ms": 166
+  },
+  "state_after_crash": {
+    "published_version": null,
+    "import_batches": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "started",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:13.481139",
+        "finished_at_utc": null
+      }
+    ],
+    "snapshot_versions": [],
+    "snapshot_log": [],
+    "ticket_event_count": 0,
+    "raw_event_by_batch": [],
+    "reject_rows": [],
+    "weekly_ticket_by_version": [],
+    "published_status": [],
+    "weekly_totals": [],
+    "status": {
+      "run_id": "m07",
+      "role": "primary",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase_ok": true,
+      "metabase_http_status": 200,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql_reachable": true,
+      "mysql_version": "8.4.7",
+      "published_version": null,
+      "active_imports": 1,
+      "import_batches": 1,
+      "ops_dw_tables": 12,
+      "ops_report_views": 10,
+      "mb_app_tables": 224,
+      "schema_migrations": 5,
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+    },
+    "health": {
+      "ok": true,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    }
+  },
+  "backup_refusal": {
+    "label": "started",
+    "rc": 1,
+    "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 08:28:13.481139\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.",
+    "response": {
+      "command": "backup",
+      "ok": false,
+      "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 08:28:13.481139\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
+    },
+    "stderr_tail": "ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 08:28:13.481139\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.\r\n",
+    "backup_dirs_before": [],
+    "backup_dirs_after": [],
+    "metabase_health_before": {
+      "ok": true,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    "metabase_health_after": {
+      "ok": true,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    "instance_status_after": "running"
+  },
+  "recovery_import": {
+    "label": "golden-v1",
+    "fixture": "golden",
+    "csv": null,
+    "crash_stage": null,
+    "rc": 0,
+    "outcome": "committed",
+    "status": "committed",
+    "batch_id": 2,
+    "before_version": null,
+    "after_version": 1,
+    "candidate_version": 1,
+    "published": true,
+    "input_rows": 11,
+    "new_rows": 11,
+    "duplicate_rows": 0,
+    "rejected_rows": 0,
+    "blocked_rows": 0,
+    "error_code": null,
+    "interrupted_stage": null,
+    "recovered_stale_batches": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "orphan_snapshot_rows": 0,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT"
+      }
+    ],
+    "reject_rows": [],
+    "file_name": "events.csv",
+    "fixture_name": "golden",
+    "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-golden-v1.json",
+    "log": "<SERVICE_OPS_HOME>\\evidence\\m07-golden-v1.log"
+  },
+  "recovery_report": {
+    "run_id": "m07",
+    "fixture_name": "golden",
+    "file_name": "events.csv",
+    "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
+    "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+    "actor": "service-ops-bi-import",
+    "db_port": 13329,
+    "crash_stage": null,
+    "recovered_stale_batches": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "orphan_snapshot_rows": 0,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT"
+      }
+    ],
+    "batch_id": 2,
+    "started_at_utc": "2026-12-28T08:28:20Z",
+    "before_version": null,
+    "outcome": "committed",
+    "input_rows": 11,
+    "new_rows": 11,
+    "duplicate_rows": 0,
+    "rejected_rows": 0,
+    "blocked_rows": 0,
+    "error_code": null,
+    "error_message": null,
+    "reject_rows": [],
+    "candidate": {
+      "data_cutoff_utc": "2026-06-07T16:00:00Z",
+      "data_cutoff_local": "2026-06-08T00:00:00Z",
+      "week_count": 3,
+      "ticket_count": 6,
+      "event_count": 11,
+      "weekly_ticket_rows": 12,
+      "reconciliation_errors": []
+    },
+    "status": "committed",
+    "after_version": 1,
+    "published": true,
+    "finished_at_utc": "2026-12-28T08:28:20Z",
+    "publish": {
+      "action": "PUBLISH",
+      "from_version": null,
+      "to_version": 1,
+      "data_cutoff_utc": "2026-06-07T16:00:00Z",
+      "week_count": 3,
+      "ticket_count": 6,
+      "event_count": 11
+    },
+    "elapsed_ms": 116
+  },
+  "state_after_recovery": {
+    "published_version": 1,
+    "import_batches": [
+      {
+        "batch_id": 1,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "rejected",
+        "input_rows": 0,
+        "new_rows": 0,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": null,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT",
+        "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
+        "started_at_utc": "2026-12-28 08:28:13.481139",
+        "finished_at_utc": "2026-12-28 08:28:20.232945"
+      },
+      {
+        "batch_id": 2,
+        "run_id": "m07",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+        "actor": "service-ops-bi-import",
+        "status": "committed",
+        "input_rows": 11,
+        "new_rows": 11,
+        "duplicate_rows": 0,
+        "rejected_rows": 0,
+        "blocked_rows": 0,
+        "before_version": null,
+        "after_version": 1,
+        "error_code": null,
+        "error_message": null,
+        "started_at_utc": "2026-12-28 08:28:20.239998",
+        "finished_at_utc": "2026-12-28 08:28:20.246020"
+      }
+    ],
+    "snapshot_versions": [
+      {
+        "snapshot_version": 1,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "batch_id": 2,
+        "event_count": 11,
+        "ticket_count": 6,
+        "week_count": 3,
+        "status": "published",
+        "created_at_utc": "2026-12-28 08:28:20.246020",
+        "superseded_at_utc": null
+      }
+    ],
+    "snapshot_log": [
+      {
+        "log_id": 1,
+        "snapshot_version": 1,
+        "action": "PUBLISH",
+        "from_version": null,
+        "to_version": 1,
+        "actor": "service-ops-bi-import",
+        "reason": "import batch #2 (golden)",
+        "batch_id": 2,
+        "created_at_utc": "2026-12-28 08:28:20.246020"
+      }
+    ],
+    "ticket_event_count": 11,
+    "ticket_event_by_batch": [
+      {
+        "batch_id": 2,
+        "n": 11
+      }
+    ],
+    "raw_event_by_batch": [
+      {
+        "batch_id": 2,
+        "parse_status": "accepted",
+        "n": 11,
+        "min_row_no": 2,
+        "max_row_no": 12
+      }
+    ],
+    "reject_rows": [
+      {
+        "batch_id": 1,
+        "row_no": 0,
+        "error_code": "INTERRUPTED_BEFORE_COMMIT",
+        "field_name": null
+      }
+    ],
+    "weekly_ticket_by_version": [
+      {
+        "snapshot_version": 1,
+        "rows_count": 12,
+        "ticket_keys": 6,
+        "first_week": "2026-05-25",
+        "last_week": "2026-06-08"
+      }
+    ],
+    "published_status": [
+      {
+        "snapshot_version": 1,
+        "data_cutoff_utc": "2026-06-07 16:00:00",
+        "data_cutoff_local": "2026-06-08 00:00:00",
+        "data_cutoff_text": "2026-06-08 00:00",
+        "fixture_name": "golden",
+        "file_name": "events.csv",
+        "batch_id": 2,
+        "event_count": 11,
+        "ticket_count": 6,
+        "week_count": 3,
+        "latest_week_start_text": "2026-06-08",
+        "latest_week_label": "2026-06-08~2026-06-14",
+        "latest_is_complete": 0
+      }
+    ],
+    "weekly_totals": [
+      {
+        "week_start": "2026-05-25",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 0,
+        "open_at_end": 1,
+        "first_reply_met": 0,
+        "first_reply_due": 1,
+        "first_reply_pending": 0,
+        "overdue_unreplied": 1,
+        "first_reply_rate_pct": "0.00"
+      },
+      {
+        "week_start": "2026-06-01",
+        "new_tickets": 4,
+        "resolved_count": 2,
+        "reopened_count": 1,
+        "open_at_start": 1,
+        "open_at_end": 4,
+        "first_reply_met": 1,
+        "first_reply_due": 3,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 2,
+        "first_reply_rate_pct": "33.33"
+      },
+      {
+        "week_start": "2026-06-08",
+        "new_tickets": 1,
+        "resolved_count": 0,
+        "reopened_count": 0,
+        "open_at_start": 4,
+        "open_at_end": 5,
+        "first_reply_met": 0,
+        "first_reply_due": 0,
+        "first_reply_pending": 1,
+        "overdue_unreplied": 2,
+        "first_reply_rate_pct": null
+      }
+    ],
+    "followup_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:A",
+        "source": "helpdesk",
+        "ticket_id": "A",
+        "priority": "P1",
+        "is_overdue_unreplied": 1,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:C",
+        "source": "helpdesk",
+        "ticket_id": "C",
+        "priority": "P1",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:D",
+        "source": "helpdesk",
+        "ticket_id": "D",
+        "priority": "P1",
+        "is_overdue_unreplied": 1,
+        "is_first_reply_pending": 0,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      },
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "priority": "P2",
+        "is_overdue_unreplied": 0,
+        "is_first_reply_pending": 1,
+        "open_at_end": 1,
+        "last_status_text": "开放"
+      }
+    ],
+    "pending_0601": [
+      {
+        "week_start": "2026-06-01",
+        "ticket_code": "helpdesk:E",
+        "source": "helpdesk",
+        "ticket_id": "E",
+        "open_at_end": 1,
+        "last_status_text": "开放",
+        "due_local": "2026-06-08 03:30"
+      }
+    ],
+    "status": {
+      "run_id": "m07",
+      "role": "primary",
+      "recorded_status": "running",
+      "live_state": "running",
+      "db_port": 13329,
+      "web_port": 13003,
+      "db_port_listening": true,
+      "web_port_listening": true,
+      "pids": {
+        "mysqld": 16304,
+        "metabase": 4844,
+        "recorded": {
+          "mysqld": 16304,
+          "metabase": 4844,
+          "mysqld_launcher": 25192
+        }
+      },
+      "metabase_ok": true,
+      "metabase_http_status": 200,
+      "metabase_url": "http://127.0.0.1:13003",
+      "mysql_reachable": true,
+      "mysql_version": "8.4.7",
+      "published_version": 1,
+      "active_imports": 0,
+      "import_batches": 2,
+      "ops_dw_tables": 12,
+      "ops_report_views": 10,
+      "mb_app_tables": 224,
+      "schema_migrations": 5,
+      "metabase_stopped_for_backup": false,
+      "started_at_utc": "2026-12-28T08:27:57Z",
+      "stopped_at_utc": null,
+      "last_backup": null,
+      "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+    }
+  },
+  "validate": {
+    "tag": "golden",
+    "fixture": "golden",
+    "rc": 0,
+    "passed": true,
+    "total": 389,
+    "failures": 0,
+    "warnings": 0,
+    "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-golden.json"
+  },
+  "verify": {
+    "tag": "golden",
+    "expect": "golden",
+    "rc": 0,
+    "report": "<SERVICE_OPS_HOME>\\evidence\\m07-verify-golden.json",
+    "digest": {
+      "ok": true,
+      "total": 352,
+      "passed": 352,
+      "failed": 0,
+      "mode": "full",
+      "state": {
+        "snapshot_version": 1,
+        "fixture_name": "golden",
+        "data_cutoff_text": "2026-06-08 00:00",
+        "ticket_count": 6,
+        "event_count": 11,
+        "week_count": 3
+      },
+      "anchors": [
+        {
+          "label": "golden 06-01 全部",
+          "week": "2026-06-01",
+          "site": "全部",
+          "team": "全部",
+          "k": {
+            "K1": 4,
+            "K2": 1,
+            "K3": 2,
+            "K4": 1,
+            "K5": 4,
+            "K6": "1/3 = 33.33%",
+            "K7": 1,
+            "K8": 2
+          },
+          "s1": [
+            "全体",
+            1,
+            4,
+            2,
+            1,
+            4,
+            4,
+            0,
+            "是",
+            1,
+            3,
+            "33.33%"
+          ]
+        },
+        {
+          "label": "golden 06-01 华东站点/实施一组",
+          "week": "2026-06-01",
+          "site": "华东站点",
+          "team": "实施一组",
+          "k": {
+            "K1": 2,
+            "K2": 1,
+            "K3": 1,
+            "K4": 0,
+            "K5": 2,
+            "K6": "1/1 = 100.00%",
+            "K7": 1,
+            "K8": 1
+          }
+        },
+        {
+          "label": "golden 06-01 华北站点/实施二组",
+          "week": "2026-06-01",
+          "site": "华北站点",
+          "team": "实施二组",
+          "k": {
+            "K1": 1,
+            "K2": 0,
+            "K3": 1,
+            "K4": 1,
+            "K5": 1,
+            "K6": "0/1 = 0.00%",
+            "K7": 0,
+            "K8": 0
+          }
+        },
+        {
+          "label": "golden 06-01 华南站点/实施三组",
+          "week": "2026-06-01",
+          "site": "华南站点",
+          "team": "实施三组",
+          "k": {
+            "K1": 1,
+            "K2": 0,
+            "K3": 0,
+            "K4": 0,
+            "K5": 1,
+            "K6": "0/1 = 0.00%",
+            "K7": 0,
+            "K8": 1
+          }
+        },
+        {
+          "label": "golden 06-08 全部（部分周）",
+          "week": "2026-06-08",
+          "site": "全部",
+          "team": "全部",
+          "k": {
+            "K1": 1,
+            "K2": 4,
+            "K3": 0,
+            "K4": 0,
+            "K5": 5,
+            "K6": "暂无到期样本",
+            "K7": 1,
+            "K8": 2
+          },
+          "s1": [
+            "全体",
+            4,
+            1,
+            0,
+            0,
+            5,
+            5,
+            0,
+            "是",
+            0,
+            0,
+            "暂无到期样本"
+          ]
+        }
+      ],
+      "failed_checks": []
+    }
+  }
+}

@@ -1,0 +1,11 @@
+GRANT USAGE ON *.* TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_event_detail` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_followup_list` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_opening_list` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_pending_list` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_published_status` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_snapshot_log` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_ticket_timeline` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_week_dim` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_weekly_new_list` TO `bi_reader`@`127.0.0.1`;
+GRANT SELECT ON `ops_report`.`v_weekly_summary` TO `bi_reader`@`127.0.0.1`;

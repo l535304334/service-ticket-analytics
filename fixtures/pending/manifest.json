@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "fixture": "pending",
+  "profile": "pending",
+  "kind": "clean",
+  "title": "Pending 待定周 2025-12-01（分母 0 → 暂无到期样本）",
+  "description": "Pending 待定样本：2 张 P2 周日深夜创建、周末未到期（分母 0）",
+  "seed": 20260601,
+  "seed_in_use": false,
+  "default_seed": 20260601,
+  "seed_note": "固定手写夹具：events.csv 不由 seed 决定；seed=20260601 仅记录本次生成调用参数。",
+  "generated_at": "2026-12-28T00:00:00+08:00",
+  "generator": "src/generate.py",
+  "generator_version": "1.0.0",
+  "expected_result": "committed",
+  "baseline": null,
+  "import_sequence": [
+    "golden",
+    "late",
+    "big",
+    "pending",
+    "edge",
+    "pending_only",
+    "conflict",
+    "bad_mixed",
+    "custom_week",
+    "boundary"
+  ],
+  "source_file": "events.csv",
+  "applies_to": [
+    "pending"
+  ],
+  "files": {
+    "events.csv": {
+      "sha256": "0e4cc1c43677395c48f313b46f8e5d4db27eafca94579aef4dc1e6f72b9f507d",
+      "bytes": 338
+    },
+    "expected.json": {
+      "sha256": "dfa2541120f5152a291898b13fdb2ad3f29aa09467113c9fbffca6d73890906e",
+      "bytes": 19386
+    },
+    "EXPECTED.md": {
+      "sha256": "7421d83a166b766aef81f034735c9c2c904daffe861570a64651f81c745c9453",
+      "bytes": 15084
+    }
+  },
+  "csv": {
+    "path": "fixtures/pending/events.csv",
+    "encoding": "UTF-8 (no BOM)",
+    "line_endings": "LF",
+    "delimiter": ",",
+    "header": [
+      "source",
+      "event_id",
+      "ticket_id",
+      "site",
+      "team",
+      "priority",
+      "event_type",
+      "occurred_at",
+      "ingested_at"
+    ],
+    "data_rows": 2,
+    "parsed_rows": 2,
+    "sha256": "0e4cc1c43677395c48f313b46f8e5d4db27eafca94579aef4dc1e6f72b9f507d",
+    "bytes": 338
+  },
+  "event_rows": 2,
+  "parsed_rows": 2,
+  "distinct_tickets": 2,
+  "distinct_ticket_keys": 2,
+  "event_type_counts": {
+    "CREATE": 2,
+    "REPLY": 0,
+    "RESOLVE": 0,
+    "REOPEN": 0
+  },
+  "per_week_rows": {
+    "2025-12-01": 2
+  },
+  "per_week_new_tickets": {
+    "2025-12-01": 2
+  },
+  "weeks": [
+    "2025-12-01"
+  ],
+  "weeks_note": "物化周 = 最早事件所在周 .. data_cutoff 所在周（含），共 1 周：完整 0 周、部分 1 周；period_end = min(week_end, data_cutoff)。",
+  "full_weeks": [],
+  "required_full_weeks": null,
+  "materialized_weeks": [
+    "2025-12-01"
+  ],
+  "week_count": 1,
+  "full_week_count": 0,
+  "complete_weeks": [],
+  "partial_weeks": [
+    "2025-12-01"
+  ],
+  "period_start": "2025-12-01",
+  "data_cutoff": "2025-12-07T23:30:00+08:00",
+  "occurred_range": {
+    "min": "2025-12-07T23:00:00+08:00",
+    "max": "2025-12-07T23:30:00+08:00"
+  },
+  "ingested_range": {
+    "min": "2025-12-07T23:00:25+08:00",
+    "max": "2025-12-07T23:30:30+08:00"
+  },
+  "site_list": [
+    "华东站点",
+    "华南站点",
+    "华北站点"
+  ],
+  "sites": [
+    "华东站点"
+  ],
+  "team_list": [
+    "实施一组",
+    "实施二组",
+    "实施三组"
+  ],
+  "teams": [
+    "实施一组"
+  ],
+  "source_list": [
+    "helpdesk",
+    "email",
+    "portal"
+  ],
+  "sources": [
+    "helpdesk"
+  ],
+  "priority_list": [
+    "P1",
+    "P2"
+  ],
+  "priorities": [
+    "P2"
+  ],
+  "label_style": "ticket_id",
+  "golden_late": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows": 11,
+    "late_rows": 1,
+    "golden_rows_present_identical": 0,
+    "late_rows_present_identical": 0,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "golden_included": false,
+    "late_included": false,
+    "requires_golden": false,
+    "note": "本夹具不含 golden/late 的 A–F 工单。"
+  },
+  "golden_late_events": {
+    "golden_event_ids": [
+      "EVT-HELPDESK-A-01",
+      "EVT-HELPDESK-B-01",
+      "EVT-HELPDESK-B-02",
+      "EVT-HELPDESK-B-03",
+      "EVT-HELPDESK-C-01",
+      "EVT-HELPDESK-C-02",
+      "EVT-HELPDESK-C-03",
+      "EVT-HELPDESK-C-04",
+      "EVT-HELPDESK-D-01",
+      "EVT-HELPDESK-E-01",
+      "EVT-HELPDESK-F-01"
+    ],
+    "late_event_ids": [
+      "EVT-HELPDESK-D-02"
+    ],
+    "golden_rows_present_identical": 0,
+    "late_rows_present_identical": 0,
+    "golden_included": false,
+    "late_included": false,
+    "requires_golden": false,
+    "match_rule": "整行内容完全一致：source/event_id/ticket_id/site/team/priority/event_type/occurred_at(UTC 瞬时)/ingested_at(UTC 瞬时)",
+    "note": "本夹具不含 golden/late 的 A–F 工单。"
+  },
+  "boundary_samples": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 0,
+      "ticket_key_count": 0,
+      "ticket_ids": []
+    },
+    "cross_week_reopen": {
+      "count": 0,
+      "ticket_ids": []
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 0,
+      "ticket_ids": []
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 0,
+      "ticket_ids": []
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 2,
+      "ticket_ids": [
+        "PEND-01",
+        "PEND-02"
+      ]
+    }
+  },
+  "boundary_sample_counts": {
+    "cross_source_same_ticket_id": {
+      "ticket_id_count": 0,
+      "ticket_key_count": 0
+    },
+    "cross_week_reopen": {
+      "count": 0
+    },
+    "p2_exactly_4h_first_reply": {
+      "count": 0
+    },
+    "p2_over_by_1s_first_reply": {
+      "count": 0
+    },
+    "p2_sunday_night_unanswered_pending": {
+      "count": 2
+    },
+    "ticket_ids_included": false
+  },
+  "engineered_samples": null,
+  "self_check": {
+    "passed": true,
+    "check_count": 95,
+    "failed_count": 0,
+    "generator_check_count": 68,
+    "generator_failed_count": 0,
+    "manifest_check_count": 27,
+    "manifest_failed_count": 0,
+    "checks": [
+      {
+        "check": "csv.utf8_no_bom",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.lf_only",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.trailing_newline",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.header",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.column_counts",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.data_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.parsed_rows_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.sha256_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "csv.bytes_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.raw_missing_offset_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "timestamps.parsed_aware",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_source_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.unique_event_id",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ids.no_pii",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "enums.parsed_bad_values",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.fixture",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.title",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.rules",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batches",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.batch_views",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.state",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.serializable",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.canonical_batch_sha",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.seed_value",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.materialized",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.data_cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.partial",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2025-12-01.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2025-12-01.is_complete",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "weeks.2025-12-01.conservation_balanced",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "expected.key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.week_keys",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "hand_answers.pending_equal_reference_engine",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.materialized_weeks_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_utc",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.cutoff_local",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.ticket_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.distinct_ticket_ids",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.event_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.weeks_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.totals_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.per_site_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.per_team_vs_direct_tally",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.sites_and_teams_sum_to_totals",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.rate_conservation_lists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.totals_vs_expected_key_answers",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "state.2025-12-01.per_site_vs_expected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.rows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.week_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.05-25? no: 2025-12-01.hand",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.per_site.华东站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.per_site.华南站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.per_site.华北站点",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.all_p2",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.no_reply_events",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.created_times",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.period_end",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.empty_week",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.state.weeks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.state.cutoff",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.state.event_count",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "pending.validate_contract",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "manifest.csv.header",
+        "ok": true,
+        "detail": "got ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at'], want ['source', 'event_id', 'ticket_id', 'site', 'team', 'priority', 'event_type', 'occurred_at', 'ingested_at']"
+      },
+      {
+        "check": "manifest.csv.data_rows_is_physical_rows",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.csv.parsed_rows_is_len_parsed",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.csv.sha256_matches_files",
+        "ok": true,
+        "detail": "got '0e4cc1c43677395c48f313b46f8e5d4db27eafca94579aef4dc1e6f72b9f507d', want '0e4cc1c43677395c48f313b46f8e5d4db27eafca94579aef4dc1e6f72b9f507d'"
+      },
+      {
+        "check": "manifest.csv.bytes_matches_files",
+        "ok": true,
+        "detail": "got 338, want 338"
+      },
+      {
+        "check": "manifest.csv.bytes_is_utf8_len",
+        "ok": true,
+        "detail": "got 338, want 338"
+      },
+      {
+        "check": "manifest.expected.sha256_matches_files",
+        "ok": true,
+        "detail": "got 'dfa2541120f5152a291898b13fdb2ad3f29aa09467113c9fbffca6d73890906e', want 'dfa2541120f5152a291898b13fdb2ad3f29aa09467113c9fbffca6d73890906e'"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.stats.distinct_ticket_keys",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.stats.sum_event_type_counts",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_rows",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.stats.sum_per_week_new_tickets",
+        "ok": true,
+        "detail": "got 2, want 2"
+      },
+      {
+        "check": "manifest.stats.distinct_tickets_le_keys",
+        "ok": true,
+        "detail": "tickets=2 keys=2"
+      },
+      {
+        "check": "manifest.manifest.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.manifest.complete_weeks",
+        "ok": true,
+        "detail": "got [], want []"
+      },
+      {
+        "check": "manifest.manifest.partial_weeks",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.manifest.week_count",
+        "ok": true,
+        "detail": "got 1, want 1"
+      },
+      {
+        "check": "manifest.manifest.full_week_count",
+        "ok": true,
+        "detail": "got 0, want 0"
+      },
+      {
+        "check": "manifest.manifest.expected_result",
+        "ok": true,
+        "detail": "got 'committed', want 'committed'"
+      },
+      {
+        "check": "manifest.manifest.seed",
+        "ok": true,
+        "detail": "got 20260601, want 20260601"
+      },
+      {
+        "check": "manifest.manifest.generated_at_is_fixed",
+        "ok": true,
+        "detail": "got '2026-12-28T00:00:00+08:00', want '2026-12-28T00:00:00+08:00'"
+      },
+      {
+        "check": "manifest.manifest.date_cutoff_matches_state",
+        "ok": true,
+        "detail": "cutoff='2025-12-07T23:30:00+08:00'"
+      },
+      {
+        "check": "manifest.stats.weeks_keys",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.stats.per_week_rows_keys",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.stats.per_week_new_keys",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.pending.materialized_weeks",
+        "ok": true,
+        "detail": "got ['2025-12-01'], want ['2025-12-01']"
+      },
+      {
+        "check": "manifest.pending.event_rows",
+        "ok": true,
+        "detail": "got 2, want 2"
+      }
+    ],
+    "failures": []
+  },
+  "notes": [
+    "self_check 由生成器独立运行：只使用本文件内的 CSV 解析、合同校验、状态机重放与参考周聚合（不 import src/load.py、src/timeutil.py、sql/views）。",
+    "manifest.<check> 项核对本 manifest 的统计数字与 events.csv 实际解析结果一致；generator 项核对 expected 与独立重算结果、手算锚点及各夹具专项断言。",
+    "events.csv 行序：按 (occurred_at 瞬时, source, event_id) 升序；UTF-8 无 BOM、LF、末尾换行、9 列固定表头。",
+    "generated_at 为固定占位值（2026-12-28T00:00:00+08:00），不取当前时间，保证重复生成字节一致。"
+  ]
+}

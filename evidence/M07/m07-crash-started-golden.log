@@ -1,0 +1,38 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture golden -CrashStage started -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-import-crash-started.json"
+rc: 3
+seconds: 0.87
+----- STDOUT -----
+import: run_id=m07 fixture=golden db_port=13329 crash_stage=started
+CRASH_STAGE=started batch_id=1: exiting without commit
+
+===== SUMMARY: import =====
+{
+  "run_id": "m07",
+  "fixture": "golden",
+  "file": "events.csv",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "outcome": "interrupted",
+  "status": null,
+  "batch_id": 1,
+  "published": null,
+  "before_version": null,
+  "after_version": null,
+  "candidate_version": null,
+  "input_rows": null,
+  "new_rows": null,
+  "duplicate_rows": null,
+  "rejected_rows": null,
+  "blocked_rows": null,
+  "error_code": null,
+  "error_message": null,
+  "interrupt_stage": "started",
+  "reject_rows_count": 1,
+  "elapsed_ms": 166,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-started.json",
+  "report_read_from_file": true
+}
+NOTE: injected interruption at stage 'started' (exit code 3); nothing was published; rerun the same fixture to publish exactly once.
+
+----- STDERR -----
+

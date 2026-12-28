@@ -1,0 +1,10 @@
+{
+  "action": "ROLLBACK",
+  "run_id": "m07",
+  "actor": "m07-drill",
+  "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain",
+  "from_version": 2,
+  "to_version": 1,
+  "rolled_back_at_utc": "2026-12-28T08:31:27Z",
+  "db_port": 13329
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "m07",
+  "fixture_name": "golden",
+  "file_name": "events.csv",
+  "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
+  "file_sha256": "ca54b02c8944bd50219ef1b4e12c14de5992d64ec12e3ab3add58ae3f28db5e0",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "crash_stage": "started",
+  "recovered_stale_batches": [],
+  "batch_id": 1,
+  "started_at_utc": "2026-12-28T08:28:13Z",
+  "before_version": null,
+  "outcome": "interrupted",
+  "interrupted_stage": "started",
+  "message": "process exited right after the started batch row committed; candidate never built",
+  "elapsed_ms": 166
+}

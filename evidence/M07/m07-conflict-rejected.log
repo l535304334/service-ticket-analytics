@@ -1,0 +1,89 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture conflict -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-conflict-rejected.json"
+rc: 0
+seconds: 1.17
+----- STDOUT -----
+import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none
+{
+  "run_id": "m07",
+  "fixture_name": "conflict",
+  "file_name": "events.csv",
+  "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\conflict\\events.csv",
+  "file_sha256": "841f731fd4e3d4d4151dfd3528b7aacd0312e15b01e080f25950aecc0a03772b",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "crash_stage": null,
+  "recovered_stale_batches": [],
+  "batch_id": 7,
+  "started_at_utc": "2026-12-28T08:31:52Z",
+  "before_version": 1,
+  "outcome": "rejected",
+  "input_rows": 3,
+  "new_rows": 0,
+  "duplicate_rows": 0,
+  "rejected_rows": 2,
+  "blocked_rows": 1,
+  "error_code": "BATCH_REJECTED",
+  "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+  "status": "rejected",
+  "finished_at_utc": "2026-12-28T08:31:52Z",
+  "published": false,
+  "elapsed_ms": 397,
+  "reject_rows": [
+    {
+      "row_no": 0,
+      "error_code": "BATCH_REJECTED",
+      "field_name": null,
+      "message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published"
+    },
+    {
+      "row_no": 2,
+      "error_code": "CONFLICT_KEY_CONTENT",
+      "field_name": null,
+      "message": "event key helpdesk:EVT-HELPDESK-B-02 already exists with different content; overwriting is forbidden"
+    },
+    {
+      "row_no": 3,
+      "error_code": "BLOCKED_BY_BATCH",
+      "field_name": null,
+      "message": "valid row withheld: the batch was rejected because of 2 invalid row(s); nothing was published"
+    },
+    {
+      "row_no": 4,
+      "error_code": "CONFLICT_KEY_CONTENT",
+      "field_name": null,
+      "message": "event key helpdesk:EVT-HELPDESK-E-01 already exists with different content; overwriting is forbidden"
+    }
+  ]
+}
+
+===== SUMMARY: import =====
+{
+  "run_id": "m07",
+  "fixture": "conflict",
+  "file": "events.csv",
+  "actor": "service-ops-bi-import",
+  "db_port": 13329,
+  "outcome": "rejected",
+  "status": "rejected",
+  "batch_id": 7,
+  "published": false,
+  "before_version": 1,
+  "after_version": null,
+  "candidate_version": null,
+  "input_rows": 3,
+  "new_rows": 0,
+  "duplicate_rows": 0,
+  "rejected_rows": 2,
+  "blocked_rows": 1,
+  "error_code": "BATCH_REJECTED",
+  "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
+  "interrupt_stage": null,
+  "reject_rows_count": 4,
+  "elapsed_ms": 397,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.json",
+  "report_read_from_file": false
+}
+NOTE: batch rejected -> no snapshot published; error_code=BATCH_REJECTED error_message=whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published first_error=BATCH_REJECTED; full reject rows are in the report/stdout JSON above.
+
+----- STDERR -----
+

@@ -1,0 +1,2 @@
+source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at
+helpdesk,EVT-HELPDESK-T-7001-01,T-7001,华东站点,实施一组,P2,CREATE,2026-06-07T23:30:00+08:00,2026-06-07T23:30:25+08:00

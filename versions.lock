@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "policy": "No system Java/MySQL/Python was installed or upgraded; everything runs from portable copies under the runtime root outside the repository. The repository only records this lock file.",
+  "runtime_root_default": "%LOCALAPPDATA%\\ServiceOpsBI",
+  "tools": {
+    "metabase": {
+      "product": "Metabase Open Source Edition (official release JAR, unmodified)",
+      "release_version": "v0.66.3.4 (JAR build; GitHub release tag is v0.66.3)",
+      "release_tag": "v0.66.3",
+      "release_url": "https://github.com/metabase/metabase/releases/tag/v0.66.3",
+      "jar_internal_version": "v0.66.3.4",
+      "jar_internal_build_hash": "109866b",
+      "jar_internal_build_date": "2026-12-24",
+      "download_url": "https://downloads.metabase.com/v0.66.3.x/metabase.jar",
+      "file_name": "metabase-v0.66.3.x.jar (copied to <home>/metabase/metabase.jar)",
+      "size_bytes": 757233053,
+      "sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426",
+      "downloaded_at": "2026-12-28",
+      "verification": [
+        "Downloaded over HTTPS from the official downloads.metabase.com domain, URL referenced from the GitHub release v0.66.3 body.",
+        "Official checksum/signature files (sha256, .asc) are not published by Metabase for the release JAR (probed multiple official paths, all 404); this is recorded as a residual risk in REVIEW.md.",
+        "JAR version.properties inside the archive reports tag=v0.66.3.4, hash=109866b, date=2026-12-24; this matches the release v0.66.3.x naming (runtime.py reads it from the JAR manifest).",
+        "SHA256 computed locally before deployment and re-verified against <home>/metabase/metabase.jar at start/preflight time."
+      ],
+      "license": "AGPLv3 (Metabase Open Source Edition); see docs/third-party.md",
+      "known_constraints": "Requires Java 25 (HotSpot; earlier versions unsupported). Application database must be MySQL >= 8.4.0 with utf8mb4; mb_app uses utf8mb4_unicode_ci."
+    },
+    "java": {
+      "product": "Eclipse Temurin JDK 25 (HotSpot)",
+      "version": "25.0.5.1+2",
+      "java_version_output": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "vendor": "Eclipse Adoptium",
+      "download_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "file_name": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "size_bytes": 141295462,
+      "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "downloaded_at": "2026-12-28",
+      "verification": "SHA256 matched the Adoptium API asset digest (api.adoptium.net v3/assets/release_name/jdk-25.0.5.1+2).",
+      "install_dir": "<home>/tools/jdk-25.0.5.1+2",
+      "note": "Default system Java (Temurin 17) and Oracle Java 8 are untouched; all scripts use this portable JDK 25 explicitly."
+    },
+    "mysql": {
+      "product": "MySQL Community Server 8.4 LTS (Windows x64 ZIP archive)",
+      "version": "8.4.7",
+      "distribution": "mysql-8.4.7-winx64.zip",
+      "download_url": "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.7-winx64.zip",
+      "size_bytes": 260872794,
+      "sha256": "fd9bdbd4b5a878d31c8e4067078bd60665b1b3c4677fa1f099416d194b458aff",
+      "md5": "8bb64e3701f787a2ddfedcfc730e037e",
+      "md5_official": "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.7-winx64.zip.md5 (matched)",
+      "signature_file": "mysql-8.4.7-winx64.zip.asc downloaded (833 bytes); gpg is not installed on this host, so the PGP signature was not verified (recorded in REVIEW.md).",
+      "downloaded_at": "2026-12-28",
+      "verification": "MD5 matched the official .md5 file published next to the archive; SHA256 computed locally.",
+      "install_dir": "<home>/tools/mysql-8.4.7-winx64",
+      "note": "System MySQL 8.0.42 at C:\\MySQL\\mysql-8.0.42-winx64 was NOT used, upgraded, or modified. Each run id gets a fresh datadir under <home>/instances/<run_id>/mysql/data initialized with --initialize-insecure; only 127.0.0.1 listeners; the formal my.ini enables skip-name-resolve (a temporary bootstrap profile without skip-name-resolve is used only for first-boot root@localhost account provisioning); port 13326 (primary) / 13327 (restore)."
+    },
+    "python": {
+      "product": "CPython (existing user installation, not modified)",
+      "version": "3.13.4",
+      "path": "%LOCALAPPDATA%\\Programs\\Python\\Python313\\python.exe",
+      "note": "No packages are installed into the system Python. PyMySQL and its dependencies are installed with `pip install --target <home>/pydeps`; src/config.py adds <home>/pydeps to sys.path at runtime."
+    },
+    "pydeps": {
+      "install_command": "python -m pip install --target <home>/pydeps PyMySQL==1.2.4 cryptography==46.0.3",
+      "installed_at": "2026-12-28",
+      "packages": {
+        "PyMySQL": {
+          "version": "1.2.4",
+          "license": "MIT"
+        },
+        "cryptography": {
+          "version": "46.0.3",
+          "license": "Apache-2.0 / BSD"
+        },
+        "cffi": {
+          "version": "2.1.1",
+          "license": "MIT"
+        },
+        "pycparser": {
+          "version": "3.12",
+          "license": "BSD-3-Clause"
+        }
+      }
+    },
+    "supporting_tools_used_for_evidence_only": {
+      "node": {
+        "version": "v24.21.0",
+        "use": "Chrome DevTools Protocol driver for browser screenshots/console checks; no npm packages installed."
+      },
+      "chrome": {
+        "version": "159.0.8154.113",
+        "use": "Existing Chrome installation; separate user-data-dir per browser session under <home>/instances/<run_id>/..."
+      },
+      "curl": {
+        "version": "Windows curl.exe",
+        "use": "HTTP spot checks."
+      },
+      "powershell": {
+        "version": "PowerShell 7 (pwsh)",
+        "use": "Wrapper scripts under scripts/."
+      }
+    }
+  },
+  "database": {
+    "app": {
+      "name": "mb_app",
+      "charset": "utf8mb4",
+      "collation": "utf8mb4_unicode_ci",
+      "owner": "mb_runtime"
+    },
+    "business": {
+      "name": "ops_dw",
+      "charset": "utf8mb4",
+      "collation": "utf8mb4_unicode_ci",
+      "writer": "ops_loader (DML only), ops_migrate (DDL + views)"
+    },
+    "report": {
+      "name": "ops_report",
+      "charset": "utf8mb4",
+      "collation": "utf8mb4_unicode_ci",
+      "definer": "ops_view_owner@127.0.0.1 (SELECT on ops_dw only)",
+      "reader": "bi_reader@127.0.0.1 (SELECT on views only)"
+    }
+  },
+  "ports": {
+    "primary": {
+      "mysql": 13326,
+      "metabase": 13000
+    },
+    "restore": {
+      "mysql": 13327,
+      "metabase": 13001
+    },
+    "host": "127.0.0.1"
+  }
+}

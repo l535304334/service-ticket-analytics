@@ -1,0 +1,23 @@
+# Runtime, secrets, backups and third-party tools never belong in this repo.
+.env
+*.local
+secrets/
+backups/
+instances/
+logs/
+*.log
+*.jar
+*.zip
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Keep local scratch/evidence dumps out of git; sanitized evidence is selected.
+tmp/
+scratch/
+*.tmp
+
+# Sanitized evidence logs are deliverables (runtime logs live outside the repo).
+!evidence/**/*.log
+

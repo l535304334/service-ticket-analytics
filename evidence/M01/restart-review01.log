@@ -1,0 +1,130 @@
+{
+  "command": "start",
+  "ok": true,
+  "run_id": "review01",
+  "reused_existing": true,
+  "status": "running",
+  "instance_uuid": "0d6bd80f-7632-4694-8097-92bf760f4933",
+  "mysql_server_uuid": "cf5e53be-0283-11f2-8a11-644ed7084b60",
+  "db_port": 13326,
+  "web_port": 13000,
+  "pids": {
+    "mysqld": 4284,
+    "metabase": 11884,
+    "mysqld_launcher": 6672
+  },
+  "versions": {
+    "java": "25.0.5.1",
+    "mysql": "8.4.7",
+    "metabase": "v0.66.3.4"
+  },
+  "metabase_url": "http://127.0.0.1:13000",
+  "metabase_health": {
+    "ok": true,
+    "checked_at_utc": "2026-12-28T06:22:35Z",
+    "startup_seconds": 39.24,
+    "health_attempts": 12,
+    "url": "http://127.0.0.1:13000/api/health",
+    "http_status": 200,
+    "loopback_only": true,
+    "listener_pid": 11884,
+    "mb_app_table_count": 224,
+    "session_properties_ok": true,
+    "version_api": {
+      "date": "2026-12-24",
+      "tag": "v0.66.3.4",
+      "hash": "109866b"
+    },
+    "anon_tracking_enabled": false,
+    "check_for_updates": null,
+    "site_name": null
+  },
+  "migrations": {
+    "applied_migrations": {
+      "count": 0,
+      "items": []
+    },
+    "skipped_migrations": {
+      "count": 2,
+      "items": [
+        "migrations/001_schema.sql",
+        "migrations/002_snapshot_log.sql"
+      ]
+    },
+    "views": {
+      "count": 2,
+      "items": [
+        {
+          "file": "views/001_report_views.sql",
+          "statements": 6,
+          "sha256": "66e114bde4a446528cdf94909e1ede69daece79b2a2212c5bf8535950efeba5a"
+        },
+        {
+          "file": "views/002_followup_views.sql",
+          "statements": 5,
+          "sha256": "e3a1230ea26c94217ef4e7c93715d72a97a440474a7af436012c8ae32718ae6d"
+        }
+      ]
+    },
+    "quality_views": {
+      "count": 1,
+      "items": [
+        {
+          "file": "quality/001_quality_views.sql",
+          "statements": 5,
+          "sha256": "ad1301a9d4443cdc86ee7a0b79fcbb972fb927fdd234399d87c625b74052b318"
+        }
+      ]
+    },
+    "grants": {
+      "count": 20,
+      "items": [
+        "SELECT ON ops_report.v_event_detail -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_event_detail -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_followup_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_followup_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_opening_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_opening_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_pending_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_pending_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_published_status -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_published_status -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_snapshot_log -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_snapshot_log -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_ticket_timeline -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_ticket_timeline -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_week_dim -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_week_dim -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_new_list -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_new_list -> bi_reader@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_summary -> ops_view_owner@127.0.0.1",
+        "SELECT ON ops_report.v_weekly_summary -> bi_reader@127.0.0.1"
+      ]
+    },
+    "views_granted": {
+      "count": 10,
+      "items": [
+        "v_event_detail",
+        "v_followup_list",
+        "v_opening_list",
+        "v_pending_list",
+        "v_published_status",
+        "v_snapshot_log",
+        "v_ticket_timeline",
+        "v_week_dim",
+        "v_weekly_new_list",
+        "v_weekly_summary"
+      ]
+    },
+    "warnings": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "timings": {
+    "mysql_start_seconds": 4.61,
+    "metabase_start_seconds": 39.24,
+    "total_seconds": 46.64
+  },
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\review01\\instance.json"
+}

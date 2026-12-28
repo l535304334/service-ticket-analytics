@@ -1,0 +1,29 @@
+argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\rollback.ps1" -RunId m07 -ToVersion 2 -Actor m07-drill -Reason "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert" -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-rollback-3to2.json" -Json
+rc: 0
+seconds: 0.99
+----- STDOUT -----
+{
+  "command": "rollback",
+  "ok": true,
+  "run_id": "m07",
+  "db_port": 13329,
+  "to_version": 2,
+  "actor": "m07-drill",
+  "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+  "snapshot": {
+    "action": "ROLLBACK",
+    "run_id": "m07",
+    "actor": "m07-drill",
+    "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert",
+    "from_version": 3,
+    "to_version": 2,
+    "rolled_back_at_utc": "2026-12-28T08:31:08Z",
+    "db_port": 13329
+  },
+  "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json",
+  "script": "<REPO_ROOT>\\src\\snapshot.py",
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
+}
+
+----- STDERR -----
+
