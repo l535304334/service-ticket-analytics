@@ -1,10 +1,10 @@
-# Metabase 服务工单运营分析平台（service-ops-bi）
+# 服务工单运营分析平台（基于 Metabase + MySQL 8.4）
 
 本仓库是一套**本地可复现的 BI 交付**：用原版 Metabase OSS（不改源码）连接 MySQL 8.4 上的服务工单数据集，
 提供「主管周报」与「跟进清单」两张看板、20 张已保存卡片、批次化导入与版本发布/回滚、质量校验、
 备份恢复与完整验收证据。业务数据全部为合成数据（固定种子），不含真实客户信息。
 
-- 规划与验收要求见上级目录 `02-Metabase-服务工单运营分析-部署与开发计划.md` 与 `02-Metabase-服务工单运营分析-独立验收指令.md`（只读输入）。
+- **开源合规与项目边界**：本项目基于未修改源码的 [Metabase OSS](https://github.com/metabase/metabase)（AGPL-3.0，仅本机运行官方发布 JAR，仓库不分发 Metabase / MySQL / JDK 二进制）构建；仓内全部 Python 导入与快照引擎、SQL 迁移/视图/卡片、合成数据夹具、部署与灾备脚本及文档按 [LICENSE](LICENSE)（MIT）发布，第三方组件说明见 [docs/third-party.md](docs/third-party.md)。
 - 逐项验收结果、环境、命令、预期/实际与证据位置：见 [REVIEW.md](REVIEW.md)（含 **§9 第二轮验收整改（R2）**，对应 NEW-01/NEW-02/CARRY-01..03）。
 - 口径与数据字典：见 [docs/metrics.md](docs/metrics.md)；事件状态机：见 [docs/state-machine.md](docs/state-machine.md)。
 
