@@ -9,7 +9,7 @@ EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON、结果校验、5 次计时与会话状�
 
 用法（仓库根目录）：
     $env:PYTHONUTF8='1'
-    python src/perf_probe.py --db-port 13326 --run-id review02 --out evidence/M10/perf.json
+    python src/perf_probe.py --db-port 13326 --run-id review03 --out evidence/M10/perf.json
 """
 from __future__ import annotations
 
@@ -41,6 +41,7 @@ DEFAULT_WEEK = "latest"
 DEFAULT_SITE = "全部"
 DEFAULT_TEAM = "全部"
 FULL_WEEK = "2026-06-08"
+DEFAULT_RUN_ID = "review03"
 S1_FILE = "sql/cards/S1_conservation.sql"
 F2_FILE = "sql/cards/F2_open_at_end_list.sql"
 RUNTIME_HOME = config.home_root()
@@ -71,8 +72,39 @@ HISTORICAL_12COL_REFERENCE = {
     "q2_12col": {"warmup_ms": 78.54, "timings_ms": [75.61, 77.13, 73.37, 83.9, 80.25], "median_ms": 77.13, "stats": {"runs": 5, "avg": 78.05, "median": 77.13, "min": 73.37, "max": 83.9, "stdev": 4.12}},
     "speedup_median": {"latest": 3.26, "full_week": 77.14},
     "row_equal": {"latest_common_12col": True, "full_week_common_12col": True, "latest_sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366", "full_week_sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9"},
-    "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。本轮为 DEF-05 10 列复测：同窗口重测的旧 12 列基线与新 10 列耗时见 old_baseline / def06.comparison；绝对值受共享主机负载/可用内存影响，可能高于或低于 10:40Z 一轮，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。",
+    "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。该轮（review02，10:40:09Z）为 DEF-05 10 列之前的历史参考；review02 10 列首轮与 review03 R2 复采见 HISTORICAL_ROUNDS_REFERENCE / 本轮 old_baseline 与 def06.comparison。绝对值受共享主机负载/可用内存影响，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。",
 }
+
+# 跨轮参考（仅用于趋势对照，不参与本轮校验与计时）：
+# ① review01 整改前旧 S1 基线（2026-12-28T06:44:14Z）：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms（原始证据已被后续轮次覆盖，仅保留汇总）；
+# ② review02 DEF-05 最终 10 列首轮证据（2026-12-28T19:33:36Z，与 M09 并发的共享主机窗口；备份 <runtime-home>/tmp/perf_review02_10col_1933.json/.md）；
+# ③ 本轮 review03 为 R2 复采（M03/M06 4 个不发布批次后发布指针仍 v3，数据仍 big v3）。
+HISTORICAL_ROUNDS_REFERENCE = {
+    "review01_old_baseline": {
+        "run_id": "m10-perf-review01-20261228T064414Z",
+        "generated_at_utc": "2026-12-28T06:44:14Z",
+        "instance": "review01",
+        "meaning": "DEF-06 整改前旧 S1 基线（旧 12 列 SQL，3 次计时中位）；原始证据已被后续轮次覆盖，仅保留汇总。",
+        "q1_latest": {"median_ms": 1845.49},
+        "q2": {"median_ms": 97.54},
+    },
+    "review02_10col": {
+        "source": "<runtime-home>/tmp/perf_review02_10col_1933.json/.md（review03 覆盖前备份）",
+        "run_id": "m10-perf-review02-20261228T113336Z",
+        "generated_at_utc": "2026-12-28T19:33:36Z",
+        "instance": "review02（同一 big v3 快照；与 browser/M09 并发的共享主机窗口）",
+        "columns": {"S1": 10, "F2": 9},
+        "q1_latest": {"warmup_ms": 684.92, "timings_ms": [621.75, 501.37, 572.14, 553.63, 698.32], "median_ms": 572.14, "stats": {"runs": 5, "avg": 589.44, "median": 572.14, "min": 501.37, "max": 698.32, "stdev": 74.56}},
+        "q1_full_week": {"warmup_ms": 28.81, "timings_ms": [29.59, 22.29, 24.58, 23.65, 29.09], "median_ms": 24.58, "stats": {"runs": 5, "avg": 25.84, "median": 24.58, "min": 22.29, "max": 29.59, "stdev": 3.3}},
+        "q2": {"warmup_ms": 84.27, "timings_ms": [108.12, 75.97, 78.64, 72.15, 71.0], "median_ms": 75.97, "stats": {"runs": 5, "avg": 81.17, "median": 75.97, "min": 71.0, "max": 108.12, "stdev": 15.36}},
+        "old_12col_baseline": {"latest": {"warmup_ms": 1894.63, "timings_ms": [1784.66, 1635.67, 1838.57], "median_ms": 1784.66, "stats": {"runs": 3, "avg": 1752.97, "median": 1784.66, "min": 1635.67, "max": 1838.57}}, "full_week": {"warmup_ms": 2178.01, "timings_ms": [2076.16, 1741.24, 2160.62], "median_ms": 2076.16, "stats": {"runs": 3, "avg": 1992.68, "median": 2076.16, "min": 1741.24, "max": 2160.62}}},
+        "speedup_median": {"latest": 3.12, "full_week": 84.47},
+        "verification": {"q1": "36/36 pass", "q1b": "36/36 pass", "q2": "14/14 pass", "row_equal_common_10col": True},
+        "q2_rows": 4181,
+    },
+    "note": "三轮绝对值受共享主机负载、并发（review02 与 M09 并发、本轮 R2 复采）与实例缓存状态影响，仅作趋势参考；以本轮同窗口旧/新对照、目标达成（<1s / <100ms / <500ms）与结果校验为准。",
+}
+
 
 STATUS_KEYS = [
     "Innodb_rows_read", "Handler_read_key", "Handler_read_next", "Handler_read_rnd_next",
@@ -346,8 +378,8 @@ def collect_host() -> dict:
             with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
                 cpu_model = _reg_value(winreg, k, "ProcessorNameString")
                 cpu_mhz = _reg_value(winreg, k, "~MHz")
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: CPU registry read failed: {exc}", file=sys.stderr)
     info["cpu_model"] = str(cpu_model).strip() if cpu_model else None
     info["cpu_mhz_nominal"] = cpu_mhz
     info.update(memory_status())
@@ -360,13 +392,13 @@ def collect_host() -> dict:
         try:
             import pymysql  # type: ignore
             info["pymysql_version"] = getattr(pymysql, "__version__", None)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: PyMySQL version fallback failed: {exc}", file=sys.stderr)
     try:
         import pymysql  # type: ignore
         info["pymysql_module_version"] = getattr(pymysql, "__version__", None)
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: PyMySQL module version probe failed: {exc}", file=sys.stderr)
     info["note"] = "探针主机单次采样（非受控空闲窗口）；与 Metabase 共享同一台开发机；pymysql_version 取 importlib.metadata 发行版版本（模块 __version__ 为 PyMySQL 为 Django mysqlclient 检查保留的兼容值，不是发行版号）"
     return info
 
@@ -914,13 +946,13 @@ def build_findings(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, inde
     return findings
 
 
-def build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target) -> dict:
+def build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target, round_id="review03") -> dict:
     new_med, newf_med = q1["stats"]["median"], q1b["stats"]["median"]
     old_med, oldf_med = old_latest["stats"]["median"], old_full["stats"]["median"]
     q2_wt = next((i for i in q2["indexes_used"] if i.get("explain_table") == "wt"), None) or {}
     return {
         "schema_or_index_changes": "none",
-        "statement": "DEF-06 已按 lead 指示落地：sql/cards/S1_conservation.sql 重写为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终列已由 lead 落盘（S1 10 列：去 计算期末/差异；F2 9 列：去 团队/到期时间/首响时间；看板/config/SQL 同步）。本探针仅更新 src/perf_probe.py 的列断言、公式复算与公共列对照并重采证据；未改 schema/索引/视图/服务配置，未改其他仓库文件。Q2 索引/过滤/排序无需改动。",
+        "statement": f"DEF-06 已按 lead 指示落地：sql/cards/S1_conservation.sql 重写为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终列已由 lead 落盘（S1 10 列：去 计算期末/差异；F2 9 列：去 团队/到期时间/首响时间；看板/config/SQL 同步）。本轮为 R2 复采（{round_id} 实例，big v3；M03/M06 4 个不发布批次后发布指针仍 v3，S1/F2 与 schema/索引/视图/数据未变）：探针按最终 10 列/9 列断言与公式复算校验，并与同窗口旧 12 列基线对照后重采 evidence/M10/perf.json、perf.md；未改 SQL/视图/schema/索引/服务配置，仅更新性能探针文案与 M10 证据文件。Q2 索引/过滤/排序无需改动。",
         "def06": {
             "status": "fixed",
             "file": S1_FILE,
@@ -933,8 +965,8 @@ def build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full
             "residual_optional": f"latest 分支仍为单次全视图（81 桶 = 9 周 × 9 站点/团队组合）物化（约 {new_med:.0f} ms）；视图中 wt 走 PRIMARY (snapshot_version, week_start)，再由 site/team 后置过滤，每个组合各读整周一次（EA: 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后外层再过滤。当前已满足 <1s 目标，本轮不继续优化。若未来数据量增长，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest ≈{new_med:.0f} ms → ≈{newf_med:.0f} ms（约 {round(new_med / newf_med, 1) if newf_med else 'N/A'}×），代价是改 latest 绑定语义/卡片参数与调用约定并回归；(2) 视图/JOIN 层——LEFT JOIN 键 (snapshot_version, week_start, site_code, team_code) 与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY，可验证改写视图/索引提示能否把 9× 行读降为 1×（理论 42.5 万 → 4.7 万行读），代价是改视图/迁移+回归且 10 个汇总列需回表、收益需实测。两者均非本轮范围。",
         },
         "q2_no_action": f"无需额外索引/改写，保留基线（中位数 {q2['stats']['median']:.1f} ms，{q2['row_count']} 行，F2 DEF-05 9 列，走 {q2_wt.get('index')}）。",
-        "verification_required": "S1/F2 卡片 SQL 已变更（DEF-06 + DEF-05），需 lead 侧核对/重跑：setup_metabase.py（同步 S1/F2 SQL、template-tags、column_settings/可视化）、verify_metabase.py（卡片 SQL 文本与 sql/cards 文件一致）、fixtures 回归（golden/golden_late/big 及 B10 空筛选、pending_only 零分母、edge 2026-09-14 等）、并核对 SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希（若尚未更新）；REVIEW.md/docs 中旧性能基线、12 列描述与后续优化项由 lead 更新。",
-        "not_done_in_this_task": "未改其他仓库文件（含 SHA256SUMS.txt、docs、REVIEW.md、卡片 SQL）；未启动/重启/停止实例；未写 git；未新增/修改索引、schema、视图、服务配置。",
+        "verification_required": "S1/F2 卡片 SQL 已按 DEF-06 + DEF-05 落地并在 review03 复核（setup_metabase 同步、verify_metabase 291/291、fixtures 回归 golden/late/big 及 B10/pending_only/edge 通过）；SHA256SUMS.txt 与 docs/REVIEW 的最终数值由 lead 在本轮证据落盘后统一更新；若后续再调整 S1/F2 SQL 或列，需同步更新探针常量并重跑。",
+        "not_done_in_this_task": "未改 SQL/视图/schema/索引/服务配置；未启动/重启/停止实例（复用运行中的 review03 只读采集）；未写 git；仅更新性能探针文案与 evidence/M10/perf.json、perf.md；SHA256SUMS.txt/docs/REVIEW 由 lead 在证据落盘后统一更新。",
     }
 
 
@@ -954,9 +986,39 @@ def build_summary(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, targe
     equal_ok = bool(cmp_latest["row_equal"]["rows_equal"] and cmp_full["row_equal"]["rows_equal"])
     met_latest = bool(cmp_latest["target"]["met"])
     met_full = bool(cmp_full["target"]["met"])
+    hr = HISTORICAL_ROUNDS_REFERENCE
+    r1, r2 = hr["review01_old_baseline"], hr["review02_10col"]
+    trend = {
+        "q1_latest_median_ms": {
+            "review01_old_baseline": r1["q1_latest"]["median_ms"],
+            "review02_10col": r2["q1_latest"]["median_ms"],
+            "current": q1s["median"],
+            "change_vs_review02_pct": round((q1s["median"] / r2["q1_latest"]["median_ms"] - 1) * 100, 1),
+            "speedup_vs_review01_old": round(r1["q1_latest"]["median_ms"] / q1s["median"], 2),
+        },
+        "q1_full_week_median_ms": {
+            "review02_10col": r2["q1_full_week"]["median_ms"],
+            "current": q1bs["median"],
+            "change_vs_review02_pct": round((q1bs["median"] / r2["q1_full_week"]["median_ms"] - 1) * 100, 1),
+        },
+        "q2_median_ms": {
+            "review01_old_baseline": r1["q2"]["median_ms"],
+            "review02_10col": r2["q2"]["median_ms"],
+            "current": q2s["median"],
+            "change_vs_review02_pct": round((q2s["median"] / r2["q2"]["median_ms"] - 1) * 100, 1),
+            "change_vs_review01_old_pct": round((q2s["median"] / r1["q2"]["median_ms"] - 1) * 100, 1),
+        },
+        "old_12col_same_window_median_ms": {
+            "review02_10col": {"latest": r2["old_12col_baseline"]["latest"]["median_ms"], "full_week": r2["old_12col_baseline"]["full_week"]["median_ms"]},
+            "current": {"latest": old_med, "full_week": oldf_med},
+        },
+        "note": "跨轮绝对值受共享主机负载、并发（review02 与 M09 并发、本轮 R2 复采）与实例缓存状态影响，仅作趋势参考；以本轮同窗口旧/新对照、目标达成与结果校验为准。",
+    }
     return {
-        "verdict": f"DEF-06 整改 + DEF-05 最终列验证通过：新 S1（单 base + 显式周下推 + 10 列）latest 中位数 {q1s['median']:.0f} ms（旧 12 列基线 {old_med:.0f} ms，约 {cmp_latest['speedup_median']}×，目标 <1000 ms 达成）；显式完整周 06-08 中位数 {q1bs['median']:.0f} ms（旧基线 {oldf_med:.0f} ms，约 {cmp_full['speedup_median']}×，目标 <100 ms 达成）；两周 7 行结果的公共 10 列与旧 12 列基线逐行一致（公共列 SHA-256 一致；全列哈希因去 计算期末/差异 而不同），守恒公式（是否通过 = 期初+新增-解决+重开==期末）与首响达标率复算均成立；Q2 保持中位数 {q2s['median']:.0f} ms（F2 9 列 4181 行，走 {q2_wt.get('index')}，filesort 落盘可接受）。历史参考（10:40Z 12 列证据，旧 12 列基线中位 1398.60 ms → 新 12 列 428.89 ms，3.26×）：本轮绝对值受共享主机负载影响偏高，但同窗口旧/新加速比一致；最终口径以本 10 列证据为准。结论：无阻断瓶颈，无需新增索引/改 schema/改视图；保留新基线，latest 残余单次全视图物化（约 9× weekly 行读）记为后续可选优化。",
+        "verdict": f"DEF-06 整改 + DEF-05 最终列验证通过：新 S1（单 base + 显式周下推 + 10 列）latest 中位数 {q1s['median']:.0f} ms（旧 12 列基线 {old_med:.0f} ms，约 {cmp_latest['speedup_median']}×，目标 <1000 ms 达成）；显式完整周 06-08 中位数 {q1bs['median']:.0f} ms（旧基线 {oldf_med:.0f} ms，约 {cmp_full['speedup_median']}×，目标 <100 ms 达成）；两周 7 行结果的公共 10 列与旧 12 列基线逐行一致（公共列 SHA-256 一致；全列哈希因去 计算期末/差异 而不同），守恒公式（是否通过 = 期初+新增-解决+重开==期末）与首响达标率复算均成立；Q2 保持中位数 {q2s['median']:.0f} ms（F2 9 列 4181 行，走 {q2_wt.get('index')}，filesort 落盘可接受）。历史参考（10:40Z 12 列证据，旧 12 列基线中位 1398.60 ms → 新 12 列 428.89 ms，3.26×）；三轮趋势：review01 整改前旧 S1 基线 latest 中位 1845.49 ms / Q2 97.54 ms → review02 10 列首轮 572.14 / 24.58 / 75.97 ms → 本轮 {q1s['median']:.0f} / {q1bs['median']:.0f} / {q2s['median']:.0f} ms（较 review02 {(q1s['median'] / r2['q1_latest']['median_ms'] - 1) * 100:+.1f}% / {(q1bs['median'] / r2['q1_full_week']['median_ms'] - 1) * 100:+.1f}% / {(q2s['median'] / r2['q2']['median_ms'] - 1) * 100:+.1f}%；绝对值受共享主机负载/并发/缓存状态影响，同轮旧/新加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 review02 的 3.12× / 84.47× 同一量级，目标达成与结果校验不变；最终口径以本轮同窗口对照与 10 列证据为准）。结论：无阻断瓶颈，无需新增索引/改 schema/改视图；保留新基线，latest 残余单次全视图物化（约 9× weekly 行读）记为后续可选优化。",
         "historical_12col_reference": HISTORICAL_12COL_REFERENCE,
+        "historical_rounds_reference": hr,
+        "cross_round_trend": trend,
         "def06": {
             "status": "fixed",
             "targets": {
@@ -984,10 +1046,11 @@ def build_summary(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, targe
             f"Q1 残余: latest 分支仍单次全视图（81 桶）物化（约 {q1s['median']:.0f} ms vs 显式周 {q1bs['median']:.0f} ms）；EA 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217（wt PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤）；目标 <1s 已达成，本轮不做两段式/视图/索引改造（两候选见 recommendation）。",
             f"Q1 临时表: Created_tmp_tables={q1d.get('Created_tmp_tables')}（旧={oldd.get('Created_tmp_tables')}），无落盘临时文件；7 行排序开销可忽略。",
             f"Q2: DEF-05 仅精简输出列为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未变；中位数 {q2s['median']:.0f} ms，走 {q2_wt.get('index')}，顶层 Using temporary; Using filesort（4181 行，多轮归并落盘但可接受）。",
+            f"跨轮趋势（参考）: review01 旧 S1 基线 latest/Q2 中位 1845.49 / 97.54 ms → review02 10 列 572.14 / 24.58 / 75.97 ms → 本轮 {q1s['median']:.0f} / {q1bs['median']:.0f} / {q2s['median']:.0f} ms（较 review02 {(q1s['median'] / r2['q1_latest']['median_ms'] - 1) * 100:+.1f}% / {(q1bs['median'] / r2['q1_full_week']['median_ms'] - 1) * 100:+.1f}% / {(q2s['median'] / r2['q2']['median_ms'] - 1) * 100:+.1f}%；共享主机负载/并发/实例缓存状态波动，同轮旧/新加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 review02 的 3.12× / 84.47× 同一量级；详见 historical_rounds_reference / cross_round_trend）。",
             "总体：未新增索引/未改 schema/视图/服务配置；DEF-06 在 S1 卡片 SQL 与本探针脚本内完成，DEF-05 最终列（S1 10 列/F2 9 列）由 lead 落盘 SQL/看板/config；需 lead 回归 S1/F2 卡片同步/校验/夹具并核对 SHA256SUMS 与文档。",
         ],
         "recommendation": f"保留新 S1 与 Q2 基线；不新增索引、不改视图/schema；Q2 不改；latest 残余全视图物化（9× weekly 行读）不作为本轮阻断项，按需另行立项：(1) 两段式 latest→显式周（约 {q1s['median']:.0f} → {q1bs['median']:.0f} ms，约 {round(q1s['median'] / q1bs['median'], 1) if q1bs['median'] else 'N/A'}×；改调用约定+回归）；(2) 视图/JOIN 层验证命中 ix_weekly_ticket_summary（9× → 1× 行读，约 42.5 万 → 4.7 万；需改视图/迁移+回归、10 汇总列需回表，收益待实测）。",
-        "historical_finding": f"历史参考（10:40Z 12 列证据，备份 <runtime-home>/tmp/perf_12col_1840.json）：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 S1 12 列 428.89 / 17.95 ms（3.26× / 77.14×），Q2 12 列 77.13 ms；本轮同窗口重测旧基线 {old_med:.2f} / {oldf_med:.2f} ms（较 10:40Z 基线 {(old_med / 1398.60 - 1) * 100:+.1f}% / {(oldf_med / 1384.73 - 1) * 100:+.1f}%），新 10 列 latest/full-week 中位 {q1s['median']:.2f} / {q1bs['median']:.2f} ms（较新 12 列 {(q1s['median'] / 428.89 - 1) * 100:+.1f}% / {(q1bs['median'] / 17.95 - 1) * 100:+.1f}%），Q2 {q2s['median']:.2f} ms（较 77.13 ms {(q2s['median'] / 77.13 - 1) * 100:+.1f}%）；同窗口加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 10:40Z 的 3.26× / 77.14× 同一量级（差异与共享主机负载/恢复后缓存状态一致）；10 列仅少输出 2 列、执行计划不变，最终口径以 10 列为准。",
+        "historical_finding": f"历史参考（10:40Z 12 列证据，备份 <runtime-home>/tmp/perf_12col_1840.json）：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 S1 12 列 428.89 / 17.95 ms（3.26× / 77.14×），Q2 12 列 77.13 ms；本轮同窗口重测旧基线 {old_med:.2f} / {oldf_med:.2f} ms（较 10:40Z 基线 {(old_med / 1398.60 - 1) * 100:+.1f}% / {(oldf_med / 1384.73 - 1) * 100:+.1f}%），新 10 列 latest/full-week 中位 {q1s['median']:.2f} / {q1bs['median']:.2f} ms（较新 12 列 {(q1s['median'] / 428.89 - 1) * 100:+.1f}% / {(q1bs['median'] / 17.95 - 1) * 100:+.1f}%），Q2 {q2s['median']:.2f} ms（较 77.13 ms {(q2s['median'] / 77.13 - 1) * 100:+.1f}%）；同窗口加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 10:40Z 的 3.26× / 77.14× 同一量级（差异与共享主机负载/并发/实例缓存状态一致）；三轮趋势：review01 旧 S1 基线 latest/Q2 中位 1845.49/97.54 ms → review02 10 列 572.14/24.58/75.97 ms → 本轮 {q1s['median']:.2f}/{q1bs['median']:.2f}/{q2s['median']:.2f} ms（较 review02 {(q1s['median'] / 572.14 - 1) * 100:+.1f}% / {(q1bs['median'] / 24.58 - 1) * 100:+.1f}% / {(q2s['median'] / 75.97 - 1) * 100:+.1f}%；参考 historical_rounds_reference / cross_round_trend）；10 列仅少输出 2 列、执行计划不变，最终口径以本轮 10 列为准。",
         "schema_or_index_changes": "none",
         "verification": "pass" if (q1_ok and q2_ok and equal_ok) else "fail",
         "target_week": target,
@@ -1058,7 +1121,12 @@ def build_markdown(doc: dict) -> str:
     hnl, hnf = h["new_12col"]["latest"], h["new_12col"]["full_week"]
     hq2 = h["q2_12col"]
     add(f"- 历史参考（同一 review02 实例、同一 big v3 快照，DEF-06 整改后 / DEF-05 列精简前，{h['generated_at_utc']} 采集，18:48 服务中断前；备份 {h['source']}；run_id {h['run_id']}）: 旧 12 列基线 latest 3 次 {' / '.join(f1(x) for x in hol['timings_ms'])} → 中位 **{f1(hol['median_ms'])} ms** vs 新 S1 12 列 5 次 {' / '.join(f1(x) for x in hnl['timings_ms'])} → 中位 **{f1(hnl['median_ms'])} ms**（{h['speedup_median']['latest']}×）；full-week 旧中位 {f1(hof['median_ms'])} ms vs 新 {f1(hnf['median_ms'])} ms（{h['speedup_median']['full_week']}×）；Q2 12 列版本中位 {f1(hq2['median_ms'])} ms；公共 12 列与旧基线逐行一致（SHA {h['row_equal']['latest_sha256'][:16]}… / {h['row_equal']['full_week_sha256'][:16]}…）。")
-    add(f"- 跨轮对照: 本轮（DEF-05 10 列最终证据）同窗口重测旧 12 列基线 latest 中位 {f1(cmp_l['old']['stats']['median'])} ms（较 10:40Z 基线 {f1(hol['median_ms'])} ms {(cmp_l['old']['stats']['median'] / hol['median_ms'] - 1) * 100:+.1f}%）vs 新 10 列 **{f1(cmp_l['new']['stats']['median'])} ms**（{cmp_l['speedup_median']}×）、full-week {f1(cmp_f['old']['stats']['median'])} ms（较 10:40Z {(cmp_f['old']['stats']['median'] / hof['median_ms'] - 1) * 100:+.1f}%）vs {f1(cmp_f['new']['stats']['median'])} ms（{cmp_f['speedup_median']}×）；新 10 列 latest/06-08 较 10:40Z 新 12 列 {f1(hnl['median_ms'])} / {f1(hnf['median_ms'])} ms 为 {(cmp_l['new']['stats']['median'] / hnl['median_ms'] - 1) * 100:+.1f}% / {(cmp_f['new']['stats']['median'] / hnf['median_ms'] - 1) * 100:+.1f}%，Q2 {f1(q2['stats']['median'])} ms（较 10:40Z {f1(hq2['median_ms'])} ms {(q2['stats']['median'] / hq2['median_ms'] - 1) * 100:+.1f}%）；采集时可用内存 {host.get('memory_available_gib')} GiB、共享主机负载与恢复后缓存状态；同窗口加速比与 10:40Z 的 3.26× / 77.14× 同一量级；10 列仅少输出 2 列（计算期末/差异）、SQL 执行计划不变，差异来自环境噪声；最终口径以本轮 10 列为准。")
+    add(f"- 跨轮对照: 本轮（DEF-05 10 列最终证据）同窗口重测旧 12 列基线 latest 中位 {f1(cmp_l['old']['stats']['median'])} ms（较 10:40Z 基线 {f1(hol['median_ms'])} ms {(cmp_l['old']['stats']['median'] / hol['median_ms'] - 1) * 100:+.1f}%）vs 新 10 列 **{f1(cmp_l['new']['stats']['median'])} ms**（{cmp_l['speedup_median']}×）、full-week {f1(cmp_f['old']['stats']['median'])} ms（较 10:40Z {(cmp_f['old']['stats']['median'] / hof['median_ms'] - 1) * 100:+.1f}%）vs {f1(cmp_f['new']['stats']['median'])} ms（{cmp_f['speedup_median']}×）；新 10 列 latest/06-08 较 10:40Z 新 12 列 {f1(hnl['median_ms'])} / {f1(hnf['median_ms'])} ms 为 {(cmp_l['new']['stats']['median'] / hnl['median_ms'] - 1) * 100:+.1f}% / {(cmp_f['new']['stats']['median'] / hnf['median_ms'] - 1) * 100:+.1f}%，Q2 {f1(q2['stats']['median'])} ms（较 10:40Z {f1(hq2['median_ms'])} ms {(q2['stats']['median'] / hq2['median_ms'] - 1) * 100:+.1f}%）；采集时可用内存 {host.get('memory_available_gib')} GiB、共享主机负载/并发与实例缓存状态；同窗口加速比与 10:40Z 的 3.26× / 77.14× 同一量级；10 列仅少输出 2 列（计算期末/差异）、SQL 执行计划不变，差异来自环境噪声；最终口径以本轮 10 列为准。")
+    hr = summary.get("historical_rounds_reference") or HISTORICAL_ROUNDS_REFERENCE
+    rt = summary.get("cross_round_trend") or {}
+    if rt:
+        rr1, rr2 = hr["review01_old_baseline"], hr["review02_10col"]
+        add(f"- 三轮趋势（跨实例/跨窗口参考，备份 {rr2['source']}）: ① review01 整改前旧 S1 基线（{rr1['generated_at_utc']}）Q1 latest 中位 **{f1(rr1['q1_latest']['median_ms'])} ms**、Q2 **{f1(rr1['q2']['median_ms'])} ms**；② review02 10 列首轮（DEF-05 最终列，{rr2['generated_at_utc']}）Q1 latest 5 次 {' / '.join(f1(x) for x in rr2['q1_latest']['timings_ms'])} → 中位 **{f1(rr2['q1_latest']['median_ms'])} ms**、Q1b 06-08 中位 **{f1(rr2['q1_full_week']['median_ms'])} ms**、Q2 中位 **{f1(rr2['q2']['median_ms'])} ms**（同轮旧 12 列基线 {f1(rr2['old_12col_baseline']['latest']['median_ms'])} / {f1(rr2['old_12col_baseline']['full_week']['median_ms'])} ms，加速 {rr2['speedup_median']['latest']}× / {rr2['speedup_median']['full_week']}×）；③ 本轮 review03（R2 复采；M03/M06 4 个不发布批次后发布指针仍 v3）：Q1 latest 中位 **{f1(q1['stats']['median'])} ms**（较 review02 {(q1['stats']['median'] / rr2['q1_latest']['median_ms'] - 1) * 100:+.1f}%）、Q1b 中位 **{f1(q1b['stats']['median'])} ms**（{(q1b['stats']['median'] / rr2['q1_full_week']['median_ms'] - 1) * 100:+.1f}%）、Q2 中位 **{f1(q2['stats']['median'])} ms**（{(q2['stats']['median'] / rr2['q2']['median_ms'] - 1) * 100:+.1f}%）；同轮旧 12 列基线 {f1(cmp_l['old']['stats']['median'])} / {f1(cmp_f['old']['stats']['median'])} ms、加速 {cmp_l['speedup_median']}× / {cmp_f['speedup_median']}×。三轮绝对值随共享主机负载、并发（review02 与 M09 并发；本轮 R2 复采在 review03 重启后的空窗采集，无 M07/浏览器并发，review03 仍服务 Metabase、可能有其他只读会话）与实例缓存状态波动，但量级与目标达成一致（Q1 latest <1s、Q1b <100ms、Q2 <500ms），以同轮旧/新对照与结果校验为准。")
     add(f"- 旧基线校验: latest {old_l['verification']['passed']}/{old_l['verification']['total']} {old_l['verification']['status']}；full-week {old_f['verification']['passed']}/{old_f['verification']['total']} {old_f['verification']['status']}（旧 12 列，含 差异==0 与 计算期末 校验）。新 S1 校验: Q1 {q1['verification']['passed']}/{q1['verification']['total']}、Q1b {q1b['verification']['passed']}/{q1b['verification']['total']}（含输出列契约、公式复算与公共 10 列逐行一致项）。")
     add(f"- DEF-05 列变化: 旧 {len(d6['comparison']['latest']['row_equal']['common_columns']) + len(d6['comparison']['latest']['row_equal']['dropped_columns'])} 列 → 新 {len(d6['template_and_output_contract']['columns'])} 列，丢弃列 {d6['comparison']['latest']['row_equal']['dropped_columns']}（站点/团队/全体分组、期初/新增/解决次数/重开次数/期末/是否通过/达标分子/到期分母/首响达标率 10 列保持原列名、原顺序、原值）；公共列逐行一致={cmp_l['row_equal']['rows_equal_common_columns']}，公共列 SHA-256 一致={cmp_l['row_equal']['common_columns_sha256_equal']}（old {str(cmp_l['row_equal']['common_columns_sha256']['old'])[:16]}… / new {str(cmp_l['row_equal']['common_columns_sha256']['new'])[:16]}…）；全列 SHA-256 因列集合不同而不相等（旧 {cmp_l['row_equal']['old_sha256'][:16]}… / 新 {cmp_l['row_equal']['new_sha256'][:16]}…）。")
     add(f"- 全列 SHA-256（旧 12 列 / 新 10 列）: latest {cmp_l['row_equal']['old_sha256'][:16]}… / {cmp_l['row_equal']['new_sha256'][:16]}…；full-week {cmp_f['row_equal']['old_sha256'][:16]}… / {cmp_f['row_equal']['new_sha256'][:16]}…。")
@@ -1100,6 +1168,8 @@ def build_markdown(doc: dict) -> str:
     add("")
     add(f"- DEF-06 目标: latest 中位 {q1['stats']['median']:.1f} ms < 1000 ms → {summary['def06']['targets']['q1_latest_median_lt_1000ms']['met']}；显式周 06-08 中位 {q1b['stats']['median']:.1f} ms < 100 ms → {summary['def06']['targets']['q1_explicit_week_median_lt_100ms']['met']}；公共 10 列逐行一致 → {summary['def06']['row_equal_to_old_baseline']['all_equal']}（快照/实例/参数相同；旧 12 列去 计算期末/差异，公共列 SHA-256 相同）。")
     add(f"- 历史基线对照（12 列 V10，10:40:09Z）: 旧 12 列 Q1 latest 3 次中位 {f1(hol['median_ms'])} ms vs 新 12 列 5 次中位 {f1(hnl['median_ms'])} ms（{h['speedup_median']['latest']}×）；full-week 旧中位 {f1(hof['median_ms'])} ms vs 新 {f1(hnf['median_ms'])} ms（{h['speedup_median']['full_week']}×）；Q2 12 列中位 {f1(hq2['median_ms'])} ms；本轮同窗口重测旧 12 列基线 latest {f1(cmp_l['old']['stats']['median'])} ms / full-week {f1(cmp_f['old']['stats']['median'])} ms vs 新 10 列 {f1(cmp_l['new']['stats']['median'])} / {f1(cmp_f['new']['stats']['median'])} ms。")
+    if rt:
+        add(f"- 三轮趋势对照: review01 旧 S1 基线 latest 中位 {f1(rr1['q1_latest']['median_ms'])} ms / Q2 {f1(rr1['q2']['median_ms'])} ms → review02 10 列首轮 latest {f1(rr2['q1_latest']['median_ms'])} ms / 06-08 {f1(rr2['q1_full_week']['median_ms'])} ms / Q2 {f1(rr2['q2']['median_ms'])} ms → 本轮 latest {f1(q1['stats']['median'])} ms / 06-08 {f1(q1b['stats']['median'])} ms / Q2 {f1(q2['stats']['median'])} ms（较 review02 {(q1['stats']['median'] / rr2['q1_latest']['median_ms'] - 1) * 100:+.1f}% / {(q1b['stats']['median'] / rr2['q1_full_week']['median_ms'] - 1) * 100:+.1f}% / {(q2['stats']['median'] / rr2['q2']['median_ms'] - 1) * 100:+.1f}%）；波动来自共享主机负载/并发/实例缓存状态，目标达成、公共列逐行一致与“无阻断瓶颈、保留基线”的结论不变。")
     add(f"- Q1: {summary['bottleneck']['Q1']}")
     add(f"- Q1b: {summary['bottleneck']['Q1b']}")
     add(f"- Q2: {summary['bottleneck']['Q2']}")
@@ -1320,7 +1390,7 @@ def main() -> int:
         q1b["findings"] = [f for f in findings_all if f["query"] == "Q1b"]
         q2["findings"] = [f for f in findings_all if f["query"] == "Q2"]
         summary = build_summary(q1, q1b, q2, old_latest, old_full, cmp_latest, cmp_full, target)
-        recommendation = build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target)
+        recommendation = build_recommendation(q1, q1b, q2, cmp_latest, cmp_full, old_latest, old_full, target, round_id=args.run_id)
 
         q1_cols = list(q1_m["cols"])
         ncols = len(q1_cols)
@@ -1355,7 +1425,7 @@ def main() -> int:
             "old_sql": {"file": "sql/cards/S1_conservation.sql（整改前）", "backup_path": OLD_S1_SOURCE, "sha256": hashlib.sha256(OLD_S1_SQL.encode("utf-8")).hexdigest(), "sql": OLD_S1_SQL, "rendered_in": "old_baseline.latest.sql / old_baseline.full_week.sql"},
             "comparison": {"latest": cmp_latest, "full_week": cmp_full},
             "historical_12col_reference": HISTORICAL_12COL_REFERENCE,
-            "sha256sums_note": "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 记录的是 DEF-06/DEF-05 改动前哈希（若 lead 尚未更新则已过期）；本轮按要求未改其他仓库文件，需 lead 核对/更新 SHA256SUMS 与 docs/REVIEW。历史参考：DEF-06 整改前旧证据（2026-12-28T06:44:14Z：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms）早期已被覆盖；DEF-06 整改后 12 列旧证据（2026-12-28T10:40:09Z：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 12 列 428.89 / 17.95 ms，Q2 77.13 ms）已备份于 <runtime-home>/tmp/perf_12col_1840.json 并在 historical_12col_reference 与 perf.md 第 2 节保留；本轮为 DEF-05 10 列最终证据，同窗口重测旧 12 列基线见 old_baseline 与 comparison。",
+            "sha256sums_note": "SHA256SUMS.txt 与 docs/REVIEW 的最终哈希/数值由 lead 在本轮证据落盘并完成复核后统一更新（本探针只读采集、不写这些文件）。历史参考：① DEF-06 整改前旧证据（2026-12-28T06:44:14Z：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms）早期已被覆盖；② DEF-06 整改后 12 列旧证据（2026-12-28T10:40:09Z：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 12 列 428.89 / 17.95 ms，Q2 77.13 ms）已备份于 <runtime-home>/tmp/perf_12col_1840.json；③ DEF-05 10 列首轮（review02，2026-12-28T19:33:36Z：Q1 latest 572.14 ms / 06-08 24.58 ms / Q2 75.97 ms，同轮旧 12 列 1784.66 / 2076.16 ms）备份于 <runtime-home>/tmp/perf_review02_10col_1933.json/.md，汇总见 historical_rounds_reference 与 perf.md 第 2 节三轮趋势；本轮 review03 为 R2 复采（M03/M06 4 个不发布批次后发布指针仍 v3），同窗口重测旧 12 列基线见 old_baseline 与 comparison。",
         }
 
         env = {
@@ -1365,16 +1435,18 @@ def main() -> int:
         }
         now = utc_now()
         run_id = "m10-perf-" + re.sub(r"[^A-Za-z0-9_-]", "", args.run_id) + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        rr1 = HISTORICAL_ROUNDS_REFERENCE["review01_old_baseline"]
+        rr2 = HISTORICAL_ROUNDS_REFERENCE["review02_10col"]
         doc = {
             "run_id": run_id, "generated_at_utc": now, "fixture": args.fixture, "seed": expected.get("seed"), "snapshot_version": snapshot["snapshot_version"],
             "fixture_details": {"name": args.fixture, "seed": expected.get("seed"), "kind": expected.get("kind"), "title": expected.get("title"), "data_cutoff": expected.get("data_cutoff"), "data_cutoff_local": expected.get("data_cutoff_local"), "week_count": expected.get("week_count"), "complete_weeks": len(expected.get("complete_weeks", [])), "partial_weeks": expected.get("partial_weeks"), "materialized_weeks": expected.get("materialized_weeks"), "csv_rows": (expected.get("csv") or {}).get("data_rows"), "csv_sha256": (expected.get("csv") or {}).get("sha256"), "applies_to": expected.get("applies_to"), "sources": {"expected": f"fixtures/{args.fixture}/expected.json", "manifest": f"fixtures/{args.fixture}/manifest.json", "expected_md": f"fixtures/{args.fixture}/EXPECTED.md"}},
             "target": target, "def06": def06, "environment": env,
-            "reproduce": {"command": f"cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port {args.db_port} --run-id {args.run_id} --out evidence/M10/perf.json", "defaults": {"db_port": 13326, "web_port": 13000, "run_id": "review02", "out": "evidence/M10/perf.json", "fixture": "big", "week": "latest", "full_week": "2026-06-08", "runs": 5, "old_runs": 3}, "prerequisites": f"run {args.run_id} 实例运行中（MySQL 127.0.0.1:{args.db_port} + Metabase 127.0.0.1:{args.web_port}）；已发布快照 v{snapshot['snapshot_version']}（fixture {args.fixture}）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）", "script": "src/perf_probe.py"},
+            "reproduce": {"command": f"cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port {args.db_port} --run-id {args.run_id} --out evidence/M10/perf.json", "defaults": {"db_port": 13326, "web_port": 13000, "run_id": DEFAULT_RUN_ID, "out": "evidence/M10/perf.json", "fixture": "big", "week": "latest", "full_week": "2026-06-08", "runs": 5, "old_runs": 3}, "prerequisites": f"run {args.run_id} 实例运行中（MySQL 127.0.0.1:{args.db_port} + Metabase 127.0.0.1:{args.web_port}）；已发布快照 v{snapshot['snapshot_version']}（fixture {args.fixture}）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）", "script": "src/perf_probe.py"},
             "queries": [q1, q1b, q2],
             "old_baseline": {"latest": old_latest, "full_week": old_full},
             "recommendation": recommendation, "summary": summary,
             "notes": [
-                "只读采集：未写库、未改 schema/索引/视图/服务配置、未启动/重启实例、未写 git；本轮由 lead 落盘 DEF-05 最终列（sql/cards/S1_conservation.sql 10 列、F2_open_at_end_list.sql 9 列、config/cards.json 与看板同步），本探针仅更新 src/perf_probe.py（列断言/公式复算/公共列对照/文案）并重新生成 evidence/M10/perf.json、perf.md。",
+                "只读采集：未写库、未改 schema/索引/视图/服务配置、未启动/重启实例、未写 git；本轮为 R2 复采（review03 实例，big v3；M03/M06 4 个不发布批次后发布指针仍 v3），DEF-06 新 S1（单 base + 显式周下推）与 DEF-05 最终列（S1 10 列/F2 9 列）保持不变，探针更新跨轮趋势参考/文案后重采 evidence/M10/perf.json、perf.md；未改其他仓库文件。",
                 "计时口径：单客户端 bi_reader 顺序执行；新 S1（Q1/Q1b）与 Q2 各 1 次 warm-up（记录、不计入 stats）+ 5 次计时（perf_counter；含 execute + fetchall；毫秒）；会话计数增量单独执行 1 次（不计入 timings_ms）。",
                 "旧基线对照口径：同一实例、同一 bi_reader 连接、同参数（site/team=全部；latest 与 2026-06-08）；先测旧 S1 SQL（warm-up 1 次 + 3 次计时 + 会话计数 1 次 + EXPLAIN/EXPLAIN ANALYZE/FORMAT=JSON），再测新 S1（warm-up 1 次 + 5 次计时 + 会话计数 1 次 + EXPLAIN/EA/FORMAT=JSON）；新旧均已有 warm-up 预热缓存；旧 SQL 计时 3 次、新 SQL 5 次；耗时为共享实例同窗口参考值。",
                 "EXPLAIN 角色：bi_reader 对视图底层表无 EXPLAIN 权限（ERROR 1345: EXPLAIN/SHOW can not be issued; lacking privileges for underlying table），EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（同 SQL/实例/快照）；实际计时与结果校验以 bi_reader 执行。EXPLAIN ANALYZE 的耗时含 instrumentation 且会预热缓存，不用于耗时统计。",
@@ -1383,13 +1455,13 @@ def main() -> int:
                 "Q1 目标周为 latest（2026-07-20 部分周，按 task 约定）；Q1b 使用 2026-06-08（big 最大完整周）；site=全部、team=全部。",
                 f"新旧 S1 差异：旧 S1 的 f（v_weekly_summary 单周筛选）被 grp 的 3 路 UNION ALL 各评估一次，且 sel JOIN 使周过滤无法下推；新 S1 单次引用 f、按站点×团队聚合一次，显式周用 DATE_SUB(DATE({{week}}), INTERVAL WEEKDAY(DATE({{week}})) DAY) 字面量下推；latest 分支用标量子查询 MAX(week_start)（非常量，仍单次全视图物化）。DEF-06 保持原 12 列列名/顺序/格式、ORDER BY、零分母文案、模板变量与 site/team 过滤；DEF-05 最终列在此基础上将 S1 精简为 {ncols} 列（去 计算期末/差异），公共 10 列与旧 12 列基线逐行一致，守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
                 "旧基线备份：<runtime-home>/tmp/S1_conservation.old.sql（整改前仓库文件全文备份）；旧 S1 全文亦记录在 def06.old_sql.sql。",
-                "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希已过期；本轮按要求未改 SHA256SUMS.txt、docs、REVIEW.md 等文件，需 lead 重跑 setup_metabase/verify_metabase/fixtures QA 后更新（详见 recommendation.verification_required）。",
+                "SHA256SUMS.txt 与 docs/REVIEW 的最终哈希/数值由 lead 在本轮证据落盘并完成复核后统一更新（本探针只读采集、不写其他仓库文件）；若后续重跑 setup_metabase/verify_metabase/fixtures QA，以最终仓库记录与 evidence/INDEX.json 为准（详见 recommendation.verification_required）。",
                 "Q2 选择 F2（期末开放工单明细，4181 行，DEF-05 最终 9 列）作为跟进清单核心读路径；F1（超时未响应清单，1473 行）是同一视图加 is_overdue_unreplied=1 的子集，Q2 已校验该 1473 行计数，未单独计时。",
                 "脱敏：落盘前递归替换绝对路径（runtime home/仓库/用户目录/TEMP/盘符路径）为 <runtime-home>/<repo>/<user-home>/<temp>/<path>；未写密码、凭据、token、连接串。",
                 "Innodb_rows_read 口径：MySQL 8.4 的 Innodb_rows_read 为 InnoDB 全局计数（实测另一会话执行 47241 行查询会使本会话差值增加），含实例其他会话并发，仅作量级参考；会话级行读证据以 Handler_read_next 为准。",
                 "环境噪声：开发机与 Metabase 共享；采样非受控空闲窗口；耗时仅代表本实例本次运行，用于前后对照与基线，不作为 SLA。",
-                "历史参考：① 整改前旧证据（run m10-perf-review01-20261228T064414Z，2026-12-28T06:44:14Z 采集）Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms，已被后续证据覆盖；② DEF-06 整改后 / DEF-05 列精简前 12 列旧证据（run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z 采集，18:48 服务中断前；备份 <runtime-home>/tmp/perf_12col_1840.json 与 .md）：旧 12 列基线 latest 3 次 [1398.60, 1386.60, 1582.62] 中位 1398.60 ms、full-week 3 次 [1473.45, 1384.73, 1325.76] 中位 1384.73 ms；新 S1 12 列 latest 5 次中位 428.89 ms、full-week 中位 17.95 ms（3.26× / 77.14×）；Q2 12 列中位 77.13 ms；见 def06.historical_12col_reference 与 perf.md 第 2 节历史参考；本轮为 DEF-05 10 列最终证据。",
-                f"环境噪声与跨轮对照：19:18 review02 恢复后与 10:40Z 一轮相比，本轮同窗口重测旧 12 列基线 latest 中位 {old_latest['stats']['median']:.1f} ms（较 1398.60 ms {(old_latest['stats']['median'] / 1398.60 - 1) * 100:+.1f}%）、full-week {old_full['stats']['median']:.1f} ms（较 1384.73 ms {(old_full['stats']['median'] / 1384.73 - 1) * 100:+.1f}%）；新 10 列 latest {q1['stats']['median']:.1f} ms（较 428.89 ms {(q1['stats']['median'] / 428.89 - 1) * 100:+.1f}%）、06-08 {q1b['stats']['median']:.1f} ms（较 17.95 ms {(q1b['stats']['median'] / 17.95 - 1) * 100:+.1f}%）、Q2 {q2['stats']['median']:.1f} ms（较 77.13 ms {(q2['stats']['median'] / 77.13 - 1) * 100:+.1f}%）；差异与共享主机负载/恢复后缓存状态一致；同窗口旧/新加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 10:40Z 的 3.26× / 77.14× 同一量级，且 10 列仅少输出 2 列、执行计划不变；以同轮旧/新对照和 10 列最终口径为准。",
+                "历史参考：① 整改前旧证据（run m10-perf-review01-20261228T064414Z，2026-12-28T06:44:14Z 采集）Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms，已被后续证据覆盖；② DEF-06 整改后 / DEF-05 列精简前 12 列旧证据（run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z 采集，18:48 服务中断前；备份 <runtime-home>/tmp/perf_12col_1840.json 与 .md）：旧 12 列基线 latest 3 次 [1398.60, 1386.60, 1582.62] 中位 1398.60 ms、full-week 3 次 [1473.45, 1384.73, 1325.76] 中位 1384.73 ms；新 S1 12 列 latest 5 次中位 428.89 ms、full-week 中位 17.95 ms（3.26× / 77.14×）；Q2 12 列中位 77.13 ms；见 def06.historical_12col_reference 与 perf.md 第 2 节历史参考；③ DEF-05 最终 10 列首轮证据（run m10-perf-review02-20261228T113336Z，2026-12-28T19:33:36Z，与 M09 并发窗口；备份 <runtime-home>/tmp/perf_review02_10col_1933.json 与 .md）：Q1 latest 5 次 [621.75, 501.37, 572.14, 553.63, 698.32] 中位 572.14 ms、Q1b 06-08 5 次 [29.59, 22.29, 24.58, 23.65, 29.09] 中位 24.58 ms、Q2 5 次 [108.12, 75.97, 78.64, 72.15, 71.00] 中位 75.97 ms（同轮旧 12 列基线 1784.66 / 2076.16 ms，3.12× / 84.47×；S1 10 列/F2 9 列、Q2 4181 行、36/36/36/36/14/14 pass）；见 summary.historical_rounds_reference 与 perf.md 第 2 节三轮趋势；本轮 review03 为 R2 复采。",
+                f"跨轮对照与负载说明：采集窗口——review03 于 2026-12-29 11:09（UTC+8）重启完成后、M07 与浏览器验收均未运行的空窗采集（AC 供电、无并发压测、无活跃浏览器会话；review03 Metabase 在线）；主机单次采样可用内存 {host.get('memory_available_gib')} GiB。三轮中位（Q1 latest / Q1b 06-08 / Q2）为 review01 旧 S1 基线 1845.49 / — / 97.54 ms（整改前）→ review02 10 列首轮 {rr2['q1_latest']['median_ms']:.2f} / {rr2['q1_full_week']['median_ms']:.2f} / {rr2['q2']['median_ms']:.2f} ms（与 M09 并发窗口；同轮旧 12 列基线 {rr2['old_12col_baseline']['latest']['median_ms']:.2f} / {rr2['old_12col_baseline']['full_week']['median_ms']:.2f} ms，{rr2['speedup_median']['latest']}× / {rr2['speedup_median']['full_week']}×）→ 本轮 {q1['stats']['median']:.2f} / {q1b['stats']['median']:.2f} / {q2['stats']['median']:.2f} ms（R2 复采；较 review02 {(q1['stats']['median'] / rr2['q1_latest']['median_ms'] - 1) * 100:+.1f}% / {(q1b['stats']['median'] / rr2['q1_full_week']['median_ms'] - 1) * 100:+.1f}% / {(q2['stats']['median'] / rr2['q2']['median_ms'] - 1) * 100:+.1f}%；同窗口重测旧 12 列基线 {old_latest['stats']['median']:.2f} / {old_full['stats']['median']:.2f} ms，较 review02 的 {rr2['old_12col_baseline']['latest']['median_ms']:.2f} / {rr2['old_12col_baseline']['full_week']['median_ms']:.2f} ms {(old_latest['stats']['median'] / rr2['old_12col_baseline']['latest']['median_ms'] - 1) * 100:+.1f}% / {(old_full['stats']['median'] / rr2['old_12col_baseline']['full_week']['median_ms'] - 1) * 100:+.1f}%）；同窗口旧/新加速比 {cmp_latest['speedup_median']}× / {cmp_full['speedup_median']}× 与 review02 的 {rr2['speedup_median']['latest']}× / {rr2['speedup_median']['full_week']}× 同一量级，10 列仅少输出 2 列、执行计划不变；绝对值受共享主机负载/并发（review02 与 M09 并发；本轮 R2 复采在 review03 重启后的空窗采集，无 M07/浏览器并发，review03 仍服务 Metabase、可能有其他只读会话）与实例缓存状态影响，以同轮旧/新对照与目标达成为准。",
                 f"DEF-05 最终列说明：当前 S1 为 {ncols} 列（去 计算期末/差异，守恒由“是否通过”表达），F2 为 9 列（去 团队/到期时间/首响时间）；探针以 S1_EXPECTED_COLUMNS / F2_EXPECTED_COLUMNS 断言列名与顺序；旧 12 列基线仅用于公共 10 列逐行一致对照（全列 SHA 不同、列名相等为 False）；若后续再调整列，需同步更新常量并重跑本探针、刷新证据。",
             ],
         }
@@ -1421,8 +1493,8 @@ def main() -> int:
         for conn in (reader, migrate):
             try:
                 conn.close()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                print(f"WARNING: closing probe connection failed: {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":

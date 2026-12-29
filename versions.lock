@@ -87,6 +87,9 @@
     "supporting_tools_used_for_evidence_only": {
       "node": {
         "version": "v24.21.0",
+        "minimum_for_qa": ">= 22",
+        "verified_on": ["v24.21.0", "v22.19.0"],
+        "notes": "qa_browser.mjs uses only Node built-ins (global fetch/WebSocket) and needs no npm packages; independent acceptance also verified it on Node v22.19.0.",
         "use": "Chrome DevTools Protocol driver for browser screenshots/console checks; no npm packages installed."
       },
       "chrome": {

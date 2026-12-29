@@ -4,7 +4,8 @@
   Generate the SHA256 manifest for the service-ops-bi deliverable repository.
 .DESCRIPTION
   Hashes every deliverable file in the repository (README, REVIEW, versions.lock,
-  weekly-review, docs/, scripts/, src/, sql/, tests/, config/, fixtures/, evidence/)
+  weekly-review, LICENSE, .gitattributes, .gitignore, docs/, scripts/, src/, sql/,
+  tests/, config/, fixtures/, evidence/)
   and writes:
     - <repo>/SHA256SUMS.txt                    (sha256sum-compatible: '<sha256>  <relpath>')
     - <repo>/evidence/manifest/manifest.json   (machine-readable list + summary)
@@ -26,7 +27,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 if (-not $OutFile) { $OutFile = Join-Path $repo 'SHA256SUMS.txt' }
 $manifestJson = Join-Path $repo 'evidence/manifest/manifest.json'
-$topFiles = @('README.md', 'REVIEW.md', 'versions.lock', 'weekly-review.md')
+$topFiles = @('README.md', 'REVIEW.md', 'versions.lock', 'weekly-review.md', 'LICENSE', '.gitattributes', '.gitignore')
 $dirs = @('docs', 'scripts', 'src', 'sql', 'tests', 'config', 'fixtures', 'evidence')
 $excludeRel = @('SHA256SUMS.txt', 'evidence/manifest/manifest.json')
 $files = New-Object System.Collections.Generic.List[string]

@@ -370,90 +370,90 @@
           "ref": "K1",
           "row": 0,
           "col": 0,
-          "size_x": 6,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K2",
           "row": 0,
-          "col": 6,
-          "size_x": 6,
+          "col": 8,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K3",
           "row": 0,
-          "col": 12,
-          "size_x": 6,
+          "col": 16,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K4",
-          "row": 0,
-          "col": 18,
-          "size_x": 6,
+          "row": 4,
+          "col": 0,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K5",
           "row": 4,
-          "col": 0,
-          "size_x": 6,
+          "col": 8,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K6",
           "row": 4,
-          "col": 6,
-          "size_x": 6,
+          "col": 16,
+          "size_x": 8,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K7",
-          "row": 4,
-          "col": 12,
-          "size_x": 6,
+          "row": 8,
+          "col": 0,
+          "size_x": 12,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "K8",
-          "row": 4,
-          "col": 18,
-          "size_x": 6,
+          "row": 8,
+          "col": 12,
+          "size_x": 12,
           "size_y": 4,
           "link_to": "followup"
         },
         {
           "ref": "T1",
-          "row": 8,
+          "row": 12,
           "col": 0,
           "size_x": 12,
           "size_y": 7
         },
         {
           "ref": "T2",
-          "row": 8,
+          "row": 12,
           "col": 12,
           "size_x": 12,
           "size_y": 7
         },
         {
           "ref": "S1",
-          "row": 15,
+          "row": 19,
           "col": 0,
           "size_x": 24,
           "size_y": 8
         },
         {
           "ref": "V1",
-          "row": 23,
+          "row": 27,
           "col": 0,
           "size_x": 24,
           "size_y": 4
@@ -470,60 +470,60 @@
           "row": 0,
           "col": 0,
           "size_x": 24,
-          "size_y": 3
+          "size_y": 4
         },
         {
           "ref": "V1",
-          "row": 3,
+          "row": 4,
           "col": 0,
           "size_x": 24,
           "size_y": 4
         },
         {
           "ref": "F1",
-          "row": 7,
+          "row": 8,
           "col": 0,
           "size_x": 24,
           "size_y": 7
         },
         {
           "ref": "F2",
-          "row": 14,
+          "row": 15,
           "col": 0,
           "size_x": 24,
           "size_y": 8
         },
         {
           "ref": "F3",
-          "row": 22,
+          "row": 23,
           "col": 0,
           "size_x": 24,
           "size_y": 7
         },
         {
           "ref": "F4",
-          "row": 29,
+          "row": 30,
           "col": 0,
           "size_x": 24,
           "size_y": 7
         },
         {
           "ref": "F5",
-          "row": 36,
+          "row": 37,
           "col": 0,
           "size_x": 24,
           "size_y": 6
         },
         {
           "ref": "F6",
-          "row": 42,
+          "row": 43,
           "col": 0,
           "size_x": 24,
           "size_y": 5
         },
         {
           "ref": "F7",
-          "row": 47,
+          "row": 48,
           "col": 0,
           "size_x": 24,
           "size_y": 6

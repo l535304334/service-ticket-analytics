@@ -102,6 +102,9 @@ const state = {
   screenshot_health: null,
   table_layout: [],
   layout_health: null,
+  scalar_fit: [],
+  card_fit: [],
+  fit_health: null,
   last_used_initial: null,
   summary: { total: 0, passed: 0, failed: 0 }
 };
@@ -328,10 +331,11 @@ async function queryDashcard(api, kind, dashcardId, cardId, params) {
   if (resp && Array.isArray(resp.rows)) return { rows: resp.rows, cols: [] };
   return { rows: [], cols: [] };
 }
-async function fetchAllCards(api, kind, params) {
+async function fetchAllCards(api, kind, params, only) {
   const d = api.dashboards[kind];
   if (!d) throw new Error('dashboard not discovered: ' + kind);
-  const entries = await Promise.all(d.cards.map(async function (c) {
+  const picked = only && only.length ? d.cards.filter(function (c) { return only.some(function (p) { return c.name === p || c.name.indexOf(p + ' ') === 0; }); }) : d.cards;
+  const entries = await Promise.all(picked.map(async function (c) {
     try {
       const q = await queryDashcard(api, kind, c.dashcardId, c.cardId, params);
       return [c.name, { rows: q.rows, cols: q.cols, dashcardId: c.dashcardId, cardId: c.cardId }];
@@ -399,7 +403,9 @@ const API_SETS = [
   ['supervisor_0720_all', 'supervisor', { week: '2026-07-20', site: '全部', team: '全部' }],
   ['supervisor_0304', 'supervisor', { week: '2026-03-04', site: '全部', team: '全部' }],
   ['followup_0601_all', 'followup', { week: '2026-06-01', site: '全部', team: '全部' }],
-  ['followup_0304', 'followup', { week: '2026-03-04', site: '全部', team: '全部' }]
+  ['followup_0304', 'followup', { week: '2026-03-04', site: '全部', team: '全部' }],
+  // R2：07-20 的 F1/F2 有 1473/4181 行，API 对照只取 F0（摘要）与 F7（发布记录），避免把 4000+ 行数据写入证据 JSON
+  ['followup_0720_all', 'followup', { week: '2026-07-20', site: '全部', team: '全部' }, ['F0', 'F7']]
 ];
 async function collectApiCrosscheck() {
   if (!API_ENABLED) { note('API 对照已禁用 (--no-api)'); return; }
@@ -414,9 +420,9 @@ async function collectApiCrosscheck() {
     saveState();
     note('API 发现: collection=' + api.collectionId + ', 主管周报=' + (api.dashboards.supervisor ? api.dashboards.supervisor.id : '未找到') + ', 跟进清单=' + (api.dashboards.followup ? api.dashboards.followup.id : '未找到'));
     for (const s of API_SETS) {
-      const key = s[0], kind = s[1], params = s[2];
+      const key = s[0], kind = s[1], params = s[2], only = s[3] || null;
       try {
-        const cards = await fetchAllCards(api, kind, params);
+        const cards = await fetchAllCards(api, kind, params, only);
         state.api_crosscheck[key] = { kind: kind, params: params, cards: cards };
       } catch (e) {
         state.api_crosscheck[key] = { kind: kind, params: params, error: String((e && e.message) || e), cards: {} };
@@ -532,8 +538,8 @@ async function waitFor(ctx, fn, args, timeout, interval) {
   }
   throw new Error('waitFor timeout (' + (timeout || 20000) + 'ms): ' + (fn.name || 'fn') + (lastErr ? ' lastErr=' + lastErr.message : ''));
 }
-async function waitForDashboard(ctx, minCards) {
-  await waitFor(ctx, pageDashboardReady, [minCards], 35000, 350);
+async function waitForDashboard(ctx, minCards, timeoutMs) {
+  await waitFor(ctx, pageDashboardReady, [minCards], timeoutMs || 35000, 350);
   let prev = '';
   for (let i = 0; i < 30; i++) {
     const sig = await evalFn(ctx, pageDashboardSignature);
@@ -896,6 +902,147 @@ function pageCardTableLayout(prefix, name) {
     colCounts: { headers: headers.length, firstRow: rows.length ? rows[0].length : 0 }
   };
 }
+// R2 K6 零分母不截断量测（2026-12-28）：量测标量卡（K6「首响达标率」→"暂无到期样本"）的渲染文本、元素/祖先链滚动尺寸、
+// ellipsis/overflow 样式、卡片与视口内几何，用于断言文本完整无省略号/无截断（8 列宽 K1-K6 布局下）。
+function pageCardScalarFit(name, prefix) {
+  const norm = function (s) { return (s == null ? '' : String(s)).replace(/\u00a0/g, ' ').trim(); };
+  const rd = function (v) { return Math.round(v * 10) / 10; };
+  const cards = Array.from(document.querySelectorAll('[data-testid=dashcard]'));
+  const hay = function (c) { return (c.innerText || '') + '\n' + (c.textContent || ''); };
+  let dc = null;
+  if (name) dc = cards.find(function (c) { return hay(c).indexOf(name) >= 0; });
+  if (!dc) {
+    const esc = String(prefix).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('(^|\\n)\\s*' + esc + '[\\s\u3000]');
+    dc = cards.find(function (c) { return re.test(hay(c)); });
+  }
+  if (!dc) return { ok: false, reason: 'card not found: ' + (name || prefix), cardCount: cards.length };
+  const el = dc.querySelector('[data-testid=scalar-value]');
+  if (!el) return { ok: false, reason: 'scalar-value not found', cardTitle: norm(dc.innerText).split('\n')[0].slice(0, 80) };
+  const cardRect = dc.getBoundingClientRect();
+  const er = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const chain = [];
+  let node = el;
+  let guard = 0;
+  while (node && node !== document.documentElement && guard++ < 30) {
+    const r = node.getBoundingClientRect();
+    const c = getComputedStyle(node);
+    chain.push({
+      tag: node.tagName.toLowerCase(), testid: node.getAttribute('data-testid') || '', cls: String(node.className || '').slice(0, 100),
+      left: rd(r.left), right: rd(r.right), top: rd(r.top), bottom: rd(r.bottom), width: rd(r.width), height: rd(r.height),
+      clientWidth: node.clientWidth, scrollWidth: node.scrollWidth, clientHeight: node.clientHeight, scrollHeight: node.scrollHeight,
+      overflowX: c.overflowX, overflowY: c.overflowY, textOverflow: c.textOverflow, whiteSpace: c.whiteSpace, display: c.display, fontSize: c.fontSize, lineHeight: c.lineHeight,
+      isCard: node === dc
+    });
+    if (node === dc) break;
+    node = node.parentElement;
+  }
+  const truncated = [];
+  const ellipsisStyled = [];
+  const all = Array.from(dc.querySelectorAll('*'));
+  for (let i = 0; i < all.length; i++) {
+    const e = all[i];
+    const c = getComputedStyle(e);
+    const t = e.innerText || '';
+    const leaf = e.children.length === 0 && t.length > 0;
+    const er2 = e.getBoundingClientRect();
+    const base = { tag: e.tagName.toLowerCase(), testid: e.getAttribute('data-testid') || '', text: norm(t).slice(0, 80), clientWidth: e.clientWidth, scrollWidth: e.scrollWidth, clientHeight: e.clientHeight, scrollHeight: e.scrollHeight, overflowX: c.overflowX, overflowY: c.overflowY, textOverflow: c.textOverflow, whiteSpace: c.whiteSpace, right: rd(er2.right), isScalar: e === el };
+    const clipX = c.overflowX === 'hidden' || c.overflowX === 'clip';
+    const clipY = c.overflowY === 'hidden' || c.overflowY === 'clip';
+    if (clipX && c.textOverflow === 'ellipsis') {
+      ellipsisStyled.push(base);
+      if (e.scrollWidth > e.clientWidth + 1) truncated.push(Object.assign({ axis: 'x' }, base, { text: norm(t).slice(0, 80) || '(empty)', scrollWidth: e.scrollWidth, clientWidth: e.clientWidth }));
+    } else if ((clipX || clipY) && leaf) {
+      if (clipX && e.scrollWidth > e.clientWidth + 1) truncated.push(Object.assign({ axis: 'x' }, base));
+      if (clipY && e.scrollHeight > e.clientHeight + 1) truncated.push(Object.assign({ axis: 'y' }, base));
+    }
+  }
+  const chainTrunc = chain.filter(function (n) {
+    if (n.tag === 'html' || n.tag === 'body') return false;
+    const clipX = n.overflowX === 'hidden' || n.overflowX === 'clip' || n.overflowX === 'auto' || n.overflowX === 'scroll';
+    return clipX && n.scrollWidth > n.clientWidth + 1;
+  });
+  return {
+    ok: true, cardTitle: norm(dc.innerText || '').split('\n')[0].slice(0, 90),
+    viewport: { w: window.innerWidth, h: window.innerHeight },
+    text: norm(el.innerText), textContent: norm(el.textContent), titleAttr: el.getAttribute('title') || '',
+    hasEllipsisChar: /\u2026|\.\.\./.test((el.innerText || '') + ' ' + (el.textContent || '')),
+    card: { left: rd(cardRect.left), right: rd(cardRect.right), top: rd(cardRect.top), bottom: rd(cardRect.bottom), width: rd(cardRect.width), height: rd(cardRect.height) },
+    cardInViewportX: cardRect.left >= -1 && cardRect.right <= window.innerWidth + 1,
+    scalar: { tag: el.tagName.toLowerCase(), left: rd(er.left), right: rd(er.right), top: rd(er.top), bottom: rd(er.bottom), width: rd(er.width), height: rd(er.height), clientWidth: el.clientWidth, scrollWidth: el.scrollWidth, clientHeight: el.clientHeight, scrollHeight: el.scrollHeight, offsetWidth: el.offsetWidth, overflowX: cs.overflowX, overflowY: cs.overflowY, textOverflow: cs.textOverflow, whiteSpace: cs.whiteSpace, fontSize: cs.fontSize, fontWeight: cs.fontWeight, lineHeight: cs.lineHeight, inViewport: er.width > 0 && er.height > 0 && er.left >= -1 && er.right <= window.innerWidth + 1 && er.top >= -1 && er.bottom <= window.innerHeight + 1, withinCardX: er.left >= cardRect.left - 0.5 && er.right <= cardRect.right + 0.5, withinCardY: er.top >= cardRect.top - 0.5 && er.bottom <= cardRect.bottom + 0.5 },
+    chain: chain, ellipsisStyled: ellipsisStyled, truncated: truncated, chainTrunc: chainTrunc
+  };
+}
+// R2 F0 摘要卡容纳量测（2026-12-28）：F0 加高为 4 行（24x4）后，7 项摘要须完整容纳：无多余纵向滚动、无纵向裁切、
+// 无横向溢出、全部表头/单元格在内容区可见、最右「重开次数」表头与值完整可见且不被卡片右缘裁切。
+function pageCardFit(name, prefix) {
+  const norm = function (s) { return (s == null ? '' : String(s)).replace(/\u00a0/g, ' ').trim(); };
+  const rd = function (v) { return Math.round(v * 10) / 10; };
+  const cards = Array.from(document.querySelectorAll('[data-testid=dashcard]'));
+  const hay = function (c) { return (c.innerText || '') + '\n' + (c.textContent || ''); };
+  let dc = null;
+  if (name) dc = cards.find(function (c) { return hay(c).indexOf(name) >= 0; });
+  if (!dc) {
+    const esc = String(prefix).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('(^|\\n)\\s*' + esc + '[\\s\u3000]');
+    dc = cards.find(function (c) { return re.test(hay(c)); });
+  }
+  if (!dc) return { ok: false, reason: 'card not found: ' + (name || prefix), cardCount: cards.length };
+  const sc = dc.querySelector('[data-testid=table-scroll-container]') || dc.querySelector('[data-testid=table-root]');
+  if (!sc) return { ok: false, reason: 'no table-scroll-container', cardTitle: norm(dc.innerText || '').split('\n')[0].slice(0, 90) };
+  const cardRect = dc.getBoundingClientRect();
+  const sr = sc.getBoundingClientRect();
+  const csSc = getComputedStyle(sc);
+  const contentLeft = rd(sr.left);
+  const contentRight = rd(sr.left + (sc.clientWidth || sr.width));
+  const tol = 1.5;
+  const vis = function (r) { return r.width > 0.5 && r.height > 0.5 && r.right <= contentRight + tol && r.left >= contentLeft - tol; };
+  const all = [dc].concat(Array.from(dc.querySelectorAll('*')));
+  const vScrollables = [];
+  const vClipped = [];
+  for (let i = 0; i < all.length; i++) {
+    const e = all[i];
+    let c = null;
+    try { c = getComputedStyle(e); } catch (err) { continue; }
+    const oy = c.overflowY;
+    if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && e.scrollHeight > e.clientHeight + 2) {
+      vScrollables.push({ tag: e.tagName.toLowerCase(), testid: e.getAttribute('data-testid') || '', cls: String(e.className || '').slice(0, 80), clientHeight: e.clientHeight, scrollHeight: e.scrollHeight, offsetHeight: e.offsetHeight, scrollTop: e.scrollTop, overflowY: oy, scrollbarGutter: c.scrollbarGutter || '', top: rd(e.getBoundingClientRect().top), bottom: rd(e.getBoundingClientRect().bottom) });
+    } else if ((oy === 'hidden' || oy === 'clip') && e.scrollHeight > e.clientHeight + 2 && (e.innerText || '').length > 0) {
+      vClipped.push({ tag: e.tagName.toLowerCase(), testid: e.getAttribute('data-testid') || '', cls: String(e.className || '').slice(0, 80), clientHeight: e.clientHeight, scrollHeight: e.scrollHeight, overflowY: oy, top: rd(e.getBoundingClientRect().top), bottom: rd(e.getBoundingClientRect().bottom) });
+    }
+  }
+  const headers = Array.from(dc.querySelectorAll('[data-testid=table-header] [data-testid=header-cell]')).map(function (e, j) {
+    const r = e.getBoundingClientRect();
+    return { index: j, text: norm(e.innerText), left: rd(r.left), right: rd(r.right), top: rd(r.top), bottom: rd(r.bottom), width: rd(r.width), height: rd(r.height), visible: vis(r) };
+  });
+  const rowEls = Array.from(dc.querySelectorAll('[data-testid=table-body] [role=row]'));
+  const rows = rowEls.map(function (row) {
+    return Array.from(row.querySelectorAll('[role=gridcell]')).map(function (cell, j) {
+      const r = cell.getBoundingClientRect();
+      return { index: j, text: norm(cell.innerText), left: rd(r.left), right: rd(r.right), top: rd(r.top), bottom: rd(r.top + r.height), width: rd(r.width), height: rd(r.height), visible: vis(r) };
+    });
+  });
+  const cellsFlat = [];
+  rows.forEach(function (r, i) { r.forEach(function (c, j) { cellsFlat.push(Object.assign({ row: i, col: j }, c)); }); });
+  const lastIdx = headers.length - 1;
+  const lastHeader = headers[lastIdx] || null;
+  const lastCells = cellsFlat.filter(function (c) { return c.col === lastIdx; }).map(function (c) { return { row: c.row, text: c.text, left: c.left, right: c.right, top: c.top, bottom: c.bottom, visible: c.visible }; });
+  const lastValue = rows.length && rows[0][lastIdx] ? { row: 0, col: lastIdx, text: rows[0][lastIdx].text, left: rows[0][lastIdx].left, right: rows[0][lastIdx].right, top: rows[0][lastIdx].top, bottom: rows[0][lastIdx].bottom, visible: rows[0][lastIdx].visible } : null;
+  return {
+    ok: true, prefix: prefix, cardTitle: norm(dc.innerText || '').split('\n')[0].slice(0, 90),
+    viewport: { w: window.innerWidth, h: window.innerHeight },
+    card: { left: rd(cardRect.left), right: rd(cardRect.right), top: rd(cardRect.top), bottom: rd(cardRect.bottom), width: rd(cardRect.width), height: rd(cardRect.height), clientHeight: dc.clientHeight, scrollHeight: dc.scrollHeight },
+    container: { testid: sc.getAttribute('data-testid') || '', left: rd(sr.left), right: rd(sr.right), contentLeft: contentLeft, contentRight: contentRight, gutter: rd(sr.right - contentRight), width: rd(sr.width), top: rd(sr.top), bottom: rd(sr.bottom), height: rd(sr.height), clientWidth: sc.clientWidth, scrollWidth: sc.scrollWidth, clientHeight: sc.clientHeight, scrollHeight: sc.scrollHeight, offsetWidth: sc.offsetWidth, offsetHeight: sc.offsetHeight, scrollTop: sc.scrollTop, overflowX: csSc.overflowX, overflowY: csSc.overflowY, scrollbarGutter: csSc.scrollbarGutter || '', hasHScrollbar: sc.scrollWidth > sc.clientWidth + 2, hasVScrollbar: sc.scrollHeight > sc.clientHeight + 2, hOverflowPx: Math.max(0, sc.scrollWidth - sc.clientWidth), vOverflowPx: Math.max(0, sc.scrollHeight - sc.clientHeight) },
+    vScrollables: vScrollables, vClipped: vClipped,
+    headers: headers, headerTexts: headers.map(function (h) { return h.text; }), rows: rows, rowCount: rows.length, cellCount: cellsFlat.length,
+    clippedHeaders: headers.filter(function (h) { return !h.visible; }).map(function (h) { return h.text; }),
+    clippedCells: cellsFlat.filter(function (c) { return !c.visible; }).map(function (c) { return 'r' + c.row + 'c' + c.col + ':' + (c.text || '(空)') + ' right=' + c.right; }),
+    lastColumn: { index: lastIdx, text: lastHeader ? lastHeader.text : '', header: lastHeader, value: lastValue, cells: lastCells },
+    cardBottomVsLastCell: lastValue ? rd(cardRect.bottom - lastValue.bottom) : null,
+    cardRightVsLastCell: lastValue ? rd(cardRect.right - lastValue.right) : null
+  };
+}
 // 截图像素审计（DEF-01）：在页面内用 canvas 2D 解码 PNG 并统计主内容区（y>=topPx）非白像素/深色墨迹/最后内容行/底部留白。
 // 不依赖 PIL 或系统编码（cp932 等）；整幅图仅 ~200 万像素，单次解码 < 1s（1920 全看板 ~600 万像素）。
 function pageAnalyzePng(b64, topPx, whiteLum, rowMinInk, darkLum) {
@@ -975,6 +1122,14 @@ const V1_EXPECT = {
   '0720': { version: 'v3', week: '2026-07-20~2026-07-26', cutoff: '2026-07-20 00:00', completeness: '部分周（截至数据时间）', current: '2026-07-20 00:00' },
   '0304': { version: 'v3', week: '2026-03-02（该周无快照）', cutoff: '—', completeness: '该周无快照', current: '2026-07-20 00:00' }
 };
+// R2（2026-12-28）：F7 发布与版本记录断言。002_followup_views.sql 修复后 from_version 为 NULL 的首行应输出
+// 「PUBLISH 初始发布 -> v1」（不得出现 "v-" 占位）；首行仍为最新 PUBLISH v2 -> v3（big 夹具，当前指针=是）。
+const F7_SPEC = {
+  prefix: 'F7', expectRows: 3, tokens: ['初始发布', 'v2', 'v3', 'big'], forbidTokens: ['v-'],
+  // R2：F7 列显示名精简为「时间」「目标数据截至」（见 sql/cards/F7_publish_log.sql），7 列在 1366 全宽卡内不溢出
+  expectedCols: ['时间', '动作', '目标数据截至', '夹具', '操作者', '说明', '当前指针'],
+  initialPublish: { actionCol: '动作', contains: '初始发布', target: '-> v1', exactly: 1, firstRowContains: 'PUBLISH v2 -> v3' }
+};
 const FOLLOWUP_EXPECT = {
   '0601': {
     f0: [4, 1, 4, 1, 1, 2, 1],
@@ -985,7 +1140,7 @@ const FOLLOWUP_EXPECT = {
       { prefix: 'F4', expectRows: 3, tokens: ['helpdesk:B', 'helpdesk:C'], expectPairs: [['helpdesk:B', '解决'], ['helpdesk:C', '解决'], ['helpdesk:C', '重开']], expectedCols: ['工单代号', '站点', '优先级', '事件类型', '发生时间（北京时间）', '事件编号', '引入版本'] },
       { prefix: 'F5', expectRows: 1, tokens: ['helpdesk:A'], expectedCols: ['工单代号', '站点', '优先级', '创建时间', '到期时间', '周初已积压', '是否已响应', '期末状态', '是否超时未响应'] },
       { prefix: 'F6', expectRows: 1, tokens: ['helpdesk:E'], expectedCols: ['工单代号', '站点', '优先级', '创建时间', '到期时间', '积压时长', '距到期剩余', '是否已响应', '最后状态'] },
-      { prefix: 'F7', expectRows: 3, tokens: ['v2', 'v3', 'big'] }
+      F7_SPEC
     ]
   },
   '0304': {
@@ -997,8 +1152,15 @@ const FOLLOWUP_EXPECT = {
       { prefix: 'F4', expectRows: 0, empty: true },
       { prefix: 'F5', expectRows: 0, empty: true },
       { prefix: 'F6', expectRows: 0, empty: true },
-      { prefix: 'F7', expectRows: 3, tokens: ['v2', 'v3', 'big'] }
+      F7_SPEC
     ]
+  },
+  // R2（2026-12-28）：07-20 部分周。F0 以 API 实测为准（postgres/ops_report 视图）：
+  // 期末开放 4181 / 超时未响应 1473 / 本周新增 1 / 待定 1 / 期初结转 4180 / 解决次数 0 / 重开次数 0。
+  // 只查 F0 摘要与 F7 发布记录（F1/F2 为 1473/4181 行，逐格对照会生成巨大证据且非本项整改范围）。
+  '0720': {
+    f0: [4181, 1473, 1, 1, 4180, 0, 0],
+    tables: [F7_SPEC]
   }
 };
 // 可选 --expect <json>：同键覆盖内置锚点（不同数据状态/恢复演练复用脚本）；也兼容 README/验收命令写法 `--expect big`（数据状态名，等同使用内置 big 锚点）
@@ -1324,17 +1486,18 @@ async function runScenario(ctx, opts, body) {
   ctx.currentRole = role;
   ctx.currentScenario = name;
   ctx.lastFull = null;
+  ctx.currentShot = '';
   beginCapture(key);
   let dom = null;
   let shot = '';
   try {
     if (opts.url) {
       await ctx.navigate(opts.url);
-      if (opts.minCards) await waitForDashboard(ctx, opts.minCards);
+      if (opts.minCards) await waitForDashboard(ctx, opts.minCards, opts.waitForTimeout);
       await sleep(opts.settleMs == null ? 600 : opts.settleMs);
     }
     if (opts.extract !== false) dom = await evalFn(ctx, pageExtractDom);
-    if (opts.shot) shot = await screenshot(ctx, opts.shot);
+    if (opts.shot) { shot = await screenshot(ctx, opts.shot); ctx.currentShot = shot; }
     if (opts.full && opts.shot) {
       const fullRel = opts.shot.replace(/\.png$/, '-full.png');
       const fr = await fullScreenshot(ctx, fullRel, opts.fullKind || opts.kind || 'supervisor');
@@ -1365,6 +1528,110 @@ async function addHygieneChecks(ctx, view, role, name, dom, shot) {
   add('console-clean', an.unexpected.console === 0 && an.unexpected.exceptions === 0 && an.unexpected.log === 0, 'console.error(原始)=' + d.console.length + '（已知良性=' + an.benign.console + '）, exception=' + d.exceptions.length + ', log.error(原始)=' + d.log_errors.length + '（已知良性=' + an.benign.log + '：Metabase CSP inline-handler 日志 / 良性 401·403 资源加载日志）, http>=400=' + d.http_errors.length + '（已知良性=' + an.benign.http + '：' + JSON.stringify(an.benign_http_list) + '；网络 4xx 仅记录）; unexpected: console=' + an.unexpected.console + ', exception=' + an.unexpected.exceptions + ', log=' + an.unexpected.log + ', http=' + an.unexpected.http + (an.unexpected.console ? ' | unexpected console: ' + JSON.stringify(d.console).slice(0, 800) : '') + (d.exceptions.length ? ' | exceptions: ' + JSON.stringify(d.exceptions).slice(0, 800) : '') + (an.unexpected.log ? ' | unexpected log: ' + JSON.stringify(d.log_errors).slice(0, 600) : ''));
 }
 
+// R2（2026-12-28）：K6 零分母不截断断言 + F0 摘要卡容纳断言。
+// 背景：NEW-02 整改后 K1–K6 各为 8x4（K6「首响达标率」显示 "暂无到期样本"），需确认 1366/1920 下不被省略号/裁切；
+// F0 加高为 4 行（24x4）后 7 项摘要须完整容纳（无多余纵向滚动、最右「重开次数」值不被卡片右缘裁切）。
+function refreshFitHealth() {
+  const sf = state.scalar_fit || [];
+  const cf = state.card_fit || [];
+  const grp = function (rows, kind) {
+    const m = {};
+    for (const r of rows) {
+      const vp = r.viewport || 'unknown';
+      if (!m[vp]) m[vp] = { checked: 0, passed: 0, failed: 0, items: [] };
+      m[vp].checked++;
+      if (r.ok) m[vp].passed++; else m[vp].failed++;
+      m[vp].items.push({ kind: kind, check: r.check, scenario: r.scenario, role: r.role, ok: r.ok, detail: r.detail });
+    }
+    return m;
+  };
+  state.fit_health = {
+    scalar_fit: { total: sf.length, passed: sf.filter(function (r) { return r.ok; }).length, failed: sf.filter(function (r) { return !r.ok; }).length, by_viewport: grp(sf, 'scalar_fit') },
+    card_fit: { total: cf.length, passed: cf.filter(function (r) { return r.ok; }).length, failed: cf.filter(function (r) { return !r.ok; }).length, by_viewport: grp(cf, 'card_fit') }
+  };
+}
+async function checkK6Fit(ctx, add, dom, expectedText) {
+  const vp = (ctx && ctx.view) || '';
+  const role = (ctx && ctx.currentRole) || '';
+  const name = (ctx && ctx.currentScenario) || '';
+  const shot = (ctx && ctx.currentShot) || '';
+  const url = (dom && dom.url) || '';
+  const card = findCard(dom, 'supervisor', 'K6');
+  const pageText = card && card.scalars.length ? canonCell(card.scalars[0]) : null;
+  let fit = null;
+  let fitErr = '';
+  for (let i = 0; i < 3; i++) {
+    try { fit = await evalFn(ctx, pageCardScalarFit, ['K6 首响达标率', 'K6']); } catch (e) { fitErr = String((e && e.message) || e); fit = null; }
+    if (fit && fit.ok) break;
+    await sleep(500);
+  }
+  const exp = canonCell(expectedText);
+  const fitText = fit && fit.ok ? canonCell(fit.text) : null;
+  const fitTextContent = fit && fit.ok ? canonCell(fit.textContent) : null;
+  const truncated = (fit && fit.truncated) || [];
+  const chainTrunc = (fit && fit.chainTrunc) || [];
+  const ellipsisChars = !!(fit && fit.hasEllipsisChar);
+  const scalar = fit && fit.scalar ? fit.scalar : null;
+  const cardR = fit && fit.card ? fit.card : null;
+  const scalarSelfOverflow = scalar ? Math.max(0, scalar.scrollWidth - scalar.clientWidth) : null;
+  const ok = pageText === exp && !!fit && !!fit.ok && fitText === exp && fitTextContent === exp && !ellipsisChars && truncated.length === 0 && chainTrunc.length === 0 && !!scalar && scalar.inViewport === true && scalar.withinCardX === true && scalar.withinCardY === true && fit.cardInViewportX === true && scalarSelfOverflow === 0;
+  const detail = '页面 K6 文本=' + JSON.stringify(pageText) + '; 预期=' + JSON.stringify(exp) + (fit && fit.ok
+    ? '; 标量文本=' + JSON.stringify(fit.text) + '; textContent=' + JSON.stringify(fit.textContent) + '; 含省略号字符=' + ellipsisChars + '; 省略号样式元素=' + (fit.ellipsisStyled || []).length + '; 截断元素=' + JSON.stringify(truncated.slice(0, 4)) + '; 祖先链横向溢出=' + JSON.stringify(chainTrunc.slice(0, 4)) + '; 标量 rect=' + JSON.stringify({ left: scalar.left, right: scalar.right, top: scalar.top, bottom: scalar.bottom, width: scalar.width, height: scalar.height }) + '; 卡片 rect=' + JSON.stringify(cardR) + '; 视口内=' + scalar.inViewport + '; 卡片内X=' + scalar.withinCardX + '; 卡片内Y=' + scalar.withinCardY + '; 标量 scrollWidth/clientWidth=' + scalar.scrollWidth + '/' + scalar.clientWidth + ' (溢出=' + scalarSelfOverflow + 'px), scrollHeight/clientHeight=' + scalar.scrollHeight + '/' + scalar.clientHeight + '; 样式=' + JSON.stringify({ overflowX: scalar.overflowX, overflowY: scalar.overflowY, textOverflow: scalar.textOverflow, whiteSpace: scalar.whiteSpace, fontSize: scalar.fontSize, fontWeight: scalar.fontWeight, lineHeight: scalar.lineHeight }) + '; title 属性=' + JSON.stringify(fit.titleAttr)
+    : '; 量测失败=' + JSON.stringify(fitErr || (fit && fit.reason) || 'unknown'));
+  const add2 = makeAdder({ name: vp }, role, name, dom, shot);
+  add2('K6-no-truncation', ok, detail);
+  state.scalar_fit.push({ check: 'K6', scenario: name, role: role, viewport: vp, url: url, ok: ok, expected: exp, page_text: pageText, fit_text: fitText, has_ellipsis_char: ellipsisChars, ellipsis_styled_count: fit && fit.ellipsisStyled ? fit.ellipsisStyled.length : null, truncated: truncated, chain_trunc: chainTrunc, scalar: scalar, card: cardR, self_overflow_px: scalarSelfOverflow, detail: detail.slice(0, 1600) });
+  refreshFitHealth();
+  saveState();
+}
+async function checkF0Fit(ctx, add, dom, expectedF0, mode) {
+  const vp = (ctx && ctx.view) || '';
+  const role = (ctx && ctx.currentRole) || '';
+  const name = (ctx && ctx.currentScenario) || '';
+  const shot = (ctx && ctx.currentShot) || '';
+  const url = (dom && dom.url) || '';
+  const card = findCard(dom, 'followup', 'F0');
+  const exp = (expectedF0 || []).map(canonCell);
+  const f0Rows = (card && card.rows) || [];
+  const pageRow = f0Rows.length ? f0Rows[0].map(canonCell) : [];
+  const hdr = (card && card.headerCells) || [];
+  let fit = null;
+  let fitErr = '';
+  for (let i = 0; i < 3; i++) {
+    try { fit = await evalFn(ctx, pageCardFit, ['F0 清单摘要', 'F0']); } catch (e) { fitErr = String((e && e.message) || e); fit = null; }
+    if (fit && fit.ok) break;
+    await sleep(500);
+  }
+  const container = fit && fit.container ? fit.container : null;
+  const fitRows = (fit && fit.rows) || [];
+  const fitFlat = fitRows.map(function (r) { return r.map(function (c) { return canonCell(c.text); }); });
+  const lastCol = (fit && fit.lastColumn) || null;
+  const lastCell = lastCol && lastCol.value ? lastCol.value : null;
+  const lastHdrText = lastCol ? canonCell(lastCol.text) : '';
+  const vScrollables = (fit && fit.vScrollables) || [];
+  const vClipped = (fit && fit.vClipped) || [];
+  const clippedHeaders = (fit && fit.clippedHeaders) || [];
+  const clippedCells = (fit && fit.clippedCells) || [];
+  const lastVisible = !!(lastCol && lastCol.header && lastCol.header.visible && lastCol.cells && lastCol.cells.length === 1 && lastCol.cells[0].visible && lastCell && lastCell.visible);
+  const rightOk = !!(fit && fit.cardRightVsLastCell != null && fit.cardRightVsLastCell >= 0 && lastCell && container && lastCell.right <= container.contentRight + 1.5);
+  const bottomOk = !!(fit && fit.cardBottomVsLastCell != null && fit.cardBottomVsLastCell >= 0);
+  const cardInVp = !!(fit && fit.card && fit.card.left >= -1 && fit.card.right <= fit.viewport.w + 1);
+  const rowsOk = fitFlat.length === 1 && fitFlat[0].length === 7 && rowsEqual(fitFlat, [exp]) && rowsEqual([pageRow], [exp]);
+  const hdrOk = !!(fit && fit.headerTexts && fit.headerTexts.length === 7 && lastHdrText === canonCell('重开次数') && fit.headerTexts.map(canonCell).join('|') === ['期末开放', '超时未响应', '本周新增', '待定', '期初结转', '解决次数', '重开次数'].join('|'));
+  const noVScroll = !!container && container.vOverflowPx <= 2 && container.hasVScrollbar === false && vScrollables.length === 0 && vClipped.length === 0;
+  const noHScroll = !!container && container.hOverflowPx <= 2 && container.scrollWidth <= container.clientWidth + 2 && clippedHeaders.length === 0 && clippedCells.length === 0;
+  const ok = !!fit && !!fit.ok && rowsOk && hdrOk && noVScroll && noHScroll && lastVisible && rightOk && bottomOk && cardInVp;
+  const detail = '页面 F0=' + JSON.stringify(pageRow) + '; 预期=' + JSON.stringify(exp) + (fit && fit.ok
+    ? '; 表头=' + JSON.stringify(fit.headerTexts) + '; 卡片 rect=' + JSON.stringify(fit.card) + '; 容器=' + JSON.stringify({ testid: container.testid, contentRight: container.contentRight, clientWidth: container.clientWidth, scrollWidth: container.scrollWidth, clientHeight: container.clientHeight, scrollHeight: container.scrollHeight, offsetHeight: container.offsetHeight, hOverflowPx: container.hOverflowPx, vOverflowPx: container.vOverflowPx, hasVScrollbar: container.hasVScrollbar, hasHScrollbar: container.hasHScrollbar, scrollbarGutter: container.scrollbarGutter }) + '; 卡片内纵向可滚动区=' + JSON.stringify(vScrollables) + '; 纵向裁切=' + JSON.stringify(vClipped) + '; 裁切表头=' + JSON.stringify(clippedHeaders) + '; 裁切单元格=' + JSON.stringify(clippedCells) + '; 末列表头=' + JSON.stringify(lastHdrText) + ' 末列值=' + JSON.stringify(lastCell ? lastCell.text : null) + ' 末列可见=' + lastVisible + ' 末列 right=' + (lastCell ? lastCell.right : null) + ' 内容区右=' + (container ? container.contentRight : null) + ' 卡片右缘-末列右=' + fit.cardRightVsLastCell + ' 卡片底-末行底=' + fit.cardBottomVsLastCell + ' 卡片高=' + fit.card.height + ' 列数=' + fit.headerTexts.length + ' 行数=' + fit.rowCount + ' 单元格数=' + fit.cellCount
+    : '; 量测失败=' + JSON.stringify(fitErr || (fit && fit.reason) || 'unknown'));
+  const add2 = makeAdder({ name: vp }, role, name, dom, shot);
+  add2('F0-fit', ok, detail);
+  state.card_fit.push({ check: 'F0', mode: mode || '', scenario: name, role: role, viewport: vp, url: url, ok: ok, expected: exp, page_row: pageRow, fit_row: fitFlat.length ? fitFlat[0] : null, headers: fit && fit.headerTexts ? fit.headerTexts : null, container: container, card: fit && fit.card ? fit.card : null, v_scrollables: vScrollables, v_clipped: vClipped, clipped_headers: clippedHeaders, clipped_cells: clippedCells, last_column: lastCol ? { index: lastCol.index, text: lastCol.text, value: lastCell, visible: lastVisible } : null, card_right_vs_last_cell: fit ? fit.cardRightVsLastCell : null, card_bottom_vs_last_cell: fit ? fit.cardBottomVsLastCell : null, detail: detail.slice(0, 1600) });
+  refreshFitHealth();
+  saveState();
+}
+
+
 // ---------- card-level checks ----------
 async function checkKpis(ctx, add, dom, setKey, expectedK, noteText) {
   const labels = ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8'];
@@ -1385,6 +1652,8 @@ async function checkKpis(ctx, add, dom, setKey, expectedK, noteText) {
     if (noteText) detail += '; ' + noteText;
     add(p + '-value', ok, detail);
   }
+  // R2：零分母周（K6 显示 "暂无到期样本"）时额外断言文本完整不被省略号/裁切（1366 的 8 列布局 + 1920）。
+  if (canonCell(expectedK[5]) === '暂无到期样本') await checkK6Fit(ctx, add, dom, canonCell(expectedK[5]));
 }
 async function checkS1(ctx, add, dom, setKey, anchors, expectRowCount, noteText) {
   const card = findCard(dom, 'supervisor', 'S1');
@@ -1483,6 +1752,8 @@ async function checkFollowupTables(ctx, add, dom, setKey, mode, expected) {
     const apiCells = apiRows && apiRows.length ? apiRows[0].map(canonCell) : null;
     const ok = rows.length === 1 && rowsEqual([actual], [exp]) && missing.length === 0 && (!apiCells || rowsEqual([apiCells], [exp]));
     add('F0-summary', ok, '表头=' + JSON.stringify(f0.headerCells) + (missing.length ? '; 缺列=' + missing.join(',') : '') + '; 页面=' + JSON.stringify(actual) + '; 预期=' + JSON.stringify(exp) + (apiCells ? '; admin API=' + JSON.stringify(apiCells) : '') + '; footer=' + JSON.stringify(f0.footer));
+    // R2：F0 加高为 4 行后 7 项摘要完整容纳（无多余纵向滚动、最右「重开次数」值不被裁切、无横向溢出）。
+    await checkF0Fit(ctx, add, dom, expected.f0, mode);
   }
   for (const spec of expected.tables) {
     const card = findCard(dom, 'followup', spec.prefix);
@@ -1518,6 +1789,31 @@ async function checkFollowupTables(ctx, add, dom, setKey, mode, expected) {
         const hit = rows.some(function (r) { const flat = r.map(canonCell).join(' '); return pair.every(function (t) { return flat.indexOf(t) >= 0; }); });
         if (!hit) { ok = false; parts.push('缺少行组合=' + pair.join('+')); }
       }
+    }
+    // R2：F7 首行文案断言——动作列 must 含「初始发布 -> v1」且恰 1 行、全表不得出现 "v-" 占位、首行仍为最新 PUBLISH v2 -> v3。
+    if (spec.forbidTokens && spec.forbidTokens.length) {
+      const flatAll = rows.map(function (r) { return r.map(canonCell).join(' '); }).join(' || ');
+      const hit = spec.forbidTokens.filter(function (t) { return flatAll.indexOf(t) >= 0; });
+      ok = ok && hit.length === 0;
+      parts.push('禁止词=' + JSON.stringify(spec.forbidTokens) + (hit.length ? '; 命中禁止词=' + JSON.stringify(hit) : '; 未命中'));
+    }
+    if (spec.initialPublish) {
+      const ip = spec.initialPublish;
+      const hdrArr = (card.headerCells || []).map(canonCell);
+      const actionCol = hdrArr.indexOf(canonCell(ip.actionCol || '动作'));
+      const col = actionCol >= 0 ? actionCol : 1;
+      const curCol = hdrArr.indexOf(canonCell('当前指针'));
+      const acts = rows.map(function (r) { return canonCell(r[col] === undefined ? '' : r[col]); });
+      const curs = rows.map(function (r) { return curCol >= 0 ? canonCell(r[curCol] === undefined ? '' : r[curCol]) : null; });
+      const initRows = [];
+      acts.forEach(function (t, i) { if (t.indexOf(ip.contains) >= 0 && t.indexOf(ip.target) >= 0) initRows.push({ i: i, action: t, pointer: curs[i] }); });
+      const vMinusActs = acts.filter(function (t) { return t.indexOf('v-') >= 0; });
+      const firstRowOk = !ip.firstRowContains || (acts.length > 0 && acts[0].indexOf(ip.firstRowContains) >= 0);
+      const countOk = initRows.length === ip.exactly;
+      const pointerOk = curCol < 0 || (curs.length > 0 && curs[0] === '是' && initRows.length === 1 && initRows[0].pointer === '否');
+      const rowOk = countOk && firstRowOk && vMinusActs.length === 0 && pointerOk;
+      ok = ok && rowOk;
+      parts.push('动作列=' + JSON.stringify(ip.actionCol || '动作') + '(列' + col + '); 全部动作=' + JSON.stringify(acts) + '; 含"' + ip.contains + '"且含"' + ip.target + '"行=' + JSON.stringify(initRows) + '（期望 ' + ip.exactly + ' 行）; 首行含"' + ip.firstRowContains + '"=' + firstRowOk + '; 含"v-"动作=' + JSON.stringify(vMinusActs) + '; 当前指针=' + JSON.stringify(curs) + '（首行应为"是"、初始发布行应为"否"）=' + pointerOk);
     }
     if (normApi && normApi.length && apiCols && apiCols.length) {
       // 以表头名映射逐格对照：gridcell 提取保证 null 单元格占位；半宽卡片(table.columns 未固定)存在客户端横向列虚拟化，
@@ -1961,6 +2257,23 @@ async function runAdminScenarios(ctx, view) {
     await addHygieneChecks(ctx, view, role, name, dom, shot);
   });
 
+  // R2（2026-12-28）：followup 07-20 部分周（F1=1473 行、F2=4181 行，页面加载较慢、不截全看板图）。
+  // 仅断言 F0 摘要（零分母/积压周）与 F7 首行文案（「初始发布 -> v1」）；两视口均由 admin 覆盖。
+  name = 'followup-07-20-all';
+  url = dashUrl(FU_ID, { week: '2026-07-20', site: '全部', team: '全部' });
+  await runScenario(ctx, { view: view, role: role, name: name, url: url, minCards: 9, settleMs: 4000, waitForTimeout: 90000, shot: shotName(view, role, name) }, async function (r) {
+    const dom = r.dom, shot = r.shot;
+    const add = makeAdder(view, role, name, dom, shot);
+    const prefixes = ['F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'V1'];
+    const missingCard = prefixes.filter(function (p) { return !findCard(dom, 'followup', p); });
+    add('page-loaded', dom.cards.length === 9 && missingCard.length === 0, '卡片数=' + dom.cards.length + '; 缺失卡片=' + JSON.stringify(missingCard) + '; pathname=' + dom.pathname + '; （07-20 部分周：F1=1473 行、F2=4181 行；本场景仅断言 F0 摘要与 F7 首行文案）');
+    const pu = paramsMatch(dom.url, { week: '2026-07-20', site: '全部', team: '全部' });
+    add('url-params', pu.ok && dom.pathname === '/dashboard/' + FU_ID, 'pathname=' + dom.pathname + '; 实际参数=' + JSON.stringify(pu.params) + '; 预期 week=2026-07-20 site=全部 team=全部');
+    await checkFollowupTables(ctx, add, dom, 'followup_0720_all', '0720', FOLLOWUP_EXPECT['0720']);
+    await checkV1(ctx, add, dom, 'followup', 'followup_0720_all', V1_EXPECT['0720']);
+    await addHygieneChecks(ctx, view, role, name, dom, shot);
+  });
+
   // 收尾：把 admin 的 per-user last_used_param_values 重置为 latest/全部/全部（显式访问即写回），保证演示/后续无参打开默认落在最新周而非 03-04
   name = 'admin-last-used-reset';
   await runScenario(ctx, { view: view, role: role, name: name, url: dashUrl(SUP_ID, { week: 'latest', site: '全部', team: '全部' }), minCards: 12, shot: shotName(view, role, name) }, async function (r) {
@@ -2256,7 +2569,14 @@ async function main() {
   const lhItems = lh1366 ? lh1366.items.map(function (it) { return { table: it.table, ok: it.ok, clientWidth: it.client_width, scrollWidth: it.scroll_width, overflowX: it.overflow_x, lastColumn: it.last_column, lastColumnRight: it.last_column_right, contentRight: it.content_right, containerRectRight: it.container_right, clippedHeaders: it.clipped_headers, clippedCells: it.clipped_cells }; }) : [];
   const lhFItems = lhF1366 ? lhF1366.items.map(function (it) { return { table: it.table, ok: it.ok, fullHeight: it.full_height, clientWidth: it.client_width, scrollWidth: it.scroll_width, overflowX: it.overflow_x, lastColumnRight: it.last_column_right, contentRight: it.content_right, clippedHeaders: it.clipped_headers, clippedCells: it.clipped_cells }; }) : [];
   log('LAYOUT HEALTH (DEF-05): measured=' + (lh.measured || 0) + ' by_viewport={' + lhSum + '}; 1366x768 tables=' + JSON.stringify(lhItems) + '; 1366x768@full tables=' + JSON.stringify(lhFItems) + '; 说明：S1 末列首响达标率、F2 关键列超时未响应/待定完整可见，F0/V1/F1/F3–F7 全宽无横向滚动/全部列可见/无裁切；@full 为 -full 截图临时扩高视口状态；详表见 browser-qa.json 的 table_layout / layout_health');
-  log('DONE run=' + RUN_ID + ' checks=' + total + ' passed=' + passed + ' failed=' + failed + ' screenshots=' + state.screenshots.length + ' console_errors=' + metrics.console_errors + ' exceptions=' + metrics.exceptions + ' log_errors=' + metrics.log_errors + ' http_errors=' + metrics.http_errors + ' shot_non_blank_all=' + (shAll.pass || 0) + '/' + (sh.analyzed || 0) + ' shot_dashboard=' + (shDash.pass || 0) + '/' + (shDash.total || 0) + ' shot_full_bottom=' + (shFull.pass || 0) + '/' + (shFull.total || 0) + ' layout_1366=' + (lh1366 ? lh1366.passed + '/' + lh1366.tables : 'n/a') + ' layout_1920=' + (lh1920 ? lh1920.passed + '/' + lh1920.tables : 'n/a') + ' layout_full_1366=' + (lhF1366 ? lhF1366.passed + '/' + lhF1366.tables : 'n/a') + ' layout_full_1920=' + (lhF1920 ? lhF1920.passed + '/' + lhF1920.tables : 'n/a'));
+  const fh = state.fit_health || {};
+  const fhS = fh.scalar_fit || {};
+  const fhC = fh.card_fit || {};
+  const fhSvp = fhS.by_viewport || {};
+  const fhCvp = fhC.by_viewport || {};
+  const fhSum = function (m) { return Object.keys(m).map(function (k) { return k + ':' + m[k].passed + '/' + m[k].checked; }).join(', '); };
+  log('FIT HEALTH (R2): K6_no_truncation=' + (fhS.passed || 0) + '/' + (fhS.total || 0) + ' by_viewport={' + fhSum(fhSvp) + '}; F0_fit=' + (fhC.passed || 0) + '/' + (fhC.total || 0) + ' by_viewport={' + fhSum(fhCvp) + '}; 说明：K6「暂无到期样本」完整渲染无省略号/裁切；F0 摘要无纵向滚动、7 项完整、最右「重开次数」值不被裁切；详表见 browser-qa.json 的 scalar_fit / card_fit / fit_health');
+  log('DONE run=' + RUN_ID + ' checks=' + total + ' passed=' + passed + ' failed=' + failed + ' screenshots=' + state.screenshots.length + ' console_errors=' + metrics.console_errors + ' exceptions=' + metrics.exceptions + ' log_errors=' + metrics.log_errors + ' http_errors=' + metrics.http_errors + ' shot_non_blank_all=' + (shAll.pass || 0) + '/' + (sh.analyzed || 0) + ' shot_dashboard=' + (shDash.pass || 0) + '/' + (shDash.total || 0) + ' shot_full_bottom=' + (shFull.pass || 0) + '/' + (shFull.total || 0) + ' layout_1366=' + (lh1366 ? lh1366.passed + '/' + lh1366.tables : 'n/a') + ' layout_1920=' + (lh1920 ? lh1920.passed + '/' + lh1920.tables : 'n/a') + ' layout_full_1366=' + (lhF1366 ? lhF1366.passed + '/' + lhF1366.tables : 'n/a') + ' layout_full_1920=' + (lhF1920 ? lhF1920.passed + '/' + lhF1920.tables : 'n/a') + ' k6_no_truncation=' + (fhS.passed || 0) + '/' + (fhS.total || 0) + ' f0_fit=' + (fhC.passed || 0) + '/' + (fhC.total || 0));
   if (failed > 0) {
     log('FAILED CHECKS:');
     for (const c of state.checks) if (!c.ok) log('  - ' + c.name + ' :: ' + c.detail.slice(0, 500));

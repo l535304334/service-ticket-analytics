@@ -79,8 +79,8 @@ def ensure_credentials(home: Path | None = None) -> dict:
     config.write_json(path, creds)
     try:
         path.chmod(0o600)
-    except OSError:
-        pass
+    except OSError as exc:
+        print(f"WARNING: could not restrict permissions on {path}: {exc}", file=sys.stderr)
     return creds
 
 

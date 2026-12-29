@@ -250,8 +250,8 @@ def ensure_database(mb, settings, creds, db_port, report):
     try:
         info = mb.get_database(db_id)
         tables = info.get("tables") or []
-    except MBError:
-        pass
+    except MBError as exc:
+        print(f"WARNING: could not read synced table list for database {db_id}: {exc}", file=sys.stderr)
     report["database"] = {
         "id": db_id,
         "name": name,

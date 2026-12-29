@@ -7,6 +7,7 @@ v0.66.x HTTP API and handles both immediate and asynchronous query replies.
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -93,8 +94,8 @@ class MB:
         if self.token:
             try:
                 self.raw("DELETE", "/api/session", headers={"X-Metabase-Session": self.token})
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                print(f"WARNING: logout request failed: {exc}", file=sys.stderr)
             self.token = None
 
     def user(self) -> dict:
@@ -153,8 +154,8 @@ class MB:
             for it in self.collection_items("root", models=("collection",)):
                 if it.get("name") == name:
                     return it
-        except MBError:
-            pass
+        except MBError as exc:
+            print(f"WARNING: collection_items fallback failed while looking up {name!r}: {exc}", file=sys.stderr)
         return None
 
     def create_collection(self, name: str, description: str = "", color: str = "#509EE3", parent_id: int | None = None) -> dict:
@@ -181,8 +182,8 @@ class MB:
                 meta = self.request("GET", f"/api/database/{db_id}/metadata")
                 if isinstance(meta, dict) and isinstance(meta.get("tables"), list):
                     res["tables"] = meta["tables"]
-            except MBError:
-                pass
+            except MBError as exc:
+                print(f"WARNING: metadata fallback for database {db_id} failed: {exc}", file=sys.stderr)
         return res
 
     def sync_database(self, db_id: int) -> Any:

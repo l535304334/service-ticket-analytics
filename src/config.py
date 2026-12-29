@@ -20,8 +20,9 @@ def ensure_utf8_stdio() -> None:
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
-        except Exception:  # noqa: BLE001 - non-reconfigurable streams are fine
-            pass
+        except Exception as exc:  # noqa: BLE001 - non-reconfigurable streams are fine
+            if stream is not sys.stderr:
+                print(f"WARNING: could not reconfigure {stream!r} to UTF-8: {exc}", file=sys.stderr)
 
 
 ensure_utf8_stdio()

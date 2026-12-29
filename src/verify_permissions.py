@@ -84,12 +84,12 @@ def _probe(creds: dict[str, Any], account_key: str, user: str, password: str, db
     finally:
         try:
             conn.rollback()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: rollback after permission probes failed: {exc}", file=sys.stderr)
         try:
             conn.close()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: closing permission probe connection failed: {exc}", file=sys.stderr)
 
 
 def _expect_ok(cur, m: Matrix, account: str, check: str, sql: str) -> None:

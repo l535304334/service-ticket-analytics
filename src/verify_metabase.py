@@ -962,8 +962,8 @@ def verify_access(ck, base_url, admin_mb, ctx, cfg, card_ids, dash_ids):
     for g in groups:
         try:
             gid_names[int(g.get("id"))] = g.get("name")
-        except (TypeError, ValueError):
-            pass
+        except (TypeError, ValueError) as exc:
+            print(f"WARNING: skipping group with non-integer id {g.get('id')!r}: {exc}", file=sys.stderr)
 
     def login(role):
         u = users[role]
@@ -976,12 +976,13 @@ def verify_access(ck, base_url, admin_mb, ctx, cfg, card_ids, dash_ids):
         removed = []
         try:
             _raw(admin_mb, "PUT", f"/api/collection/{coll_id}", {"name": coll_name, "slug": coll_slug})
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: canary cleanup: restore collection name failed: {exc}", file=sys.stderr)
         for cid in (coll_id, "root"):
             try:
                 its = admin_mb.collection_items(cid, models=("card", "dashboard"))
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
+                print(f"WARNING: canary cleanup: listing items of collection {cid} failed: {exc}", file=sys.stderr)
                 its = []
             for it in its:
                 nm = str(it.get("name", ""))
@@ -992,8 +993,8 @@ def verify_access(ck, base_url, admin_mb, ctx, cfg, card_ids, dash_ids):
                         else:
                             admin_mb.delete_dashboard(it["id"])
                         removed.append(f"{it.get('model')}:{it['id']}:{nm}")
-                    except Exception:  # noqa: BLE001
-                        pass
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"WARNING: canary cleanup: deleting {it.get('model')} {it.get('id')} failed: {exc}", file=sys.stderr)
         try:
             # Active and trashed collections: a maintainer can trash a canary
             # sub-collection but cannot purge it, so admin must clean both.
@@ -1010,30 +1011,30 @@ def verify_access(ck, base_url, admin_mb, ctx, cfg, card_ids, dash_ids):
                             _raw(admin_mb, "PUT", f"/api/collection/{c['id']}", {"archived": True})
                         st_del, _ = _raw(admin_mb, "DELETE", f"/api/collection/{c['id']}")
                         removed.append(f"collection:{c['id']}:{nm}:{st_del}")
-                    except Exception:  # noqa: BLE001
-                        pass
-        except Exception:  # noqa: BLE001
-            pass
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"WARNING: canary cleanup: deleting collection {c.get('id')} failed: {exc}", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: canary cleanup: enumerating collections failed: {exc}", file=sys.stderr)
         try:
             for g in admin_mb.list_groups() or []:
                 if str(g.get("name", "")).startswith(CANARY):
                     try:
                         admin_mb.delete_group(g["id"])
                         removed.append(f"group:{g['id']}:{g.get('name')}")
-                    except Exception:  # noqa: BLE001
-                        pass
-        except Exception:  # noqa: BLE001
-            pass
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"WARNING: canary cleanup: deleting group {g.get('id')} failed: {exc}", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: canary cleanup: listing groups failed: {exc}", file=sys.stderr)
         try:
             for u in admin_mb.list_users() or []:
                 if str(u.get("email", "")).startswith("canary."):
                     try:
                         _raw(admin_mb, "PUT", f"/api/user/{u['id']}", {"is_active": False})
                         removed.append(f"user:{u['id']}:{u.get('email')}")
-                    except Exception:  # noqa: BLE001
-                        pass
-        except Exception:  # noqa: BLE001
-            pass
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"WARNING: canary cleanup: deactivating user {u.get('id')} failed: {exc}", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: canary cleanup: listing users failed: {exc}", file=sys.stderr)
         return removed
 
     def _mk_canary_card(label, collection_id):
@@ -1424,8 +1425,8 @@ def main(argv=None):
     finally:
         try:
             conn.close()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            print(f"WARNING: closing verification DB connection failed: {exc}", file=sys.stderr)
     passed = sum(1 for c in ck.checks if c["ok"])
     failed = len(ck.checks) - passed
     report.update({"total": len(ck.checks), "passed": passed, "failed": failed, "ok": failed == 0, "checks": ck.checks})

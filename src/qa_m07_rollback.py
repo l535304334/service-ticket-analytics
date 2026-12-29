@@ -184,10 +184,6 @@ def extract_json(text):
     if not text:
         return None
     t = str(text).strip()
-    try:
-        return json.loads(t)
-    except (ValueError, TypeError):
-        pass
     decoder = json.JSONDecoder()
     for i, ch in enumerate(t):
         if ch == "{":
@@ -196,7 +192,10 @@ def extract_json(text):
                 return obj
             except ValueError:
                 continue
-    return None
+    try:
+        return json.loads(t)
+    except (ValueError, TypeError):
+        return None
 
 
 def _safe_digest(value, depth: int = 0):
@@ -230,6 +229,85 @@ def http_health(port: int, timeout: float = 3.0) -> dict:
             return {"ok": int(resp.status) == 200, "status": int(resp.status), "body": body[:300]}
     except (OSError, urllib.error.URLError, TimeoutError, ValueError) as exc:
         return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
+
+
+def wait_http_health(port: int, timeout: float = 5.0, attempts: int = 6, delay: float = 1.5) -> dict:
+    """Probe /api/health with bounded retries; return the full attempt record.
+
+    A single 3s probe proved flaky while another ServiceOpsBI instance and the
+    browser calibration competed for memory (M07 attempt11, 22:44Z: the JVM was
+    alive and /api/health never reached Jetty's access log, i.e. a transient
+    connect/read timeout under GC/paging pressure, not a 503).  The semantic
+    stays strict: every attempt must fail before the assertion fails, and each
+    attempt's error/latency is kept in the evidence for diagnosis.
+    """
+    history = []
+    last = {}
+    t0 = time.monotonic()
+    for i in range(1, attempts + 1):
+        t1 = time.monotonic()
+        h = http_health(port, timeout=timeout)
+        history.append({
+            "attempt": i, "ok": bool(h.get("ok")), "status": h.get("status"),
+            "error": h.get("error"), "seconds": round(time.monotonic() - t1, 3),
+        })
+        last = h
+        if h.get("ok"):
+            return {"ok": True, "attempts": i, "timeout": timeout, "delay": delay,
+                    "elapsed_seconds": round(time.monotonic() - t0, 3),
+                    "status": h.get("status"), "body": h.get("body"), "history": history}
+        if i < attempts:
+            time.sleep(delay)
+    return {"ok": False, "attempts": attempts, "timeout": timeout, "delay": delay,
+            "elapsed_seconds": round(time.monotonic() - t0, 3),
+            "error": last.get("error"), "status": last.get("status"), "history": history}
+
+
+def check_health(d: "Drill", label: str) -> dict:
+    """Assert Metabase /api/health is ok (with bounded retries) and return the probe record."""
+    h = wait_http_health(d.web_port)
+    d.check(
+        label,
+        h.get("ok") is True,
+        "attempts=%r elapsed_seconds=%r timeout=%r history=%r" % (
+            h.get("attempts"), h.get("elapsed_seconds"), h.get("timeout"), h.get("history")),
+    )
+    return h
+
+
+def system_memory() -> dict:
+    """Best-effort physical memory snapshot (MB) used as concurrency diagnostics."""
+    try:
+        ps = _ps_exe()
+    except DrillFailure as exc:
+        return {"ok": False, "error": str(exc)}
+    script = (
+        "$os = Get-CimInstance Win32_OperatingSystem; "
+        "[pscustomobject]@{ free_mb = [math]::Round($os.FreePhysicalMemory / 1024, 1); "
+        "total_mb = [math]::Round($os.TotalVisibleMemorySize / 1024, 1) } | "
+        "ConvertTo-Json -Compress"
+    )
+    try:
+        r = subprocess.run(
+            [ps, "-NoProfile", "-Command", script], capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=60, env=child_env(),
+        )
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
+    try:
+        data = json.loads((r.stdout or "").strip() or "{}")
+    except ValueError:
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    out = {"ok": True, "free_mb": data.get("free_mb"), "total_mb": data.get("total_mb")}
+    try:
+        if out["free_mb"] is not None and out["total_mb"]:
+            out["free_pct"] = round(float(out["free_mb"]) / float(out["total_mb"]) * 100.0, 1)
+    except (TypeError, ValueError, ZeroDivisionError) as exc:
+        out["free_pct"] = None
+        out["free_pct_error"] = str(exc)
+    return out
 
 
 def system_processes() -> dict:
@@ -300,8 +378,8 @@ def db_rows(role: str, database, sql: str, params=()):
     finally:
         try:
             conn.close()
-        except (pymysql.Error, OSError):
-            pass
+        except (pymysql.Error, OSError) as exc:
+            print(f"WARNING: closing DB connection failed: {exc}", file=sys.stderr)
 
 
 def db_one(role: str, database, sql: str, params=()):
@@ -1021,8 +1099,8 @@ class Drill:
         seconds = round(time.monotonic() - bg["t"], 2)
         try:
             bg["fh"].close()
-        except OSError:
-            pass
+        except OSError as exc:
+            print(f"WARNING: closing background log handle failed: {exc}", file=sys.stderr)
         for c in self.commands:
             if c.get("background") and c.get("pid") == proc.pid and c.get("rc") is None:
                 c["rc"] = rc
@@ -1099,7 +1177,7 @@ def run_verify(d: Drill, tag: str, expect: str, check_ok: bool = True) -> dict:
 def attempt_backup_refused(d: Drill, label: str) -> dict:
     """Call backup.ps1 and assert it refuses because a started import exists."""
     before_dirs = list_backup_dirs(d.run_id)
-    before_health = http_health(d.web_port)
+    before_health = wait_http_health(d.web_port)
     rc, obj, out, err = d.run_ps("backup", ["-RunId", d.run_id, "-Json"], log_name="backup-refused-" + label, check_rc=None, timeout=240)
     msg = ""
     if isinstance(obj, dict):
@@ -1115,7 +1193,7 @@ def attempt_backup_refused(d: Drill, label: str) -> dict:
     )
     after_dirs = list_backup_dirs(d.run_id)
     d.eq("no backup package created (%s)" % label, after_dirs, before_dirs)
-    after_health = http_health(d.web_port)
+    after_health = wait_http_health(d.web_port)
     d.check("Metabase still healthy after refused backup (%s)" % label, after_health.get("ok") is True, "health=%r" % (after_health,))
     inst = read_instance(d.run_id)
     d.eq("instance still running after refused backup (%s)" % label, inst.get("status"), "running")
@@ -1253,7 +1331,7 @@ def _tracked_other_pids(exclude_run_id: str) -> set:
                 if v:
                     pids.add(int(v))
             except (TypeError, ValueError):
-                pass
+                continue
     return pids
 
 
@@ -1392,8 +1470,7 @@ def phase0_bootstrap(d: Drill) -> dict:
         procs_now = system_processes()
         d.check("process snapshot after start ok", procs_now.get("ok") is True, "error=%r" % (procs_now.get("error"),))
         owner = _assert_process_owner(d, "start", inst, procs_now)
-        h = http_health(d.web_port)
-        d.eq("GET /api/health ok after start", h.get("ok"), True)
+        h = check_health(d, "GET /api/health ok after start")
         st_inst = run_status_cmd(d, "after-start")
         st_d = _status_digest(st_inst)
         d.eq("status live_state running", st_d["live_state"], "running")
@@ -1458,8 +1535,7 @@ def phase0_bootstrap(d: Drill) -> dict:
         rec["setup_metabase"] = {"rc": rc, "ok": sobj.get("ok"), "admin": admin, "database": dbobj,
                                   "collection": sobj.get("collection"), "cards": len(sobj.get("cards") or []),
                                   "dashboards": sobj.get("dashboards"), "access": _safe_digest(access)}
-        h = http_health(d.web_port)
-        d.eq("GET /api/health ok after setup-metabase", h.get("ok"), True)
+        h = check_health(d, "GET /api/health ok after setup-metabase")
         _write_evidence(d, "m07-start.json", rec)
     return rec
 
@@ -1508,8 +1584,7 @@ def phase1_interrupt_started(d: Drill) -> dict:
         d.eq("started-crash: status live_state", st_ad["live_state"], "running")
         d.eq("started-crash: status active_imports", st_ad["active_imports"], 1)
         d.eq("started-crash: status published_version", st_ad["published_version"], None)
-        h = http_health(d.web_port)
-        d.eq("started-crash: Metabase still healthy", h.get("ok"), True)
+        h = check_health(d, "started-crash: Metabase still healthy")
         refusal = attempt_backup_refused(d, "started")
         # recovery: rerun golden normally; the stale started batch must be recovered and v1 published
         entry_g, rep_g = d.run_import(
@@ -1570,7 +1645,7 @@ def phase1_interrupt_started(d: Drill) -> dict:
         d.eq("golden-v1: status published_version", st_bd["published_version"], 1)
         d.eq("golden-v1: status active_imports", st_bd["active_imports"], 0)
         d.eq("golden-v1: status import_batches", st_bd["import_batches"], 2)
-        d.eq("golden-v1: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        h = check_health(d, "golden-v1: Metabase healthy")
         val = run_validate(d, "golden", "golden")
         ver = run_verify(d, "golden", "golden")
         rec = {
@@ -1660,7 +1735,7 @@ def phase2_late(d: Drill) -> dict:
         sd = _status_digest(st)
         d.eq("late-v2: status published_version", sd["published_version"], 2)
         d.eq("late-v2: status active_imports", sd["active_imports"], 0)
-        d.eq("late-v2: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "late-v2: Metabase healthy")
         val = run_validate(d, "late", "late")
         ver = run_verify(d, "late", "late")
         rec = {
@@ -1714,8 +1789,8 @@ def phase3_before_commit(d: Drill) -> dict:
             log_tail = ""
             try:
                 log_tail = bg["log"].read_text(encoding="utf-8", errors="replace")[-1200:]
-            except OSError:
-                pass
+            except OSError as exc:
+                log_tail = f"<log read failed: {exc}>"
             raise DrillFailure("before_commit hold was not reached: report=%r proc_rc=%r log_tail=%r" % (crash_report_path.exists(), bg["proc"].poll(), log_tail))
         d.truthy("before_commit: hold process still alive when report observed", bg["proc"].poll() is None, "poll=%r" % (bg["proc"].poll(),))
         crash_batch = hold_report.get("batch_id")
@@ -1729,6 +1804,8 @@ def phase3_before_commit(d: Drill) -> dict:
         d.eq("before_commit: hold report new/dup/rej/blk", (hold_report.get("new_rows"), hold_report.get("duplicate_rows"), hold_report.get("rejected_rows"), hold_report.get("blocked_rows")), (29814, 12, 0, 0))
         time.sleep(2.0)
         d.truthy("before_commit: import process still in hold during observation", bg["proc"].poll() is None, "poll=%r" % (bg["proc"].poll(),))
+        mem_hold = system_memory()
+        d.note("phase3: physical memory during uncommitted hold: free=%rMB/%rMB" % (mem_hold.get("free_mb"), mem_hold.get("total_mb")))
         snap_hold = db_snapshot()
         d.checkpoint("phase3_during_hold", snap_hold)
         hb = snap_batch(snap_hold, crash_batch) or {}
@@ -1756,8 +1833,7 @@ def phase3_before_commit(d: Drill) -> dict:
         d.eq("hold: v_published_status still v2/late", (int((snap_published_status(snap_hold) or {}).get("snapshot_version") or 0), str((snap_published_status(snap_hold) or {}).get("fixture_name") or "")), (2, "late"))
         assert_views_match_state(d, "hold", snap_hold, "late")
         assert_f1_late(d, snap_hold)
-        h = http_health(d.web_port)
-        d.eq("hold: Metabase healthy during uncommitted hold", h.get("ok"), True)
+        h = check_health(d, "hold: Metabase healthy during uncommitted hold")
         st_hold = run_status_cmd(d, "during-hold")
         st_hd = _status_digest(st_hold)
         d.eq("hold: status live_state", st_hd["live_state"], "running")
@@ -1790,7 +1866,7 @@ def phase3_before_commit(d: Drill) -> dict:
         st_acd = _status_digest(st_ac)
         d.eq("after-crash: status active_imports", st_acd["active_imports"], 1)
         d.eq("after-crash: status published_version", st_acd["published_version"], 2)
-        d.eq("after-crash: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "after-crash: Metabase healthy")
         hold_rec = {
             "run_id": d.run_id, "db_port": d.db_port, "web_port": d.web_port,
             "scenario": "crash_stage=before_commit with hold_seconds=20: the candidate transaction stays uncommitted; a second autocommit connection sees started batch + old pointer only; os._exit(3) rolls the transaction back",
@@ -1809,6 +1885,7 @@ def phase3_before_commit(d: Drill) -> dict:
                 "weekly_totals": snap_hold["weekly_totals"],
                 "followup_0601": snap_hold["followup_0601"],
                 "pending_0601": snap_hold["pending_0601"],
+                "system_memory": mem_hold,
                 "health": h,
                 "status": st_hd,
             },
@@ -1890,7 +1967,7 @@ def phase3_before_commit(d: Drill) -> dict:
         d.eq("big-v3: status published_version", sd["published_version"], 3)
         d.eq("big-v3: status active_imports", sd["active_imports"], 0)
         d.eq("big-v3: status import_batches", sd["import_batches"], 5)
-        d.eq("big-v3: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "big-v3: Metabase healthy")
         val = run_validate(d, "big", "big")
         ver = run_verify(d, "big", "big")
         rec = {
@@ -2062,7 +2139,7 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.eq("renamed-late: DB batch duplicate_rows", int(rb_a.get("duplicate_rows") or 0), 1)
         d.eq("renamed-late: DB batch new_rows", int(rb_a.get("new_rows") or 0), 0)
         assert_views_match_state(d, "renamed-late", snap_r, "big")
-        d.eq("renamed-late: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "renamed-late: Metabase healthy")
         val_a = run_validate(d, "renamed-late-big", "big")
         # ---- (b) conflict fixture (same key, different content) -> rejected atomically at v3 ----
         conflict_exp = read_json_file(config.fixture_dir("conflict") / "expected.json") or {}
@@ -2105,7 +2182,7 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         raw_cf = db_rows("migrate", "ops_dw", "SELECT row_no, parse_status, error_code FROM raw_event WHERE batch_id = %s ORDER BY row_no", (entry_b.get("batch_id"),))
         d.eq("conflict: raw_event parse_status by row", sorted((int(r["row_no"]), str(r["parse_status"])) for r in raw_cf), [(2, "rejected"), (3, "blocked"), (4, "rejected")])
         assert_views_match_state(d, "conflict", snap_cf, "big")
-        d.eq("conflict: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "conflict: Metabase healthy")
         val_b = run_validate(d, "conflict-big", "big")
         # ---- (c) re-import late while v3 is published: duplicate because batch3 is a member of v3 ----
         snap_la0 = db_snapshot()
@@ -2150,7 +2227,7 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         st_dd = _status_digest(st_d)
         d.eq("rollback-to-v2: status published_version", st_dd["published_version"], 2)
         d.eq("rollback-to-v2: status active_imports", st_dd["active_imports"], 0)
-        d.eq("rollback-to-v2: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "rollback-to-v2: Metabase healthy")
         # view isolation at v2: only batches 2 (golden) + 3 (late) are exposed (12 events); big rows invisible
         assert_detail_views(
             d, "rollback-to-v2", snap_rb2, version=2,
@@ -2181,7 +2258,7 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         st_ed = _status_digest(st_e)
         d.eq("rollback-to-v1: status published_version", st_ed["published_version"], 1)
         d.eq("rollback-to-v1: status active_imports", st_ed["active_imports"], 0)
-        d.eq("rollback-to-v1: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "rollback-to-v1: Metabase healthy")
         # view isolation at v1: only batch 2 (golden, 11 events); late D REPLY and big rows invisible
         assert_detail_views(
             d, "rollback-to-v1", snap_rb1, version=1,
@@ -2358,7 +2435,7 @@ def phase4_rollback_and_extra(d: Drill) -> dict:
         d.eq("extra-v4: status published_by_batch == extra batch", st_fd.get("published_by_batch"), int(entry_f.get("batch_id") or 0))
         d.eq("extra-v4: status active_imports", st_fd["active_imports"], 0)
         d.eq("extra-v4: status import_batches", st_fd["import_batches"], 9)
-        d.eq("extra-v4: Metabase healthy", http_health(d.web_port).get("ok"), True)
+        check_health(d, "extra-v4: Metabase healthy")
         # view isolation at v4 (DEF-03): only v1 member batch 2 + extra batch 9 are exposed (12 events);
         # the superseded late (batch3) and big (batch5) physical rows must not leak into any view
         assert_detail_views(
@@ -2576,9 +2653,14 @@ def phase5_matrix_and_stop(d: Drill) -> dict:
         for p in after:
             try:
                 after_by_pid[int(p.get("pid") or 0)] = p
-            except Exception:
-                pass
-        home_after = [p for p in after if _home_runtime_proc(p)]
+            except (TypeError, ValueError):
+                continue
+        # other managed instances under the same runtime home (e.g. a live review/restore instance)
+        # are tracked PIDs that the drill must leave alone; they are not drill residue.
+        other_pids = _tracked_other_pids(d.run_id)
+        home_all_after = [p for p in after if _home_runtime_proc(p)]
+        other_home_after = [p for p in home_all_after if int(p.get("pid") or 0) in other_pids]
+        home_after = [p for p in home_all_after if int(p.get("pid") or 0) not in other_pids]
         d.eq("isolation: no runtime-home processes remain", [{"pid": p.get("pid"), "name": p.get("name"), "exe": p.get("exe")} for p in home_after], [])
         # every non-home process that existed before must still exist (we never touched system MySQL/Java/others)
         missing = []
@@ -2595,7 +2677,6 @@ def phase5_matrix_and_stop(d: Drill) -> dict:
         system_mysql = [p for p in after if "mysql" in str(p.get("name") or "").lower() and not _home_runtime_proc(p)]
         system_java = [p for p in after if "java" in str(p.get("name") or "").lower() and not _home_runtime_proc(p)]
         # tracked PIDs of other managed instances recorded before the drill must still be alive
-        other_pids = _tracked_other_pids(d.run_id)
         before_pids = {int(p.get("pid") or 0) for p in before}
         tracked_before = sorted(other_pids & before_pids)
         tracked_missing = [pid for pid in tracked_before if pid not in after_by_pid]
@@ -2615,6 +2696,7 @@ def phase5_matrix_and_stop(d: Drill) -> dict:
                 "after_process_count": len(after),
                 "home_runtime_processes_before": [p for p in before if _home_runtime_proc(p)],
                 "home_runtime_processes_after": home_after,
+                "other_managed_instance_processes_after": other_home_after,
                 "foreign_processes_missing_after": missing,
                 "other_managed_instance_tracked_pids_before": tracked_before,
                 "other_managed_instance_tracked_pids_missing": tracked_missing,
@@ -2717,7 +2799,7 @@ def finalize(d: Drill, args, exit_code: int) -> dict:
             d.note("collecting evidence into the repository (src/collect_evidence.py --run-id %s)" % d.run_id)
             rc1, out1, err1 = d.run_command(
                 "collect-evidence",
-                [py_exe(), "-X", "utf8", str(_REPO / "src" / "collect_evidence.py"), "--run-id", d.run_id],
+                [py_exe(), "-X", "utf8", "-m", "src.collect_evidence", "--run-id", d.run_id],
                 timeout=300, check_rc=None, log_name="collect",
             )
             # rollback_extra.csv lives in a subdirectory that collect_evidence does not walk: copy it explicitly
@@ -2732,7 +2814,7 @@ def finalize(d: Drill, args, exit_code: int) -> dict:
                 csv_sha = sha256_file(csv_dst)
             rc2, out2, err2 = d.run_command(
                 "collect-evidence-2",
-                [py_exe(), "-X", "utf8", str(_REPO / "src" / "collect_evidence.py"), "--run-id", d.run_id],
+                [py_exe(), "-X", "utf8", "-m", "src.collect_evidence", "--run-id", d.run_id],
                 timeout=300, check_rc=None, log_name="collect-2",
             )
             m07_dir = REPO_EVIDENCE / "M07"

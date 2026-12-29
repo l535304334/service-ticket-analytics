@@ -148,8 +148,8 @@ def rollback(to_version: int, *, actor: str, reason: str, run_id: str | None = N
             finally:
                 try:
                     cur.execute("SELECT RELEASE_LOCK(%s)", (IMPORT_LOCK,))
-                except Exception:
-                    pass
+                except Exception as exc:
+                    print(f"WARNING: RELEASE_LOCK failed after rollback: {exc}", file=sys.stderr)
     finally:
         conn.close()
     result = {

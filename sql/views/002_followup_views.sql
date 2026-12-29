@@ -155,7 +155,8 @@ SELECT
   l.from_version AS from_version,
   l.to_version AS to_version,
   l.snapshot_version AS snapshot_version,
-  CONCAT(l.action, ' v', COALESCE(CAST(l.from_version AS CHAR), '-'), ' -> v', l.to_version) AS action_text,
+  CASE WHEN l.from_version IS NULL THEN CONCAT(l.action, ' 初始发布 -> v', l.to_version)
+       ELSE CONCAT(l.action, ' v', l.from_version, ' -> v', l.to_version) END AS action_text,
   l.actor AS actor,
   l.reason AS reason,
   l.created_at_utc AS logged_at_utc,
