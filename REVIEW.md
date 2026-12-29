@@ -330,4 +330,4 @@ python -m src.collect_evidence --run-id review03 --restore-run restore01
 | `PASS 10 / FAIL 0 / BLOCKED 0 / NOT_RUN 0` | R2 UAT 最终结论（PASS/FAIL/BLOCKED/NOT_RUN 计数） | `docs/uat.md` §8.2 与本节 |
 
 - **回填规则**：R2 收尾已执行 `collect_evidence` 与 `make-manifest` 并按上表回填；全仓已无未回填的 R2 模板标记；R2 数字均来自实测证据。
-- **当前证据提示**：`evidence/M10/perf.json` 已为 `review03` 运行（中位约 605.7 / 27.9 / 79.4 ms，旧 12 列约 1766 / 1842 ms）；`evidence/M09/` 与 `evidence/M07/` 正由 R2 终轮覆盖，`evidence/M01/M02/M03/M05/M06/M08` 待 `collect_evidence` 重新采集；最终均以回填后的证据文件为准。
+- **最终证据状态**：R2 全部实测证据已完成采集并入仓（`evidence/M10/perf.json` 为 `review03` 实测中位 663.41 / 28.17 / 106.37 ms，旧 12 列基线 1876.4 / 1859.8 ms；`evidence/M09/`、`evidence/M07/`、`evidence/M01..M08` 均已汇总至 `evidence/INDEX.json` 共 201 文件，`SHA256SUMS.txt` 与 `evidence/manifest/manifest.json` 共 331 项一致）。

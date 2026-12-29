@@ -1,11 +1,11 @@
 {
   "schema": "service-ops-bi/sha256-manifest/v1",
-  "generated_at_utc": "2026-12-29T04:25:35Z",
+  "generated_at_utc": "2026-12-29T05:22:13Z",
   "generated_by": "scripts/make-manifest.ps1",
   "run_id": "review03",
   "algorithm": "SHA256",
   "file_count": 331,
-  "total_bytes": 24226949,
+  "total_bytes": 24227006,
   "excluded": [
     "SHA256SUMS.txt",
     "evidence/manifest/manifest.json",
@@ -1311,8 +1311,8 @@
     },
     {
       "path": "REVIEW.md",
-      "sha256": "8231c916fc8748cd678213b1a2c4e52e14fd5316460a2b1820f48aa48d39053e",
-      "bytes": 41531
+      "sha256": "bc165fd86eeb7b5299269d615136134b4962e6689aa7b3f30b50e32d540ffb58",
+      "bytes": 41588
     },
     {
       "path": "scripts/_common.ps1",
