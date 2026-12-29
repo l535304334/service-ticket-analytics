@@ -1,18 +1,18 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\status.ps1" -RunId m07 -Json
 rc: 0
-seconds: 2.66
+seconds: 2.35
 ----- STDOUT -----
 {
   "command": "status",
-  "generated_at_utc": "2026-12-28T12:45:57Z",
+  "generated_at_utc": "2026-12-29T03:44:43Z",
   "home": "<SERVICE_OPS_HOME>",
   "instances": [
     {
       "run_id": "m07",
       "role": "primary",
       "source_run_id": null,
-      "instance_uuid": "9fe14581-7476-41b8-968e-9e7fe0bccce3",
-      "mysql_server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
+      "instance_uuid": "9872dc18-6a00-4c4b-882b-2572f8d38102",
+      "mysql_server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
       "recorded_status": "running",
       "live_state": "running",
       "db_port": 13329,
@@ -21,12 +21,12 @@ seconds: 2.66
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase": {
@@ -41,7 +41,7 @@ seconds: 2.66
         "reachable": true,
         "version": "8.4.7",
         "port": 13329,
-        "server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
+        "server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
         "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
         "time_zone": "+00:00",
         "skip_name_resolve": 1,
@@ -55,9 +55,9 @@ seconds: 2.66
         "import_batches": 0
       },
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
-      "created_at_utc": "2026-12-28T12:42:42Z",
+      "created_at_utc": "2026-12-29T03:40:52Z",
       "versions": {
         "java": "25.0.5.1",
         "mysql": "8.4.7",

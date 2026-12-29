@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture late -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-import-late-v2.json"
 rc: 0
-seconds: 0.77
+seconds: 0.86
 ----- STDOUT -----
 import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
 {
@@ -14,7 +14,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 3,
-  "started_at_utc": "2026-12-28T12:46:33Z",
+  "started_at_utc": "2026-12-29T03:45:24Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -36,7 +36,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "status": "committed",
   "after_version": 2,
   "published": true,
-  "finished_at_utc": "2026-12-28T12:46:33Z",
+  "finished_at_utc": "2026-12-29T03:45:24Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
@@ -46,7 +46,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
     "ticket_count": 6,
     "event_count": 12
   },
-  "elapsed_ms": 105
+  "elapsed_ms": 100
 }
 
 ===== SUMMARY: import =====
@@ -76,7 +76,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "error_message": null,
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 105,
+  "elapsed_ms": 100,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-late-v2.json",
   "report_read_from_file": false
 }

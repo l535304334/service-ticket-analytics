@@ -1,0 +1,219 @@
+restore plan: -From review03 -> -To restore01; backup_id=20261229T031433Z; backup dir=<SERVICE_OPS_HOME>\backups\review03\20261229T031433Z; target ports db=13327 web=13001
+  backup verified: 14 files sha256 ok; manifest bef14f6a40c0...; source instance record present (ports checked only; DB/datadir NOT read)
+  source instance is NOT required to be online; only files under the backup package are read.
+[restore 1/9] initializing fresh MySQL datadir for restore01 ...
+  datadir initialized in 5.3s
+[restore 2/9] bootstrapping accounts (root@localhost empty password, temporary profile WITHOUT skip-name-resolve) ...
+  accounts provisioned (16 statements); root@127.0.0.1 SET_ANY_DEFINER grant: not granted
+[restore 3/9] shutting down bootstrap MySQL cleanly ...
+[restore 4/9] writing formal my.ini (skip-name-resolve) and launching MySQL on 127.0.0.1:13327 ...
+  MySQL ready in 2.2s (server pid 24320): VERSION=8.4.7, @@port=13327, @@server_uuid=26704ad7-0336-11f2-8083-644ed7084b60, datadir=<SERVICE_OPS_HOME>\instances\restore01\mysql\data\
+[restore 5/9] importing dumps into fresh instance (ops_dw, ops_report, mb_app) ...
+  importing ops_dw (27112457 bytes) ...
+    ops_dw imported in 4.6s as root
+  pre-granting SELECT on ops_dw tables to ops_view_owner before the ops_report dump (DEF-07) ...
+  pre-granted SELECT on 10/10 ops_dw tables to ops_view_owner in 0.09s
+  importing ops_report (37864 bytes) ...
+    ops_report imported in 0.2s as root
+  importing mb_app (5010754 bytes) ...
+    mb_app imported in 16.8s as root
+[restore 6/9] replaying captured account grants and verifying rows/views/definers/grants against the backup manifest ...
+  [PASS] dump_import_rc0
+  [PASS] view_owner_pregrant
+  [PASS] table_row_counts_and_views_match_manifest
+  [PASS] grant_replay
+  [PASS] service_account_grants_match_backup
+[restore 7/9] starting Metabase (same JAR, same MB_ENCRYPTION_SECRET_KEY, app DB mb_app on 127.0.0.1:13327, web 127.0.0.1:13001) ...
+  Metabase healthy in 42.6s (pid 8788, version v0.66.3.4)
+[restore 8/9] re-binding Metabase analytics datasource to restored MySQL port 13327 ...
+  rebind: ok (src/rebind_datasource.py)
+[restore 9/9] verifying Metabase state (admin role, datasource port, cards, dashboards, M02/M04 numbers) ...
+  verify: ok (src/verify_metabase.py)
+restore complete: restored (168.3s total; -From review03 -> -To restore01; db=13327 web=13001)
+  report: <SERVICE_OPS_HOME>\evidence\restore-restore01.json
+  sanitized repo copy: <REPO_ROOT>\evidence\restore-restore01.json
+
+===== RESULT (JSON) =====
+{
+  "command": "restore",
+  "ok": true,
+  "status": "restored",
+  "from_run_id": "review03",
+  "to_run_id": "restore01",
+  "role": "restore",
+  "source_run_id": "review03",
+  "backup_id": "20261229T031433Z",
+  "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review03\\20261229T031433Z",
+  "restore_seconds": 168.32,
+  "steps_seconds": {
+    "precheck_seconds": 0.77,
+    "initialize_datadir_seconds": 5.3,
+    "bootstrap_ready_seconds": 2.29,
+    "provision_accounts_seconds": 0.13,
+    "bootstrap_shutdown_seconds": 2.74,
+    "mysql_start_seconds": 2.17,
+    "import_seconds": 21.76,
+    "verify_database_seconds": 0.47,
+    "metabase_start_seconds": 42.77,
+    "rebind_seconds": 3.23,
+    "verify_metabase_seconds": 83.49,
+    "rebind_verify_seconds": 83.61,
+    "total_seconds": 168.32
+  },
+  "db_port": 13327,
+  "web_port": 13001,
+  "host": "127.0.0.1",
+  "instance_uuid": "10c81432-b3d9-4c8f-80d8-5aff92020e77",
+  "mysql_server_uuid": "26704ad7-0336-11f2-8083-644ed7084b60",
+  "source_mysql_server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
+  "versions": {
+    "java": "25.0.5.1",
+    "mysql": "8.4.7",
+    "metabase": "v0.66.3.4"
+  },
+  "pids": {
+    "mysqld": 24320,
+    "metabase": 8788,
+    "mysqld_launcher": 18132
+  },
+  "launch": {
+    "mysqld": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "mysqld",
+      "pid": 18132
+    },
+    "metabase": {
+      "creationflags": 520,
+      "creationflags_hex": "0x00000208",
+      "breakaway_from_job": false,
+      "fallback": true,
+      "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+      "tool": "metabase",
+      "pid": 8788
+    }
+  },
+  "metabase_url": "http://127.0.0.1:13001",
+  "row_totals": {
+    "ops_dw": 107018,
+    "ops_report": 0,
+    "mb_app": 6329
+  },
+  "table_counts": {
+    "ops_dw": 13,
+    "ops_report": 0,
+    "mb_app": 201
+  },
+  "view_counts": {
+    "ops_dw": 5,
+    "ops_report": 10,
+    "mb_app": 23
+  },
+  "metabase_admin_rebind": {
+    "status": "ok",
+    "mode": "src/rebind_datasource.py"
+  },
+  "metabase_verify": {
+    "status": "ok",
+    "mode": "src/verify_metabase.py"
+  },
+  "metabase_admin_role": "admin",
+  "cards": 59,
+  "dashboards": 3,
+  "metabase_verify_summary": {
+    "ok": true,
+    "mode": "full",
+    "total": 291,
+    "passed": 291,
+    "failed": 0,
+    "anchors": [],
+    "report_path": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json"
+  },
+  "datasource_port_after_rebind": 13327,
+  "source_instance_db_read": false,
+  "source_instance_datadir_read": false,
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\restore01\\instance.json",
+  "report": "<SERVICE_OPS_HOME>\\evidence\\restore-restore01.json",
+  "report_copy": "<REPO_ROOT>\\evidence\\restore-restore01.json",
+  "repo_evidence_requested": true,
+  "repo_evidence_written": true,
+  "warnings": [
+    "could not grant SET_ANY_DEFINER to root@127.0.0.1 during bootstrap; dump import will fall back to ops_migrate/mb_runtime accounts if root cannot set view DEFINERs"
+  ]
+}
+
+===== SUMMARY: restore =====
+{
+  "ok": true,
+  "from": "review03",
+  "to": "restore01",
+  "status": "restored",
+  "backup_id": "20261229T031433Z",
+  "restore_seconds": 168.32,
+  "steps_seconds": {
+    "precheck_seconds": 0.77,
+    "initialize_datadir_seconds": 5.3,
+    "bootstrap_ready_seconds": 2.29,
+    "provision_accounts_seconds": 0.13,
+    "bootstrap_shutdown_seconds": 2.74,
+    "mysql_start_seconds": 2.17,
+    "import_seconds": 21.76,
+    "verify_database_seconds": 0.47,
+    "metabase_start_seconds": 42.77,
+    "rebind_seconds": 3.23,
+    "verify_metabase_seconds": 83.49,
+    "rebind_verify_seconds": 83.61,
+    "total_seconds": 168.32
+  },
+  "db_port": 13327,
+  "web_port": 13001,
+  "host": "127.0.0.1",
+  "metabase_url": "http://127.0.0.1:13001",
+  "row_totals": {
+    "ops_dw": 107018,
+    "ops_report": 0,
+    "mb_app": 6329
+  },
+  "table_counts": {
+    "ops_dw": 13,
+    "ops_report": 0,
+    "mb_app": 201
+  },
+  "view_counts": {
+    "ops_dw": 5,
+    "ops_report": 10,
+    "mb_app": 23
+  },
+  "metabase_admin_rebind": {
+    "status": "ok",
+    "mode": "src/rebind_datasource.py"
+  },
+  "metabase_verify": {
+    "status": "ok",
+    "mode": "src/verify_metabase.py"
+  },
+  "admin_role": "admin",
+  "cards": 59,
+  "dashboards": 3,
+  "datasource_port_after_rebind": 13327,
+  "verify": {
+    "ok": true,
+    "mode": "full",
+    "total": 291,
+    "passed": 291,
+    "failed": 0,
+    "anchors": [],
+    "report_path": "<SERVICE_OPS_HOME>\\evidence\\verify-metabase-restore01.json"
+  },
+  "source_instance_db_read": false,
+  "report": "<SERVICE_OPS_HOME>\\evidence\\restore-restore01.json",
+  "report_copy": "<REPO_ROOT>\\evidence\\restore-restore01.json",
+  "repo_evidence_requested": true,
+  "repo_evidence_written": true,
+  "warnings": [
+    "could not grant SET_ANY_DEFINER to root@127.0.0.1 during bootstrap; dump import will fall back to ops_migrate/mb_runtime accounts if root cannot set view DEFINERs"
+  ]
+}

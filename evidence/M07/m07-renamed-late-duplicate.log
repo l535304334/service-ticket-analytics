@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture late -CsvPath "<SERVICE_OPS_HOME>\downloads\renamed-m07\late\events-late-renamed.csv" -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-renamed-late-duplicate.json"
 rc: 0
-seconds: 1.19
+seconds: 3.68
 ----- STDOUT -----
 import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=external
 external CSV: <SERVICE_OPS_HOME>\downloads\renamed-m07\late\events-late-renamed.csv (sha256=eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529); source=file, fixture_name is a label only
@@ -15,7 +15,7 @@ external CSV: <SERVICE_OPS_HOME>\downloads\renamed-m07\late\events-late-renamed.
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 6,
-  "started_at_utc": "2026-12-28T12:48:47Z",
+  "started_at_utc": "2026-12-29T03:48:42Z",
   "before_version": 3,
   "outcome": "duplicate",
   "input_rows": 1,
@@ -27,9 +27,9 @@ external CSV: <SERVICE_OPS_HOME>\downloads\renamed-m07\late\events-late-renamed.
   "error_message": "all rows are duplicates of committed events; no new version published",
   "status": "duplicate",
   "after_version": 3,
-  "finished_at_utc": "2026-12-28T12:48:47Z",
+  "finished_at_utc": "2026-12-29T03:48:42Z",
   "published": false,
-  "elapsed_ms": 433
+  "elapsed_ms": 1339
 }
 
 ===== SUMMARY: import =====
@@ -59,7 +59,7 @@ external CSV: <SERVICE_OPS_HOME>\downloads\renamed-m07\late\events-late-renamed.
   "error_message": "all rows are duplicates of committed events; no new version published",
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 433,
+  "elapsed_ms": 1339,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.json",
   "report_read_from_file": false
 }

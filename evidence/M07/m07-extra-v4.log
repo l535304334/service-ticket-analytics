@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture extra -CsvPath "<SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv" -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-extra-v4.json"
 rc: 0
-seconds: 0.95
+seconds: 0.79
 ----- STDOUT -----
 import: run_id=m07 fixture=extra db_port=13329 crash_stage=none csv_mode=external
 external CSV: <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv (sha256=507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9); source=file, fixture_name is a label only
@@ -15,7 +15,7 @@ external CSV: <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv (sha256=5
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 9,
-  "started_at_utc": "2026-12-28T12:49:47Z",
+  "started_at_utc": "2026-12-29T03:50:06Z",
   "before_version": 1,
   "outcome": "committed",
   "input_rows": 1,
@@ -37,7 +37,7 @@ external CSV: <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv (sha256=5
   "status": "committed",
   "after_version": 4,
   "published": true,
-  "finished_at_utc": "2026-12-28T12:49:47Z",
+  "finished_at_utc": "2026-12-29T03:50:06Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 1,
@@ -47,7 +47,7 @@ external CSV: <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv (sha256=5
     "ticket_count": 7,
     "event_count": 12
   },
-  "elapsed_ms": 145
+  "elapsed_ms": 94
 }
 
 ===== SUMMARY: import =====
@@ -77,7 +77,7 @@ external CSV: <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv (sha256=5
   "error_message": null,
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 145,
+  "elapsed_ms": 94,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.json",
   "report_read_from_file": false
 }

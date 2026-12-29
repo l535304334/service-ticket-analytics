@@ -1,6 +1,6 @@
 # Requirements hash-verified install (RISK-01 / DEF-02)
-# Captured (UTC): 2026-12-28T13:32:19Z
-# Command: python -m pip install --require-hashes --no-deps --index-url https://pypi.org/simple --target <SERVICE_OPS_HOME>/tmp/hashcheck -r config/requirements.txt
+# Captured (UTC): 2026-12-29T03:55:08Z
+# Command: python -m pip install --require-hashes --no-deps --index-url https://pypi.org/simple --target <SERVICE_OPS_HOME>/tmp/hashcheck-r2 -r config/requirements.txt
 # (pip global index-url is a mirror without the pinned versions; PyPI used explicitly to verify hashes)
 # Exit code: 0
 
@@ -18,4 +18,3 @@ Successfully installed PyMySQL-1.2.4 cffi-2.1.1 cryptography-46.0.3 pycparser-3.
 
 [notice] A new release of pip is available: 25.1.1 -> 26.3.1
 [notice] To update, run: python.exe -m pip install --upgrade pip
-

@@ -15,7 +15,7 @@
       "crash_stage": "before_commit",
       "recovered_stale_batches": [],
       "batch_id": 4,
-      "started_at_utc": "2026-12-28T12:46:51Z",
+      "started_at_utc": "2026-12-29T03:45:45Z",
       "before_version": 2,
       "outcome": "interrupted",
       "input_rows": 29826,
@@ -41,34 +41,60 @@
       "after_version": null,
       "hold_seconds": 20.0,
       "message": "candidate version written but uncommitted; pointer not switched; process will exit",
-      "elapsed_ms": 13191
+      "elapsed_ms": 23039
     },
     "rc": 3,
-    "seconds": 33.82,
+    "seconds": 43.7,
     "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-before-commit-big.log",
-    "out": "import: run_id=m07 fixture=big db_port=13329 crash_stage=before_commit csv_mode=official\nCRASH_STAGE=before_commit batch_id=4 candidate_version=v3 holding uncommitted for 20.0s (old pointer v2); exit without commit\n\n===== SUMMARY: import =====\n{\n  \"run_id\": \"m07\",\n  \"fixture\": \"big\",\n  \"file\": \"events.csv\",\n  \"file_sha256\": \"aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859\",\n  \"csv_mode\": \"official\",\n  \"fixture_label_only\": false,\n  \"official_fixture_sha256_match\": null,\n  \"actor\": \"service-ops-bi-import\",\n  \"db_port\": 13329,\n  \"outcome\": \"interrupted\",\n  \"status\": \"started\",\n  \"batch_id\": 4,\n  \"published\": null,\n  \"before_version\": 2,\n  \"after_version\": null,\n  \"candidate_version\": 3,\n  \"input_rows\": 29826,\n  \"new_rows\": 29814,\n  \"duplicate_rows\": 12,\n  \"rejected_rows\": 0,\n  \"blocked_rows\": 0,\n  \"error_code\": null,\n  \"error_message\": null,\n  \"interrupt_stage\": \"before_commit\",\n  \"reject_rows_count\": 0,\n  \"elapsed_ms\": 13191,\n  \"report\": \"<SERVICE_OPS_HOME>\\\\evidence\\\\m07-import-crash-before-commit.json\",\n  \"report_read_from_file\": true\n}\nNOTE: injected interruption at stage 'before_commit' (exit code 3); nothing was published; rerun the same fixture to publish exactly once.\n"
+    "out": "import: run_id=m07 fixture=big db_port=13329 crash_stage=before_commit csv_mode=official\nCRASH_STAGE=before_commit batch_id=4 candidate_version=v3 holding uncommitted for 20.0s (old pointer v2); exit without commit\n\n===== SUMMARY: import =====\n{\n  \"run_id\": \"m07\",\n  \"fixture\": \"big\",\n  \"file\": \"events.csv\",\n  \"file_sha256\": \"aeed786331eee348b36137827689d1fca8dfb36650239ae4d3cc7c02296d2859\",\n  \"csv_mode\": \"official\",\n  \"fixture_label_only\": false,\n  \"official_fixture_sha256_match\": null,\n  \"actor\": \"service-ops-bi-import\",\n  \"db_port\": 13329,\n  \"outcome\": \"interrupted\",\n  \"status\": \"started\",\n  \"batch_id\": 4,\n  \"published\": null,\n  \"before_version\": 2,\n  \"after_version\": null,\n  \"candidate_version\": 3,\n  \"input_rows\": 29826,\n  \"new_rows\": 29814,\n  \"duplicate_rows\": 12,\n  \"rejected_rows\": 0,\n  \"blocked_rows\": 0,\n  \"error_code\": null,\n  \"error_message\": null,\n  \"interrupt_stage\": \"before_commit\",\n  \"reject_rows_count\": 0,\n  \"elapsed_ms\": 23039,\n  \"report\": \"<SERVICE_OPS_HOME>\\\\evidence\\\\m07-import-crash-before-commit.json\",\n  \"report_read_from_file\": true\n}\nNOTE: injected interruption at stage 'before_commit' (exit code 3); nothing was published; rerun the same fixture to publish exactly once.\n"
   },
   "backup_refusal": {
     "label": "before_commit",
     "rc": 1,
-    "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:51.282456\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.",
+    "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:45:45.314194\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.",
     "response": {
       "command": "backup",
       "ok": false,
-      "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:51.282456\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
+      "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:45:45.314194\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
     },
-    "stderr_tail": "ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:51.282456\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.\r\n",
+    "stderr_tail": "ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 4, \"fixture_name\": \"big\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:45:45.314194\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.\r\n",
     "backup_dirs_before": [],
     "backup_dirs_after": [],
     "metabase_health_before": {
       "ok": true,
+      "attempts": 1,
+      "timeout": 5.0,
+      "delay": 1.5,
+      "elapsed_seconds": 0.024,
       "status": 200,
-      "body": "{\"status\":\"ok\"}"
+      "body": "{\"status\":\"ok\"}",
+      "history": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "seconds": 0.024
+        }
+      ]
     },
     "metabase_health_after": {
       "ok": true,
+      "attempts": 1,
+      "timeout": 5.0,
+      "delay": 1.5,
+      "elapsed_seconds": 0.003,
       "status": 200,
-      "body": "{\"status\":\"ok\"}"
+      "body": "{\"status\":\"ok\"}",
+      "history": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "seconds": 0.003
+        }
+      ]
     },
     "instance_status_after": "running"
   },
@@ -128,7 +154,7 @@
       }
     ],
     "batch_id": 5,
-    "started_at_utc": "2026-12-28T12:47:31Z",
+    "started_at_utc": "2026-12-29T03:46:35Z",
     "before_version": 2,
     "outcome": "committed",
     "input_rows": 29826,
@@ -151,7 +177,7 @@
     "status": "committed",
     "after_version": 3,
     "published": true,
-    "finished_at_utc": "2026-12-28T12:47:32Z",
+    "finished_at_utc": "2026-12-29T03:46:36Z",
     "publish": {
       "action": "PUBLISH",
       "from_version": 2,
@@ -161,7 +187,7 @@
       "ticket_count": 10507,
       "event_count": 29826
     },
-    "elapsed_ms": 12113
+    "elapsed_ms": 19475
   },
   "state_after_recovery": {
     "published_version": 3,
@@ -183,8 +209,8 @@
         "after_version": null,
         "error_code": "INTERRUPTED_BEFORE_COMMIT",
         "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-        "started_at_utc": "2026-12-28 12:46:06.447197",
-        "finished_at_utc": "2026-12-28 12:46:13.323065"
+        "started_at_utc": "2026-12-29 03:44:53.454887",
+        "finished_at_utc": "2026-12-29 03:45:00.509960"
       },
       {
         "batch_id": 2,
@@ -203,8 +229,8 @@
         "after_version": 1,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:13.338063",
-        "finished_at_utc": "2026-12-28 12:46:13.344293"
+        "started_at_utc": "2026-12-29 03:45:00.519925",
+        "finished_at_utc": "2026-12-29 03:45:00.524706"
       },
       {
         "batch_id": 3,
@@ -223,8 +249,8 @@
         "after_version": 2,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:33.616475",
-        "finished_at_utc": "2026-12-28 12:46:33.620108"
+        "started_at_utc": "2026-12-29 03:45:24.277259",
+        "finished_at_utc": "2026-12-29 03:45:24.282858"
       },
       {
         "batch_id": 4,
@@ -243,8 +269,8 @@
         "after_version": null,
         "error_code": "INTERRUPTED_BEFORE_COMMIT",
         "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-        "started_at_utc": "2026-12-28 12:46:51.282456",
-        "finished_at_utc": "2026-12-28 12:47:31.531953"
+        "started_at_utc": "2026-12-29 03:45:45.314194",
+        "finished_at_utc": "2026-12-29 03:46:35.546620"
       },
       {
         "batch_id": 5,
@@ -263,8 +289,8 @@
         "after_version": 3,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:47:31.559141",
-        "finished_at_utc": "2026-12-28 12:47:32.756449"
+        "started_at_utc": "2026-12-29 03:46:35.554498",
+        "finished_at_utc": "2026-12-29 03:46:36.728065"
       }
     ],
     "snapshot_versions": [
@@ -276,8 +302,8 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "superseded",
-        "created_at_utc": "2026-12-28 12:46:13.344293",
-        "superseded_at_utc": "2026-12-28 12:46:33.620108"
+        "created_at_utc": "2026-12-29 03:45:00.524706",
+        "superseded_at_utc": "2026-12-29 03:45:24.282858"
       },
       {
         "snapshot_version": 2,
@@ -287,8 +313,8 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "superseded",
-        "created_at_utc": "2026-12-28 12:46:33.620108",
-        "superseded_at_utc": "2026-12-28 12:47:32.756449"
+        "created_at_utc": "2026-12-29 03:45:24.282858",
+        "superseded_at_utc": "2026-12-29 03:46:36.728065"
       },
       {
         "snapshot_version": 3,
@@ -298,7 +324,7 @@
         "ticket_count": 10507,
         "week_count": 9,
         "status": "published",
-        "created_at_utc": "2026-12-28 12:47:32.756449",
+        "created_at_utc": "2026-12-29 03:46:36.728065",
         "superseded_at_utc": null
       }
     ],
@@ -312,7 +338,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #2 (golden)",
         "batch_id": 2,
-        "created_at_utc": "2026-12-28 12:46:13.344293"
+        "created_at_utc": "2026-12-29 03:45:00.524706"
       },
       {
         "log_id": 2,
@@ -323,7 +349,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #3 (late)",
         "batch_id": 3,
-        "created_at_utc": "2026-12-28 12:46:33.620108"
+        "created_at_utc": "2026-12-29 03:45:24.282858"
       },
       {
         "log_id": 4,
@@ -334,7 +360,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #5 (big)",
         "batch_id": 5,
-        "created_at_utc": "2026-12-28 12:47:32.756449"
+        "created_at_utc": "2026-12-29 03:46:36.728065"
       }
     ],
     "ticket_event_count": 29826,
@@ -622,12 +648,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase_ok": true,
@@ -644,7 +670,7 @@
       "mb_app_tables": 224,
       "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"

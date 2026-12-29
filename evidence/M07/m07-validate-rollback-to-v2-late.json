@@ -2,7 +2,7 @@
   "run_id": "m07",
   "db_port": 13329,
   "fixture": "late",
-  "checked_at_utc": "2026-12-28 12:49:12",
+  "checked_at_utc": "2026-12-29 03:49:25",
   "expected_path": "<REPO_ROOT>\\fixtures\\late\\expected.json",
   "expected_fixture": "late",
   "total": 488,

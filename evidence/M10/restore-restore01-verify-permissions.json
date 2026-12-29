@@ -1,7 +1,7 @@
 {
   "run_id": "restore01",
   "db_port": 13327,
-  "checked_at_utc": "2026-12-28 12:55:30",
+  "checked_at_utc": "2026-12-29 03:21:31",
   "total": 126,
   "failures": 0,
   "passed": true,

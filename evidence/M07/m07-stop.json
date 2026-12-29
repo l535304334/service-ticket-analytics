@@ -8,7 +8,7 @@
     "groups_failed": 0,
     "passed": true,
     "report": "<SERVICE_OPS_HOME>\\evidence\\qa\\fixture-matrix.json",
-    "report_sha256": "3cd8a5267304cf169f5d595c8cda96624ad82b998e4ff4044dddcd6fc6a19b2f"
+    "report_sha256": "5151232c309c1a550daab9851859c1293a67bf6daf00471212b5dff37a79171d"
   },
   "stop": {
     "command": "stop",
@@ -18,7 +18,7 @@
     "db_port": 13329,
     "web_port": 13003,
     "metabase": {
-      "pid": 25160,
+      "pid": 18408,
       "web_port": 13003,
       "already_stopped": false,
       "graceful_supported": false,
@@ -32,23 +32,23 @@
       "listeners_after": [],
       "ownership": {
         "owned": true,
-        "pid": 25160,
+        "pid": 18408,
         "cmdline": "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java -jar <SERVICE_OPS_HOME>\\metabase\\metabase.jar",
         "reason": null
       },
       "graceful_attempt": {
         "rc": 1,
         "stdout": "",
-        "stderr": "ERROR: The process with PID 25160 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
+        "stderr": "ERROR: The process with PID 18408 could not be terminated.\r\nReason: This process can only be terminated forcefully (with /F option)."
       },
       "force": {
         "rc": 0,
-        "stdout": "SUCCESS: The process with PID 25160 has been terminated.",
+        "stdout": "SUCCESS: The process with PID 18408 has been terminated.",
         "stderr": ""
       }
     },
     "mysqld": {
-      "pid": 18276,
+      "pid": 26652,
       "port": 13329,
       "already_stopped": false,
       "method": "mysqladmin_shutdown",
@@ -67,7 +67,7 @@
       "listeners_after": [],
       "ownership": {
         "owned": true,
-        "pid": 18276,
+        "pid": 26652,
         "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\my.ini",
         "reason": null
       },
@@ -125,7 +125,7 @@
       "recorded": {
         "mysqld": null,
         "metabase": null,
-        "mysqld_launcher": 26652
+        "mysqld_launcher": 3996
       }
     },
     "metabase_ok": null,
@@ -142,8 +142,8 @@
     "mb_app_tables": null,
     "schema_migrations": null,
     "metabase_stopped_for_backup": false,
-    "started_at_utc": "2026-12-28T12:45:53Z",
-    "stopped_at_utc": "2026-12-28T12:51:04Z",
+    "started_at_utc": "2026-12-29T03:44:39Z",
+    "stopped_at_utc": "2026-12-29T03:51:36Z",
     "last_backup": null,
     "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
   },
@@ -160,6 +160,7 @@
     "after_process_count": 0,
     "home_runtime_processes_before": [],
     "home_runtime_processes_after": [],
+    "other_managed_instance_processes_after": [],
     "foreign_processes_missing_after": [],
     "other_managed_instance_tracked_pids_before": [],
     "other_managed_instance_tracked_pids_missing": [],

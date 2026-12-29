@@ -6,16 +6,16 @@
   "web_port": 13003,
   "ok": true,
   "exit_code": 0,
-  "started_at_utc": "2026-12-28T12:42:32Z",
-  "finished_at_utc": "2026-12-28T12:51:10Z",
-  "total_seconds": 518.26,
+  "started_at_utc": "2026-12-29T03:40:40Z",
+  "finished_at_utc": "2026-12-29T03:51:43Z",
+  "total_seconds": 662.17,
   "phase_seconds": {
-    "phase0_bootstrap": 213.1,
-    "phase1_interrupt_started": 27.17,
-    "phase2_late": 17.66,
-    "phase3_before_commit": 112.89,
-    "phase4_rollback_and_extra": 68.77,
-    "phase5_matrix_and_stop": 78.69
+    "phase0_bootstrap": 251.87,
+    "phase1_interrupt_started": 30.74,
+    "phase2_late": 21.09,
+    "phase3_before_commit": 166.84,
+    "phase4_rollback_and_extra": 99.23,
+    "phase5_matrix_and_stop": 92.39
   },
   "error": null,
   "traceback": null,
@@ -28,62 +28,62 @@
   "checkpoints": [
     {
       "name": "phase1_after_crash_started",
-      "captured_at_utc": "2026-12-28T12:46:06Z",
+      "captured_at_utc": "2026-12-29T03:44:53Z",
       "published_version": null
     },
     {
       "name": "phase1_after_golden",
-      "captured_at_utc": "2026-12-28T12:46:13Z",
+      "captured_at_utc": "2026-12-29T03:45:00Z",
       "published_version": 1
     },
     {
       "name": "phase2_late",
-      "captured_at_utc": "2026-12-28T12:46:33Z",
+      "captured_at_utc": "2026-12-29T03:45:24Z",
       "published_version": 2
     },
     {
       "name": "phase3_during_hold",
-      "captured_at_utc": "2026-12-28T12:47:06Z",
+      "captured_at_utc": "2026-12-29T03:46:10Z",
       "published_version": 2
     },
     {
       "name": "phase3_after_crash",
-      "captured_at_utc": "2026-12-28T12:47:24Z",
+      "captured_at_utc": "2026-12-29T03:46:28Z",
       "published_version": 2
     },
     {
       "name": "phase3_after_big",
-      "captured_at_utc": "2026-12-28T12:47:43Z",
+      "captured_at_utc": "2026-12-29T03:46:55Z",
       "published_version": 3
     },
     {
       "name": "phase4_renamed_late_duplicate",
-      "captured_at_utc": "2026-12-28T12:48:47Z",
+      "captured_at_utc": "2026-12-29T03:48:43Z",
       "published_version": 3
     },
     {
       "name": "phase4_conflict_rejected",
-      "captured_at_utc": "2026-12-28T12:48:55Z",
+      "captured_at_utc": "2026-12-29T03:48:56Z",
       "published_version": 3
     },
     {
       "name": "phase4_late_again_duplicate",
-      "captured_at_utc": "2026-12-28T12:49:03Z",
+      "captured_at_utc": "2026-12-29T03:49:09Z",
       "published_version": 3
     },
     {
       "name": "phase4_rollback_to_v2",
-      "captured_at_utc": "2026-12-28T12:49:08Z",
+      "captured_at_utc": "2026-12-29T03:49:20Z",
       "published_version": 2
     },
     {
       "name": "phase4_rollback_to_v1",
-      "captured_at_utc": "2026-12-28T12:49:27Z",
+      "captured_at_utc": "2026-12-29T03:49:42Z",
       "published_version": 1
     },
     {
       "name": "phase4_v4_extra",
-      "captured_at_utc": "2026-12-28T12:49:47Z",
+      "captured_at_utc": "2026-12-29T03:50:06Z",
       "published_version": 4
     }
   ],
@@ -92,7 +92,7 @@
       "name": "preflight",
       "phase": "phase0_bootstrap",
       "rc": 0,
-      "seconds": 7.79,
+      "seconds": 9.54,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-preflight.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -116,7 +116,7 @@
       "name": "start",
       "phase": "phase0_bootstrap",
       "rc": 0,
-      "seconds": 193.23,
+      "seconds": 229.54,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-start.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -142,7 +142,7 @@
       "name": "status-after-start",
       "phase": "phase0_bootstrap",
       "rc": 0,
-      "seconds": 2.66,
+      "seconds": 2.35,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-start.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -161,7 +161,7 @@
       "name": "setup-metabase",
       "phase": "phase0_bootstrap",
       "rc": 0,
-      "seconds": 8.18,
+      "seconds": 9.22,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-setup-metabase.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -185,7 +185,7 @@
       "name": "crash-started-golden",
       "phase": "phase1_interrupt_started",
       "rc": 3,
-      "seconds": 0.76,
+      "seconds": 0.72,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-started-golden.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -209,7 +209,7 @@
       "name": "status-after-crash-started",
       "phase": "phase1_interrupt_started",
       "rc": 0,
-      "seconds": 2.62,
+      "seconds": 2.63,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-crash-started.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -228,7 +228,7 @@
       "name": "backup-refused-started",
       "phase": "phase1_interrupt_started",
       "rc": 1,
-      "seconds": 2.06,
+      "seconds": 1.97,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-backup-refused-started.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -247,7 +247,7 @@
       "name": "golden-v1",
       "phase": "phase1_interrupt_started",
       "rc": 0,
-      "seconds": 0.79,
+      "seconds": 0.77,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-golden-v1.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -269,7 +269,7 @@
       "name": "status-after-golden-v1",
       "phase": "phase1_interrupt_started",
       "rc": 0,
-      "seconds": 2.62,
+      "seconds": 2.54,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-golden-v1.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -288,7 +288,7 @@
       "name": "validate-golden",
       "phase": "phase1_interrupt_started",
       "rc": 0,
-      "seconds": 0.21,
+      "seconds": 0.2,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-golden.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -310,7 +310,7 @@
       "name": "verify-golden",
       "phase": "phase1_interrupt_started",
       "rc": 0,
-      "seconds": 15.05,
+      "seconds": 18.31,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-golden.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -334,7 +334,7 @@
       "name": "late-v2",
       "phase": "phase2_late",
       "rc": 0,
-      "seconds": 0.77,
+      "seconds": 0.86,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-late-v2.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -356,7 +356,7 @@
       "name": "status-after-late-v2",
       "phase": "phase2_late",
       "rc": 0,
-      "seconds": 2.64,
+      "seconds": 2.4,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-late-v2.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -397,7 +397,7 @@
       "name": "verify-late",
       "phase": "phase2_late",
       "rc": 0,
-      "seconds": 12.44,
+      "seconds": 15.75,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-late.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -421,7 +421,7 @@
       "name": "crash-before-commit-big",
       "phase": "phase3_before_commit",
       "rc": 3,
-      "seconds": 33.82,
+      "seconds": 43.7,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-crash-before-commit-big.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -447,7 +447,7 @@
       "name": "status-during-hold",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 2.7,
+      "seconds": 2.61,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-during-hold.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -466,7 +466,7 @@
       "name": "status-after-crash-before-commit",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 2.71,
+      "seconds": 2.43,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-crash-before-commit.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -485,7 +485,7 @@
       "name": "backup-refused-before_commit",
       "phase": "phase3_before_commit",
       "rc": 1,
-      "seconds": 2.1,
+      "seconds": 2.08,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-backup-refused-before_commit.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -504,7 +504,7 @@
       "name": "big-v3",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 12.79,
+      "seconds": 20.15,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-big-v3.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -526,7 +526,7 @@
       "name": "status-after-big-v3",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 2.86,
+      "seconds": 2.53,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-big-v3.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -545,7 +545,7 @@
       "name": "validate-big",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 1.56,
+      "seconds": 2.14,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-big.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -567,7 +567,7 @@
       "name": "verify-big",
       "phase": "phase3_before_commit",
       "rc": 0,
-      "seconds": 52.34,
+      "seconds": 87.88,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-big.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -591,7 +591,7 @@
       "name": "renamed-late-duplicate",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.19,
+      "seconds": 3.68,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-renamed-late-duplicate.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -615,7 +615,7 @@
       "name": "validate-renamed-late-big",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.63,
+      "seconds": 3.07,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-renamed-late-big.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -637,7 +637,7 @@
       "name": "conflict-rejected",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.18,
+      "seconds": 1.58,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -659,7 +659,7 @@
       "name": "validate-conflict-big",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.6,
+      "seconds": 2.93,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-conflict-big.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -681,7 +681,7 @@
       "name": "late-again-duplicate",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.11,
+      "seconds": 1.49,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -703,7 +703,7 @@
       "name": "validate-late-again-big",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.56,
+      "seconds": 3.17,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-late-again-big.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -725,7 +725,7 @@
       "name": "rollback-3to2",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 0.9,
+      "seconds": 1.01,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -752,7 +752,7 @@
       "name": "status-after-rollback-to-v2",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 2.73,
+      "seconds": 2.76,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-rollback-to-v2.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -771,7 +771,7 @@
       "name": "validate-rollback-to-v2-late",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 0.89,
+      "seconds": 1.23,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-rollback-to-v2-late.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -793,7 +793,7 @@
       "name": "verify-rollback-to-v2-late",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 12.51,
+      "seconds": 15.68,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-rollback-to-v2-late.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -817,7 +817,7 @@
       "name": "rollback-2to1",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 1.0,
+      "seconds": 0.93,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -844,7 +844,7 @@
       "name": "status-after-rollback-to-v1",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 2.89,
+      "seconds": 2.52,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-rollback-to-v1.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -863,7 +863,7 @@
       "name": "validate-rollback-to-v1-golden",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 0.86,
+      "seconds": 1.08,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-validate-rollback-to-v1-golden.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -885,7 +885,7 @@
       "name": "verify-rollback-to-v1-golden",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 12.81,
+      "seconds": 15.05,
       "log": "<SERVICE_OPS_HOME>\\logs\\qa-m07\\m07-verify-rollback-to-v1-golden.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -909,7 +909,7 @@
       "name": "extra-v4",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 0.95,
+      "seconds": 0.79,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-extra-v4.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -933,7 +933,7 @@
       "name": "status-after-v4-extra",
       "phase": "phase4_rollback_and_extra",
       "rc": 0,
-      "seconds": 2.86,
+      "seconds": 2.5,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-v4-extra.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -952,7 +952,7 @@
       "name": "matrix",
       "phase": "phase5_matrix_and_stop",
       "rc": 0,
-      "seconds": 63.42,
+      "seconds": 77.57,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-matrix.log",
       "argv": [
         "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
@@ -972,7 +972,7 @@
       "name": "stop",
       "phase": "phase5_matrix_and_stop",
       "rc": 0,
-      "seconds": 9.0,
+      "seconds": 8.42,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-stop.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -991,7 +991,7 @@
       "name": "status-after-stop",
       "phase": "phase5_matrix_and_stop",
       "rc": 0,
-      "seconds": 1.11,
+      "seconds": 1.13,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-status-after-stop.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -1010,7 +1010,7 @@
       "name": "stop-again",
       "phase": "phase5_matrix_and_stop",
       "rc": 0,
-      "seconds": 1.54,
+      "seconds": 1.61,
       "log": "<SERVICE_OPS_HOME>\\evidence\\m07-stop-again.log",
       "argv": [
         "C:\\Program Files\\PowerShell\\7\\pwsh.EXE",
@@ -1022,6 +1022,40 @@
         "-RunId",
         "m07",
         "-Json"
+      ],
+      "background": null
+    },
+    {
+      "name": "collect-evidence",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 2.67,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-collect.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "src.collect_evidence",
+        "--run-id",
+        "m07"
+      ],
+      "background": null
+    },
+    {
+      "name": "collect-evidence-2",
+      "phase": "phase5_matrix_and_stop",
+      "rc": 0,
+      "seconds": 2.03,
+      "log": "<SERVICE_OPS_HOME>\\evidence\\m07-collect-2.log",
+      "argv": [
+        "<USERPROFILE>\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "src.collect_evidence",
+        "--run-id",
+        "m07"
       ],
       "background": null
     }
@@ -1081,32 +1115,32 @@
     "preflight": {
       "file": "m07-preflight.json",
       "path": "<SERVICE_OPS_HOME>\\evidence\\m07-preflight.json",
-      "bytes": 25324,
-      "sha256": "b16d8509df52037763ded79a61e662f11ed9aa5af688cf7783be57ecc773d26f"
+      "bytes": 26158,
+      "sha256": "623b1ee4b7c8bd41c68e4145c2eccf0bc363ef2546fac985770f67148804076e"
     },
     "interrupt_started": {
       "file": "m07-interrupt-started.json",
       "path": "<SERVICE_OPS_HOME>\\evidence\\m07-interrupt-started.json",
-      "bytes": 19015,
-      "sha256": "4525a260817de37220dc8bac1cb339054ca1164830d25bef886c051f580b5217"
+      "bytes": 19849,
+      "sha256": "ec787ee6fa5415761728d9221e369e2d0b442195816019c7a0128a5153f2c289"
     },
     "hold_observation": {
       "file": "m07-hold-observation.json",
       "path": "<SERVICE_OPS_HOME>\\evidence\\m07-hold-observation.json",
-      "bytes": 21605,
-      "sha256": "2d16551937fdee2352431ad9ab9e648698829aed011725dcdb6325534357acdf"
+      "bytes": 22010,
+      "sha256": "125ddb4ce6a422d47eb4aad53fd33492beded2251a35895b2f953e2ed334cf0b"
     },
     "rollback": {
       "file": "m07-rollback.json",
       "path": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback.json",
-      "bytes": 128284,
-      "sha256": "c68adc84429675960fd0e89ee103b78501884e08f7cff94b00350c870dc2b785"
+      "bytes": 128281,
+      "sha256": "0ad258be2f2f0c1b4b6778fab4180e0cd5e5b6b29f2588e226d25c599640e71d"
     },
     "snapshot_log": {
       "file": "m07-snapshot-log.json",
       "path": "<SERVICE_OPS_HOME>\\evidence\\m07-snapshot-log.json",
       "bytes": 7721,
-      "sha256": "b6e64f4515f7982538316f7bfb0ef875c3b2422ac46eb8611660ef7dd308a6f9"
+      "sha256": "91d4863eede6bd9d6eff7edae650e8572a91649c3149f204e5ac105f08900436"
     }
   },
   "evidence_dir": "<SERVICE_OPS_HOME>\\evidence",
@@ -1127,7 +1161,361 @@
     "summary": "<SERVICE_OPS_HOME>\\evidence\\m07-summary.json"
   },
   "repo_collection": {
-    "state": "skipped"
+    "state": "collected",
+    "run_id": "m07",
+    "collect_rc": 0,
+    "collect2_rc": 0,
+    "repo_evidence_dir": "evidence/M07",
+    "extra_csv_copied": true,
+    "extra_csv_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
+    "repo_m07_files": [
+      {
+        "file": "m07-backup-refused-before_commit.log",
+        "bytes": 865,
+        "sha256": "59f00703147b30db5c72500b26a0b7ef0c01f7c0bce7d8526d21839a9f5fa50f"
+      },
+      {
+        "file": "m07-backup-refused-started.log",
+        "bytes": 871,
+        "sha256": "45313ffc69916ce10cd1bf571fae23ca20ab62b7875e02625a19dbee1bfae7f6"
+      },
+      {
+        "file": "m07-big-v3.log",
+        "bytes": 2861,
+        "sha256": "ee0b8f066eec178cf929014318926e4ebff347b71e9eb5bdff0e45cc1baea335"
+      },
+      {
+        "file": "m07-collect.log",
+        "bytes": 17934,
+        "sha256": "a3457550ba571fa1e6880f759e7803231c5b13aec007083fbc0e9bd767d8947e"
+      },
+      {
+        "file": "m07-conflict-rejected.json",
+        "bytes": 1787,
+        "sha256": "6b88b57491ce54ce6e14d9e8e45032a14f443a2d6815dce07a8d4fb4a42f9f36"
+      },
+      {
+        "file": "m07-conflict-rejected.log",
+        "bytes": 3605,
+        "sha256": "890bde2017adf50990b82af716c483afc835954c92c0a6b6d87ee51f3fde2e76"
+      },
+      {
+        "file": "m07-crash-before-commit-big.log",
+        "bytes": 1245,
+        "sha256": "c1a6c9e9985b362c7a176484795b727d5b3563040b7597a1a2bc0c0cd62144e0"
+      },
+      {
+        "file": "m07-crash-started-golden.log",
+        "bytes": 1502,
+        "sha256": "8f0ac291d9d2461eb7564cb7873a5c7db42bc5a34f0f792a8f1fa9e9181ec539"
+      },
+      {
+        "file": "m07-extra-v4.json",
+        "bytes": 1223,
+        "sha256": "bd25365fa765ea908bbf1d434d5d2633557795896cbb05abaee328a6ca3cb7d6"
+      },
+      {
+        "file": "m07-extra-v4.log",
+        "bytes": 2983,
+        "sha256": "053f6005a7e75ea58898c72b61c7e2f6561ce7325f32af8aedf70b665966e49c"
+      },
+      {
+        "file": "m07-fixture-matrix.json",
+        "bytes": 21426,
+        "sha256": "942b54c4abad7f9bc61bed46c1f316c579e20effaf4861bd01ea6e3523790e68"
+      },
+      {
+        "file": "m07-golden-v1.log",
+        "bytes": 2858,
+        "sha256": "97b4c6d1b3a678aa42174dc9f01dcf78eb733ffe29d213f8daa05985cbeeaf38"
+      },
+      {
+        "file": "m07-hold-observation.json",
+        "bytes": 21855,
+        "sha256": "81b7652b7d8369ba0dc8c4c94a406902f9e584cb1c32a8b8cfa956e15880b9cd"
+      },
+      {
+        "file": "m07-import-big-v3.json",
+        "bytes": 1423,
+        "sha256": "615e546f1be85167db33a1b68f0025f70239f6bc31c88fd5e1b295a4e8265808"
+      },
+      {
+        "file": "m07-import-crash-before-commit.json",
+        "bytes": 1149,
+        "sha256": "e0b02303d6f4feadbaf02a2b0a26ba5847d8c5a680df45c0f20aaaff72a7adad"
+      },
+      {
+        "file": "m07-import-crash-started.json",
+        "bytes": 608,
+        "sha256": "b06d367d213442dd24c32661f16c60db80006b7c073256bf71b75d34633903ef"
+      },
+      {
+        "file": "m07-import-golden-v1.json",
+        "bytes": 1412,
+        "sha256": "8aa5b56c9e12ebaabb40a69e4965cc66dc5d2ad4ab372ab345ff683a8bb5165e"
+      },
+      {
+        "file": "m07-import-late-v2.json",
+        "bytes": 1195,
+        "sha256": "83f4e4965eb64c5b633f7a2486141e5a006b62ac3cc8ff3e35a3ec51a705ba52"
+      },
+      {
+        "file": "m07-interrupt-before-commit.json",
+        "bytes": 22985,
+        "sha256": "85a23114613dd252b156fe670f80e2b598815ce2db32fa37e1c27724d6487eb3"
+      },
+      {
+        "file": "m07-interrupt-started.json",
+        "bytes": 19487,
+        "sha256": "86918e1e8eee7d8314e9188f5bb1a6cfcbae8064f1ae7c5c44274dc4ddcba518"
+      },
+      {
+        "file": "m07-late-again-duplicate.json",
+        "bytes": 814,
+        "sha256": "e72e22e6b1e795e9dcf0c2e52109301680028945f8878f5d084595e8102ea726"
+      },
+      {
+        "file": "m07-late-again-duplicate.log",
+        "bytes": 2260,
+        "sha256": "82c3374fc1dc4ab9a7dfa7b74f2d2badbcbd445f95e466be518b7a6b68b1be00"
+      },
+      {
+        "file": "m07-late-v2.log",
+        "bytes": 2514,
+        "sha256": "29d74d5b12240ee28f7f465845c0c318cc3822f7135fc2651ba538fb43e64ace"
+      },
+      {
+        "file": "m07-late.json",
+        "bytes": 13131,
+        "sha256": "d8c4456f990f06042dcd89a78fb470661148efe615b6a98dba122b9917ea0b47"
+      },
+      {
+        "file": "m07-matrix.log",
+        "bytes": 2629,
+        "sha256": "4da81f3e65c4b57a04e28376d81f631934f8628aa350053438ef5e5673077ef8"
+      },
+      {
+        "file": "m07-preflight.json",
+        "bytes": 24413,
+        "sha256": "eef00f5d48254b1ec05d2c4ab3e1debd13c21a31248b677cc21d12de14dae1e6"
+      },
+      {
+        "file": "m07-preflight.log",
+        "bytes": 25395,
+        "sha256": "af019cd982ebac144d217dd662d6174a56ee7302e9cac5a83b676100a00ad311"
+      },
+      {
+        "file": "m07-renamed-late-duplicate.json",
+        "bytes": 862,
+        "sha256": "0092e44ebbef1e67af88f3dfc38c9a4ea9d34099f59e0f1007f4590191ee5e9f"
+      },
+      {
+        "file": "m07-renamed-late-duplicate.log",
+        "bytes": 2770,
+        "sha256": "0b10cb7125e432e3bbf6e1a6a5ed6cd0a687a784cbcf6472a3e8aad52112b7b2"
+      },
+      {
+        "file": "m07-rollback-2to1.json",
+        "bytes": 283,
+        "sha256": "c9e67b5052ae5799b9a0719db07ba13bc563764c800a62f5aaa0f7c61736343a"
+      },
+      {
+        "file": "m07-rollback-2to1.log",
+        "bytes": 1176,
+        "sha256": "1487c3ca3ba517157a8a2862a48e2ebbacd468e30544e642acc02b974e841894"
+      },
+      {
+        "file": "m07-rollback-3to2.json",
+        "bytes": 299,
+        "sha256": "8871a6eb266fa96c62eff17c12464a06e99e0ff29b583ea65390e8b85a816a5f"
+      },
+      {
+        "file": "m07-rollback-3to2.log",
+        "bytes": 1224,
+        "sha256": "d383cfb193a51ab0ac089bd2a633d5906f4edbfcdc9ee2334d17db60fa60ca1b"
+      },
+      {
+        "file": "m07-rollback.json",
+        "bytes": 127193,
+        "sha256": "a3118a0458902daef65e89603ed03f35cf3cbe6ebe830a060d362274a9110429"
+      },
+      {
+        "file": "m07-run.log",
+        "bytes": 194114,
+        "sha256": "641d229781a8fb30196f1b44d875fb591b4b8f8cac89b03ab33b09efeba42dc8"
+      },
+      {
+        "file": "m07-setup-metabase.json",
+        "bytes": 13078,
+        "sha256": "877d1a1579fac467452ad086ff4a0cdfbb765062b45dfa77592f2af21392c8ce"
+      },
+      {
+        "file": "m07-setup-metabase.log",
+        "bytes": 9213,
+        "sha256": "4677478183454a00366e4d9b9790ec9ca55c645e706d7ce525ae41eb94f3f4ec"
+      },
+      {
+        "file": "m07-snapshot-log.json",
+        "bytes": 7721,
+        "sha256": "91d4863eede6bd9d6eff7edae650e8572a91649c3149f204e5ac105f08900436"
+      },
+      {
+        "file": "m07-start.json",
+        "bytes": 16916,
+        "sha256": "04691c56567575c0ab214721e69c5e717da54f53ebc78f3e1eac62ace53ab660"
+      },
+      {
+        "file": "m07-start.log",
+        "bytes": 7469,
+        "sha256": "5f8828efb70571affded42e44db5005a50a38b742c2052e962ee2a3dfa379834"
+      },
+      {
+        "file": "m07-status-after-big-v3.log",
+        "bytes": 3054,
+        "sha256": "fcbffee29f1625cf6d428a6dc01dc8c9632505473ce45cf16ed24ef518cd09ac"
+      },
+      {
+        "file": "m07-status-after-crash-before-commit.log",
+        "bytes": 3054,
+        "sha256": "f8021a259787f602114c2f6bcd1077f023366d355b47395977b745bf66e127a5"
+      },
+      {
+        "file": "m07-status-after-crash-started.log",
+        "bytes": 2918,
+        "sha256": "a47cc6d4a8029427924b1975fdcc52147d259f19e6e7c845cba9a340206a22b4"
+      },
+      {
+        "file": "m07-status-after-golden-v1.log",
+        "bytes": 3054,
+        "sha256": "9f947ec68f6e02876ba74cf53220ef87887ac33ca76a874a7acd3f849cc4bd25"
+      },
+      {
+        "file": "m07-status-after-late-v2.log",
+        "bytes": 3053,
+        "sha256": "88446c792c9c312f863293cd20a31d8f5faac09b8cf5985b56825b959ea266c9"
+      },
+      {
+        "file": "m07-status-after-rollback-to-v1.log",
+        "bytes": 3054,
+        "sha256": "8a5c121aaa3a3410ceacce6ba14198cb2a7eae1096f776afae6a888a70e94bf9"
+      },
+      {
+        "file": "m07-status-after-rollback-to-v2.log",
+        "bytes": 3054,
+        "sha256": "6408f51215d72dcfdbbc65d9929a8b7a730eaf665d44065e0aa83a04f0e29ba1"
+      },
+      {
+        "file": "m07-status-after-start.log",
+        "bytes": 2918,
+        "sha256": "76a867adfaa2185142a6277b19f02367b0efba6af3eb47360734443c8de902c2"
+      },
+      {
+        "file": "m07-status-after-stop.log",
+        "bytes": 2310,
+        "sha256": "52456d822428cd6a805bac8f96d110cb99b69b72e1a9d63c8be05d851906204c"
+      },
+      {
+        "file": "m07-status-after-v4-extra.log",
+        "bytes": 3053,
+        "sha256": "24f6f794fe2bb8cfd520b42a33a0ce0321a6fd95320eb47346847ffbcd725bcc"
+      },
+      {
+        "file": "m07-status-during-hold.log",
+        "bytes": 3054,
+        "sha256": "8e2c6096867de0ccd96cfd72242a030e256059b63fe4784f4b079c4a5fc0afe4"
+      },
+      {
+        "file": "m07-stop-again.log",
+        "bytes": 882,
+        "sha256": "467844c67be8dbbcfaec61b436819628e7cc3cc296375ed40c2d57c8ab190de5"
+      },
+      {
+        "file": "m07-stop.json",
+        "bytes": 5300,
+        "sha256": "8a30746f95177560a016d14fac611ad778fb464568c30a4f25314962e1330f97"
+      },
+      {
+        "file": "m07-stop.log",
+        "bytes": 2609,
+        "sha256": "9fd08118cf21f9e8f27caaf25d1b1d3bf79f1751300a275b1d2448c882c12191"
+      },
+      {
+        "file": "m07-summary.json",
+        "bytes": 35952,
+        "sha256": "5e474e8865c047c67bd9412012bbb75bd80d04ffdc0fae36e878e05528aa7f55"
+      },
+      {
+        "file": "m07-validate-big.json",
+        "bytes": 425547,
+        "sha256": "f051c411d554433bbb018052f8f43a70ba549593c212b4b58fea05102bf1cfd5"
+      },
+      {
+        "file": "m07-validate-conflict-big.json",
+        "bytes": 430844,
+        "sha256": "272bbefa0f163db7957f6085d93373586c7390dd79a4d9106509a33522002f29"
+      },
+      {
+        "file": "m07-validate-golden.json",
+        "bytes": 62616,
+        "sha256": "2543db59a4955aad2c6879795c5c7bd25b3d6dc2f2d62d7b627e6ca70ac0b273"
+      },
+      {
+        "file": "m07-validate-late-again-big.json",
+        "bytes": 432483,
+        "sha256": "9f0dec8750c6adf3e92f0ced46b64b257dc9bc27a67313844a0d88e116d2c85f"
+      },
+      {
+        "file": "m07-validate-late.json",
+        "bytes": 65277,
+        "sha256": "087762c55ec9fbb22fd376ed040eb9a412832a2a66843960fc77341d4a6d7e7f"
+      },
+      {
+        "file": "m07-validate-renamed-late-big.json",
+        "bytes": 427186,
+        "sha256": "5020872a27e3c96cbf25ff24982f69c3f7134bdad0ca7b9046c7e4db52958602"
+      },
+      {
+        "file": "m07-validate-rollback-to-v1-golden.json",
+        "bytes": 77654,
+        "sha256": "7168a3e981407860038334ed39585afc1526364bd283d00b98976f71507895b8"
+      },
+      {
+        "file": "m07-validate-rollback-to-v2-late.json",
+        "bytes": 77644,
+        "sha256": "a85413f4977918405338361b9c5beccbe154b424c2fb3b229183c0440adcf3d9"
+      },
+      {
+        "file": "m07-verify-big.json",
+        "bytes": 54921,
+        "sha256": "f73db9f7650505754c0ac4e9a075969adb91aa335a97a6708c0ad959217abf05"
+      },
+      {
+        "file": "m07-verify-golden.json",
+        "bytes": 65787,
+        "sha256": "5772daf8b03fa89cf756a0c0d7a80d70be063c583568fde81c3fd344702b3366"
+      },
+      {
+        "file": "m07-verify-late.json",
+        "bytes": 63785,
+        "sha256": "e66900f60445f0edfe45bce27a1b01f8967d97efb590b43b45e67d1a59018fce"
+      },
+      {
+        "file": "m07-verify-rollback-to-v1-golden.json",
+        "bytes": 65806,
+        "sha256": "408756a6c6f0e88366949ca4a73488d96a83f738cc78daef6c3677d27bfc8e57"
+      },
+      {
+        "file": "m07-verify-rollback-to-v2-late.json",
+        "bytes": 63804,
+        "sha256": "2ab13fd2f346b79ae5a1ea92d9756d07a7678362895f5bc85cb80c393b4bbcfa"
+      },
+      {
+        "file": "rollback_extra.csv",
+        "bytes": 200,
+        "sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9"
+      }
+    ],
+    "collect_log": "<SERVICE_OPS_HOME>\\evidence\\m07-collect.log"
   },
   "isolation": {
     "sys_before_ok": true,

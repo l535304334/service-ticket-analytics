@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\stop.ps1" -RunId m07 -Json
 rc: 0
-seconds: 1.54
+seconds: 1.61
 ----- STDOUT -----
 {
   "command": "stop",

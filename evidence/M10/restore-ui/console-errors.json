@@ -1,11 +1,11 @@
 {
-  "run_id": "restore01-ui",
-  "generated_at": "2026-12-28T12:09:33.833Z",
+  "run_id": "restore01",
+  "generated_at": "2026-12-29T03:22:47.957Z",
   "metrics": {
-    "screenshots": 22,
+    "screenshots": 23,
     "console_errors": 2,
     "exceptions": 0,
-    "log_errors": 33,
+    "log_errors": 34,
     "http_errors": 11
   },
   "entries": {
@@ -66,7 +66,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -94,7 +94,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6",
+          "url": "http://127.0.0.1:13001/dashboard/8",
           "count": 3
         }
       ],
@@ -122,7 +122,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -150,7 +150,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
           "count": 3
         }
       ],
@@ -178,7 +178,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-07-20&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-07-20&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -206,7 +206,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-03-04",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-03-04",
           "count": 3
         }
       ],
@@ -234,7 +234,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -262,7 +262,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -290,7 +290,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/7?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -318,7 +318,35 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/7?week=2026-03-04",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=2026-03-04",
+          "count": 3
+        }
+      ],
+      "http_errors": [],
+      "analysis": {
+        "benign": {
+          "console": 0,
+          "log": 1,
+          "http": 0
+        },
+        "unexpected": {
+          "console": 0,
+          "exceptions": 0,
+          "log": 0,
+          "http": 0
+        },
+        "benign_console_texts": [],
+        "benign_http_list": []
+      }
+    },
+    "1366x768/admin/followup-07-20-all": {
+      "console": [],
+      "exceptions": [],
+      "log_errors": [
+        {
+          "source": "security",
+          "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=2026-07-20&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -346,7 +374,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -374,7 +402,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/7?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         }
       ],
@@ -464,7 +492,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6",
+          "url": "http://127.0.0.1:13001/dashboard/8",
           "count": 3
         },
         {
@@ -506,7 +534,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=2026-06-01&site=%E5%8D%8E%E5%8D%97%E7%AB%99%E7%82%B9&team=%E5%AE%9E%E6%96%BD%E4%B8%89%E7%BB%84",
           "count": 3
         },
         {
@@ -548,7 +576,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/7?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=2026-06-01&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         },
         {
@@ -716,7 +744,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/6?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/8?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         },
         {
@@ -758,7 +786,7 @@
         {
           "source": "security",
           "text": "Executing inline event handler violates the following Content Security Policy directive 'script-src 'self'  https://maps.google.com https://accounts.google.com    'sha256-mirjmYL0ABHrl+JrciFK8R7qDlcjGV2/Zrg7SnwXAmE=' 'sha256-lY8HJDu+DzJRScg8SJ2cfT4CWEexAru86BSzGde/HrM=' 'sha256-3N2Z+Nu++/yNMVHIl863JigVmt2Nr9gt2doEMJT2Wzk=''. Either the 'unsafe-inline' keyword, a hash ('sha256-...'), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked.",
-          "url": "http://127.0.0.1:13001/dashboard/7?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
+          "url": "http://127.0.0.1:13001/dashboard/9?week=latest&site=%E5%85%A8%E9%83%A8&team=%E5%85%A8%E9%83%A8",
           "count": 3
         },
         {

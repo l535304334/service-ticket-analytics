@@ -28,7 +28,7 @@ CRASH_STAGE=before_commit batch_id=4 candidate_version=v3 holding uncommitted fo
   "error_message": null,
   "interrupt_stage": "before_commit",
   "reject_rows_count": 0,
-  "elapsed_ms": 13191,
+  "elapsed_ms": 23039,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-crash-before-commit.json",
   "report_read_from_file": true
 }

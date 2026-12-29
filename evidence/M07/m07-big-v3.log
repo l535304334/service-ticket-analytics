@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture big -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-import-big-v3.json"
 rc: 0
-seconds: 12.79
+seconds: 20.15
 ----- STDOUT -----
 import: run_id=m07 fixture=big db_port=13329 crash_stage=none csv_mode=official
 NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BEFORE_COMMIT
@@ -24,7 +24,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
     }
   ],
   "batch_id": 5,
-  "started_at_utc": "2026-12-28T12:47:31Z",
+  "started_at_utc": "2026-12-29T03:46:35Z",
   "before_version": 2,
   "outcome": "committed",
   "input_rows": 29826,
@@ -46,7 +46,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
   "status": "committed",
   "after_version": 3,
   "published": true,
-  "finished_at_utc": "2026-12-28T12:47:32Z",
+  "finished_at_utc": "2026-12-29T03:46:36Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 2,
@@ -56,7 +56,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
     "ticket_count": 10507,
     "event_count": 29826
   },
-  "elapsed_ms": 12113
+  "elapsed_ms": 19475
 }
 
 ===== SUMMARY: import =====
@@ -86,7 +86,7 @@ NOTICE: recovered stale started batch #4 (events.csv) -> rejected/INTERRUPTED_BE
   "error_message": null,
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 12113,
+  "elapsed_ms": 19475,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-import-big-v3.json",
   "report_read_from_file": false
 }

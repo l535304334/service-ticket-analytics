@@ -1,5 +1,5 @@
 {
-  "run_id": "review02",
+  "run_id": "review03",
   "fixture_name": "golden",
   "file_name": "events.csv",
   "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
@@ -9,7 +9,7 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 1,
-  "started_at_utc": "2026-12-28T10:32:35Z",
+  "started_at_utc": "2026-12-28T14:31:52Z",
   "before_version": null,
   "outcome": "committed",
   "input_rows": 11,
@@ -32,7 +32,7 @@
   "status": "committed",
   "after_version": 1,
   "published": true,
-  "finished_at_utc": "2026-12-28T10:32:35Z",
+  "finished_at_utc": "2026-12-28T14:31:52Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": null,
@@ -42,5 +42,5 @@
     "ticket_count": 6,
     "event_count": 11
   },
-  "elapsed_ms": 121
+  "elapsed_ms": 152
 }

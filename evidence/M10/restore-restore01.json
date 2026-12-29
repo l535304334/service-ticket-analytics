@@ -3,38 +3,38 @@
   "ok": true,
   "status": "restored",
   "to_run_id": "restore01",
-  "from_run_id": "review02",
+  "from_run_id": "review03",
   "role": "restore",
-  "source_run_id": "review02",
-  "created_at_utc": "2026-12-28T12:52:58Z",
-  "restored_at_utc": "2026-12-28T12:55:04Z",
-  "restore_seconds": 127.5,
+  "source_run_id": "review03",
+  "created_at_utc": "2026-12-29T03:15:49Z",
+  "restored_at_utc": "2026-12-29T03:18:35Z",
+  "restore_seconds": 168.32,
   "steps_seconds": {
-    "precheck_seconds": 0.7,
-    "initialize_datadir_seconds": 5.15,
-    "bootstrap_ready_seconds": 2.2,
-    "provision_accounts_seconds": 0.12,
-    "bootstrap_shutdown_seconds": 3.02,
-    "mysql_start_seconds": 2.31,
-    "import_seconds": 24.71,
-    "verify_database_seconds": 0.4,
-    "metabase_start_seconds": 21.77,
-    "rebind_seconds": 2.8,
-    "verify_metabase_seconds": 62.15,
-    "rebind_verify_seconds": 62.27,
-    "total_seconds": 127.5
+    "precheck_seconds": 0.77,
+    "initialize_datadir_seconds": 5.3,
+    "bootstrap_ready_seconds": 2.29,
+    "provision_accounts_seconds": 0.13,
+    "bootstrap_shutdown_seconds": 2.74,
+    "mysql_start_seconds": 2.17,
+    "import_seconds": 21.76,
+    "verify_database_seconds": 0.47,
+    "metabase_start_seconds": 42.77,
+    "rebind_seconds": 3.23,
+    "verify_metabase_seconds": 83.49,
+    "rebind_verify_seconds": 83.61,
+    "total_seconds": 168.32
   },
   "backup": {
-    "backup_id": "20261228T114246Z",
-    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z",
-    "manifest": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z\\manifest.json",
-    "manifest_sha256": "e4ca27f0418d25e22622218a7ee8225911c4f7baecc44b977a7750877fd3ff9a",
-    "created_at_utc": "2026-12-28T11:42:46Z"
+    "backup_id": "20261229T031433Z",
+    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review03\\20261229T031433Z",
+    "manifest": "<SERVICE_OPS_HOME>\\backups\\review03\\20261229T031433Z\\manifest.json",
+    "manifest_sha256": "bef14f6a40c0d0d4fea1e4a3e1d9ea9de1be454f2cc9e3bbcd8842955b7cfe44",
+    "created_at_utc": "2026-12-29T03:14:33Z"
   },
   "instance": {
     "run_id": "restore01",
-    "instance_uuid": "afa472b6-37e0-4a95-99f8-25a3d2995c8c",
-    "mysql_server_uuid": "9c8ae7f5-02bd-11f2-bd88-644ed7084b60",
+    "instance_uuid": "10c81432-b3d9-4c8f-80d8-5aff92020e77",
+    "mysql_server_uuid": "26704ad7-0336-11f2-8083-644ed7084b60",
     "host": "127.0.0.1",
     "db_port": 13327,
     "web_port": 13001,
@@ -53,9 +53,9 @@
     "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426"
   },
   "source_instance": {
-    "run_id": "review02",
-    "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
-    "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+    "run_id": "review03",
+    "instance_uuid": "995de57b-787a-4196-9450-d04b93ac0411",
+    "mysql_server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
     "ports": {
       "db_port": 13326,
       "web_port": 13000
@@ -68,7 +68,7 @@
     "source_instance_db_read": false,
     "source_instance_datadir_read": false,
     "source_only_from_backup_package": true,
-    "note": "Restore read only the backup package under backups/review02/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online."
+    "note": "Restore read only the backup package under backups/review03/ (plus instance.json of the source for the port-conflict check when present). It never connected to the source MySQL/datadir and did not require the source instance to be online."
   },
   "import": {
     "strategy": {
@@ -96,28 +96,28 @@
       ],
       "granted": 10,
       "failures": [],
-      "seconds": 0.08
+      "seconds": 0.09
     },
     "databases": {
       "ops_dw": {
         "file": "dumps/ops_dw.sql",
         "bytes": 27112457,
         "rc": 0,
-        "seconds": 5.82,
+        "seconds": 4.64,
         "account": "root"
       },
       "ops_report": {
         "file": "dumps/ops_report.sql",
-        "bytes": 37794,
+        "bytes": 37864,
         "rc": 0,
-        "seconds": 0.28,
+        "seconds": 0.22,
         "account": "root"
       },
       "mb_app": {
         "file": "dumps/mb_app.sql",
-        "bytes": 4177345,
+        "bytes": 5010754,
         "rc": 0,
-        "seconds": 18.5,
+        "seconds": 16.75,
         "account": "root"
       }
     },
@@ -142,7 +142,7 @@
       "row_totals": {
         "ops_dw": 107018,
         "ops_report": 0,
-        "mb_app": 5979
+        "mb_app": 6329
       },
       "table_counts": {
         "ops_dw": 13,
@@ -532,7 +532,7 @@
               1
             ]
           ],
-          "rebound_at": "2026-12-28 12:54:02",
+          "rebound_at": "2026-12-29 03:17:11",
           "run_id": "restore01"
         },
         "report_path": "<SERVICE_OPS_HOME>\\evidence\\rebind-restore01.json"
@@ -579,10 +579,10 @@
       "db_port_loopback_only": true,
       "web_port_loopback_only": true,
       "db_port_listener_pid": [
-        32036
+        24320
       ],
       "web_port_listener_pid": [
-        31384
+        8788
       ],
       "datasource_port_after_rebind": 13327,
       "checks": {
@@ -597,13 +597,13 @@
     "metabase_api": {
       "health": {
         "ok": true,
-        "checked_at_utc": "2026-12-28T12:53:59Z",
-        "startup_seconds": 21.62,
-        "health_attempts": 7,
+        "checked_at_utc": "2026-12-29T03:17:08Z",
+        "startup_seconds": 42.57,
+        "health_attempts": 13,
         "url": "http://127.0.0.1:13001/api/health",
         "http_status": 200,
         "loopback_only": true,
-        "listener_pid": 31384,
+        "listener_pid": 8788,
         "mb_app_table_count": 224,
         "session_properties_ok": true,
         "version_api": {
@@ -621,10 +621,10 @@
           "fallback": true,
           "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
           "tool": "metabase",
-          "pid": 31384
+          "pid": 8788
         }
       },
-      "startup_seconds": 21.62
+      "startup_seconds": 42.57
     }
   },
   "warnings": [

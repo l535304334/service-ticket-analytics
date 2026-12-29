@@ -1,7 +1,7 @@
 {
-  "run_id": "review02",
+  "run_id": "review03",
   "db_port": 13326,
-  "generated_at_utc": "2026-12-28T11:22:03Z",
+  "generated_at_utc": "2026-12-28T14:35:09Z",
   "baseline_pointer": 3,
   "final_pointer": 3,
   "pointer_unchanged": true,
@@ -395,7 +395,7 @@
         "returncode": 0,
         "report": "<SERVICE_OPS_HOME>\\evidence\\m03-duplicate-golden.json",
         "json": {
-          "run_id": "review02",
+          "run_id": "review03",
           "fixture_name": "golden",
           "file_name": "events.csv",
           "file_path": "<REPO_ROOT>\\fixtures\\golden\\events.csv",
@@ -405,7 +405,7 @@
           "crash_stage": null,
           "recovered_stale_batches": [],
           "batch_id": 4,
-          "started_at_utc": "2026-12-28T11:22:01Z",
+          "started_at_utc": "2026-12-28T14:35:08Z",
           "before_version": 3,
           "outcome": "duplicate",
           "input_rows": 11,
@@ -418,9 +418,9 @@
           "reject_rows": [],
           "status": "duplicate",
           "after_version": 3,
-          "finished_at_utc": "2026-12-28T11:22:01Z",
+          "finished_at_utc": "2026-12-28T14:35:08Z",
           "published": false,
-          "elapsed_ms": 412
+          "elapsed_ms": 398
         },
         "stderr_tail": ""
       },
@@ -555,7 +555,7 @@
         "returncode": 0,
         "report": "<SERVICE_OPS_HOME>\\evidence\\m03-renamed-golden.json",
         "json": {
-          "run_id": "review02",
+          "run_id": "review03",
           "fixture_name": "golden",
           "file_name": "golden-renamed-copy.csv",
           "file_path": "<SERVICE_OPS_HOME>\\evidence\\csv\\golden-renamed-copy.csv",
@@ -565,7 +565,7 @@
           "crash_stage": null,
           "recovered_stale_batches": [],
           "batch_id": 5,
-          "started_at_utc": "2026-12-28T11:22:02Z",
+          "started_at_utc": "2026-12-28T14:35:08Z",
           "before_version": 3,
           "outcome": "duplicate",
           "input_rows": 11,
@@ -578,9 +578,9 @@
           "reject_rows": [],
           "status": "duplicate",
           "after_version": 3,
-          "finished_at_utc": "2026-12-28T11:22:02Z",
+          "finished_at_utc": "2026-12-28T14:35:08Z",
           "published": false,
-          "elapsed_ms": 459
+          "elapsed_ms": 388
         },
         "stderr_tail": ""
       },
@@ -727,7 +727,7 @@
         "returncode": 0,
         "report": "<SERVICE_OPS_HOME>\\evidence\\m03-conflict-rejected.json",
         "json": {
-          "run_id": "review02",
+          "run_id": "review03",
           "fixture_name": "conflict",
           "file_name": "events.csv",
           "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\conflict\\events.csv",
@@ -737,7 +737,7 @@
           "crash_stage": null,
           "recovered_stale_batches": [],
           "batch_id": 6,
-          "started_at_utc": "2026-12-28T11:22:02Z",
+          "started_at_utc": "2026-12-28T14:35:09Z",
           "before_version": 3,
           "outcome": "rejected",
           "input_rows": 3,
@@ -774,9 +774,9 @@
             }
           ],
           "status": "rejected",
-          "finished_at_utc": "2026-12-28T11:22:02Z",
+          "finished_at_utc": "2026-12-28T14:35:09Z",
           "published": false,
-          "elapsed_ms": 531
+          "elapsed_ms": 397
         },
         "stderr_tail": ""
       },
@@ -937,7 +937,7 @@
         "returncode": 0,
         "report": "<SERVICE_OPS_HOME>\\evidence\\m06-bad-mixed-rejected.json",
         "json": {
-          "run_id": "review02",
+          "run_id": "review03",
           "fixture_name": "bad_mixed",
           "file_name": "events.csv",
           "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\bad_mixed\\events.csv",
@@ -947,7 +947,7 @@
           "crash_stage": null,
           "recovered_stale_batches": [],
           "batch_id": 7,
-          "started_at_utc": "2026-12-28T11:22:03Z",
+          "started_at_utc": "2026-12-28T14:35:09Z",
           "before_version": 3,
           "outcome": "rejected",
           "input_rows": 18,
@@ -1074,9 +1074,9 @@
             }
           ],
           "status": "rejected",
-          "finished_at_utc": "2026-12-28T11:22:03Z",
+          "finished_at_utc": "2026-12-28T14:35:09Z",
           "published": false,
-          "elapsed_ms": 514
+          "elapsed_ms": 403
         },
         "stderr_tail": ""
       },

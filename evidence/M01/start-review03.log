@@ -1,17 +1,17 @@
 {
   "command": "start",
   "ok": true,
-  "run_id": "review02",
+  "run_id": "review03",
   "reused_existing": false,
   "status": "running",
-  "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
-  "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+  "instance_uuid": "995de57b-787a-4196-9450-d04b93ac0411",
+  "mysql_server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
   "db_port": 13326,
   "web_port": 13000,
   "pids": {
-    "mysqld": 28060,
-    "metabase": 30668,
-    "mysqld_launcher": 25204
+    "mysqld": 29860,
+    "metabase": 29296,
+    "mysqld_launcher": 32716
   },
   "launch": {
     "mysqld": {
@@ -21,7 +21,7 @@
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "mysqld",
-      "pid": 25204
+      "pid": 32716
     },
     "metabase": {
       "creationflags": 520,
@@ -30,7 +30,7 @@
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "metabase",
-      "pid": 30668
+      "pid": 29296
     }
   },
   "versions": {
@@ -42,8 +42,8 @@
     "version": "8.4.7",
     "version_comment": "MySQL Community Server - GPL",
     "port": 13326,
-    "server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
-    "datadir": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\data\\",
+    "server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
+    "datadir": "<SERVICE_OPS_HOME>\\instances\\review03\\mysql\\data\\",
     "session_time_zone": "+00:00",
     "global_time_zone": "+00:00",
     "system_time_zone": "??????b??????"
@@ -63,13 +63,13 @@
   "metabase_url": "http://127.0.0.1:13000",
   "metabase_health": {
     "ok": true,
-    "checked_at_utc": "2026-12-28T10:27:21Z",
-    "startup_seconds": 203.75,
-    "health_attempts": 89,
+    "checked_at_utc": "2026-12-28T14:31:23Z",
+    "startup_seconds": 209.37,
+    "health_attempts": 91,
     "url": "http://127.0.0.1:13000/api/health",
     "http_status": 200,
     "loopback_only": true,
-    "listener_pid": 30668,
+    "listener_pid": 29296,
     "mb_app_table_count": 222,
     "session_properties_ok": true,
     "version_api": {
@@ -87,7 +87,7 @@
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "metabase",
-      "pid": 30668
+      "pid": 29296
     }
   },
   "migrations": {
@@ -126,7 +126,7 @@
         {
           "file": "views/002_followup_views.sql",
           "statements": 5,
-          "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
+          "sha256": "8a062465b3626f44957565d4f3f9773f7f2b32c8da6a2f55be8ff4335c72a50c"
         }
       ]
     },
@@ -196,9 +196,9 @@
     }
   },
   "timings": {
-    "mysql_start_seconds": 2.16,
-    "metabase_start_seconds": 203.75,
-    "total_seconds": 218.76
+    "mysql_start_seconds": 2.44,
+    "metabase_start_seconds": 209.37,
+    "total_seconds": 225.41
   },
-  "instance_json": "<SERVICE_OPS_HOME>\\instances\\review02\\instance.json"
+  "instance_json": "<SERVICE_OPS_HOME>\\instances\\review03\\instance.json"
 }

@@ -42,7 +42,7 @@
       "crash_stage": null,
       "recovered_stale_batches": [],
       "batch_id": 6,
-      "started_at_utc": "2026-12-28T12:48:47Z",
+      "started_at_utc": "2026-12-29T03:48:42Z",
       "before_version": 3,
       "outcome": "duplicate",
       "input_rows": 1,
@@ -55,9 +55,9 @@
       "reject_rows": [],
       "status": "duplicate",
       "after_version": 3,
-      "finished_at_utc": "2026-12-28T12:48:47Z",
+      "finished_at_utc": "2026-12-29T03:48:42Z",
       "published": false,
-      "elapsed_ms": 433
+      "elapsed_ms": 1339
     },
     "csv": "<SERVICE_OPS_HOME>\\downloads\\renamed-m07\\late\\events-late-renamed.csv",
     "csv_sha256": "eac28be8b1ec46475b7bf7961f629b063b65af939a9cef469a8a2ae8552a5529",
@@ -72,7 +72,7 @@
       "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-renamed-late-big.json"
     },
     "state": {
-      "captured_at_utc": "2026-12-28T12:48:47Z",
+      "captured_at_utc": "2026-12-29T03:48:43Z",
       "published_version": 3,
       "snapshot_versions": [
         {
@@ -83,8 +83,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
-          "superseded_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:00.524706",
+          "superseded_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "snapshot_version": 2,
@@ -94,8 +94,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
-          "superseded_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:45:24.282858",
+          "superseded_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "snapshot_version": 3,
@@ -105,7 +105,7 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
+          "created_at_utc": "2026-12-29 03:46:36.728065",
           "superseded_at_utc": null
         }
       ],
@@ -159,7 +159,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -170,7 +170,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -181,7 +181,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         }
       ],
       "import_batches": [
@@ -202,8 +202,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -222,8 +222,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -242,8 +242,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -262,8 +262,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -282,8 +282,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -302,8 +302,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         }
       ],
       "ticket_event_count": 29826,
@@ -509,7 +509,7 @@
       "crash_stage": null,
       "recovered_stale_batches": [],
       "batch_id": 7,
-      "started_at_utc": "2026-12-28T12:48:55Z",
+      "started_at_utc": "2026-12-29T03:48:56Z",
       "before_version": 3,
       "outcome": "rejected",
       "input_rows": 3,
@@ -546,9 +546,9 @@
         }
       ],
       "status": "rejected",
-      "finished_at_utc": "2026-12-28T12:48:55Z",
+      "finished_at_utc": "2026-12-29T03:48:56Z",
       "published": false,
-      "elapsed_ms": 449
+      "elapsed_ms": 667
     },
     "validate": {
       "tag": "conflict-big",
@@ -579,7 +579,7 @@
       }
     ],
     "state": {
-      "captured_at_utc": "2026-12-28T12:48:55Z",
+      "captured_at_utc": "2026-12-29T03:48:56Z",
       "published_version": 3,
       "snapshot_versions": [
         {
@@ -590,8 +590,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
-          "superseded_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:00.524706",
+          "superseded_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "snapshot_version": 2,
@@ -601,8 +601,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
-          "superseded_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:45:24.282858",
+          "superseded_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "snapshot_version": 3,
@@ -612,7 +612,7 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
+          "created_at_utc": "2026-12-29 03:46:36.728065",
           "superseded_at_utc": null
         }
       ],
@@ -666,7 +666,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -677,7 +677,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -688,7 +688,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         }
       ],
       "import_batches": [
@@ -709,8 +709,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -729,8 +729,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -749,8 +749,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -769,8 +769,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -789,8 +789,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -809,8 +809,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         },
         {
           "batch_id": 7,
@@ -829,8 +829,8 @@
           "after_version": null,
           "error_code": "BATCH_REJECTED",
           "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
-          "started_at_utc": "2026-12-28 12:48:55.068833",
-          "finished_at_utc": "2026-12-28 12:48:55.094231"
+          "started_at_utc": "2026-12-29 03:48:56.243832",
+          "finished_at_utc": "2026-12-29 03:48:56.271159"
         }
       ],
       "ticket_event_count": 29826,
@@ -1038,7 +1038,7 @@
       "crash_stage": null,
       "recovered_stale_batches": [],
       "batch_id": 8,
-      "started_at_utc": "2026-12-28T12:49:02Z",
+      "started_at_utc": "2026-12-29T03:49:09Z",
       "before_version": 3,
       "outcome": "duplicate",
       "input_rows": 1,
@@ -1051,9 +1051,9 @@
       "reject_rows": [],
       "status": "duplicate",
       "after_version": 3,
-      "finished_at_utc": "2026-12-28T12:49:02Z",
+      "finished_at_utc": "2026-12-29T03:49:09Z",
       "published": false,
-      "elapsed_ms": 423
+      "elapsed_ms": 581
     },
     "validate": {
       "tag": "late-again-big",
@@ -1066,7 +1066,7 @@
       "report": "<SERVICE_OPS_HOME>\\evidence\\m07-validate-late-again-big.json"
     },
     "state": {
-      "captured_at_utc": "2026-12-28T12:49:03Z",
+      "captured_at_utc": "2026-12-29T03:49:09Z",
       "published_version": 3,
       "snapshot_versions": [
         {
@@ -1077,8 +1077,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
-          "superseded_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:00.524706",
+          "superseded_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "snapshot_version": 2,
@@ -1088,8 +1088,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
-          "superseded_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:45:24.282858",
+          "superseded_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "snapshot_version": 3,
@@ -1099,7 +1099,7 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
+          "created_at_utc": "2026-12-29 03:46:36.728065",
           "superseded_at_utc": null
         }
       ],
@@ -1153,7 +1153,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -1164,7 +1164,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -1175,7 +1175,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         }
       ],
       "import_batches": [
@@ -1196,8 +1196,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -1216,8 +1216,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -1236,8 +1236,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -1256,8 +1256,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -1276,8 +1276,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -1296,8 +1296,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         },
         {
           "batch_id": 7,
@@ -1316,8 +1316,8 @@
           "after_version": null,
           "error_code": "BATCH_REJECTED",
           "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
-          "started_at_utc": "2026-12-28 12:48:55.068833",
-          "finished_at_utc": "2026-12-28 12:48:55.094231"
+          "started_at_utc": "2026-12-29 03:48:56.243832",
+          "finished_at_utc": "2026-12-29 03:48:56.271159"
         },
         {
           "batch_id": 8,
@@ -1336,8 +1336,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:49:02.934394",
-          "finished_at_utc": "2026-12-28 12:49:02.945585"
+          "started_at_utc": "2026-12-29 03:49:09.187569",
+          "finished_at_utc": "2026-12-29 03:49:09.199380"
         }
       ],
       "ticket_event_count": 29826,
@@ -1500,7 +1500,7 @@
           "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
           "from_version": 3,
           "to_version": 2,
-          "rolled_back_at_utc": "2026-12-28T12:49:08Z",
+          "rolled_back_at_utc": "2026-12-29T03:49:20Z",
           "db_port": 13329
         },
         "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json",
@@ -1514,7 +1514,7 @@
         "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
         "from_version": 3,
         "to_version": 2,
-        "rolled_back_at_utc": "2026-12-28T12:49:08Z",
+        "rolled_back_at_utc": "2026-12-29T03:49:20Z",
         "db_port": 13329
       },
       "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-3to2.json"
@@ -1630,7 +1630,7 @@
       }
     },
     "state": {
-      "captured_at_utc": "2026-12-28T12:49:08Z",
+      "captured_at_utc": "2026-12-29T03:49:20Z",
       "published_version": 2,
       "snapshot_versions": [
         {
@@ -1641,8 +1641,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
-          "superseded_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:00.524706",
+          "superseded_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "snapshot_version": 2,
@@ -1652,7 +1652,7 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
+          "created_at_utc": "2026-12-29 03:45:24.282858",
           "superseded_at_utc": null
         },
         {
@@ -1663,8 +1663,8 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
-          "superseded_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:46:36.728065",
+          "superseded_at_utc": "2026-12-29 03:49:20.087470"
         }
       ],
       "snapshot_batch": [
@@ -1717,7 +1717,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -1728,7 +1728,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -1739,7 +1739,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "log_id": 5,
@@ -1750,7 +1750,7 @@
           "actor": "m07-drill",
           "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
           "batch_id": null,
-          "created_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:49:20.087470"
         }
       ],
       "import_batches": [
@@ -1771,8 +1771,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -1791,8 +1791,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -1811,8 +1811,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -1831,8 +1831,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -1851,8 +1851,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -1871,8 +1871,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         },
         {
           "batch_id": 7,
@@ -1891,8 +1891,8 @@
           "after_version": null,
           "error_code": "BATCH_REJECTED",
           "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
-          "started_at_utc": "2026-12-28 12:48:55.068833",
-          "finished_at_utc": "2026-12-28 12:48:55.094231"
+          "started_at_utc": "2026-12-29 03:48:56.243832",
+          "finished_at_utc": "2026-12-29 03:48:56.271159"
         },
         {
           "batch_id": 8,
@@ -1911,8 +1911,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:49:02.934394",
-          "finished_at_utc": "2026-12-28 12:49:02.945585"
+          "started_at_utc": "2026-12-29 03:49:09.187569",
+          "finished_at_utc": "2026-12-29 03:49:09.199380"
         }
       ],
       "ticket_event_count": 29826,
@@ -2089,12 +2089,12 @@
         "db_port_listening": true,
         "web_port_listening": true,
         "pids": {
-          "mysqld": 18276,
-          "metabase": 25160,
+          "mysqld": 26652,
+          "metabase": 18408,
           "recorded": {
-            "mysqld": 18276,
-            "metabase": 25160,
-            "mysqld_launcher": 26652
+            "mysqld": 26652,
+            "metabase": 18408,
+            "mysqld_launcher": 3996
           }
         },
         "metabase_ok": true,
@@ -2111,7 +2111,7 @@
         "mb_app_tables": 224,
         "schema_migrations": 6,
         "metabase_stopped_for_backup": false,
-        "started_at_utc": "2026-12-28T12:45:53Z",
+        "started_at_utc": "2026-12-29T03:44:39Z",
         "stopped_at_utc": null,
         "last_backup": null,
         "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
@@ -2237,7 +2237,7 @@
           "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
           "from_version": 2,
           "to_version": 1,
-          "rolled_back_at_utc": "2026-12-28T12:49:26Z",
+          "rolled_back_at_utc": "2026-12-29T03:49:42Z",
           "db_port": 13329
         },
         "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json",
@@ -2251,7 +2251,7 @@
         "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
         "from_version": 2,
         "to_version": 1,
-        "rolled_back_at_utc": "2026-12-28T12:49:26Z",
+        "rolled_back_at_utc": "2026-12-29T03:49:42Z",
         "db_port": 13329
       },
       "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json"
@@ -2395,7 +2395,7 @@
       }
     },
     "state": {
-      "captured_at_utc": "2026-12-28T12:49:27Z",
+      "captured_at_utc": "2026-12-29T03:49:42Z",
       "published_version": 1,
       "snapshot_versions": [
         {
@@ -2406,7 +2406,7 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
+          "created_at_utc": "2026-12-29 03:45:00.524706",
           "superseded_at_utc": null
         },
         {
@@ -2417,8 +2417,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
-          "superseded_at_utc": "2026-12-28 12:49:26.867744"
+          "created_at_utc": "2026-12-29 03:45:24.282858",
+          "superseded_at_utc": "2026-12-29 03:49:42.802590"
         },
         {
           "snapshot_version": 3,
@@ -2428,8 +2428,8 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
-          "superseded_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:46:36.728065",
+          "superseded_at_utc": "2026-12-29 03:49:20.087470"
         }
       ],
       "snapshot_batch": [
@@ -2482,7 +2482,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -2493,7 +2493,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -2504,7 +2504,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "log_id": 5,
@@ -2515,7 +2515,7 @@
           "actor": "m07-drill",
           "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
           "batch_id": null,
-          "created_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:49:20.087470"
         },
         {
           "log_id": 6,
@@ -2526,7 +2526,7 @@
           "actor": "m07-drill",
           "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
           "batch_id": null,
-          "created_at_utc": "2026-12-28 12:49:26.867744"
+          "created_at_utc": "2026-12-29 03:49:42.802590"
         }
       ],
       "import_batches": [
@@ -2547,8 +2547,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -2567,8 +2567,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -2587,8 +2587,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -2607,8 +2607,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -2627,8 +2627,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -2647,8 +2647,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         },
         {
           "batch_id": 7,
@@ -2667,8 +2667,8 @@
           "after_version": null,
           "error_code": "BATCH_REJECTED",
           "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
-          "started_at_utc": "2026-12-28 12:48:55.068833",
-          "finished_at_utc": "2026-12-28 12:48:55.094231"
+          "started_at_utc": "2026-12-29 03:48:56.243832",
+          "finished_at_utc": "2026-12-29 03:48:56.271159"
         },
         {
           "batch_id": 8,
@@ -2687,8 +2687,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:49:02.934394",
-          "finished_at_utc": "2026-12-28 12:49:02.945585"
+          "started_at_utc": "2026-12-29 03:49:09.187569",
+          "finished_at_utc": "2026-12-29 03:49:09.199380"
         }
       ],
       "ticket_event_count": 29826,
@@ -2833,12 +2833,12 @@
         "db_port_listening": true,
         "web_port_listening": true,
         "pids": {
-          "mysqld": 18276,
-          "metabase": 25160,
+          "mysqld": 26652,
+          "metabase": 18408,
           "recorded": {
-            "mysqld": 18276,
-            "metabase": 25160,
-            "mysqld_launcher": 26652
+            "mysqld": 26652,
+            "metabase": 18408,
+            "mysqld_launcher": 3996
           }
         },
         "metabase_ok": true,
@@ -2855,7 +2855,7 @@
         "mb_app_tables": 224,
         "schema_migrations": 6,
         "metabase_stopped_for_backup": false,
-        "started_at_utc": "2026-12-28T12:45:53Z",
+        "started_at_utc": "2026-12-29T03:44:39Z",
         "stopped_at_utc": null,
         "last_backup": null,
         "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
@@ -2999,7 +2999,7 @@
       "crash_stage": null,
       "recovered_stale_batches": [],
       "batch_id": 9,
-      "started_at_utc": "2026-12-28T12:49:47Z",
+      "started_at_utc": "2026-12-29T03:50:06Z",
       "before_version": 1,
       "outcome": "committed",
       "input_rows": 1,
@@ -3022,7 +3022,7 @@
       "status": "committed",
       "after_version": 4,
       "published": true,
-      "finished_at_utc": "2026-12-28T12:49:47Z",
+      "finished_at_utc": "2026-12-29T03:50:06Z",
       "publish": {
         "action": "PUBLISH",
         "from_version": 1,
@@ -3032,13 +3032,13 @@
         "ticket_count": 7,
         "event_count": 12
       },
-      "elapsed_ms": 145
+      "elapsed_ms": 94
     },
     "csv": "<SERVICE_OPS_HOME>\\evidence\\m07-extra\\rollback_extra.csv",
     "csv_sha256": "507772cf0cfcbf39537fcc5f72313152cf17478bff5e90871eee0ca89918f6f9",
     "csv_content": "source,event_id,ticket_id,site,team,priority,event_type,occurred_at,ingested_at\nhelpdesk,EXTRA-CREATE-1,EXTRA-1,华东站点,实施一组,P2,CREATE,2026-06-08T09:00:00+08:00,2026-06-08T09:00:30+08:00\n",
     "state": {
-      "captured_at_utc": "2026-12-28T12:49:47Z",
+      "captured_at_utc": "2026-12-29T03:50:06Z",
       "published_version": 4,
       "snapshot_versions": [
         {
@@ -3049,8 +3049,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:13.344293",
-          "superseded_at_utc": "2026-12-28 12:49:47.615359"
+          "created_at_utc": "2026-12-29 03:45:00.524706",
+          "superseded_at_utc": "2026-12-29 03:50:06.201030"
         },
         {
           "snapshot_version": 2,
@@ -3060,8 +3060,8 @@
           "ticket_count": 6,
           "week_count": 3,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:46:33.620108",
-          "superseded_at_utc": "2026-12-28 12:49:26.867744"
+          "created_at_utc": "2026-12-29 03:45:24.282858",
+          "superseded_at_utc": "2026-12-29 03:49:42.802590"
         },
         {
           "snapshot_version": 3,
@@ -3071,8 +3071,8 @@
           "ticket_count": 10507,
           "week_count": 9,
           "status": "superseded",
-          "created_at_utc": "2026-12-28 12:47:32.756449",
-          "superseded_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:46:36.728065",
+          "superseded_at_utc": "2026-12-29 03:49:20.087470"
         },
         {
           "snapshot_version": 4,
@@ -3082,7 +3082,7 @@
           "ticket_count": 7,
           "week_count": 3,
           "status": "published",
-          "created_at_utc": "2026-12-28 12:49:47.615359",
+          "created_at_utc": "2026-12-29 03:50:06.201030",
           "superseded_at_utc": null
         }
       ],
@@ -3148,7 +3148,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #2 (golden)",
           "batch_id": 2,
-          "created_at_utc": "2026-12-28 12:46:13.344293"
+          "created_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "log_id": 2,
@@ -3159,7 +3159,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #3 (late)",
           "batch_id": 3,
-          "created_at_utc": "2026-12-28 12:46:33.620108"
+          "created_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "log_id": 4,
@@ -3170,7 +3170,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #5 (big)",
           "batch_id": 5,
-          "created_at_utc": "2026-12-28 12:47:32.756449"
+          "created_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "log_id": 5,
@@ -3181,7 +3181,7 @@
           "actor": "m07-drill",
           "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)",
           "batch_id": null,
-          "created_at_utc": "2026-12-28 12:49:08.061247"
+          "created_at_utc": "2026-12-29 03:49:20.087470"
         },
         {
           "log_id": 6,
@@ -3192,7 +3192,7 @@
           "actor": "m07-drill",
           "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
           "batch_id": null,
-          "created_at_utc": "2026-12-28 12:49:26.867744"
+          "created_at_utc": "2026-12-29 03:49:42.802590"
         },
         {
           "log_id": 7,
@@ -3203,7 +3203,7 @@
           "actor": "service-ops-bi-import",
           "reason": "import batch #9 (extra)",
           "batch_id": 9,
-          "created_at_utc": "2026-12-28 12:49:47.615359"
+          "created_at_utc": "2026-12-29 03:50:06.201030"
         }
       ],
       "import_batches": [
@@ -3224,8 +3224,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:06.447197",
-          "finished_at_utc": "2026-12-28 12:46:13.323065"
+          "started_at_utc": "2026-12-29 03:44:53.454887",
+          "finished_at_utc": "2026-12-29 03:45:00.509960"
         },
         {
           "batch_id": 2,
@@ -3244,8 +3244,8 @@
           "after_version": 1,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:13.338063",
-          "finished_at_utc": "2026-12-28 12:46:13.344293"
+          "started_at_utc": "2026-12-29 03:45:00.519925",
+          "finished_at_utc": "2026-12-29 03:45:00.524706"
         },
         {
           "batch_id": 3,
@@ -3264,8 +3264,8 @@
           "after_version": 2,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:46:33.616475",
-          "finished_at_utc": "2026-12-28 12:46:33.620108"
+          "started_at_utc": "2026-12-29 03:45:24.277259",
+          "finished_at_utc": "2026-12-29 03:45:24.282858"
         },
         {
           "batch_id": 4,
@@ -3284,8 +3284,8 @@
           "after_version": null,
           "error_code": "INTERRUPTED_BEFORE_COMMIT",
           "error_message": "batch 4 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at v2; batch marked failed for replay",
-          "started_at_utc": "2026-12-28 12:46:51.282456",
-          "finished_at_utc": "2026-12-28 12:47:31.531953"
+          "started_at_utc": "2026-12-29 03:45:45.314194",
+          "finished_at_utc": "2026-12-29 03:46:35.546620"
         },
         {
           "batch_id": 5,
@@ -3304,8 +3304,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:47:31.559141",
-          "finished_at_utc": "2026-12-28 12:47:32.756449"
+          "started_at_utc": "2026-12-29 03:46:35.554498",
+          "finished_at_utc": "2026-12-29 03:46:36.728065"
         },
         {
           "batch_id": 6,
@@ -3324,8 +3324,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:48:47.039743",
-          "finished_at_utc": "2026-12-28 12:48:47.051188"
+          "started_at_utc": "2026-12-29 03:48:42.807039",
+          "finished_at_utc": "2026-12-29 03:48:42.828979"
         },
         {
           "batch_id": 7,
@@ -3344,8 +3344,8 @@
           "after_version": null,
           "error_code": "BATCH_REJECTED",
           "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
-          "started_at_utc": "2026-12-28 12:48:55.068833",
-          "finished_at_utc": "2026-12-28 12:48:55.094231"
+          "started_at_utc": "2026-12-29 03:48:56.243832",
+          "finished_at_utc": "2026-12-29 03:48:56.271159"
         },
         {
           "batch_id": 8,
@@ -3364,8 +3364,8 @@
           "after_version": 3,
           "error_code": null,
           "error_message": "all rows are duplicates of committed events; no new version published",
-          "started_at_utc": "2026-12-28 12:49:02.934394",
-          "finished_at_utc": "2026-12-28 12:49:02.945585"
+          "started_at_utc": "2026-12-29 03:49:09.187569",
+          "finished_at_utc": "2026-12-29 03:49:09.199380"
         },
         {
           "batch_id": 9,
@@ -3384,8 +3384,8 @@
           "after_version": 4,
           "error_code": null,
           "error_message": null,
-          "started_at_utc": "2026-12-28 12:49:47.604804",
-          "finished_at_utc": "2026-12-28 12:49:47.615359"
+          "started_at_utc": "2026-12-29 03:50:06.186831",
+          "finished_at_utc": "2026-12-29 03:50:06.201030"
         }
       ],
       "ticket_event_count": 29827,
@@ -3575,12 +3575,12 @@
         "db_port_listening": true,
         "web_port_listening": true,
         "pids": {
-          "mysqld": 18276,
-          "metabase": 25160,
+          "mysqld": 26652,
+          "metabase": 18408,
           "recorded": {
-            "mysqld": 18276,
-            "metabase": 25160,
-            "mysqld_launcher": 26652
+            "mysqld": 26652,
+            "metabase": 18408,
+            "mysqld_launcher": 3996
           }
         },
         "metabase_ok": true,
@@ -3597,7 +3597,7 @@
         "mb_app_tables": 224,
         "schema_migrations": 6,
         "metabase_stopped_for_backup": false,
-        "started_at_utc": "2026-12-28T12:45:53Z",
+        "started_at_utc": "2026-12-29T03:44:39Z",
         "stopped_at_utc": null,
         "last_backup": null,
         "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"

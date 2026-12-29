@@ -1,12 +1,12 @@
 {
   "manifest_schema": "service-ops-bi.backup.v1",
   "ok": true,
-  "run_id": "review02",
-  "backup_id": "20261228T114246Z",
-  "created_at_utc": "2026-12-28T11:42:46Z",
-  "completed_at_utc": "2026-12-28T11:42:53Z",
-  "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
-  "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+  "run_id": "review03",
+  "backup_id": "20261229T031433Z",
+  "created_at_utc": "2026-12-29T03:14:33Z",
+  "completed_at_utc": "2026-12-29T03:14:40Z",
+  "instance_uuid": "995de57b-787a-4196-9450-d04b93ac0411",
+  "mysql_server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
   "host": "127.0.0.1",
   "ports": {
     "db_port": 13326,
@@ -32,24 +32,24 @@
       "role": "dump",
       "database": "ops_dw",
       "bytes": 27112457,
-      "sha256": "4cbf64fa0cc93caf7b9e67b5e99b9b288813d8616815412eb1f6c619b22c0f21",
-      "seconds": 0.53
+      "sha256": "28827a9bb9bf6ebc872fa06328f5522cd14c8e50ca774b8c9ddb3fa8ece0422d",
+      "seconds": 0.49
     },
     {
       "path": "dumps/ops_report.sql",
       "role": "dump",
       "database": "ops_report",
-      "bytes": 37794,
-      "sha256": "c59b7a7d93b0c422b44fb2fac56b25baf33ef37ef0177099300cb5f6bd8fd997",
-      "seconds": 0.13
+      "bytes": 37864,
+      "sha256": "75c76978520b6fb52d8f1b21c8ed4db6667ef39a6cc07837e4aea49ee67f2f2d",
+      "seconds": 0.12
     },
     {
       "path": "dumps/mb_app.sql",
       "role": "dump",
       "database": "mb_app",
-      "bytes": 4177345,
-      "sha256": "aa9c86b781f21306bdcd4a7ceb02b98367b8fe7d7d73f563dde3cdf2fcdb9132",
-      "seconds": 2.09
+      "bytes": 5010754,
+      "sha256": "805f264a4949e96f867d42e36de45d34e5132eef37ef4734633909a3dbf82ee4",
+      "seconds": 1.64
     },
     {
       "path": "grants/root_127.0.0.1.txt",
@@ -112,19 +112,19 @@
       "role": "grants_index",
       "accounts": 7,
       "bytes": 5864,
-      "sha256": "6c1fc4a20424853ee80c29e96c7b5ed1eab7246389618688f543d77be667fd75"
+      "sha256": "25c2c3af17b7347761c7a6291bcebcaf387b8da1fc9a34416d4c4bc15c83d4ba"
     },
     {
       "path": "recovery/credentials.backup.json",
       "role": "recovery_credentials",
       "bytes": 861,
-      "sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a"
+      "sha256": "acfe21ec282f089ca6e7dffbde7e7da83b02f6ebe0b6db4bfc0697dbc87188d6"
     },
     {
       "path": "recovery/account_rebuild.md",
       "role": "recovery_account_rebuild",
       "bytes": 7718,
-      "sha256": "0d8412122acf8d6d60f66fc885cb8ddb56c622da710dc599d6cdd67540cde940"
+      "sha256": "abca119e0f2d2af742d937cafe605aa2af021dd5399a1a7f7c9e1670764ceee5"
     },
     {
       "path": "recovery/metabase_admin.backup.json",
@@ -249,13 +249,13 @@
         "cloud_migration": 0,
         "collection": 7,
         "collection_bookmark": 0,
-        "collection_permission_graph_revision": 6,
+        "collection_permission_graph_revision": 7,
         "comment": 0,
         "comment_reaction": 0,
         "connection_impersonations": 0,
         "content_diagnostics_finding": 0,
         "content_translation": 0,
-        "core_session": 60,
+        "core_session": 54,
         "core_user": 4,
         "custom_viz_plugin": 0,
         "dashboard_bookmark": 0,
@@ -291,7 +291,7 @@
         "impersonation_query_cache": 0,
         "implicit_action": 0,
         "label": 0,
-        "login_history": 60,
+        "login_history": 54,
         "mcp_feedback": 0,
         "mcp_group_permission": 3,
         "mcp_query_handle": 0,
@@ -359,14 +359,14 @@
         "qrtz_simple_triggers": 2,
         "qrtz_simprop_triggers": 6,
         "qrtz_triggers": 31,
-        "query": 372,
+        "query": 658,
         "query_action": 0,
         "query_cache": 0,
-        "query_execution": 1905,
+        "query_execution": 1956,
         "query_field": 0,
         "query_table": 0,
         "queue_message_outbox": 0,
-        "recent_views": 39,
+        "recent_views": 44,
         "remote_sync_object": 0,
         "remote_sync_object_for_downgrade": 0,
         "remote_sync_task": 0,
@@ -377,11 +377,11 @@
         "report_dashboard": 3,
         "report_dashboardcard": 57,
         "result_metadata_status": 0,
-        "revision": 44,
+        "revision": 45,
         "sandboxes": 0,
-        "search_index__2a2va6ft5ajqu_5oavd3m": 89,
-        "search_index__bxmx1rayujht7f7z5fokn": 89,
-        "search_index__r0gnodzeraf1467q0uion": 52,
+        "search_index__4kpflnsw15sbbdij9v7mi": 52,
+        "search_index__c5rnsiiec8pcg0_5s2dxp": 89,
+        "search_index__rltqewliivfxbixiyr8ar": 89,
         "search_index_metadata": 3,
         "secret": 0,
         "security_advisory": 0,
@@ -403,8 +403,8 @@
         "support_access_grant_log": 0,
         "table_privileges": 0,
         "table_remapping": 0,
-        "task_history": 87,
-        "task_run": 11,
+        "task_history": 103,
+        "task_run": 13,
         "tenant": 0,
         "test_fixture": 0,
         "test_suite": 0,
@@ -524,7 +524,7 @@
         }
       },
       "view_count": 23,
-      "total_rows": 5979
+      "total_rows": 6329
     }
   },
   "row_counts": {
@@ -575,13 +575,13 @@
         "cloud_migration": 0,
         "collection": 7,
         "collection_bookmark": 0,
-        "collection_permission_graph_revision": 6,
+        "collection_permission_graph_revision": 7,
         "comment": 0,
         "comment_reaction": 0,
         "connection_impersonations": 0,
         "content_diagnostics_finding": 0,
         "content_translation": 0,
-        "core_session": 60,
+        "core_session": 54,
         "core_user": 4,
         "custom_viz_plugin": 0,
         "dashboard_bookmark": 0,
@@ -617,7 +617,7 @@
         "impersonation_query_cache": 0,
         "implicit_action": 0,
         "label": 0,
-        "login_history": 60,
+        "login_history": 54,
         "mcp_feedback": 0,
         "mcp_group_permission": 3,
         "mcp_query_handle": 0,
@@ -685,14 +685,14 @@
         "qrtz_simple_triggers": 2,
         "qrtz_simprop_triggers": 6,
         "qrtz_triggers": 31,
-        "query": 372,
+        "query": 658,
         "query_action": 0,
         "query_cache": 0,
-        "query_execution": 1905,
+        "query_execution": 1956,
         "query_field": 0,
         "query_table": 0,
         "queue_message_outbox": 0,
-        "recent_views": 39,
+        "recent_views": 44,
         "remote_sync_object": 0,
         "remote_sync_object_for_downgrade": 0,
         "remote_sync_task": 0,
@@ -703,11 +703,11 @@
         "report_dashboard": 3,
         "report_dashboardcard": 57,
         "result_metadata_status": 0,
-        "revision": 44,
+        "revision": 45,
         "sandboxes": 0,
-        "search_index__2a2va6ft5ajqu_5oavd3m": 89,
-        "search_index__bxmx1rayujht7f7z5fokn": 89,
-        "search_index__r0gnodzeraf1467q0uion": 52,
+        "search_index__4kpflnsw15sbbdij9v7mi": 52,
+        "search_index__c5rnsiiec8pcg0_5s2dxp": 89,
+        "search_index__rltqewliivfxbixiyr8ar": 89,
         "search_index_metadata": 3,
         "secret": 0,
         "security_advisory": 0,
@@ -729,8 +729,8 @@
         "support_access_grant_log": 0,
         "table_privileges": 0,
         "table_remapping": 0,
-        "task_history": 87,
-        "task_run": 11,
+        "task_history": 103,
+        "task_run": 13,
         "tenant": 0,
         "test_fixture": 0,
         "test_suite": 0,
@@ -754,7 +754,7 @@
         "workspace": 0,
         "workspace_database": 0
       },
-      "total_rows": 5979
+      "total_rows": 6329
     }
   },
   "grants": {
@@ -831,14 +831,14 @@
     ]
   },
   "quiesce": {
-    "at_utc": "2026-12-28T11:42:50Z",
+    "at_utc": "2026-12-29T03:14:37Z",
     "active_imports_before": 0,
     "metabase_stopped": true,
     "read_only_on": true,
     "read_only_verified": true,
     "active_imports_after_quiesce": 0,
     "read_only_released": true,
-    "read_only_released_at_utc": "2026-12-28T11:42:53Z"
+    "read_only_released_at_utc": "2026-12-29T03:14:40Z"
   },
   "metabase": {
     "stopped_for_backup": true,
@@ -850,12 +850,12 @@
       "graceful_supported": false,
       "alive_after": false,
       "port_released": true,
-      "pid": 20628
+      "pid": 10148
     }
   },
   "recovery": {
     "credentials_backup": "recovery/credentials.backup.json",
-    "credentials_backup_sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a",
+    "credentials_backup_sha256": "acfe21ec282f089ca6e7dffbde7e7da83b02f6ebe0b6db4bfc0697dbc87188d6",
     "account_rebuild": "recovery/account_rebuild.md",
     "root_password_included": false,
     "metabase_encryption_key_present": true,
@@ -863,10 +863,10 @@
     "metabase_admin_backup_present": true,
     "metabase_admin_backup": "recovery/metabase_admin.backup.json",
     "metabase_admin_backup_sha256": "094cdb93cb0347995fb2a4bd36c6088e3ed2081423505007fcadd9afaaa08b36",
-    "account_rebuild_sha256": "0d8412122acf8d6d60f66fc885cb8ddb56c622da710dc599d6cdd67540cde940"
+    "account_rebuild_sha256": "abca119e0f2d2af742d937cafe605aa2af021dd5399a1a7f7c9e1670764ceee5"
   },
   "metabase_encryption_key_present": true,
   "metabase_encryption_key_sha256": "a941aca04a8c890fa9fd4acac680fcd1e387552df306529a2b1912b958d43ffe",
-  "admin_note": "Backup taken while writes were quiesced (Metabase stopped, @@global.read_only=1 verified, 0 imports in status='started'); Metabase is left stopped after the backup by default. MySQL stays running. Start it again with scripts/start.ps1 -RunId review02 (or re-run backup.ps1 with -RestartMetabase).",
+  "admin_note": "Backup taken while writes were quiesced (Metabase stopped, @@global.read_only=1 verified, 0 imports in status='started'); Metabase is left stopped after the backup by default. MySQL stays running. Start it again with scripts/start.ps1 -RunId review03 (or re-run backup.ps1 with -RestartMetabase).",
   "warnings": []
 }

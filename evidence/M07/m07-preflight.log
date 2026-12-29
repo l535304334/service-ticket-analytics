@@ -1,11 +1,11 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\preflight.ps1" -RunId m07 -DbPort 13329 -WebPort 13003 -NoEvidence -Json
 rc: 0
-seconds: 7.79
+seconds: 9.54
 ----- STDOUT -----
 {
   "command": "preflight",
   "ok": true,
-  "generated_at_utc": "2026-12-28T12:42:40Z",
+  "generated_at_utc": "2026-12-29T03:40:50Z",
   "home": "<SERVICE_OPS_HOME>",
   "repo_root": "<REPO_ROOT>",
   "summary": {
@@ -32,35 +32,35 @@ seconds: 7.79
     {
       "category": "system",
       "status": "PASS",
-      "message": "memory available 3242 MB / 16078 MB (load 79%)",
+      "message": "memory available 3063 MB / 16078 MB (load 80%)",
       "detail": {
         "total_mb": 16077.5,
-        "available_mb": 3242.2,
-        "load_pct": 79,
-        "total_pagefile_mb": 27972.2,
-        "available_pagefile_mb": 4314.5
+        "available_mb": 3063.3,
+        "load_pct": 80,
+        "total_pagefile_mb": 26317.5,
+        "available_pagefile_mb": 5269.5
       }
     },
     {
       "category": "system",
       "status": "PASS",
-      "message": "disk free on runtime home (<SERVICE_OPS_HOME>): 75.01 GB free of 475.46 GB",
+      "message": "disk free on runtime home (<SERVICE_OPS_HOME>): 78.39 GB free of 475.46 GB",
       "detail": {
         "path": "<SERVICE_OPS_HOME>",
         "total_gb": 475.46,
-        "free_gb": 75.01,
-        "used_pct": 84.2
+        "free_gb": 78.39,
+        "used_pct": 83.5
       }
     },
     {
       "category": "system",
       "status": "PASS",
-      "message": "disk free on repo (<REPO_ROOT>): 75.01 GB free of 475.46 GB",
+      "message": "disk free on repo (<REPO_ROOT>): 78.39 GB free of 475.46 GB",
       "detail": {
         "path": "<REPO_ROOT>",
         "total_gb": 475.46,
-        "free_gb": 75.01,
-        "used_pct": 84.2
+        "free_gb": 78.39,
+        "used_pct": 83.5
       }
     },
     {
@@ -264,7 +264,7 @@ seconds: 7.79
         "port": 13000,
         "owners": [],
         "managed": {
-          "run_id": "review02",
+          "run_id": "review03",
           "service": "metabase",
           "pid": null,
           "owned": false
@@ -309,7 +309,7 @@ seconds: 7.79
         "port": 13326,
         "owners": [],
         "managed": {
-          "run_id": "review02",
+          "run_id": "review03",
           "service": "mysqld",
           "pid": null,
           "owned": false
@@ -417,21 +417,21 @@ seconds: 7.79
     {
       "category": "repo",
       "status": "PASS",
-      "message": "repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=123",
+      "message": "repo hygiene: no runtime dirs/files in repo=True; literal secret hits=0; tracked forbidden=0; files scanned=148",
       "detail": {
         "forbidden_dirs": [],
         "forbidden_files": [],
         "secret_value_hits": [],
         "gitignore_missing": [],
-        "files_scanned": 123,
+        "files_scanned": 148,
         "tracked_forbidden": [],
-        "git_dirty_count": 238
+        "git_dirty_count": 188
       }
     },
     {
       "category": "instances",
       "status": "INFO",
-      "message": "6 existing instance(s) under <SERVICE_OPS_HOME>\\instances",
+      "message": "7 existing instance(s) under <SERVICE_OPS_HOME>\\instances",
       "detail": [
         {
           "run_id": "dev01",
@@ -479,7 +479,7 @@ seconds: 7.79
             "recorded": {
               "mysqld": null,
               "metabase": null,
-              "mysqld_launcher": 14320
+              "mysqld_launcher": 23240
             }
           },
           "health_ok": null
@@ -496,7 +496,7 @@ seconds: 7.79
             "recorded": {
               "mysqld": null,
               "metabase": null,
-              "mysqld_launcher": 2512
+              "mysqld_launcher": 18132
             }
           },
           "health_ok": null
@@ -534,6 +534,23 @@ seconds: 7.79
             }
           },
           "health_ok": null
+        },
+        {
+          "run_id": "review03",
+          "role": "primary",
+          "live_state": "stopped",
+          "db_port": 13326,
+          "web_port": 13000,
+          "pids": {
+            "mysqld": null,
+            "metabase": null,
+            "recorded": {
+              "mysqld": null,
+              "metabase": null,
+              "mysqld_launcher": 9892
+            }
+          },
+          "health_ok": null
         }
       ]
     }
@@ -545,7 +562,7 @@ seconds: 7.79
       "message": "port 13000 is free",
       "owners": [],
       "managed": {
-        "run_id": "review02",
+        "run_id": "review03",
         "service": "metabase",
         "pid": null,
         "owned": false
@@ -581,7 +598,7 @@ seconds: 7.79
       "message": "port 13326 is free",
       "owners": [],
       "managed": {
-        "run_id": "review02",
+        "run_id": "review03",
         "service": "mysqld",
         "pid": null,
         "owned": false
@@ -673,22 +690,22 @@ seconds: 7.79
     },
     "memory": {
       "total_mb": 16077.5,
-      "available_mb": 3242.2,
-      "load_pct": 79,
-      "total_pagefile_mb": 27972.2,
-      "available_pagefile_mb": 4314.5
+      "available_mb": 3063.3,
+      "load_pct": 80,
+      "total_pagefile_mb": 26317.5,
+      "available_pagefile_mb": 5269.5
     },
     "disk_home": {
       "path": "<SERVICE_OPS_HOME>",
       "total_gb": 475.46,
-      "free_gb": 75.01,
-      "used_pct": 84.2
+      "free_gb": 78.39,
+      "used_pct": 83.5
     },
     "disk_repo": {
       "path": "<REPO_ROOT>",
       "total_gb": 475.46,
-      "free_gb": 75.01,
-      "used_pct": 84.2
+      "free_gb": 78.39,
+      "used_pct": 83.5
     }
   },
   "existing_instances": [
@@ -738,7 +755,7 @@ seconds: 7.79
         "recorded": {
           "mysqld": null,
           "metabase": null,
-          "mysqld_launcher": 14320
+          "mysqld_launcher": 23240
         }
       },
       "health_ok": null
@@ -755,7 +772,7 @@ seconds: 7.79
         "recorded": {
           "mysqld": null,
           "metabase": null,
-          "mysqld_launcher": 2512
+          "mysqld_launcher": 18132
         }
       },
       "health_ok": null
@@ -790,6 +807,23 @@ seconds: 7.79
           "mysqld": null,
           "metabase": null,
           "mysqld_launcher": 26480
+        }
+      },
+      "health_ok": null
+    },
+    {
+      "run_id": "review03",
+      "role": "primary",
+      "live_state": "stopped",
+      "db_port": 13326,
+      "web_port": 13000,
+      "pids": {
+        "mysqld": null,
+        "metabase": null,
+        "recorded": {
+          "mysqld": null,
+          "metabase": null,
+          "mysqld_launcher": 9892
         }
       },
       "health_ok": null

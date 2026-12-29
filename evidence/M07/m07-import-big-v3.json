@@ -18,7 +18,7 @@
     }
   ],
   "batch_id": 5,
-  "started_at_utc": "2026-12-28T12:47:31Z",
+  "started_at_utc": "2026-12-29T03:46:35Z",
   "before_version": 2,
   "outcome": "committed",
   "input_rows": 29826,
@@ -41,7 +41,7 @@
   "status": "committed",
   "after_version": 3,
   "published": true,
-  "finished_at_utc": "2026-12-28T12:47:32Z",
+  "finished_at_utc": "2026-12-29T03:46:36Z",
   "publish": {
     "action": "PUBLISH",
     "from_version": 2,
@@ -51,5 +51,5 @@
     "ticket_count": 10507,
     "event_count": 29826
   },
-  "elapsed_ms": 12113
+  "elapsed_ms": 19475
 }

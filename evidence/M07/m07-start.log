@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\start.ps1" -RunId m07 -DbPort 13329 -WebPort 13003 -Fresh -ConfirmName m07 -Json
 rc: 0
-seconds: 193.23
+seconds: 229.54
 ----- STDOUT -----
 {
   "command": "start",
@@ -8,14 +8,14 @@ seconds: 193.23
   "run_id": "m07",
   "reused_existing": false,
   "status": "running",
-  "instance_uuid": "9fe14581-7476-41b8-968e-9e7fe0bccce3",
-  "mysql_server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
+  "instance_uuid": "9872dc18-6a00-4c4b-882b-2572f8d38102",
+  "mysql_server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
   "db_port": 13329,
   "web_port": 13003,
   "pids": {
-    "mysqld": 18276,
-    "metabase": 25160,
-    "mysqld_launcher": 26652
+    "mysqld": 26652,
+    "metabase": 18408,
+    "mysqld_launcher": 3996
   },
   "launch": {
     "mysqld": {
@@ -25,7 +25,7 @@ seconds: 193.23
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "mysqld",
-      "pid": 26652
+      "pid": 3996
     },
     "metabase": {
       "creationflags": 520,
@@ -34,7 +34,7 @@ seconds: 193.23
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "metabase",
-      "pid": 25160
+      "pid": 18408
     }
   },
   "versions": {
@@ -46,7 +46,7 @@ seconds: 193.23
     "version": "8.4.7",
     "version_comment": "MySQL Community Server - GPL",
     "port": 13329,
-    "server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
+    "server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
     "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
     "session_time_zone": "+00:00",
     "global_time_zone": "+00:00",
@@ -67,13 +67,13 @@ seconds: 193.23
   "metabase_url": "http://127.0.0.1:13003",
   "metabase_health": {
     "ok": true,
-    "checked_at_utc": "2026-12-28T12:45:53Z",
-    "startup_seconds": 176.02,
-    "health_attempts": 77,
+    "checked_at_utc": "2026-12-29T03:44:39Z",
+    "startup_seconds": 212.1,
+    "health_attempts": 93,
     "url": "http://127.0.0.1:13003/api/health",
     "http_status": 200,
     "loopback_only": true,
-    "listener_pid": 25160,
+    "listener_pid": 18408,
     "mb_app_table_count": 222,
     "session_properties_ok": true,
     "version_api": {
@@ -91,7 +91,7 @@ seconds: 193.23
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "metabase",
-      "pid": 25160
+      "pid": 18408
     }
   },
   "migrations": {
@@ -130,7 +130,7 @@ seconds: 193.23
         {
           "file": "views/002_followup_views.sql",
           "statements": 5,
-          "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
+          "sha256": "8a062465b3626f44957565d4f3f9773f7f2b32c8da6a2f55be8ff4335c72a50c"
         }
       ]
     },
@@ -200,9 +200,9 @@ seconds: 193.23
     }
   },
   "timings": {
-    "mysql_start_seconds": 2.22,
-    "metabase_start_seconds": 176.02,
-    "total_seconds": 190.58
+    "mysql_start_seconds": 2.27,
+    "metabase_start_seconds": 212.1,
+    "total_seconds": 226.86
   },
   "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
 }

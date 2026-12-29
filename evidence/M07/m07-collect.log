@@ -1,0 +1,164 @@
+argv: "<USERPROFILE>\Programs\Python\Python313\python.exe" -X utf8 -m src.collect_evidence --run-id m07
+rc: 0
+seconds: 2.67
+----- STDOUT -----
+[copy] <SERVICE_OPS_HOME>\evidence\preflight.json -> evidence/M01/preflight.json (28400 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\preflight-20261228T161237Z.txt -> evidence/M01/preflight.txt (4793 bytes)
+[copy] <SERVICE_OPS_HOME>\instances\m07\instance.json -> evidence/M01/instance-m07.json (11196 bytes)
+[copy] <SERVICE_OPS_HOME>\instances\m07\logs\runtime.log -> evidence/M01/runtime-log-m07.txt (1821 bytes)
+[copy] <SERVICE_OPS_HOME>\instances\m07\metabase\env.json -> evidence/M01/metabase-env-m07.json (1849 bytes)
+[copy] <SERVICE_OPS_HOME>\instances\m07\mysql\my.ini -> evidence/M01/my-m07.ini (796 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\qa\fixture-matrix.json -> evidence/qa/fixture-matrix.json (18640 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m03-conflict-rejected.json -> evidence/M03/m03-conflict-rejected.json (1854 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m03-duplicate-golden.json -> evidence/M03/m03-duplicate-golden.json (887 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m03-m06.json -> evidence/M03/m03-m06.json (41684 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m03-renamed-golden.json -> evidence/M03/m03-renamed-golden.json (866 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m05-b10-filter-empty.json -> evidence/M05/m05-b10-filter-empty.json (20304 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m06-bad-mixed-rejected.json -> evidence/M06/m06-bad-mixed-rejected.json (4933 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-conflict-rejected.json -> evidence/M07/m07-conflict-rejected.json (1864 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-extra-v4.json -> evidence/M07/m07-extra-v4.json (1249 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-fixture-matrix.json -> evidence/M07/m07-fixture-matrix.json (21452 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-hold-observation.json -> evidence/M07/m07-hold-observation.json (22010 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-import-big-v3.json -> evidence/M07/m07-import-big-v3.json (1500 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-import-crash-before-commit.json -> evidence/M07/m07-import-crash-before-commit.json (1226 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-import-crash-started.json -> evidence/M07/m07-import-crash-started.json (685 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-import-golden-v1.json -> evidence/M07/m07-import-golden-v1.json (1489 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-import-late-v2.json -> evidence/M07/m07-import-late-v2.json (1272 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-interrupt-before-commit.json -> evidence/M07/m07-interrupt-before-commit.json (23331 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-interrupt-started.json -> evidence/M07/m07-interrupt-started.json (19849 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-late-again-duplicate.json -> evidence/M07/m07-late-again-duplicate.json (891 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-late.json -> evidence/M07/m07-late.json (13338 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-preflight.json -> evidence/M07/m07-preflight.json (26158 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-renamed-late-duplicate.json -> evidence/M07/m07-renamed-late-duplicate.json (888 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-rollback-2to1.json -> evidence/M07/m07-rollback-2to1.json (283 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-rollback-3to2.json -> evidence/M07/m07-rollback-3to2.json (299 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-rollback.json -> evidence/M07/m07-rollback.json (128281 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-setup-metabase.json -> evidence/M07/m07-setup-metabase.json (13104 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-snapshot-log.json -> evidence/M07/m07-snapshot-log.json (7721 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-start.json -> evidence/M07/m07-start.json (16994 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-stop.json -> evidence/M07/m07-stop.json (5534 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-summary.json -> evidence/M07/m07-summary.json (41884 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-big.json -> evidence/M07/m07-validate-big.json (425624 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-conflict-big.json -> evidence/M07/m07-validate-conflict-big.json (430921 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-golden.json -> evidence/M07/m07-validate-golden.json (62693 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-late-again-big.json -> evidence/M07/m07-validate-late-again-big.json (432560 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-late.json -> evidence/M07/m07-validate-late.json (65354 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-renamed-late-big.json -> evidence/M07/m07-validate-renamed-late-big.json (427263 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-rollback-to-v1-golden.json -> evidence/M07/m07-validate-rollback-to-v1-golden.json (77731 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-validate-rollback-to-v2-late.json -> evidence/M07/m07-validate-rollback-to-v2-late.json (77721 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-verify-big.json -> evidence/M07/m07-verify-big.json (54947 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-verify-golden.json -> evidence/M07/m07-verify-golden.json (65813 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-verify-late.json -> evidence/M07/m07-verify-late.json (63811 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-verify-rollback-to-v1-golden.json -> evidence/M07/m07-verify-rollback-to-v1-golden.json (65832 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-verify-rollback-to-v2-late.json -> evidence/M07/m07-verify-rollback-to-v2-late.json (63830 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-backup-refused-before_commit.log -> evidence/M07/m07-backup-refused-before_commit.log (936 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-backup-refused-started.log -> evidence/M07/m07-backup-refused-started.log (942 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-big-v3.log -> evidence/M07/m07-big-v3.log (3056 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-conflict-rejected.log -> evidence/M07/m07-conflict-rejected.log (3800 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-crash-before-commit-big.log -> evidence/M07/m07-crash-before-commit-big.log (1271 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-crash-started-golden.log -> evidence/M07/m07-crash-started-golden.log (1620 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-extra-v4.log -> evidence/M07/m07-extra-v4.log (3169 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-golden-v1.log -> evidence/M07/m07-golden-v1.log (3053 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-late-again-duplicate.log -> evidence/M07/m07-late-again-duplicate.log (2455 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-late-v2.log -> evidence/M07/m07-late-v2.log (2709 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-matrix.log -> evidence/M07/m07-matrix.log (2760 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-preflight.log -> evidence/M07/m07-preflight.log (27314 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-renamed-late-duplicate.log -> evidence/M07/m07-renamed-late-duplicate.log (2956 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-rollback-2to1.log -> evidence/M07/m07-rollback-2to1.log (1397 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-rollback-3to2.log -> evidence/M07/m07-rollback-3to2.log (1445 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-run.log -> evidence/M07/m07-run.log (199443 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-setup-metabase.log -> evidence/M07/m07-setup-metabase.log (9370 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-start.log -> evidence/M07/m07-start.log (7592 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-big-v3.log -> evidence/M07/m07-status-after-big-v3.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-crash-before-commit.log -> evidence/M07/m07-status-after-crash-before-commit.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-crash-started.log -> evidence/M07/m07-status-after-crash-started.log (3249 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-golden-v1.log -> evidence/M07/m07-status-after-golden-v1.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-late-v2.log -> evidence/M07/m07-status-after-late-v2.log (3384 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-rollback-to-v1.log -> evidence/M07/m07-status-after-rollback-to-v1.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-rollback-to-v2.log -> evidence/M07/m07-status-after-rollback-to-v2.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-start.log -> evidence/M07/m07-status-after-start.log (3249 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-stop.log -> evidence/M07/m07-status-after-stop.log (2615 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-after-v4-extra.log -> evidence/M07/m07-status-after-v4-extra.log (3384 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-status-during-hold.log -> evidence/M07/m07-status-during-hold.log (3385 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-stop-again.log -> evidence/M07/m07-stop-again.log (979 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-stop.log -> evidence/M07/m07-stop.log (2836 bytes)
+[copy] <SERVICE_OPS_HOME>\evidence\m07-extra\rollback_extra.csv -> evidence/M07/rollback_extra.csv (200 bytes)
+[sanitize] evidence/M01/instance-m07.json: {'skipped': False, 'paths': 18, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M01/metabase-env-m07.json: {'skipped': False, 'paths': 7, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M01/my-m07.ini: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M01/preflight.json: {'skipped': False, 'paths': 81, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M01/preflight.txt: {'skipped': False, 'paths': 30, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M01/runtime-log-m07.txt: {'skipped': False, 'paths': 7, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M03/m03-conflict-rejected.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M03/m03-duplicate-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M03/m03-m06.json: {'skipped': False, 'paths': 9, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M03/m03-renamed-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M06/m06-bad-mixed-rejected.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-backup-refused-before_commit.log: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-backup-refused-started.log: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-big-v3.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-conflict-rejected.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-conflict-rejected.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-crash-before-commit-big.log: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-crash-started-golden.log: {'skipped': False, 'paths': 3, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-extra-v4.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-extra-v4.log: {'skipped': False, 'paths': 6, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-fixture-matrix.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-golden-v1.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-hold-observation.json: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-import-big-v3.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-import-crash-before-commit.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-import-crash-started.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-import-golden-v1.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-import-late-v2.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-interrupt-before-commit.json: {'skipped': False, 'paths': 9, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-interrupt-started.json: {'skipped': False, 'paths': 10, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-late-again-duplicate.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-late-again-duplicate.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-late-v2.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-late.json: {'skipped': False, 'paths': 6, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-matrix.log: {'skipped': False, 'paths': 4, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-preflight.json: {'skipped': False, 'paths': 58, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-preflight.log: {'skipped': False, 'paths': 61, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-renamed-late-duplicate.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-renamed-late-duplicate.log: {'skipped': False, 'paths': 6, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-rollback-2to1.log: {'skipped': False, 'paths': 5, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-rollback-3to2.log: {'skipped': False, 'paths': 5, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-rollback.json: {'skipped': False, 'paths': 34, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-run.log: {'skipped': False, 'paths': 153, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-setup-metabase.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-setup-metabase.log: {'skipped': False, 'paths': 5, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-start.json: {'skipped': False, 'paths': 3, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-start.log: {'skipped': False, 'paths': 3, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-big-v3.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-crash-before-commit.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-crash-started.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-golden-v1.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-late-v2.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-rollback-to-v1.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-rollback-to-v2.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-start.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-stop.log: {'skipped': False, 'paths': 10, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-after-v4-extra.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-status-during-hold.log: {'skipped': False, 'paths': 11, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-stop-again.log: {'skipped': False, 'paths': 2, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-stop.json: {'skipped': False, 'paths': 9, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-stop.log: {'skipped': False, 'paths': 7, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-summary.json: {'skipped': False, 'paths': 149, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-big.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-conflict-big.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-late-again-big.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-late.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-renamed-late-big.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-rollback-to-v1-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-validate-rollback-to-v2-late.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-verify-big.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-verify-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-verify-late.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-verify-rollback-to-v1-golden.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[sanitize] evidence/M07/m07-verify-rollback-to-v2-late.json: {'skipped': False, 'paths': 1, 'secrets': 0, 'fields': 0}
+[done] copied=81 scanned=105 changed=75 redactions={'paths': 869, 'secrets': 0, 'fields': 0}
+
+----- STDERR -----
+

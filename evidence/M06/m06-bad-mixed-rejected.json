@@ -1,5 +1,5 @@
 {
-  "run_id": "review02",
+  "run_id": "review03",
   "fixture_name": "bad_mixed",
   "file_name": "events.csv",
   "file_path": "<REPO_ROOT>\\fixtures\\scenarios\\bad_mixed\\events.csv",
@@ -9,7 +9,7 @@
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 7,
-  "started_at_utc": "2026-12-28T11:22:03Z",
+  "started_at_utc": "2026-12-28T14:35:09Z",
   "before_version": 3,
   "outcome": "rejected",
   "input_rows": 18,
@@ -136,7 +136,7 @@
     }
   ],
   "status": "rejected",
-  "finished_at_utc": "2026-12-28T11:22:03Z",
+  "finished_at_utc": "2026-12-28T14:35:09Z",
   "published": false,
-  "elapsed_ms": 514
+  "elapsed_ms": 403
 }

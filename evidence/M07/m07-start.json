@@ -21,14 +21,14 @@
     "seconds": null,
     "run_id": "m07",
     "reused_existing": false,
-    "instance_uuid": "9fe14581-7476-41b8-968e-9e7fe0bccce3",
-    "mysql_server_uuid": "2d1fd089-02bc-11f2-a797-644ed7084b60",
+    "instance_uuid": "9872dc18-6a00-4c4b-882b-2572f8d38102",
+    "mysql_server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
     "db_port": 13329,
     "web_port": 13003,
     "pids": {
-      "mysqld": 18276,
-      "metabase": 25160,
-      "mysqld_launcher": 26652
+      "mysqld": 26652,
+      "metabase": 18408,
+      "mysqld_launcher": 3996
     },
     "versions": {
       "java": "25.0.5.1",
@@ -36,9 +36,9 @@
       "metabase": "v0.66.3.4"
     },
     "timings": {
-      "mysql_start_seconds": 2.22,
-      "metabase_start_seconds": 176.02,
-      "total_seconds": 190.58
+      "mysql_start_seconds": 2.27,
+      "metabase_start_seconds": 212.1,
+      "total_seconds": 226.86
     },
     "migrations": {
       "applied_migrations": {
@@ -76,7 +76,7 @@
           {
             "file": "views/002_followup_views.sql",
             "statements": 5,
-            "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
+            "sha256": "8a062465b3626f44957565d4f3f9773f7f2b32c8da6a2f55be8ff4335c72a50c"
           }
         ]
       },
@@ -147,13 +147,13 @@
     },
     "metabase_health": {
       "ok": true,
-      "checked_at_utc": "2026-12-28T12:45:53Z",
-      "startup_seconds": 176.02,
-      "health_attempts": 77,
+      "checked_at_utc": "2026-12-29T03:44:39Z",
+      "startup_seconds": 212.1,
+      "health_attempts": 93,
       "url": "http://127.0.0.1:13003/api/health",
       "http_status": 200,
       "loopback_only": true,
-      "listener_pid": 25160,
+      "listener_pid": 18408,
       "mb_app_table_count": 222,
       "session_properties_ok": true,
       "version_api": {
@@ -171,7 +171,7 @@
         "fallback": true,
         "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
         "tool": "metabase",
-        "pid": 25160
+        "pid": 18408
       }
     },
     "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json",
@@ -185,12 +185,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase_ok": true,
@@ -207,7 +207,7 @@
       "mb_app_tables": 222,
       "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
@@ -271,9 +271,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "954a2c6a-721e-4b37-8907-634cefe7031d",
-          "site": "3b62d5f2-5951-4aeb-b729-75e1ba423e8a",
-          "team": "03dfcdc5-61d8-4879-86da-78843f3b813b"
+          "week": "b0beaf26-7468-47bd-8148-c894b909566f",
+          "site": "4e6cd96f-3218-4073-8f48-f128fdfd1863",
+          "team": "84bf969a-5c6f-47f8-a339-f108031a0bc2"
         },
         "dashcard_count": 12,
         "mapping_count": 34,
@@ -361,9 +361,9 @@
           ]
         ],
         "parameter_ids": {
-          "week": "0b468fa4-78fa-40c6-b9dc-1dfda3d7a270",
-          "site": "5cfc2697-8b16-4297-829e-ca429276f0fa",
-          "team": "ef8566a2-005e-4039-b7dd-a125dd841b59"
+          "week": "1211c176-979b-4d83-8cb6-82b4bd8979ce",
+          "site": "d15025b6-b2fe-47fa-959c-ff527a052acb",
+          "team": "0d177a16-0498-4637-89ac-ee981aba1c8c"
         },
         "dashcard_count": 9,
         "mapping_count": 22,

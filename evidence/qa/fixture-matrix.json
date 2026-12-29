@@ -1,7 +1,7 @@
 {
   "run_id": "m07-matrix",
   "db_port": 13329,
-  "checked_at_utc": "2026-12-28 12:50:55",
+  "checked_at_utc": "2026-12-29 03:51:28",
   "groups_total": 13,
   "groups_failed": 0,
   "passed": true,
@@ -22,7 +22,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 111,
+          "elapsed_ms": 87,
           "ok": true
         },
         {
@@ -52,7 +52,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 110,
+          "elapsed_ms": 95,
           "ok": true
         },
         {
@@ -67,7 +67,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 2,
-          "elapsed_ms": 111,
+          "elapsed_ms": 97,
           "ok": true
         },
         {
@@ -97,7 +97,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 104,
+          "elapsed_ms": 101,
           "ok": true
         },
         {
@@ -112,7 +112,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 125,
+          "elapsed_ms": 87,
           "ok": true
         },
         {
@@ -142,7 +142,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 136,
+          "elapsed_ms": 86,
           "ok": true
         },
         {
@@ -172,7 +172,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 111,
+          "elapsed_ms": 92,
           "ok": true
         },
         {
@@ -202,7 +202,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 138,
+          "elapsed_ms": 94,
           "ok": true
         },
         {
@@ -232,7 +232,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 112,
+          "elapsed_ms": 97,
           "ok": true
         },
         {
@@ -247,7 +247,7 @@
           "rejected_rows": 2,
           "blocked_rows": 1,
           "after_version": null,
-          "elapsed_ms": 118,
+          "elapsed_ms": 83,
           "ok": true,
           "reject_rows": [
             {
@@ -303,7 +303,7 @@
           "rejected_rows": 1,
           "blocked_rows": 2,
           "after_version": null,
-          "elapsed_ms": 129,
+          "elapsed_ms": 86,
           "ok": true,
           "reject_rows": [
             {
@@ -357,7 +357,7 @@
           "rejected_rows": 9,
           "blocked_rows": 9,
           "after_version": null,
-          "elapsed_ms": 108,
+          "elapsed_ms": 90,
           "ok": true,
           "reject_rows": [
             {
@@ -503,7 +503,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 104,
+          "elapsed_ms": 81,
           "ok": true
         },
         {
@@ -533,7 +533,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 231,
+          "elapsed_ms": 104,
           "ok": true
         },
         {
@@ -563,7 +563,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 13055,
+          "elapsed_ms": 21051,
           "ok": true
         },
         {
@@ -593,7 +593,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 1,
-          "elapsed_ms": 125,
+          "elapsed_ms": 100,
           "ok": true
         },
         {
@@ -608,7 +608,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 2,
-          "elapsed_ms": 109,
+          "elapsed_ms": 96,
           "ok": true
         },
         {
@@ -623,7 +623,7 @@
           "rejected_rows": 0,
           "blocked_rows": 0,
           "after_version": 3,
-          "elapsed_ms": 13190,
+          "elapsed_ms": 24144,
           "ok": true
         },
         {

@@ -41,7 +41,7 @@
     "crash_stage": null,
     "recovered_stale_batches": [],
     "batch_id": 3,
-    "started_at_utc": "2026-12-28T12:46:33Z",
+    "started_at_utc": "2026-12-29T03:45:24Z",
     "before_version": 1,
     "outcome": "committed",
     "input_rows": 1,
@@ -64,7 +64,7 @@
     "status": "committed",
     "after_version": 2,
     "published": true,
-    "finished_at_utc": "2026-12-28T12:46:33Z",
+    "finished_at_utc": "2026-12-29T03:45:24Z",
     "publish": {
       "action": "PUBLISH",
       "from_version": 1,
@@ -74,7 +74,7 @@
       "ticket_count": 6,
       "event_count": 12
     },
-    "elapsed_ms": 105
+    "elapsed_ms": 100
   },
   "state": {
     "published_version": 2,
@@ -96,8 +96,8 @@
         "after_version": null,
         "error_code": "INTERRUPTED_BEFORE_COMMIT",
         "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-        "started_at_utc": "2026-12-28 12:46:06.447197",
-        "finished_at_utc": "2026-12-28 12:46:13.323065"
+        "started_at_utc": "2026-12-29 03:44:53.454887",
+        "finished_at_utc": "2026-12-29 03:45:00.509960"
       },
       {
         "batch_id": 2,
@@ -116,8 +116,8 @@
         "after_version": 1,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:13.338063",
-        "finished_at_utc": "2026-12-28 12:46:13.344293"
+        "started_at_utc": "2026-12-29 03:45:00.519925",
+        "finished_at_utc": "2026-12-29 03:45:00.524706"
       },
       {
         "batch_id": 3,
@@ -136,8 +136,8 @@
         "after_version": 2,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:33.616475",
-        "finished_at_utc": "2026-12-28 12:46:33.620108"
+        "started_at_utc": "2026-12-29 03:45:24.277259",
+        "finished_at_utc": "2026-12-29 03:45:24.282858"
       }
     ],
     "snapshot_versions": [
@@ -149,8 +149,8 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "superseded",
-        "created_at_utc": "2026-12-28 12:46:13.344293",
-        "superseded_at_utc": "2026-12-28 12:46:33.620108"
+        "created_at_utc": "2026-12-29 03:45:00.524706",
+        "superseded_at_utc": "2026-12-29 03:45:24.282858"
       },
       {
         "snapshot_version": 2,
@@ -160,7 +160,7 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "published",
-        "created_at_utc": "2026-12-28 12:46:33.620108",
+        "created_at_utc": "2026-12-29 03:45:24.282858",
         "superseded_at_utc": null
       }
     ],
@@ -174,7 +174,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #2 (golden)",
         "batch_id": 2,
-        "created_at_utc": "2026-12-28 12:46:13.344293"
+        "created_at_utc": "2026-12-29 03:45:00.524706"
       },
       {
         "log_id": 2,
@@ -185,7 +185,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #3 (late)",
         "batch_id": 3,
-        "created_at_utc": "2026-12-28 12:46:33.620108"
+        "created_at_utc": "2026-12-29 03:45:24.282858"
       }
     ],
     "ticket_event_count": 12,
@@ -324,12 +324,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase_ok": true,
@@ -346,7 +346,7 @@
       "mb_app_tables": 224,
       "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"

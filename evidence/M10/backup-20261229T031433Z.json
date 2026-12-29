@@ -1,20 +1,20 @@
 {
   "evidence_schema": "service-ops-bi.backup-evidence.v1",
   "ok": true,
-  "run_id": "review02",
-  "backup_id": "20261228T114246Z",
-  "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z",
-  "manifest": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z\\manifest.json",
-  "manifest_sha256": "e4ca27f0418d25e22622218a7ee8225911c4f7baecc44b977a7750877fd3ff9a",
-  "created_at_utc": "2026-12-28T11:42:46Z",
-  "completed_at_utc": "2026-12-28T11:42:53Z",
-  "total_seconds": 7.34,
+  "run_id": "review03",
+  "backup_id": "20261229T031433Z",
+  "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review03\\20261229T031433Z",
+  "manifest": "<SERVICE_OPS_HOME>\\backups\\review03\\20261229T031433Z\\manifest.json",
+  "manifest_sha256": "bef14f6a40c0d0d4fea1e4a3e1d9ea9de1be454f2cc9e3bbcd8842955b7cfe44",
+  "created_at_utc": "2026-12-29T03:14:33Z",
+  "completed_at_utc": "2026-12-29T03:14:40Z",
+  "total_seconds": 6.38,
   "steps_seconds": {
-    "metabase_stop_seconds": 3.51,
-    "quiesce_seconds": 0.12,
-    "inventory_seconds": 0.68,
-    "dump_seconds": 2.75,
-    "unquiesce_seconds": 0.09,
+    "metabase_stop_seconds": 2.97,
+    "quiesce_seconds": 0.16,
+    "inventory_seconds": 0.59,
+    "dump_seconds": 2.25,
+    "unquiesce_seconds": 0.08,
     "manifest_seconds": 0.0
   },
   "ports": {
@@ -49,7 +49,7 @@
     "mb_app": {
       "table_count": 201,
       "view_count": 23,
-      "total_rows": 5979
+      "total_rows": 6329
     }
   },
   "files": [
@@ -57,19 +57,19 @@
       "path": "dumps/ops_dw.sql",
       "role": "dump",
       "bytes": 27112457,
-      "sha256": "4cbf64fa0cc93caf7b9e67b5e99b9b288813d8616815412eb1f6c619b22c0f21"
+      "sha256": "28827a9bb9bf6ebc872fa06328f5522cd14c8e50ca774b8c9ddb3fa8ece0422d"
     },
     {
       "path": "dumps/ops_report.sql",
       "role": "dump",
-      "bytes": 37794,
-      "sha256": "c59b7a7d93b0c422b44fb2fac56b25baf33ef37ef0177099300cb5f6bd8fd997"
+      "bytes": 37864,
+      "sha256": "75c76978520b6fb52d8f1b21c8ed4db6667ef39a6cc07837e4aea49ee67f2f2d"
     },
     {
       "path": "dumps/mb_app.sql",
       "role": "dump",
-      "bytes": 4177345,
-      "sha256": "aa9c86b781f21306bdcd4a7ceb02b98367b8fe7d7d73f563dde3cdf2fcdb9132"
+      "bytes": 5010754,
+      "sha256": "805f264a4949e96f867d42e36de45d34e5132eef37ef4734633909a3dbf82ee4"
     },
     {
       "path": "grants/root_127.0.0.1.txt",
@@ -117,19 +117,19 @@
       "path": "grants/grants.sql",
       "role": "grants_index",
       "bytes": 5864,
-      "sha256": "6c1fc4a20424853ee80c29e96c7b5ed1eab7246389618688f543d77be667fd75"
+      "sha256": "25c2c3af17b7347761c7a6291bcebcaf387b8da1fc9a34416d4c4bc15c83d4ba"
     },
     {
       "path": "recovery/credentials.backup.json",
       "role": "recovery_credentials",
       "bytes": 861,
-      "sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a"
+      "sha256": "acfe21ec282f089ca6e7dffbde7e7da83b02f6ebe0b6db4bfc0697dbc87188d6"
     },
     {
       "path": "recovery/account_rebuild.md",
       "role": "recovery_account_rebuild",
       "bytes": 7718,
-      "sha256": "0d8412122acf8d6d60f66fc885cb8ddb56c622da710dc599d6cdd67540cde940"
+      "sha256": "abca119e0f2d2af742d937cafe605aa2af021dd5399a1a7f7c9e1670764ceee5"
     },
     {
       "path": "recovery/metabase_admin.backup.json",
@@ -139,14 +139,14 @@
     }
   ],
   "quiesce": {
-    "at_utc": "2026-12-28T11:42:50Z",
+    "at_utc": "2026-12-29T03:14:37Z",
     "active_imports_before": 0,
     "metabase_stopped": true,
     "read_only_on": true,
     "read_only_verified": true,
     "active_imports_after_quiesce": 0,
     "read_only_released": true,
-    "read_only_released_at_utc": "2026-12-28T11:42:53Z"
+    "read_only_released_at_utc": "2026-12-29T03:14:40Z"
   },
   "metabase": {
     "stopped_for_backup": true,
@@ -158,12 +158,12 @@
       "graceful_supported": false,
       "alive_after": false,
       "port_released": true,
-      "pid": 20628
+      "pid": 10148
     }
   },
   "recovery": {
     "credentials_backup": "recovery/credentials.backup.json",
-    "credentials_backup_sha256": "25b0b8f2d9333fab4725e7c3854e5d7ff684c2d4bb04ba63356c7a20f7e46e9a",
+    "credentials_backup_sha256": "acfe21ec282f089ca6e7dffbde7e7da83b02f6ebe0b6db4bfc0697dbc87188d6",
     "account_rebuild": "recovery/account_rebuild.md",
     "root_password_included": false,
     "metabase_encryption_key_present": true,

@@ -1,0 +1,8 @@
+[2026-12-29T03:40:58Z] launch mysqld: pid=23524 flags=0x00000208 breakaway=False fallback=True reason=PermissionError: [WinError 5] 拒绝访问。 cmd=<SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\m07\mysql\my.bootstrap.ini
+[2026-12-29T03:41:03Z] launch mysqld: pid=3996 flags=0x00000208 breakaway=False fallback=True reason=PermissionError: [WinError 5] 拒绝访问。 cmd=<SERVICE_OPS_HOME>\tools\mysql-8.4.7-winx64\bin\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\instances\m07\mysql\my.ini
+[2026-12-29T03:41:06Z] launch metabase pid=18408 flags=0x00000208 breakaway=False fallback=True reason=PermissionError: [WinError 5] 拒绝访问。 cmd=<SERVICE_OPS_HOME>\tools\jdk-25.0.5.1+2\bin\java.exe -Xms256m -Xmx1400m -Djdk.net.hosts.file=<SERVICE_OPS_HOME>\instances\m07\metabase\hosts-java -jar <SERVICE_OPS_HOME>\metabase\metabase.jar
+[2026-12-29T03:44:40Z] start complete: {"db_port": 13329, "web_port": 13003, "pids": {"mysqld": 26652, "metabase": 18408, "mysqld_launcher": 3996}}
+[2026-12-29T03:49:20Z] rollback: {"to_version": 2, "actor": "m07-drill", "reason": "M07 drill: rollback v3 -> v2 (late) to verify published pointer + views revert (snapshot_batch unchanged)"}
+[2026-12-29T03:49:42Z] rollback: {"to_version": 1, "actor": "m07-drill", "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)"}
+[2026-12-29T03:51:36Z] stop: {"ok": true, "metabase": "taskkill_force_after_graceful_unsupported", "mysqld": "mysqladmin_shutdown", "residual": []}
+[2026-12-29T03:51:40Z] stop: {"ok": true, "metabase": "not_running", "mysqld": "not_running", "residual": []}

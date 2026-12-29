@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture conflict -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-conflict-rejected.json"
 rc: 0
-seconds: 1.18
+seconds: 1.58
 ----- STDOUT -----
 import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none csv_mode=official
 {
@@ -14,7 +14,7 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none csv_mode=offi
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 7,
-  "started_at_utc": "2026-12-28T12:48:55Z",
+  "started_at_utc": "2026-12-29T03:48:56Z",
   "before_version": 3,
   "outcome": "rejected",
   "input_rows": 3,
@@ -25,9 +25,9 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none csv_mode=offi
   "error_code": "BATCH_REJECTED",
   "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
   "status": "rejected",
-  "finished_at_utc": "2026-12-28T12:48:55Z",
+  "finished_at_utc": "2026-12-29T03:48:56Z",
   "published": false,
-  "elapsed_ms": 449,
+  "elapsed_ms": 667,
   "reject_rows": [
     {
       "row_no": 0,
@@ -83,7 +83,7 @@ import: run_id=m07 fixture=conflict db_port=13329 crash_stage=none csv_mode=offi
   "error_message": "whole batch rejected: 2 invalid/conflicting row(s), 1 valid row(s) blocked, 0 duplicate row(s); no events or version were published",
   "interrupt_stage": null,
   "reject_rows_count": 4,
-  "elapsed_ms": 449,
+  "elapsed_ms": 667,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-conflict-rejected.json",
   "report_read_from_file": false
 }

@@ -1,22 +1,22 @@
 {
-  "run_id": "review02",
+  "run_id": "m07",
   "role": "primary",
   "source_run_id": null,
-  "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
-  "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+  "instance_uuid": "9872dc18-6a00-4c4b-882b-2572f8d38102",
+  "mysql_server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
   "status": "stopped",
-  "created_at_utc": "2026-12-28T10:23:42Z",
-  "started_at_utc": "2026-12-28T11:15:31Z",
-  "stopped_at_utc": "2026-12-28T11:43:09Z",
-  "first_started_at_utc": "2026-12-28T10:27:21Z",
-  "started_count": 2,
+  "created_at_utc": "2026-12-29T03:40:52Z",
+  "started_at_utc": "2026-12-29T03:44:39Z",
+  "stopped_at_utc": "2026-12-29T03:51:40Z",
+  "first_started_at_utc": "2026-12-29T03:44:39Z",
+  "started_count": 1,
   "host": "127.0.0.1",
-  "db_port": 13326,
-  "web_port": 13000,
+  "db_port": 13329,
+  "web_port": 13003,
   "pids": {
     "mysqld": null,
     "metabase": null,
-    "mysqld_launcher": 26480
+    "mysqld_launcher": 3996
   },
   "versions": {
     "java": "25.0.5.1",
@@ -36,25 +36,25 @@
   },
   "metabase_jar": "<SERVICE_OPS_HOME>\\metabase\\metabase.jar",
   "metabase_jar_sha256": "0118a2f1e7af3f6ae3ae2f8b53f24ce096407721c0724fe45014768aafee3426",
-  "datadir": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\data\\",
+  "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
   "basedir": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64",
-  "my_ini": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\my.ini",
+  "my_ini": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\my.ini",
   "log_paths": {
-    "mysql_log": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\mysql.log",
-    "mysql_pid_file": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\mysqld.pid",
-    "metabase_out": "<SERVICE_OPS_HOME>\\instances\\review02\\metabase\\logs\\metabase.out.log",
-    "metabase_err": "<SERVICE_OPS_HOME>\\instances\\review02\\metabase\\logs\\metabase.err.log",
-    "metabase_env": "<SERVICE_OPS_HOME>\\instances\\review02\\metabase\\env.json",
-    "runtime_log": "<SERVICE_OPS_HOME>\\instances\\review02\\logs\\runtime.log",
-    "initialize_log": "<SERVICE_OPS_HOME>\\instances\\review02\\logs\\initialize.log"
+    "mysql_log": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysql.log",
+    "mysql_pid_file": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\mysqld.pid",
+    "metabase_out": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.out.log",
+    "metabase_err": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.err.log",
+    "metabase_env": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\env.json",
+    "runtime_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\runtime.log",
+    "initialize_log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\initialize.log"
   },
-  "metabase_url": "http://127.0.0.1:13000",
+  "metabase_url": "http://127.0.0.1:13003",
   "server_info": {
     "version": "8.4.7",
     "version_comment": "MySQL Community Server - GPL",
-    "port": 13326,
-    "server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
-    "datadir": "<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\data\\",
+    "port": 13329,
+    "server_uuid": "a618d6f5-0339-11f2-baf8-644ed7084b60",
+    "datadir": "<SERVICE_OPS_HOME>\\instances\\m07\\mysql\\data\\",
     "session_time_zone": "+00:00",
     "global_time_zone": "+00:00",
     "system_time_zone": "??????b??????"
@@ -73,19 +73,31 @@
   },
   "mysqlx_vars": {},
   "migrations": {
-    "applied_at_utc": "2026-12-28T11:14:49Z",
+    "applied_at_utc": "2026-12-29T03:41:06Z",
     "summary": {
       "applied_migrations": {
-        "count": 0,
-        "items": []
-      },
-      "skipped_migrations": {
         "count": 3,
         "items": [
-          "migrations/001_schema.sql",
-          "migrations/002_snapshot_log.sql",
-          "migrations/003_snapshot_batch.sql"
+          {
+            "file": "migrations/001_schema.sql",
+            "statements": 13,
+            "sha256": "2e9ff1f4cd04e8c96f62d535a17495bb32d26eea4e7e1e9ec0782208d8a13708"
+          },
+          {
+            "file": "migrations/002_snapshot_log.sql",
+            "statements": 1,
+            "sha256": "640f312d5fefc7e1584fad4eb41e9e403757a501d92ee1a7cfc2ecea2a2e4692"
+          },
+          {
+            "file": "migrations/003_snapshot_batch.sql",
+            "statements": 2,
+            "sha256": "05548ba47e0fda94c72343a65d54095926e701c09cf8e542e1ecf81edef1f6d7"
+          }
         ]
+      },
+      "skipped_migrations": {
+        "count": 0,
+        "items": []
       },
       "views": {
         "count": 2,
@@ -98,7 +110,7 @@
           {
             "file": "views/002_followup_views.sql",
             "statements": 5,
-            "sha256": "3abf44d149ce93a5f8551c1bb204850abf015ddf9dcc66734dd62b82dadeeb90"
+            "sha256": "8a062465b3626f44957565d4f3f9773f7f2b32c8da6a2f55be8ff4335c72a50c"
           }
         ]
       },
@@ -170,14 +182,14 @@
   },
   "metabase_health": {
     "ok": true,
-    "checked_at_utc": "2026-12-28T11:15:31Z",
-    "startup_seconds": 42.51,
-    "health_attempts": 13,
-    "url": "http://127.0.0.1:13000/api/health",
+    "checked_at_utc": "2026-12-29T03:44:39Z",
+    "startup_seconds": 212.1,
+    "health_attempts": 93,
+    "url": "http://127.0.0.1:13003/api/health",
     "http_status": 200,
     "loopback_only": true,
-    "listener_pid": 20628,
-    "mb_app_table_count": 224,
+    "listener_pid": 18408,
+    "mb_app_table_count": 222,
     "session_properties_ok": true,
     "version_api": {
       "date": "2026-12-24",
@@ -194,24 +206,11 @@
       "fallback": true,
       "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
       "tool": "metabase",
-      "pid": 20628
+      "pid": 18408
     }
   },
   "metabase_stopped_for_backup": false,
-  "last_backup": {
-    "backup_id": "20261228T114246Z",
-    "backup_dir": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z",
-    "manifest": "<SERVICE_OPS_HOME>\\backups\\review02\\20261228T114246Z\\manifest.json",
-    "manifest_sha256": "e4ca27f0418d25e22622218a7ee8225911c4f7baecc44b977a7750877fd3ff9a",
-    "created_at_utc": "2026-12-28T11:42:46Z",
-    "completed_at_utc": "2026-12-28T11:42:53Z",
-    "row_counts": {
-      "ops_dw": 107018,
-      "ops_report": 0,
-      "mb_app": 5979
-    },
-    "evidence": "<SERVICE_OPS_HOME>\\evidence\\backup-review02-20261228T114246Z.json"
-  },
+  "last_backup": null,
   "runtime_home": "<SERVICE_OPS_HOME>",
   "repo_root": "<REPO_ROOT>",
   "settings": {
@@ -236,9 +235,9 @@
   },
   "metabase_jar_size_bytes": 757233053,
   "mysql_init": {
-    "seconds": 5.21,
-    "at_utc": "2026-12-28T10:23:48Z",
-    "log": "<SERVICE_OPS_HOME>\\instances\\review02\\logs\\initialize.log"
+    "seconds": 5.07,
+    "at_utc": "2026-12-29T03:40:58Z",
+    "log": "<SERVICE_OPS_HOME>\\instances\\m07\\logs\\initialize.log"
   },
   "bootstrap_launch": {
     "creationflags": 520,
@@ -247,11 +246,11 @@
     "fallback": true,
     "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
     "tool": "mysqld",
-    "pid": 26744
+    "pid": 23524
   },
   "bootstrap": {
-    "at_utc": "2026-12-28T10:23:51Z",
-    "ready_seconds": 2.19,
+    "at_utc": "2026-12-29T03:41:00Z",
+    "ready_seconds": 2.13,
     "provision_statements": 16,
     "shutdown_method": "mysqladmin_shutdown"
   },
@@ -262,9 +261,9 @@
     "fallback": true,
     "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
     "tool": "mysqld",
-    "pid": 26480
+    "pid": 3996
   },
-  "jvm_hosts_override": "<SERVICE_OPS_HOME>\\instances\\review02\\metabase\\hosts-java",
+  "jvm_hosts_override": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java",
   "metabase_launch": {
     "creationflags": 520,
     "creationflags_hex": "0x00000208",
@@ -272,43 +271,33 @@
     "fallback": true,
     "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
     "tool": "metabase",
-    "pid": 20628
+    "pid": 18408
+  },
+  "last_rollback": {
+    "at_utc": "2026-12-29T03:49:42Z",
+    "to_version": 1,
+    "actor": "m07-drill",
+    "reason": "M07 drill: rollback v2 -> v1 (golden) to verify rollback chain (snapshot_batch unchanged)",
+    "db_port": 13329,
+    "report": "<SERVICE_OPS_HOME>\\evidence\\m07-rollback-2to1.json"
   },
   "last_stop": {
-    "at_utc": "2026-12-28T11:43:09Z",
+    "at_utc": "2026-12-29T03:51:40Z",
     "metabase": {
       "already_stopped": true,
       "pid": null,
       "method": "not_running",
       "alive_after": false,
       "port_released": true,
-      "web_port": 13000
+      "web_port": 13003
     },
     "mysqld": {
-      "pid": 23100,
-      "port": 13326,
-      "already_stopped": false,
-      "method": "mysqladmin_shutdown",
-      "clean_shutdown": true,
-      "mysqladmin": [
-        {
-          "cred": "mysql_root",
-          "rc": 0,
-          "stderr": "",
-          "stdout": ""
-        }
-      ],
-      "force_used": false,
+      "already_stopped": true,
+      "pid": null,
+      "method": "not_running",
       "alive_after": false,
       "port_released": true,
-      "listeners_after": [],
-      "ownership": {
-        "owned": true,
-        "pid": 23100,
-        "cmdline": "<SERVICE_OPS_HOME>\\tools\\mysql-8.4.7-winx64\\bin\\mysqld.exe --defaults-file=<SERVICE_OPS_HOME>\\instances\\review02\\mysql\\my.ini",
-        "reason": null
-      },
-      "launcher_alive_after": false
+      "port": 13329
     },
     "residual_processes": [],
     "ports_listening_after": {

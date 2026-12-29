@@ -9,10 +9,10 @@
   "crash_stage": "started",
   "recovered_stale_batches": [],
   "batch_id": 1,
-  "started_at_utc": "2026-12-28T12:46:06Z",
+  "started_at_utc": "2026-12-29T03:44:53Z",
   "before_version": null,
   "outcome": "interrupted",
   "interrupted_stage": "started",
   "message": "process exited right after the started batch row committed; candidate never built",
-  "elapsed_ms": 109
+  "elapsed_ms": 77
 }

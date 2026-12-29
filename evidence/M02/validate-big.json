@@ -1,8 +1,8 @@
 {
-  "run_id": "review02",
+  "run_id": "review03",
   "db_port": 13326,
   "fixture": "big",
-  "checked_at_utc": "2026-12-28 11:22:15",
+  "checked_at_utc": "2026-12-29 03:42:18",
   "expected_path": "<REPO_ROOT>\\fixtures\\big\\expected.json",
   "expected_fixture": "big",
   "total": 1175,

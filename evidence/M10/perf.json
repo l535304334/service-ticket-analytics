@@ -1,6 +1,6 @@
 {
-  "run_id": "m10-perf-review02-20261228T113336Z",
-  "generated_at_utc": "2026-12-28T11:33:36Z",
+  "run_id": "m10-perf-review03-20261229T031415Z",
+  "generated_at_utc": "2026-12-29T03:14:15Z",
   "fixture": "big",
   "seed": 20260601,
   "snapshot_version": 3,
@@ -167,19 +167,19 @@
           "new_sha256": "e6ce83748fa8e9ef68935fb32b525269efd9e1d746edfe7a4475c3cf44e60363"
         },
         "old": {
-          "warmup_ms": 1894.63,
+          "warmup_ms": 1979.69,
           "timings_ms": [
-            1784.66,
-            1635.67,
-            1838.57
+            1883.13,
+            1876.4,
+            1865.91
           ],
           "stats": {
             "runs": 3,
-            "avg": 1752.97,
-            "median": 1784.66,
-            "min": 1635.67,
-            "max": 1838.57,
-            "stdev": 105.1
+            "avg": 1875.15,
+            "median": 1876.4,
+            "min": 1865.91,
+            "max": 1883.13,
+            "stdev": 8.68
           },
           "verification": {
             "status": "pass",
@@ -188,21 +188,21 @@
           }
         },
         "new": {
-          "warmup_ms": 684.92,
+          "warmup_ms": 711.56,
           "timings_ms": [
-            621.75,
-            501.37,
-            572.14,
-            553.63,
-            698.32
+            663.41,
+            573.61,
+            658.59,
+            692.6,
+            693.32
           ],
           "stats": {
             "runs": 5,
-            "avg": 589.44,
-            "median": 572.14,
-            "min": 501.37,
-            "max": 698.32,
-            "stdev": 74.56
+            "avg": 656.31,
+            "median": 663.41,
+            "min": 573.61,
+            "max": 693.32,
+            "stdev": 48.94
           },
           "verification": {
             "status": "pass",
@@ -210,10 +210,10 @@
             "total": 36
           }
         },
-        "speedup_median": 3.12,
+        "speedup_median": 2.83,
         "target": {
           "median_lt_ms": 1000,
-          "new_median_ms": 572.14,
+          "new_median_ms": 663.41,
           "met": true
         }
       },
@@ -257,19 +257,19 @@
           "new_sha256": "dce017d8d45d34b413ba47521682a74bcab385bd7283f3ca70fa0af5a087f838"
         },
         "old": {
-          "warmup_ms": 2178.01,
+          "warmup_ms": 1955.05,
           "timings_ms": [
-            2076.16,
-            1741.24,
-            2160.62
+            1793.29,
+            1859.78,
+            2045.11
           ],
           "stats": {
             "runs": 3,
-            "avg": 1992.68,
-            "median": 2076.16,
-            "min": 1741.24,
-            "max": 2160.62,
-            "stdev": 221.8
+            "avg": 1899.39,
+            "median": 1859.78,
+            "min": 1793.29,
+            "max": 2045.11,
+            "stdev": 130.5
           },
           "verification": {
             "status": "pass",
@@ -278,21 +278,21 @@
           }
         },
         "new": {
-          "warmup_ms": 28.81,
+          "warmup_ms": 28.9,
           "timings_ms": [
-            29.59,
-            22.29,
-            24.58,
-            23.65,
-            29.09
+            28.17,
+            25.78,
+            32.17,
+            25.68,
+            32.02
           ],
           "stats": {
             "runs": 5,
-            "avg": 25.84,
-            "median": 24.58,
-            "min": 22.29,
-            "max": 29.59,
-            "stdev": 3.3
+            "avg": 28.76,
+            "median": 28.17,
+            "min": 25.68,
+            "max": 32.17,
+            "stdev": 3.2
           },
           "verification": {
             "status": "pass",
@@ -300,10 +300,10 @@
             "total": 36
           }
         },
-        "speedup_median": 84.47,
+        "speedup_median": 66.02,
         "target": {
           "median_lt_ms": 100,
-          "new_median_ms": 24.58,
+          "new_median_ms": 28.17,
           "met": true
         }
       }
@@ -418,9 +418,9 @@
         "latest_sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
         "full_week_sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9"
       },
-      "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。本轮为 DEF-05 10 列复测：同窗口重测的旧 12 列基线与新 10 列耗时见 old_baseline / def06.comparison；绝对值受共享主机负载/可用内存影响，可能高于或低于 10:40Z 一轮，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。"
+      "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。该轮（review02，10:40:09Z）为 DEF-05 10 列之前的历史参考；review02 10 列首轮与 review03 R2 复采见 HISTORICAL_ROUNDS_REFERENCE / 本轮 old_baseline 与 def06.comparison。绝对值受共享主机负载/可用内存影响，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。"
     },
-    "sha256sums_note": "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 记录的是 DEF-06/DEF-05 改动前哈希（若 lead 尚未更新则已过期）；本轮按要求未改其他仓库文件，需 lead 核对/更新 SHA256SUMS 与 docs/REVIEW。历史参考：DEF-06 整改前旧证据（2026-12-28T06:44:14Z：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms）早期已被覆盖；DEF-06 整改后 12 列旧证据（2026-12-28T10:40:09Z：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 12 列 428.89 / 17.95 ms，Q2 77.13 ms）已备份于 <runtime-home>/tmp/perf_12col_1840.json 并在 historical_12col_reference 与 perf.md 第 2 节保留；本轮为 DEF-05 10 列最终证据，同窗口重测旧 12 列基线见 old_baseline 与 comparison。"
+    "sha256sums_note": "SHA256SUMS.txt 与 docs/REVIEW 的最终哈希/数值由 lead 在本轮证据落盘并完成复核后统一更新（本探针只读采集、不写这些文件）。历史参考：① DEF-06 整改前旧证据（2026-12-28T06:44:14Z：Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms）早期已被覆盖；② DEF-06 整改后 12 列旧证据（2026-12-28T10:40:09Z：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 12 列 428.89 / 17.95 ms，Q2 77.13 ms）已备份于 <runtime-home>/tmp/perf_12col_1840.json；③ DEF-05 10 列首轮（review02，2026-12-28T19:33:36Z：Q1 latest 572.14 ms / 06-08 24.58 ms / Q2 75.97 ms，同轮旧 12 列 1784.66 / 2076.16 ms）备份于 <runtime-home>/tmp/perf_review02_10col_1933.json/.md，汇总见 historical_rounds_reference 与 perf.md 第 2 节三轮趋势；本轮 review03 为 R2 复采（M03/M06 4 个不发布批次后发布指针仍 v3），同窗口重测旧 12 列基线见 old_baseline 与 comparison。"
   },
   "environment": {
     "host": {
@@ -436,8 +436,8 @@
       "cpu_mhz_nominal": 2688,
       "memory_total_bytes": 16858472448,
       "memory_total_gib": 15.7,
-      "memory_available_bytes": 1730027520,
-      "memory_available_gib": 1.61,
+      "memory_available_bytes": 793251840,
+      "memory_available_gib": 0.74,
       "pymysql_version": "1.2.4",
       "pymysql_module_version": "2.2.8",
       "note": "探针主机单次采样（非受控空闲窗口）；与 Metabase 共享同一台开发机；pymysql_version 取 importlib.metadata 发行版版本（模块 __version__ 为 PyMySQL 为 Django mysqlclient 检查保留的兼容值，不是发行版号）"
@@ -446,7 +446,7 @@
       "version": "8.4.7",
       "version_comment": "MySQL Community Server - GPL",
       "port": 13326,
-      "server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+      "server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
       "innodb_buffer_pool_size": 268435456,
       "innodb_buffer_pool_instances": 1,
       "max_connections": 60,
@@ -455,7 +455,7 @@
       "sort_buffer_size": 262144,
       "join_buffer_size": 262144,
       "tmpdir": "<temp>",
-      "datadir": "<runtime-home>\\instances\\review02\\mysql\\data\\",
+      "datadir": "<runtime-home>\\instances\\review03\\mysql\\data\\",
       "time_zone": "+00:00",
       "system_time_zone": "Windows 本地时区（中文时区名在 utf8mb4 结果集下不可读，原值以 ? 占位；以 Windows 系统时区为准）",
       "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
@@ -470,11 +470,11 @@
       "sort_buffer_size_kib": 256.0,
       "join_buffer_size_kib": 256.0,
       "global_status": {
-        "Queries": 42055,
-        "Questions": 38479,
-        "Threads_connected": 32,
-        "Threads_running": 3,
-        "Uptime": 1101
+        "Queries": 11535,
+        "Questions": 10819,
+        "Threads_connected": 11,
+        "Threads_running": 2,
+        "Uptime": 223
       },
       "role": "ops_migrate",
       "note": "SHOW/SELECT @@ 变量（MySQL 8.4.7）；sort_buffer_size/tmp_table_size/join_buffer_size 等为会话默认值，innodb_buffer_pool_size/max_connections 为全局值；@@system_time_zone 为 Windows 本地中文时区名，经 utf8mb4 结果集返回不可读占位，已替换为说明文字"
@@ -493,24 +493,24 @@
       },
       "jar_sha256": null,
       "java_version": "25.0.5.1",
-      "pid": 20628,
+      "pid": 10148,
       "note": "版本取自 metabase.jar version.properties，健康检查取自本机 /api/health"
     },
     "instance": {
-      "run_id": "review02",
+      "run_id": "review03",
       "available": true,
-      "instance_uuid": "76eeffdb-49ec-4d2f-bf37-d729c24a3e1a",
-      "mysql_server_uuid": "c2242c3d-02a8-11f2-b3b8-644ed7084b60",
+      "instance_uuid": "995de57b-787a-4196-9450-d04b93ac0411",
+      "mysql_server_uuid": "d5e033b5-02ca-11f2-842f-644ed7084b60",
       "status": "running",
       "host": "127.0.0.1",
       "db_port": 13326,
       "web_port": 13000,
       "pids": {
-        "mysqld": 23100,
-        "metabase": 20628,
-        "mysqld_launcher": 26480
+        "mysqld": 24764,
+        "metabase": 10148,
+        "mysqld_launcher": 9892
       },
-      "started_at_utc": "2026-12-28T11:15:31Z",
+      "started_at_utc": "2026-12-29T03:10:52Z",
       "started_count": 2,
       "versions": {
         "java": "25.0.5.1",
@@ -519,13 +519,13 @@
       },
       "metabase_health_recorded": {
         "ok": true,
-        "checked_at_utc": "2026-12-28T11:15:31Z",
-        "startup_seconds": 42.51,
-        "health_attempts": 13,
+        "checked_at_utc": "2026-12-29T03:10:52Z",
+        "startup_seconds": 44.7,
+        "health_attempts": 14,
         "url": "http://127.0.0.1:13000/api/health",
         "http_status": 200,
         "loopback_only": true,
-        "listener_pid": 20628,
+        "listener_pid": 10148,
         "mb_app_table_count": 224,
         "session_properties_ok": true,
         "version_api": {
@@ -543,7 +543,7 @@
           "fallback": true,
           "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
           "tool": "metabase",
-          "pid": 20628
+          "pid": 10148
         }
       },
       "note": "实例元数据取自 <runtime-home>/instances/<run-id>/instance.json（路径不写入证据）"
@@ -554,7 +554,7 @@
         {
           "singleton_id": 1,
           "snapshot_version": 3,
-          "published_at_utc": "2026-12-28T10:32:37.841113",
+          "published_at_utc": "2026-12-28T14:32:08.021840",
           "published_by_batch": 3
         }
       ],
@@ -679,7 +679,7 @@
               "snapshot_version": 2,
               "week_start": 14,
               "source": 29,
-              "ticket_id": 42036
+              "ticket_id": 53053
             },
             "visible": "YES"
           },
@@ -723,9 +723,9 @@
               "snapshot_version": 2,
               "week_start": 14,
               "is_overdue_unreplied": 26,
-              "site_code": 44,
-              "team_code": 96,
-              "priority": 178
+              "site_code": 90,
+              "team_code": 44,
+              "priority": 69
             },
             "visible": "YES"
           },
@@ -811,7 +811,7 @@
               "event_pk"
             ],
             "cardinality": {
-              "event_pk": 29388
+              "event_pk": 28653
             },
             "visible": "YES"
           },
@@ -861,7 +861,7 @@
             ],
             "cardinality": {
               "source": 2,
-              "event_id": 29382
+              "event_id": 28653
             },
             "visible": "YES"
           },
@@ -877,9 +877,9 @@
             ],
             "cardinality": {
               "source": 2,
-              "ticket_id": 10312,
-              "occurred_at_utc": 27980,
-              "event_id": 29388
+              "ticket_id": 10955,
+              "occurred_at_utc": 27521,
+              "event_id": 28653
             },
             "visible": "YES"
           },
@@ -891,7 +891,7 @@
               "occurred_at_utc"
             ],
             "cardinality": {
-              "occurred_at_utc": 29388
+              "occurred_at_utc": 28653
             },
             "visible": "YES"
           },
@@ -907,7 +907,7 @@
             "cardinality": {
               "batch_id": 2,
               "source": 4,
-              "event_id": 29388
+              "event_id": 28653
             },
             "visible": "YES"
           }
@@ -973,17 +973,17 @@
     },
     "concurrency": {
       "clients": "单个 bi_reader 连接，顺序执行；无并发压测/负载发生器",
-      "threads_connected": 32,
-      "threads_running": 3,
-      "note": "run review02 同时服务 Metabase（13000）；采样时可能有其他只读会话；耗时为单客户端参考值"
+      "threads_connected": 11,
+      "threads_running": 2,
+      "note": "run review03 同时服务 Metabase（13000）；采样时可能有其他只读会话；耗时为单客户端参考值"
     }
   },
   "reproduce": {
-    "command": "cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port 13326 --run-id review02 --out evidence/M10/perf.json",
+    "command": "cd <repo>; $env:PYTHONUTF8='1'; python src/perf_probe.py --db-port 13326 --run-id review03 --out evidence/M10/perf.json",
     "defaults": {
       "db_port": 13326,
       "web_port": 13000,
-      "run_id": "review02",
+      "run_id": "review03",
       "out": "evidence/M10/perf.json",
       "fixture": "big",
       "week": "latest",
@@ -991,7 +991,7 @@
       "runs": 5,
       "old_runs": 3
     },
-    "prerequisites": "run review02 实例运行中（MySQL 127.0.0.1:13326 + Metabase 127.0.0.1:13000）；已发布快照 v3（fixture big）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）",
+    "prerequisites": "run review03 实例运行中（MySQL 127.0.0.1:13326 + Metabase 127.0.0.1:13000）；已发布快照 v3（fixture big）；runtime home 下存在 secrets/credentials.json 与 pydeps（PyMySQL）",
     "script": "src/perf_probe.py"
   },
   "queries": [
@@ -1048,7 +1048,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 1081,
+            "rows": 1365,
             "filtered": 100.0,
             "Extra": "Using filesort"
           },
@@ -1062,7 +1062,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 540,
+            "rows": 682,
             "filtered": 100.0,
             "Extra": null
           },
@@ -1076,7 +1076,7 @@
             "key": "<auto_key0>",
             "key_len": "3",
             "ref": "const",
-            "rows": 540,
+            "rows": 682,
             "filtered": 100.0,
             "Extra": "Using temporary"
           },
@@ -1160,7 +1160,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -1272,7 +1272,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 540,
+            "rows": 682,
             "filtered": 100.0,
             "Extra": "Using temporary"
           },
@@ -1286,7 +1286,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 540,
+            "rows": 682,
             "filtered": 100.0,
             "Extra": "Using temporary"
           }
@@ -1296,26 +1296,26 @@
       },
       "explain_analyze": {
         "available": true,
-        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=5.21..5.21 rows=1) (actual time=764..764 rows=7 loops=1)\n    -> Table scan on grp  (cost=5.11..5.11 rows=1) (actual time=764..764 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=2.6..2.6 rows=1) (actual time=764..764 rows=7 loops=1)\n            -> Aggregate: sum(base.due), sum(base.met), sum(base.open_end), sum(base.reo_cnt), sum(base.res_cnt), sum(base.new_cnt), sum(base.open_start)  (cost=2.5..2.5 rows=1) (actual time=764..764 rows=1 loops=1)\n                -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=764..764 rows=9 loops=1)\n                    -> Materialize CTE base if needed  (cost=0..0 rows=0) (actual time=764..764 rows=9 loops=1)\n                        -> Table scan on <temporary>  (actual time=764..764 rows=9 loops=1)\n                            -> Aggregate using temporary table  (actual time=764..764 rows=9 loops=1)\n                                -> Index lookup on s using <auto_key0> (week_start=(select #5))  (cost=0.35..189 rows=540) (actual time=764..764 rows=9 loops=1)\n                                    -> Materialize  (cost=0..0 rows=0) (actual time=764..764 rows=81 loops=1)\n                                        -> Table scan on <temporary>  (actual time=763..763 rows=81 loops=1)\n                                            -> Aggregate using temporary table  (actual time=763..763 rows=81 loops=1)\n                                                -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.194..415 rows=47271 loops=1)\n                                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.182..0.305 rows=81 loops=1)\n                                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0029..0.0113 rows=3 loops=1)\n                                                        -> Hash\n                                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.16..0.166 rows=27 loops=1)\n                                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0052..0.0066 rows=3 loops=1)\n                                                                -> Hash\n                                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.12..0.14 rows=9 loops=1)\n                                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.115..0.118 rows=9 loops=1)\n                                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.114..0.117 rows=9 loops=1)\n                                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.112..0.112 rows=9 loops=1)\n                                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0072..0.0092 rows=9 loops=1)\n                                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00669..0.00672 rows=1 loops=9)\n                                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00273..0.00537 rows=9 loops=9)\n                                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00204..0.00213 rows=1 loops=9)\n                                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00188..0.0019 rows=1 loops=9)\n                                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=3.22..5.07 rows=583 loops=81)\n                                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.111..4.23 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=0.067..0.0675 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0662..0.0662 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0026..0.0045 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n            -> Table scan on <temporary>  (actual time=0.138..0.139 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.135..0.135 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0019..0.0392 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n",
+        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=5.21..5.21 rows=1) (actual time=730..730 rows=7 loops=1)\n    -> Table scan on grp  (cost=5.11..5.11 rows=1) (actual time=730..730 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=2.6..2.6 rows=1) (actual time=730..730 rows=7 loops=1)\n            -> Aggregate: sum(base.due), sum(base.met), sum(base.open_end), sum(base.reo_cnt), sum(base.res_cnt), sum(base.new_cnt), sum(base.open_start)  (cost=2.5..2.5 rows=1) (actual time=730..730 rows=1 loops=1)\n                -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=730..730 rows=9 loops=1)\n                    -> Materialize CTE base if needed  (cost=0..0 rows=0) (actual time=730..730 rows=9 loops=1)\n                        -> Table scan on <temporary>  (actual time=730..730 rows=9 loops=1)\n                            -> Aggregate using temporary table  (actual time=730..730 rows=9 loops=1)\n                                -> Index lookup on s using <auto_key0> (week_start=(select #5))  (cost=0.35..239 rows=682) (actual time=730..730 rows=9 loops=1)\n                                    -> Materialize  (cost=0..0 rows=0) (actual time=730..730 rows=81 loops=1)\n                                        -> Table scan on <temporary>  (actual time=729..729 rows=81 loops=1)\n                                            -> Aggregate using temporary table  (actual time=729..729 rows=81 loops=1)\n                                                -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.125..386 rows=47271 loops=1)\n                                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.115..0.274 rows=81 loops=1)\n                                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0021..0.0098 rows=3 loops=1)\n                                                        -> Hash\n                                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.0995..0.104 rows=27 loops=1)\n                                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0038..0.0048 rows=3 loops=1)\n                                                                -> Hash\n                                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.0727..0.0835 rows=9 loops=1)\n                                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.0692..0.0713 rows=9 loops=1)\n                                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.0682..0.0697 rows=9 loops=1)\n                                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0667..0.0667 rows=9 loops=1)\n                                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0055..0.0065 rows=9 loops=1)\n                                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00347..0.00348 rows=1 loops=9)\n                                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00146..0.00271 rows=9 loops=9)\n                                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00113..0.00117 rows=1 loops=9)\n                                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=978e-6..0.001 rows=1 loops=9)\n                                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.88..4.72 rows=583 loops=81)\n                                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.105..3.91 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=0.0603..0.0608 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0594..0.0594 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0026..0.0046 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n            -> Table scan on <temporary>  (actual time=0.0497..0.0502 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0491..0.0491 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0014..0.003 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n",
         "role": "ops_migrate",
         "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
       },
       "explain_json": {
         "available": true,
-        "json_bytes": 39709,
+        "json_bytes": 39713,
         "top_level_keys": [
           "query_block"
         ],
-        "query_cost": "1205.11",
+        "query_cost": "1521.06",
         "operations": [
           {
             "path": "query_block.ordering_operation",
             "kind": "ordering_operation",
             "using_filesort": true,
             "using_temporary_table": null,
-            "sort_cost": "1081.00",
+            "sort_cost": "1365.00",
             "cost_info": {
-              "sort_cost": "1081.00"
+              "sort_cost": "1365.00"
             }
           },
           {
@@ -1360,16 +1360,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 1081,
-            "rows_produced_per_join": 1081,
+            "rows_examined_per_scan": 1365,
+            "rows_produced_per_join": 1365,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "16.01",
-            "eval_cost": "108.10",
-            "prefix_cost": "124.11",
+            "read_cost": "19.56",
+            "eval_cost": "136.50",
+            "prefix_cost": "156.06",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -1380,16 +1380,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 540,
-            "rows_produced_per_join": 540,
+            "rows_examined_per_scan": 682,
+            "rows_produced_per_join": 682,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "9.25",
-            "eval_cost": "54.00",
-            "prefix_cost": "63.25",
+            "read_cost": "11.03",
+            "eval_cost": "68.20",
+            "prefix_cost": "79.23",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -1402,16 +1402,16 @@
               "<auto_key0>"
             ],
             "key_length": "3",
-            "rows_examined_per_scan": 540,
-            "rows_produced_per_join": 540,
+            "rows_examined_per_scan": 682,
+            "rows_produced_per_join": 682,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "135.00",
-            "eval_cost": "54.00",
-            "prefix_cost": "189.00",
+            "read_cost": "170.50",
+            "eval_cost": "68.20",
+            "prefix_cost": "238.70",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -1604,16 +1604,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           },
@@ -1711,16 +1711,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 540,
-            "rows_produced_per_join": 540,
+            "rows_examined_per_scan": 682,
+            "rows_produced_per_join": 682,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "9.25",
-            "eval_cost": "54.00",
-            "prefix_cost": "63.25",
+            "read_cost": "11.03",
+            "eval_cost": "68.20",
+            "prefix_cost": "79.23",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -1731,16 +1731,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 540,
-            "rows_produced_per_join": 540,
+            "rows_examined_per_scan": 682,
+            "rows_produced_per_join": 682,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "9.25",
-            "eval_cost": "54.00",
-            "prefix_cost": "63.25",
+            "read_cost": "11.03",
+            "eval_cost": "68.20",
+            "prefix_cost": "79.23",
             "attached_condition": null,
             "materialized_from_subquery": true
           }
@@ -2305,25 +2305,25 @@
         ]
       },
       "timings_ms": [
-        621.75,
-        501.37,
-        572.14,
-        553.63,
-        698.32
+        663.41,
+        573.61,
+        658.59,
+        692.6,
+        693.32
       ],
-      "warmup_ms": 684.92,
+      "warmup_ms": 711.56,
       "stats": {
         "runs": 5,
-        "avg": 589.44,
-        "median": 572.14,
-        "min": 501.37,
-        "max": 698.32,
-        "stdev": 74.56
+        "avg": 656.31,
+        "median": 663.41,
+        "min": 573.61,
+        "max": 693.32,
+        "stdev": 48.94
       },
       "session_status_delta": {
-        "ms": 771.4,
+        "ms": 665.4,
         "delta": {
-          "Innodb_rows_read": 2666249,
+          "Innodb_rows_read": 425337,
           "Handler_read_key": 47441,
           "Handler_read_next": 425331,
           "Handler_read_rnd_next": 176,
@@ -2389,7 +2389,7 @@
           ],
           "access_type": "ref",
           "key_len": "11",
-          "rows_est": 3002,
+          "rows_est": 3789,
           "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
           "extra": "Using where"
         },
@@ -2426,24 +2426,24 @@
           "query": "Q1",
           "severity": "none",
           "area": "DEF-06 已整改：单次视图评估（消除 3× 冗余）",
-          "observation": "新 S1 的 f 只引用 ops_report.v_weekly_summary 一次，base 按站点×团队聚合一次，grp 的全体/站点/团队三路只汇总轻量 base；旧 S1 的 grp 三路各自引用 f，同一视图物化与 JOIN 执行 3 次。新 S1 单次物化视图：v_weekly_summary 内部把 9 周 × 9 站点/团队组合（81 桶）与 weekly_ticket 做 LEFT JOIN，wt 走 PRIMARY (snapshot_version, week_start) 后再过滤 site/team；EXPLAIN ANALYZE 显示 81 次循环 × 约 5246 行/次 ≈ 42.5 万次索引读取（≈ 9 × 47,217 行 v3 weekly_ticket），聚合后物化 81 行，S1 外层再过滤到最新周并输出 7 行。会话级证据（bi_reader 单次执行）：旧 S1 Handler_read_next=1275273、Select_scan=4、Created_tmp_tables=14；新 S1 Handler_read_next=425331、Select_scan=7、Created_tmp_tables=11。latest（2026-07-20）中位数 1784.7 ms → 572.1 ms（约 3.12×），7 行结果与旧基线公共 10 列逐行一致（旧 12 列去掉 DEF-05 的 计算期末/差异），目标 <1000 ms 达成。",
+          "observation": "新 S1 的 f 只引用 ops_report.v_weekly_summary 一次，base 按站点×团队聚合一次，grp 的全体/站点/团队三路只汇总轻量 base；旧 S1 的 grp 三路各自引用 f，同一视图物化与 JOIN 执行 3 次。新 S1 单次物化视图：v_weekly_summary 内部把 9 周 × 9 站点/团队组合（81 桶）与 weekly_ticket 做 LEFT JOIN，wt 走 PRIMARY (snapshot_version, week_start) 后再过滤 site/team；EXPLAIN ANALYZE 显示 81 次循环 × 约 5246 行/次 ≈ 42.5 万次索引读取（≈ 9 × 47,217 行 v3 weekly_ticket），聚合后物化 81 行，S1 外层再过滤到最新周并输出 7 行。会话级证据（bi_reader 单次执行）：旧 S1 Handler_read_next=1275273、Select_scan=4、Created_tmp_tables=14；新 S1 Handler_read_next=425331、Select_scan=7、Created_tmp_tables=11。latest（2026-07-20）中位数 1876.4 ms → 663.4 ms（约 2.83×），7 行结果与旧基线公共 10 列逐行一致（旧 12 列去掉 DEF-05 的 计算期末/差异），目标 <1000 ms 达成。",
           "evidence": {
-            "old_latest_median_ms": 1784.66,
-            "new_latest_median_ms": 572.14,
-            "speedup_median": 3.12,
+            "old_latest_median_ms": 1876.4,
+            "new_latest_median_ms": 663.41,
+            "speedup_median": 2.83,
             "old_status": {
               "Handler_read_next": 1275273,
               "Handler_read_key": 142162,
               "Created_tmp_tables": 14,
               "Select_scan": 4,
-              "Innodb_rows_read": 5620898
+              "Innodb_rows_read": 1275273
             },
             "new_status": {
               "Handler_read_next": 425331,
               "Handler_read_key": 47441,
               "Created_tmp_tables": 11,
               "Select_scan": 7,
-              "Innodb_rows_read": 2666249
+              "Innodb_rows_read": 425337
             },
             "row_equal": {
               "columns_equal": false,
@@ -2489,7 +2489,7 @@
               ],
               "access_type": "ref",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
               "extra": "Using where"
             },
@@ -2497,24 +2497,24 @@
               "type": "ref",
               "key": "PRIMARY",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "rows_est_note": "优化器估计（非实际行数）",
               "extra": "Using where",
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
             }
           },
           "recommendation": "保持当前单 base 结构；无需新增索引。",
-          "expected_gain": "latest 约 3.12×（1.78s → 0.57s）",
+          "expected_gain": "latest 约 2.83×（1.88s → 0.66s）",
           "cost": "已改 sql/cards/S1_conservation.sql（DEF-06 单 base 结构；DEF-05 最终 10 列；守恒/首响/排序/零分母/过滤口径不变）+ 本探针脚本；需 lead 侧回归 S1 相关 QA 并更新 SHA256SUMS。"
         },
         {
           "query": "Q1",
           "severity": "low",
           "area": "残余观察（非阻断）：latest 分支仍单次全视图物化",
-          "observation": "latest 分支依赖标量子查询 (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)，优化期并非常量，视图仍按全部 9 周 × 9 站点/团队组合（81 桶）物化一次再过滤到最新周；物化时每个站点/团队组合都按 (snapshot_version, week_start) 走 PRIMARY 读取整周（EA: 81 loops × 约 5246 行 = 约 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后再由 S1 过滤。显式周 Q1b 只物化单周（9 loops × 1764 行 = 15,876 次读取）。这解释了 latest 中位 572.1 ms 与显式周 24.6 ms 的差距。单次全视图评估已是当前 S1 结构下界（旧 S1 为 3 次），latest 中位 572.1 ms 已满足 <1000 ms 目标。",
+          "observation": "latest 分支依赖标量子查询 (SELECT MAX(wd0.week_start) FROM ops_report.v_week_dim wd0)，优化期并非常量，视图仍按全部 9 周 × 9 站点/团队组合（81 桶）物化一次再过滤到最新周；物化时每个站点/团队组合都按 (snapshot_version, week_start) 走 PRIMARY 读取整周（EA: 81 loops × 约 5246 行 = 约 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后再由 S1 过滤。显式周 Q1b 只物化单周（9 loops × 1764 行 = 15,876 次读取）。这解释了 latest 中位 663.4 ms 与显式周 28.2 ms 的差距。单次全视图评估已是当前 S1 结构下界（旧 S1 为 3 次），latest 中位 663.4 ms 已满足 <1000 ms 目标。",
           "evidence": {
-            "new_latest_median_ms": 572.14,
-            "new_full_median_ms": 24.58,
+            "new_latest_median_ms": 663.41,
+            "new_full_median_ms": 28.17,
             "q1_latest_wt_explain": {
               "explain_table": "wt",
               "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
@@ -2528,7 +2528,7 @@
               ],
               "access_type": "ref",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
               "extra": "Using where"
             },
@@ -2545,13 +2545,13 @@
               ],
               "access_type": "ref",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
               "extra": "Using where"
             }
           },
-          "recommendation": "本轮不做；若未来数据量增长需进一步降低 latest 延迟，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest 约 0.57s → ≈0.02s（约 23.3×）；代价是改 latest 绑定语义/卡片参数与调用约定并回归。(2) 视图/JOIN 层——v_weekly_summary 的 LEFT JOIN 键已含 (snapshot_version, week_start, site_code, team_code)，与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY（仅前两列，site/team 后置过滤），导致 9× 行读；可验证改写视图/索引提示能否命中该索引或消除 9× 读（理论行读 42.5 万 → 4.7 万；代价是改视图并迁移+回归，且汇总 10 列需回表，收益需实测）。两者均超出本轮范围，本轮未改视图/索引/schema。",
-          "expected_gain": "候选(1) latest 约 0.57s → ≈0.02s（两段式）；候选(2) 理论 9× 行读 → 1×，收益待实测；均非本轮范围",
+          "recommendation": "本轮不做；若未来数据量增长需进一步降低 latest 延迟，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest 约 0.66s → ≈0.03s（约 23.6×）；代价是改 latest 绑定语义/卡片参数与调用约定并回归。(2) 视图/JOIN 层——v_weekly_summary 的 LEFT JOIN 键已含 (snapshot_version, week_start, site_code, team_code)，与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY（仅前两列，site/team 后置过滤），导致 9× 行读；可验证改写视图/索引提示能否命中该索引或消除 9× 读（理论行读 42.5 万 → 4.7 万；代价是改视图并迁移+回归，且汇总 10 列需回表，收益需实测）。两者均超出本轮范围，本轮未改视图/索引/schema。",
+          "expected_gain": "候选(1) latest 约 0.66s → ≈0.03s（两段式）；候选(2) 理论 9× 行读 → 1×，收益待实测；均非本轮范围",
           "cost": "两段式需改 latest 参数解析/调用约定并回归；视图/索引优化需迁移与回归，收益不确定"
         },
         {
@@ -2629,7 +2629,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 54047,
+            "rows": 68211,
             "filtered": 100.0,
             "Extra": "Using filesort"
           },
@@ -2643,7 +2643,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 27023,
+            "rows": 34105,
             "filtered": 100.0,
             "Extra": null
           },
@@ -2657,7 +2657,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 27023,
+            "rows": 34105,
             "filtered": 100.0,
             "Extra": "Using temporary"
           },
@@ -2741,7 +2741,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -2797,7 +2797,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 27023,
+            "rows": 34105,
             "filtered": 100.0,
             "Extra": "Using temporary"
           },
@@ -2811,7 +2811,7 @@
             "key": null,
             "key_len": null,
             "ref": null,
-            "rows": 27023,
+            "rows": 34105,
             "filtered": 100.0,
             "Extra": "Using temporary"
           }
@@ -2821,7 +2821,7 @@
       },
       "explain_analyze": {
         "available": true,
-        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=5.21..5.21 rows=1) (actual time=23.2..23.2 rows=7 loops=1)\n    -> Table scan on grp  (cost=5.11..5.11 rows=1) (actual time=23.2..23.2 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=2.6..2.6 rows=1) (actual time=23.2..23.2 rows=7 loops=1)\n            -> Aggregate: sum(base.due), sum(base.met), sum(base.open_end), sum(base.reo_cnt), sum(base.res_cnt), sum(base.new_cnt), sum(base.open_start)  (cost=2.5..2.5 rows=1) (actual time=23.1..23.1 rows=1 loops=1)\n                -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=23..23 rows=9 loops=1)\n                    -> Materialize CTE base if needed  (cost=0..0 rows=0) (actual time=23..23 rows=9 loops=1)\n                        -> Table scan on <temporary>  (actual time=23..23 rows=9 loops=1)\n                            -> Aggregate using temporary table  (actual time=23..23 rows=9 loops=1)\n                                -> Table scan on s  (cost=2.5..2.5 rows=0) (actual time=23..23 rows=9 loops=1)\n                                    -> Materialize  (cost=0..0 rows=0) (actual time=23..23 rows=9 loops=1)\n                                        -> Table scan on <temporary>  (actual time=22.9..22.9 rows=9 loops=1)\n                                            -> Aggregate using temporary table  (actual time=22.9..22.9 rows=9 loops=1)\n                                                -> Nested loop left join  (cost=2725 rows=27023) (actual time=1.18..13.2 rows=1770 loops=1)\n                                                    -> Inner hash join (no condition)  (cost=2.05 rows=9) (actual time=0.118..0.137 rows=9 loops=1)\n                                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0025..0.008 rows=3 loops=1)\n                                                        -> Hash\n                                                            -> Inner hash join (no condition)  (cost=0.9 rows=3) (actual time=0.108..0.11 rows=3 loops=1)\n                                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0038..0.005 rows=3 loops=1)\n                                                                -> Hash\n                                                                    -> Filter: ((ops_report.wd.week_start = '2026-06-08') and (ops_report.wd.snapshot_version = '3'))  (cost=0.35..0.35 rows=1) (actual time=0.0953..0.0958 rows=1 loops=1)\n                                                                        -> Index lookup on wd using <auto_key0> (snapshot_version='3', week_start=(cast('2026-06-08' as date) - interval weekday(cast('2026-06-08' as date)) day))  (cost=2.4..2.4 rows=1) (actual time=0.0946..0.0951 rows=1 loops=1)\n                                                                            -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0922..0.0922 rows=9 loops=1)\n                                                                                -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0076..0.0086 rows=9 loops=1)\n                                                                                -> Select #17 (subquery in projection; dependent)\n                                                                                    -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00471..0.00476 rows=1 loops=9)\n                                                                                        -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00189..0.00366 rows=9 loops=9)\n                                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.week_start = '2026-06-08') and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=0.953..1.43 rows=196 loops=9)\n                                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.112..1.18 rows=1764 loops=9)\n            -> Table scan on <temporary>  (actual time=0.0532..0.0539 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0524..0.0524 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0025..0.0041 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n            -> Table scan on <temporary>  (actual time=0.0455..0.0458 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0446..0.0446 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0018..0.0033 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n",
+        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=5.21..5.21 rows=1) (actual time=17.9..17.9 rows=7 loops=1)\n    -> Table scan on grp  (cost=5.11..5.11 rows=1) (actual time=17.9..17.9 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=2.6..2.6 rows=1) (actual time=17.9..17.9 rows=7 loops=1)\n            -> Aggregate: sum(base.due), sum(base.met), sum(base.open_end), sum(base.reo_cnt), sum(base.res_cnt), sum(base.new_cnt), sum(base.open_start)  (cost=2.5..2.5 rows=1) (actual time=17.8..17.8 rows=1 loops=1)\n                -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=17.7..17.7 rows=9 loops=1)\n                    -> Materialize CTE base if needed  (cost=0..0 rows=0) (actual time=17.7..17.7 rows=9 loops=1)\n                        -> Table scan on <temporary>  (actual time=17.7..17.7 rows=9 loops=1)\n                            -> Aggregate using temporary table  (actual time=17.7..17.7 rows=9 loops=1)\n                                -> Table scan on s  (cost=2.5..2.5 rows=0) (actual time=17.7..17.7 rows=9 loops=1)\n                                    -> Materialize  (cost=0..0 rows=0) (actual time=17.7..17.7 rows=9 loops=1)\n                                        -> Table scan on <temporary>  (actual time=17.6..17.6 rows=9 loops=1)\n                                            -> Aggregate using temporary table  (actual time=17.6..17.6 rows=9 loops=1)\n                                                -> Nested loop left join  (cost=3438 rows=34106) (actual time=1.11..9.75 rows=1770 loops=1)\n                                                    -> Inner hash join (no condition)  (cost=2.05 rows=9) (actual time=0.101..0.111 rows=9 loops=1)\n                                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.002..0.0053 rows=3 loops=1)\n                                                        -> Hash\n                                                            -> Inner hash join (no condition)  (cost=0.9 rows=3) (actual time=0.0919..0.0934 rows=3 loops=1)\n                                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0032..0.004 rows=3 loops=1)\n                                                                -> Hash\n                                                                    -> Filter: ((ops_report.wd.week_start = '2026-06-08') and (ops_report.wd.snapshot_version = '3'))  (cost=0.35..0.35 rows=1) (actual time=0.0795..0.0798 rows=1 loops=1)\n                                                                        -> Index lookup on wd using <auto_key0> (snapshot_version='3', week_start=(cast('2026-06-08' as date) - interval weekday(cast('2026-06-08' as date)) day))  (cost=2.4..2.4 rows=1) (actual time=0.0789..0.0792 rows=1 loops=1)\n                                                                            -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0769..0.0769 rows=9 loops=1)\n                                                                                -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0061..0.007 rows=9 loops=1)\n                                                                                -> Select #17 (subquery in projection; dependent)\n                                                                                    -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00396..0.00399 rows=1 loops=9)\n                                                                                        -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00153..0.00309 rows=9 loops=9)\n                                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.week_start = '2026-06-08') and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=0.665..1.06 rows=196 loops=9)\n                                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.0795..0.86 rows=1764 loops=9)\n            -> Table scan on <temporary>  (actual time=0.0397..0.0402 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.0392..0.0392 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=0.0014..0.0029 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n            -> Table scan on <temporary>  (actual time=0.0374..0.0377 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=0.037..0.037 rows=3 loops=1)\n                    -> Table scan on base  (cost=2.5..2.5 rows=0) (actual time=500e-6..0.0016 rows=9 loops=1)\n                        -> Materialize CTE base if needed (query plan printed elsewhere)  (cost=0..0 rows=0) (never executed)\n",
         "role": "ops_migrate",
         "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
       },
@@ -2831,16 +2831,16 @@
         "top_level_keys": [
           "query_block"
         ],
-        "query_cost": "60129.79",
+        "query_cost": "75887.24",
         "operations": [
           {
             "path": "query_block.ordering_operation",
             "kind": "ordering_operation",
             "using_filesort": true,
             "using_temporary_table": null,
-            "sort_cost": "54047.00",
+            "sort_cost": "68211.00",
             "cost_info": {
-              "sort_cost": "54047.00"
+              "sort_cost": "68211.00"
             }
           },
           {
@@ -2885,16 +2885,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 54047,
-            "rows_produced_per_join": 54047,
+            "rows_examined_per_scan": 68211,
+            "rows_produced_per_join": 68211,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "678.09",
-            "eval_cost": "5404.70",
-            "prefix_cost": "6082.79",
+            "read_cost": "855.14",
+            "eval_cost": "6821.10",
+            "prefix_cost": "7676.24",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -2905,16 +2905,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 27023,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 34105,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "340.29",
-            "eval_cost": "2702.30",
-            "prefix_cost": "3042.59",
+            "read_cost": "428.81",
+            "eval_cost": "3410.50",
+            "prefix_cost": "3839.31",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -2925,16 +2925,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 27023,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 34105,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "340.29",
-            "eval_cost": "2702.30",
-            "prefix_cost": "3042.59",
+            "read_cost": "428.81",
+            "eval_cost": "3410.50",
+            "prefix_cost": "3839.31",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -3127,16 +3127,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2724.94",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3437.98",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`week_start` = '2026-06-08') and (`ops_dw`.`wt`.`snapshot_version` = '3')), tr…",
             "materialized_from_subquery": false
           },
@@ -3147,16 +3147,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 27023,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 34105,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "340.29",
-            "eval_cost": "2702.30",
-            "prefix_cost": "3042.59",
+            "read_cost": "428.81",
+            "eval_cost": "3410.50",
+            "prefix_cost": "3839.31",
             "attached_condition": null,
             "materialized_from_subquery": true
           },
@@ -3167,16 +3167,16 @@
             "key": null,
             "possible_keys": null,
             "key_length": null,
-            "rows_examined_per_scan": 27023,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 34105,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "340.29",
-            "eval_cost": "2702.30",
-            "prefix_cost": "3042.59",
+            "read_cost": "428.81",
+            "eval_cost": "3410.50",
+            "prefix_cost": "3839.31",
             "attached_condition": null,
             "materialized_from_subquery": true
           }
@@ -3741,25 +3741,25 @@
         ]
       },
       "timings_ms": [
-        29.59,
-        22.29,
-        24.58,
-        23.65,
-        29.09
+        28.17,
+        25.78,
+        32.17,
+        25.68,
+        32.02
       ],
-      "warmup_ms": 28.81,
+      "warmup_ms": 28.9,
       "stats": {
         "runs": 5,
-        "avg": 25.84,
-        "median": 24.58,
-        "min": 22.29,
-        "max": 29.59,
-        "stdev": 3.3
+        "avg": 28.76,
+        "median": 28.17,
+        "min": 25.68,
+        "max": 32.17,
+        "stdev": 3.2
       },
       "session_status_delta": {
-        "ms": 34.45,
+        "ms": 34.96,
         "delta": {
-          "Innodb_rows_read": 50621,
+          "Innodb_rows_read": 15981,
           "Handler_read_key": 1828,
           "Handler_read_next": 15967,
           "Handler_read_rnd_next": 84,
@@ -3825,7 +3825,7 @@
           ],
           "access_type": "ref",
           "key_len": "11",
-          "rows_est": 3002,
+          "rows_est": 3789,
           "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
           "extra": "Using where"
         },
@@ -3862,11 +3862,11 @@
           "query": "Q1b",
           "severity": "none",
           "area": "显式周下推生效：06-08 完整周单周评估",
-          "observation": "显式周参数下，周谓词 DATE_SUB(DATE(...), INTERVAL WEEKDAY(DATE(...)) DAY) 为优化期常量，可下推进 v_weekly_summary：EXPLAIN 中 wt 走 PRIMARY（ref, key_len=11, rows_est=3002）；旧 S1 同参数 wt 为 PRIMARY（key_len=11, rows_est=3002，3 路各一次）。EA 显示视图仅物化 06-08 单周：wd 过滤为 1 行（该周 weekly_ticket 1764 行），但站点×团队 9 组合各读整周一次（9 次循环 × 1764 行 = 15,876 次索引读取 ≈ 9 × 1764），聚合为 9 行后由 S1 输出 7 行。06-08 中位数 2076.2 ms → 24.6 ms（约 84.47×），7 行结果与旧基线公共 10 列逐行一致，目标 <100 ms 达成。",
+          "observation": "显式周参数下，周谓词 DATE_SUB(DATE(...), INTERVAL WEEKDAY(DATE(...)) DAY) 为优化期常量，可下推进 v_weekly_summary：EXPLAIN 中 wt 走 PRIMARY（ref, key_len=11, rows_est=3789）；旧 S1 同参数 wt 为 PRIMARY（key_len=11, rows_est=3789，3 路各一次）。EA 显示视图仅物化 06-08 单周：wd 过滤为 1 行（该周 weekly_ticket 1764 行），但站点×团队 9 组合各读整周一次（9 次循环 × 1764 行 = 15,876 次索引读取 ≈ 9 × 1764），聚合为 9 行后由 S1 输出 7 行。06-08 中位数 1859.8 ms → 28.2 ms（约 66.02×），7 行结果与旧基线公共 10 列逐行一致，目标 <100 ms 达成。",
           "evidence": {
-            "old_full_median_ms": 2076.16,
-            "new_full_median_ms": 24.58,
-            "speedup_median": 84.47,
+            "old_full_median_ms": 1859.78,
+            "new_full_median_ms": 28.17,
+            "speedup_median": 66.02,
             "new_wt_explain": {
               "explain_table": "wt",
               "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
@@ -3880,7 +3880,7 @@
               ],
               "access_type": "ref",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
               "extra": "Using where"
             },
@@ -3888,7 +3888,7 @@
               "type": "ref",
               "key": "PRIMARY",
               "key_len": "11",
-              "rows_est": 3002,
+              "rows_est": 3789,
               "rows_est_note": "优化器估计（非实际行数）",
               "extra": "Using where",
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
@@ -3898,14 +3898,14 @@
               "Handler_read_key": 142152,
               "Created_tmp_tables": 13,
               "Select_scan": 4,
-              "Innodb_rows_read": 3111087
+              "Innodb_rows_read": 1275183
             },
             "new_status": {
               "Handler_read_next": 15967,
               "Handler_read_key": 1828,
               "Created_tmp_tables": 8,
               "Select_scan": 7,
-              "Innodb_rows_read": 50621
+              "Innodb_rows_read": 15981
             },
             "row_equal": {
               "columns_equal": false,
@@ -3940,7 +3940,7 @@
             }
           },
           "recommendation": "保持显式周下推谓词；无需额外索引。",
-          "expected_gain": "显式完整周约 84.47×（2.08s → 0.02s）",
+          "expected_gain": "显式完整周约 66.02×（1.86s → 0.03s）",
           "cost": "已包含在 S1 重写内，无额外代价。"
         }
       ]
@@ -4054,7 +4054,7 @@
             "key": "ix_weekly_ticket_summary",
             "key_len": "77",
             "ref": "const,const,ops_dw.s.site_code",
-            "rows": 1077,
+            "rows": 1360,
             "filtered": 10.0,
             "Extra": "Using where"
           },
@@ -4190,26 +4190,26 @@
       },
       "explain_analyze": {
         "available": true,
-        "text": "-> Sort: ops_report.f.`优先级`, ops_report.f.backlog_age_minutes DESC, ops_report.f.`工单代号`  (actual time=88.6..89.2 rows=4181 loops=1)\n    -> Stream results  (cost=4096 rows=2910) (actual time=0.437..64.7 rows=4181 loops=1)\n        -> Nested loop inner join  (cost=4096 rows=2910) (actual time=0.428..50.3 rows=4181 loops=1)\n            -> Nested loop inner join  (cost=3724 rows=2910) (actual time=0.425..48 rows=4181 loops=1)\n                -> Inner hash join (no condition)  (cost=5.35 rows=27) (actual time=0.0907..0.106 rows=3 loops=1)\n                    -> Covering index scan on s using uq_site_name  (cost=0.55 rows=3) (actual time=0.0041..0.0103 rows=3 loops=1)\n                    -> Hash\n                        -> Index lookup on wd using <auto_key0> (snapshot_version='3', week_start='2026-07-20')  (cost=2.4..2.4 rows=1) (actual time=0.079..0.0794 rows=1 loops=1)\n                            -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0777..0.0777 rows=9 loops=1)\n                                -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.005..0.0061 rows=9 loops=1)\n                                -> Select #6 (subquery in projection; dependent)\n                                    -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00428..0.00429 rows=1 loops=9)\n                                        -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00179..0.00338 rows=9 loops=9)\n                -> Filter: (wt.open_at_end = 1)  (cost=273 rows=108) (actual time=0.453..15.9 rows=1394 loops=3)\n                    -> Index lookup on wt using ix_weekly_ticket_summary (snapshot_version='3', week_start='2026-07-20', site_code=s.site_code)  (cost=273 rows=1078) (actual time=0.452..15.6 rows=3502 loops=3)\n            -> Single-row index lookup on t using PRIMARY (team_code=wt.team_code)  (cost=0.25 rows=1) (actual time=351e-6..377e-6 rows=1 loops=4181)\n",
+        "text": "-> Sort: ops_report.f.`优先级`, ops_report.f.backlog_age_minutes DESC, ops_report.f.`工单代号`  (actual time=91.6..92.2 rows=4181 loops=1)\n    -> Stream results  (cost=5168 rows=3673) (actual time=0.912..67.2 rows=4181 loops=1)\n        -> Nested loop inner join  (cost=5168 rows=3673) (actual time=0.897..52.1 rows=4181 loops=1)\n            -> Nested loop inner join  (cost=4699 rows=3673) (actual time=0.888..49.4 rows=4181 loops=1)\n                -> Inner hash join (no condition)  (cost=5.35 rows=27) (actual time=0.19..0.207 rows=3 loops=1)\n                    -> Covering index scan on s using uq_site_name  (cost=0.55 rows=3) (actual time=0.0069..0.0128 rows=3 loops=1)\n                    -> Hash\n                        -> Index lookup on wd using <auto_key0> (snapshot_version='3', week_start='2026-07-20')  (cost=2.4..2.4 rows=1) (actual time=0.17..0.17 rows=1 loops=1)\n                            -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.168..0.168 rows=9 loops=1)\n                                -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0131..0.0156 rows=9 loops=1)\n                                -> Select #6 (subquery in projection; dependent)\n                                    -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00846..0.00849 rows=1 loops=9)\n                                        -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00352..0.00648 rows=9 loops=9)\n                -> Filter: (wt.open_at_end = 1)  (cost=345 rows=136) (actual time=0.643..16.3 rows=1394 loops=3)\n                    -> Index lookup on wt using ix_weekly_ticket_summary (snapshot_version='3', week_start='2026-07-20', site_code=s.site_code)  (cost=345 rows=1360) (actual time=0.642..16 rows=3502 loops=3)\n            -> Single-row index lookup on t using PRIMARY (team_code=wt.team_code)  (cost=0.25 rows=1) (actual time=415e-6..442e-6 rows=1 loops=4181)\n",
         "role": "ops_migrate",
         "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
       },
       "explain_json": {
         "available": true,
-        "json_bytes": 18045,
+        "json_bytes": 18047,
         "top_level_keys": [
           "query_block"
         ],
-        "query_cost": "1569.17",
+        "query_cost": "1980.18",
         "operations": [
           {
             "path": "query_block.ordering_operation",
             "kind": "ordering_operation",
             "using_filesort": true,
             "using_temporary_table": true,
-            "sort_cost": "323.35",
+            "sort_cost": "408.10",
             "cost_info": {
-              "sort_cost": "323.35"
+              "sort_cost": "408.10"
             }
           }
         ],
@@ -4470,16 +4470,16 @@
               "fk_wt_team"
             ],
             "key_length": "77",
-            "rows_examined_per_scan": 1077,
-            "rows_produced_per_join": 323,
+            "rows_examined_per_scan": 1360,
+            "rows_produced_per_join": 408,
             "filtered": "10.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "808.38",
-            "eval_cost": "32.34",
-            "prefix_cost": "1132.64",
+            "read_cost": "1020.25",
+            "eval_cost": "40.81",
+            "prefix_cost": "1429.25",
             "attached_condition": "(`ops_dw`.`wt`.`open_at_end` = 1)",
             "materialized_from_subquery": false
           },
@@ -4493,15 +4493,15 @@
             ],
             "key_length": "66",
             "rows_examined_per_scan": 1,
-            "rows_produced_per_join": 323,
+            "rows_produced_per_join": 408,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "80.84",
-            "eval_cost": "32.34",
-            "prefix_cost": "1245.81",
+            "read_cost": "102.03",
+            "eval_cost": "40.81",
+            "prefix_cost": "1572.09",
             "attached_condition": null,
             "materialized_from_subquery": false
           }
@@ -4675,25 +4675,25 @@
         ]
       },
       "timings_ms": [
-        108.12,
-        75.97,
-        78.64,
-        72.15,
-        71.0
+        114.01,
+        108.22,
+        84.24,
+        104.55,
+        106.37
       ],
-      "warmup_ms": 84.27,
+      "warmup_ms": 112.39,
       "stats": {
         "runs": 5,
-        "avg": 81.17,
-        "median": 75.97,
-        "min": 71.0,
-        "max": 108.12,
-        "stdev": 15.36
+        "avg": 103.48,
+        "median": 106.37,
+        "min": 84.24,
+        "max": 114.01,
+        "stdev": 11.33
       },
       "session_status_delta": {
-        "ms": 82.01,
+        "ms": 104.03,
         "delta": {
-          "Innodb_rows_read": 44412,
+          "Innodb_rows_read": 10696,
           "Handler_read_key": 31,
           "Handler_read_next": 10691,
           "Handler_read_rnd_next": 11,
@@ -4758,7 +4758,7 @@
           ],
           "access_type": "ref",
           "key_len": "77",
-          "rows_est": 1077,
+          "rows_est": 1360,
           "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
           "extra": "Using where"
         },
@@ -4807,11 +4807,11 @@
           "query": "Q2",
           "severity": "none",
           "area": "计划合理：ix_weekly_ticket_summary 过滤 + 单周 4181 行排序（DEF-05 仅精简输出列为 9 列，索引/过滤/排序未变）",
-          "observation": "F2 按 DEF-05 精简为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未改动；以 ix_weekly_ticket_summary 过滤 weekly_ticket（EXPLAIN: ref, key_len=77, rows_est≈1077），派生 sel 仅 1 行、视图周过滤生效；会话级 Handler_read_next=10691、Handler_read_rnd_next=11。5 次计时中位数 76.0 ms、最大 108.1 ms，远低于 500 ms 阈值。",
+          "observation": "F2 按 DEF-05 精简为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未改动；以 ix_weekly_ticket_summary 过滤 weekly_ticket（EXPLAIN: ref, key_len=77, rows_est≈1360），派生 sel 仅 1 行、视图周过滤生效；会话级 Handler_read_next=10691、Handler_read_rnd_next=11。5 次计时中位数 106.4 ms、最大 114.0 ms，远低于 500 ms 阈值。",
           "evidence": {
-            "q2_median_ms": 75.97,
-            "q2_max_ms": 108.12,
-            "q2_warmup_ms": 84.27,
+            "q2_median_ms": 106.37,
+            "q2_max_ms": 114.01,
+            "q2_warmup_ms": 112.39,
             "q2_wt_index": {
               "explain_table": "wt",
               "alias_role": "物化周工单事实表（视图内 LEFT JOIN）",
@@ -4825,12 +4825,12 @@
               ],
               "access_type": "ref",
               "key_len": "77",
-              "rows_est": 1077,
+              "rows_est": 1360,
               "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team",
               "extra": "Using where"
             },
             "session_status_delta": {
-              "Innodb_rows_read": 44412,
+              "Innodb_rows_read": 10696,
               "Handler_read_key": 31,
               "Handler_read_next": 10691,
               "Created_tmp_tables": 3,
@@ -4848,7 +4848,7 @@
           "query": "Q2",
           "severity": "info",
           "area": "filesort 落盘：4181 行排序产生多轮归并与临时文件（可接受）",
-          "observation": "F2 的 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC 无法走索引（backlog_age_minutes 为基于 period_end 的派生值）；EXPLAIN 顶层 Using temporary; Using filesort，会话计数每次约 3 个临时文件、Sort_merge_passes=4，说明默认 sort_buffer_size=256.0 KiB 下发生多轮归并落盘；但服务端总耗时约 76.0 ms（4181 行），可接受。",
+          "observation": "F2 的 ORDER BY priority ASC, backlog_age_minutes DESC, ticket_code ASC 无法走索引（backlog_age_minutes 为基于 period_end 的派生值）；EXPLAIN 顶层 Using temporary; Using filesort，会话计数每次约 3 个临时文件、Sort_merge_passes=4，说明默认 sort_buffer_size=256.0 KiB 下发生多轮归并落盘；但服务端总耗时约 106.4 ms（4181 行），可接受。",
           "evidence": {
             "session_status_delta": {
               "Created_tmp_tables": 3,
@@ -4875,7 +4875,7 @@
               }
             ]
           },
-          "recommendation": "不调 sort_buffer_size、不改查询：4181 行/约 76 ms 在可接受范围；若未来单周工单量 ×10 再评估。",
+          "recommendation": "不调 sort_buffer_size、不改查询：4181 行/约 106 ms 在可接受范围；若未来单周工单量 ×10 再评估。",
           "expected_gain": "不显著（历史探针在噪声内）",
           "cost": "改配置需重启/会话设置，收益不确定；本轮不改"
         }
@@ -4891,19 +4891,19 @@
       "week_param": "latest",
       "week_start": "2026-07-20",
       "row_count": 7,
-      "warmup_ms": 1894.63,
+      "warmup_ms": 1979.69,
       "timings_ms": [
-        1784.66,
-        1635.67,
-        1838.57
+        1883.13,
+        1876.4,
+        1865.91
       ],
       "stats": {
         "runs": 3,
-        "avg": 1752.97,
-        "median": 1784.66,
-        "min": 1635.67,
-        "max": 1838.57,
-        "stdev": 105.1
+        "avg": 1875.15,
+        "median": 1876.4,
+        "min": 1865.91,
+        "max": 1883.13,
+        "stdev": 8.68
       },
       "checksum": {
         "sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
@@ -5429,9 +5429,9 @@
         ]
       },
       "session_status_delta": {
-        "ms": 2150.49,
+        "ms": 1850.48,
         "delta": {
-          "Innodb_rows_read": 5620898,
+          "Innodb_rows_read": 1275273,
           "Handler_read_key": 142162,
           "Handler_read_next": 1275273,
           "Handler_read_rnd_next": 299,
@@ -5584,7 +5584,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -5808,7 +5808,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -5962,7 +5962,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -6014,7 +6014,7 @@
       },
       "explain_analyze": {
         "available": true,
-        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=6.21..6.21 rows=1) (actual time=1748..1748 rows=7 loops=1)\n    -> Table scan on grp  (cost=6.11..6.11 rows=1) (actual time=1748..1748 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=3.6..3.6 rows=1) (actual time=1748..1748 rows=7 loops=1)\n            -> Aggregate: sum(ops_report.s.first_reply_due), sum(ops_report.s.first_reply_met), sum(ops_report.s.open_at_end), sum(ops_report.s.reopened_count), sum(ops_report.s.resolved_count), sum(ops_report.s.new_tickets), sum(ops_report.s.open_at_start)  (cost=3.5..3.5 rows=1) (actual time=581..581 rows=1 loops=1)\n                -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=581..581 rows=9 loops=1)\n                    -> Materialize  (cost=0..0 rows=0) (actual time=581..581 rows=81 loops=1)\n                        -> Table scan on <temporary>  (actual time=580..580 rows=81 loops=1)\n                            -> Aggregate using temporary table  (actual time=580..580 rows=81 loops=1)\n                                -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.151..312 rows=47271 loops=1)\n                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.141..0.271 rows=81 loops=1)\n                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0025..0.0084 rows=3 loops=1)\n                                        -> Hash\n                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.125..0.129 rows=27 loops=1)\n                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0042..0.0053 rows=3 loops=1)\n                                                -> Hash\n                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.0964..0.109 rows=9 loops=1)\n                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.0927..0.0953 rows=9 loops=1)\n                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.0921..0.0942 rows=9 loops=1)\n                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0907..0.0907 rows=9 loops=1)\n                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.01..0.0111 rows=9 loops=1)\n                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00436..0.00438 rows=1 loops=9)\n                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00182..0.00352 rows=9 loops=9)\n                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00136..0.00146 rows=1 loops=9)\n                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00117..0.0012 rows=1 loops=9)\n                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.39..3.81 rows=583 loops=81)\n                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.0813..3.17 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=642..642 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=642..642 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=642..642 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=642..642 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=642..642 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=642..642 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.224..356 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.211..0.354 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0055..0.0125 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.179..0.184 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0054..0.0064 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.127..0.14 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.122..0.124 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.121..0.122 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.119..0.119 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0158..0.017 rows=9 loops=1)\n                                                                        -> Select #22 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00464..0.00466 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00203..0.00362 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00153..0.00159 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00138..0.00142 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.82..4.35 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.0925..3.65 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=525..525 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=525..525 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=525..525 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=525..525 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=524..524 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=524..524 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.31..285 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.295..0.401 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0046..0.0097 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.255..0.261 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0072..0.0088 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.196..0.217 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.19..0.194 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.189..0.192 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.187..0.187 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0189..0.0208 rows=9 loops=1)\n                                                                        -> Select #27 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00884..0.00884 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00474..0.00729 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00228..0.00236 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00208..0.0021 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.22..3.48 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.0782..2.91 rows=5246 loops=81)\n",
+        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=6.21..6.21 rows=1) (actual time=1841..1841 rows=7 loops=1)\n    -> Table scan on grp  (cost=6.11..6.11 rows=1) (actual time=1841..1841 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=3.6..3.6 rows=1) (actual time=1841..1841 rows=7 loops=1)\n            -> Aggregate: sum(ops_report.s.first_reply_due), sum(ops_report.s.first_reply_met), sum(ops_report.s.open_at_end), sum(ops_report.s.reopened_count), sum(ops_report.s.resolved_count), sum(ops_report.s.new_tickets), sum(ops_report.s.open_at_start)  (cost=3.5..3.5 rows=1) (actual time=571..571 rows=1 loops=1)\n                -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=571..571 rows=9 loops=1)\n                    -> Materialize  (cost=0..0 rows=0) (actual time=571..571 rows=81 loops=1)\n                        -> Table scan on <temporary>  (actual time=571..571 rows=81 loops=1)\n                            -> Aggregate using temporary table  (actual time=571..571 rows=81 loops=1)\n                                -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.303..320 rows=47271 loops=1)\n                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.287..0.411 rows=81 loops=1)\n                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0055..0.0102 rows=3 loops=1)\n                                        -> Hash\n                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.251..0.259 rows=27 loops=1)\n                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0069..0.0087 rows=3 loops=1)\n                                                -> Hash\n                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.195..0.223 rows=9 loops=1)\n                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.189..0.195 rows=9 loops=1)\n                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.188..0.192 rows=9 loops=1)\n                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.185..0.185 rows=9 loops=1)\n                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0137..0.0161 rows=9 loops=1)\n                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.0092..0.00923 rows=1 loops=9)\n                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00391..0.00706 rows=9 loops=9)\n                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00281..0.00291 rows=1 loops=9)\n                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00246..0.0025 rows=1 loops=9)\n                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.57..3.91 rows=583 loops=81)\n                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.0869..3.27 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=665..665 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=665..665 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=665..665 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=665..665 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=665..665 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=665..665 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.201..351 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.188..0.328 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.003..0.0083 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.158..0.162 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0052..0.006 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.117..0.127 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.113..0.115 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.112..0.113 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.11..0.11 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0174..0.0183 rows=9 loops=1)\n                                                                        -> Select #22 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00391..0.00394 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00167..0.003 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00121..0.00124 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00109..0.0011 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.59..4.29 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.0962..3.56 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=605..605 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=605..605 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-07-20')  (cost=0.35..3.5 rows=10) (actual time=605..605 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=605..605 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=604..604 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=604..604 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.215..332 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.202..0.349 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0034..0.0091 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.163..0.168 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0046..0.0056 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.12..0.133 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.115..0.118 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.114..0.116 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.113..0.113 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.012..0.0132 rows=9 loops=1)\n                                                                        -> Select #27 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00489..0.00491 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00222..0.00381 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00137..0.00143 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00128..0.00131 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.6..4.05 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.0909..3.37 rows=5246 loops=81)\n",
         "role": "ops_migrate",
         "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
       },
@@ -6417,16 +6417,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           },
@@ -6661,16 +6661,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           },
@@ -6905,16 +6905,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           }
@@ -6926,7 +6926,7 @@
         "type": "ref",
         "key": "PRIMARY",
         "key_len": "11",
-        "rows_est": 3002,
+        "rows_est": 3789,
         "rows_est_note": "优化器估计（非实际行数）",
         "extra": "Using where",
         "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
@@ -6949,19 +6949,19 @@
       "week_param": "2026-06-08",
       "week_start": "2026-06-08",
       "row_count": 7,
-      "warmup_ms": 2178.01,
+      "warmup_ms": 1955.05,
       "timings_ms": [
-        2076.16,
-        1741.24,
-        2160.62
+        1793.29,
+        1859.78,
+        2045.11
       ],
       "stats": {
         "runs": 3,
-        "avg": 1992.68,
-        "median": 2076.16,
-        "min": 1741.24,
-        "max": 2160.62,
-        "stdev": 221.8
+        "avg": 1899.39,
+        "median": 1859.78,
+        "min": 1793.29,
+        "max": 2045.11,
+        "stdev": 130.5
       },
       "checksum": {
         "sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9",
@@ -7487,9 +7487,9 @@
         ]
       },
       "session_status_delta": {
-        "ms": 1836.91,
+        "ms": 2187.39,
         "delta": {
-          "Innodb_rows_read": 3111087,
+          "Innodb_rows_read": 1275183,
           "Handler_read_key": 142152,
           "Handler_read_next": 1275183,
           "Handler_read_rnd_next": 289,
@@ -7642,7 +7642,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -7866,7 +7866,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -8020,7 +8020,7 @@
             "key": "PRIMARY",
             "key_len": "11",
             "ref": "ops_report.wd.snapshot_version,ops_report.wd.week_start",
-            "rows": 3002,
+            "rows": 3789,
             "filtered": 100.0,
             "Extra": "Using where"
           },
@@ -8072,7 +8072,7 @@
       },
       "explain_analyze": {
         "available": true,
-        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=6.21..6.21 rows=1) (actual time=1706..1706 rows=7 loops=1)\n    -> Table scan on grp  (cost=6.11..6.11 rows=1) (actual time=1706..1706 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=3.6..3.6 rows=1) (actual time=1706..1706 rows=7 loops=1)\n            -> Aggregate: sum(ops_report.s.first_reply_due), sum(ops_report.s.first_reply_met), sum(ops_report.s.open_at_end), sum(ops_report.s.reopened_count), sum(ops_report.s.resolved_count), sum(ops_report.s.new_tickets), sum(ops_report.s.open_at_start)  (cost=3.5..3.5 rows=1) (actual time=491..491 rows=1 loops=1)\n                -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=491..491 rows=9 loops=1)\n                    -> Materialize  (cost=0..0 rows=0) (actual time=491..491 rows=81 loops=1)\n                        -> Table scan on <temporary>  (actual time=491..491 rows=81 loops=1)\n                            -> Aggregate using temporary table  (actual time=491..491 rows=81 loops=1)\n                                -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.124..265 rows=47271 loops=1)\n                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.116..0.198 rows=81 loops=1)\n                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0023..0.0086 rows=3 loops=1)\n                                        -> Hash\n                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.101..0.105 rows=27 loops=1)\n                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0035..0.0044 rows=3 loops=1)\n                                                -> Hash\n                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.0784..0.0892 rows=9 loops=1)\n                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.0757..0.0777 rows=9 loops=1)\n                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.0752..0.0769 rows=9 loops=1)\n                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.0742..0.0742 rows=9 loops=1)\n                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.006..0.0071 rows=9 loops=1)\n                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00386..0.00387 rows=1 loops=9)\n                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00151..0.00297 rows=9 loops=9)\n                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00106..0.0011 rows=1 loops=9)\n                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=944e-6..978e-6 rows=1 loops=9)\n                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.04..3.24 rows=583 loops=81)\n                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.073..2.7 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=567..567 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=567..567 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=567..567 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=567..567 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=567..567 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=567..567 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.206..297 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.195..0.371 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0028..0.0077 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.172..0.176 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0052..0.0061 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.126..0.138 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.121..0.123 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.12..0.121 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.118..0.118 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.011..0.0119 rows=9 loops=1)\n                                                                        -> Select #22 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00446..0.0045 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00186..0.00334 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.0014..0.00146 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00122..0.00124 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.15..3.62 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.0732..3 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=647..647 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=647..647 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=647..647 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=647..647 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=646..646 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=646..646 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=2725 rows=27023) (actual time=0.195..365 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.184..0.316 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0029..0.0092 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.152..0.157 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0048..0.0057 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.116..0.128 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.112..0.114 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.111..0.113 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.109..0.109 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0112..0.0123 rows=9 loops=1)\n                                                                        -> Select #27 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00447..0.0045 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00184..0.00337 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00132..0.00138 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00119..0.00122 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=35.6 rows=3003) (actual time=2.94..4.46 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=35.6 rows=3003) (actual time=0.0994..3.75 rows=5246 loops=81)\n",
+        "text": "-> Sort: grp.sort_group, grp.sort_order, grp.sort_name  (cost=6.21..6.21 rows=1) (actual time=2050..2050 rows=7 loops=1)\n    -> Table scan on grp  (cost=6.11..6.11 rows=1) (actual time=2050..2050 rows=7 loops=1)\n        -> Materialize union CTE grp  (cost=3.6..3.6 rows=1) (actual time=2050..2050 rows=7 loops=1)\n            -> Aggregate: sum(ops_report.s.first_reply_due), sum(ops_report.s.first_reply_met), sum(ops_report.s.open_at_end), sum(ops_report.s.reopened_count), sum(ops_report.s.resolved_count), sum(ops_report.s.new_tickets), sum(ops_report.s.open_at_start)  (cost=3.5..3.5 rows=1) (actual time=622..622 rows=1 loops=1)\n                -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=622..622 rows=9 loops=1)\n                    -> Materialize  (cost=0..0 rows=0) (actual time=622..622 rows=81 loops=1)\n                        -> Table scan on <temporary>  (actual time=622..622 rows=81 loops=1)\n                            -> Aggregate using temporary table  (actual time=622..622 rows=81 loops=1)\n                                -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.271..347 rows=47271 loops=1)\n                                    -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.254..0.398 rows=81 loops=1)\n                                        -> Table scan on t  (cost=0.184 rows=3) (actual time=0.004..0.0106 rows=3 loops=1)\n                                        -> Hash\n                                            -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.22..0.227 rows=27 loops=1)\n                                                -> Table scan on s  (cost=0.55 rows=3) (actual time=0.006..0.0077 rows=3 loops=1)\n                                                -> Hash\n                                                    -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.169..0.188 rows=9 loops=1)\n                                                        -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.163..0.167 rows=9 loops=1)\n                                                            -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.162..0.164 rows=9 loops=1)\n                                                                -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.16..0.16 rows=9 loops=1)\n                                                                    -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0156..0.0175 rows=9 loops=1)\n                                                                    -> Select #17 (subquery in projection; dependent)\n                                                                        -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00794..0.00799 rows=1 loops=9)\n                                                                            -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00307..0.00619 rows=9 loops=9)\n                                                        -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00208..0.00217 rows=1 loops=9)\n                                                            -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00183..0.00186 rows=1 loops=9)\n                                    -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.77..4.24 rows=583 loops=81)\n                                        -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.0944..3.55 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=701..701 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=701..701 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=701..701 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=701..701 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=700..700 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=700..700 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.296..382 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.28..0.461 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0038..0.0105 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.248..0.255 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0069..0.0083 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.19..0.211 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.184..0.188 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.183..0.185 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.181..0.181 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0224..0.0241 rows=9 loops=1)\n                                                                        -> Select #22 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00756..0.0076 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.00307..0.00596 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.0022..0.00228 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.002..0.00203 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.95..4.66 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.101..3.88 rows=5246 loops=81)\n            -> Table scan on <temporary>  (actual time=727..727 rows=3 loops=1)\n                -> Aggregate using temporary table  (actual time=727..727 rows=3 loops=1)\n                    -> Index lookup on s using <auto_key0> (week_start='2026-06-08')  (cost=0.35..3.5 rows=10) (actual time=727..727 rows=9 loops=1)\n                        -> Materialize  (cost=0..0 rows=0) (actual time=727..727 rows=81 loops=1)\n                            -> Table scan on <temporary>  (actual time=726..726 rows=81 loops=1)\n                                -> Aggregate using temporary table  (actual time=726..726 rows=81 loops=1)\n                                    -> Nested loop left join  (cost=3438 rows=34106) (actual time=0.343..386 rows=47271 loops=1)\n                                        -> Inner hash join (no condition)  (cost=2.4 rows=9) (actual time=0.325..0.491 rows=81 loops=1)\n                                            -> Table scan on t  (cost=0.184 rows=3) (actual time=0.0056..0.0124 rows=3 loops=1)\n                                            -> Hash\n                                                -> Inner hash join (no condition)  (cost=1.25 rows=3) (actual time=0.272..0.28 rows=27 loops=1)\n                                                    -> Table scan on s  (cost=0.55 rows=3) (actual time=0.0076..0.0101 rows=3 loops=1)\n                                                    -> Hash\n                                                        -> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.209..0.235 rows=9 loops=1)\n                                                            -> Filter: ((ops_report.wd.snapshot_version is not null) and (ops_report.wd.week_start is not null))  (cost=0.35..0.35 rows=1) (actual time=0.204..0.208 rows=9 loops=1)\n                                                                -> Index lookup on wd using <auto_key2> (snapshot_version='3')  (cost=2.4..2.4 rows=1) (actual time=0.202..0.205 rows=9 loops=1)\n                                                                    -> Materialize  (cost=2.05..2.05 rows=9) (actual time=0.2..0.2 rows=9 loops=1)\n                                                                        -> Index lookup on p using PRIMARY (snapshot_version='3')  (cost=1.15 rows=9) (actual time=0.0175..0.0199 rows=9 loops=1)\n                                                                        -> Select #27 (subquery in projection; dependent)\n                                                                            -> Aggregate: max(w2.week_start)  (cost=1.25 rows=1) (actual time=0.00872..0.00876 rows=1 loops=9)\n                                                                                -> Covering index lookup on w2 using PRIMARY (snapshot_version=p.snapshot_version)  (cost=0.753 rows=5) (actual time=0.0037..0.00644 rows=9 loops=9)\n                                                            -> Filter: (p.snapshot_version = '3')  (cost=0.35 rows=1) (actual time=0.00257..0.00267 rows=1 loops=9)\n                                                                -> Single-row covering index lookup on p using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=0.35 rows=1) (actual time=0.00227..0.0023 rows=1 loops=9)\n                                        -> Filter: ((wt.team_code = t.team_code) and (wt.site_code = s.site_code) and (wt.snapshot_version = '3'))  (cost=44.9 rows=3790) (actual time=2.92..4.72 rows=583 loops=81)\n                                            -> Index lookup on wt using PRIMARY (snapshot_version=ops_report.wd.snapshot_version, week_start=ops_report.wd.week_start)  (cost=44.9 rows=3790) (actual time=0.106..3.91 rows=5246 loops=81)\n",
         "role": "ops_migrate",
         "note": "EXPLAIN ANALYZE 会真实执行查询（ops_migrate 身份）；其耗时含 instrumentation 且会预热缓存，不计入 timings_ms，仅用于观察实际行数/物化/临时表/排序"
       },
@@ -8475,16 +8475,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           },
@@ -8719,16 +8719,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           },
@@ -8963,16 +8963,16 @@
               "fk_wt_team"
             ],
             "key_length": "11",
-            "rows_examined_per_scan": 3002,
-            "rows_produced_per_join": 27023,
+            "rows_examined_per_scan": 3789,
+            "rows_produced_per_join": 34105,
             "filtered": "100.00",
             "using_index": null,
             "using_index_condition": null,
             "using_filesort": null,
             "using_temporary_table": null,
-            "read_cost": "20.57",
-            "eval_cost": "2702.31",
-            "prefix_cost": "2725.29",
+            "read_cost": "25.37",
+            "eval_cost": "3410.55",
+            "prefix_cost": "3438.33",
             "attached_condition": "<if>(is_not_null_compl(wt), ((`ops_dw`.`wt`.`team_code` = `ops_dw`.`t`.`team_code`) and (`ops_dw`.`wt`.`site_code` = `ops_dw`.`s`.`site_code`) and (`ops_dw`.`wt`.`snapshot_version` = '3')), true)",
             "materialized_from_subquery": false
           }
@@ -8984,7 +8984,7 @@
         "type": "ref",
         "key": "PRIMARY",
         "key_len": "11",
-        "rows_est": 3002,
+        "rows_est": 3789,
         "rows_est_note": "优化器估计（非实际行数）",
         "extra": "Using where",
         "possible_keys": "PRIMARY,ix_weekly_ticket_followup,ix_weekly_ticket_summary,ix_weekly_ticket_pending,fk_wt_site,fk_wt_team"
@@ -9002,19 +9002,19 @@
   },
   "recommendation": {
     "schema_or_index_changes": "none",
-    "statement": "DEF-06 已按 lead 指示落地：sql/cards/S1_conservation.sql 重写为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终列已由 lead 落盘（S1 10 列：去 计算期末/差异；F2 9 列：去 团队/到期时间/首响时间；看板/config/SQL 同步）。本探针仅更新 src/perf_probe.py 的列断言、公式复算与公共列对照并重采证据；未改 schema/索引/视图/服务配置，未改其他仓库文件。Q2 索引/过滤/排序无需改动。",
+    "statement": "DEF-06 已按 lead 指示落地：sql/cards/S1_conservation.sql 重写为单 base 单次视图评估 + 显式周字面量下推；DEF-05 最终列已由 lead 落盘（S1 10 列：去 计算期末/差异；F2 9 列：去 团队/到期时间/首响时间；看板/config/SQL 同步）。本轮为 R2 复采（review03 实例，big v3；M03/M06 4 个不发布批次后发布指针仍 v3，S1/F2 与 schema/索引/视图/数据未变）：探针按最终 10 列/9 列断言与公式复算校验，并与同窗口旧 12 列基线对照后重采 evidence/M10/perf.json、perf.md；未改 SQL/视图/schema/索引/服务配置，仅更新性能探针文案与 M10 证据文件。Q2 索引/过滤/排序无需改动。",
     "def06": {
       "status": "fixed",
       "file": "sql/cards/S1_conservation.sql",
       "targets": {
         "q1_latest_median_lt_1000ms": {
           "target_ms": 1000,
-          "measured_median_ms": 572.14,
+          "measured_median_ms": 663.41,
           "met": true
         },
         "q1_explicit_week_median_lt_100ms": {
           "target_ms": 100,
-          "measured_median_ms": 24.58,
+          "measured_median_ms": 28.17,
           "met": true
         },
         "row_equal_to_old_baseline": {
@@ -9022,15 +9022,15 @@
           "full_week": true
         }
       },
-      "effect": "latest 1785 ms → 572 ms（约 3.12×）；显式 06-08 2076 ms → 25 ms（约 84.47×）；两周 7 行结果与旧基线公共 10 列逐行一致（旧 12 列去 计算期末/差异；公共列 SHA-256 一致），守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
-      "residual_optional": "latest 分支仍为单次全视图（81 桶 = 9 周 × 9 站点/团队组合）物化（约 572 ms）；视图中 wt 走 PRIMARY (snapshot_version, week_start)，再由 site/team 后置过滤，每个组合各读整周一次（EA: 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后外层再过滤。当前已满足 <1s 目标，本轮不继续优化。若未来数据量增长，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest ≈572 ms → ≈25 ms（约 23.3×），代价是改 latest 绑定语义/卡片参数与调用约定并回归；(2) 视图/JOIN 层——LEFT JOIN 键 (snapshot_version, week_start, site_code, team_code) 与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY，可验证改写视图/索引提示能否把 9× 行读降为 1×（理论 42.5 万 → 4.7 万行读），代价是改视图/迁移+回归且 10 个汇总列需回表、收益需实测。两者均非本轮范围。"
+      "effect": "latest 1876 ms → 663 ms（约 2.83×）；显式 06-08 1860 ms → 28 ms（约 66.02×）；两周 7 行结果与旧基线公共 10 列逐行一致（旧 12 列去 计算期末/差异；公共列 SHA-256 一致），守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
+      "residual_optional": "latest 分支仍为单次全视图（81 桶 = 9 周 × 9 站点/团队组合）物化（约 663 ms）；视图中 wt 走 PRIMARY (snapshot_version, week_start)，再由 site/team 后置过滤，每个组合各读整周一次（EA: 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217 行），聚合为 81 行后外层再过滤。当前已满足 <1s 目标，本轮不继续优化。若未来数据量增长，有两个候选：(1) 两段式——调用方先把 latest 解析为具体周，再以显式周跑 S1，预期 latest ≈663 ms → ≈28 ms（约 23.6×），代价是改 latest 绑定语义/卡片参数与调用约定并回归；(2) 视图/JOIN 层——LEFT JOIN 键 (snapshot_version, week_start, site_code, team_code) 与现有 ix_weekly_ticket_summary 列一致，但优化器选了 PRIMARY，可验证改写视图/索引提示能否把 9× 行读降为 1×（理论 42.5 万 → 4.7 万行读），代价是改视图/迁移+回归且 10 个汇总列需回表、收益需实测。两者均非本轮范围。"
     },
-    "q2_no_action": "无需额外索引/改写，保留基线（中位数 76.0 ms，4181 行，F2 DEF-05 9 列，走 ix_weekly_ticket_summary）。",
-    "verification_required": "S1/F2 卡片 SQL 已变更（DEF-06 + DEF-05），需 lead 侧核对/重跑：setup_metabase.py（同步 S1/F2 SQL、template-tags、column_settings/可视化）、verify_metabase.py（卡片 SQL 文本与 sql/cards 文件一致）、fixtures 回归（golden/golden_late/big 及 B10 空筛选、pending_only 零分母、edge 2026-09-14 等）、并核对 SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希（若尚未更新）；REVIEW.md/docs 中旧性能基线、12 列描述与后续优化项由 lead 更新。",
-    "not_done_in_this_task": "未改其他仓库文件（含 SHA256SUMS.txt、docs、REVIEW.md、卡片 SQL）；未启动/重启/停止实例；未写 git；未新增/修改索引、schema、视图、服务配置。"
+    "q2_no_action": "无需额外索引/改写，保留基线（中位数 106.4 ms，4181 行，F2 DEF-05 9 列，走 ix_weekly_ticket_summary）。",
+    "verification_required": "S1/F2 卡片 SQL 已按 DEF-06 + DEF-05 落地并在 review03 复核（setup_metabase 同步、verify_metabase 291/291、fixtures 回归 golden/late/big 及 B10/pending_only/edge 通过）；SHA256SUMS.txt 与 docs/REVIEW 的最终数值由 lead 在本轮证据落盘后统一更新；若后续再调整 S1/F2 SQL 或列，需同步更新探针常量并重跑。",
+    "not_done_in_this_task": "未改 SQL/视图/schema/索引/服务配置；未启动/重启/停止实例（复用运行中的 review03 只读采集）；未写 git；仅更新性能探针文案与 evidence/M10/perf.json、perf.md；SHA256SUMS.txt/docs/REVIEW 由 lead 在证据落盘后统一更新。"
   },
   "summary": {
-    "verdict": "DEF-06 整改 + DEF-05 最终列验证通过：新 S1（单 base + 显式周下推 + 10 列）latest 中位数 572 ms（旧 12 列基线 1785 ms，约 3.12×，目标 <1000 ms 达成）；显式完整周 06-08 中位数 25 ms（旧基线 2076 ms，约 84.47×，目标 <100 ms 达成）；两周 7 行结果的公共 10 列与旧 12 列基线逐行一致（公共列 SHA-256 一致；全列哈希因去 计算期末/差异 而不同），守恒公式（是否通过 = 期初+新增-解决+重开==期末）与首响达标率复算均成立；Q2 保持中位数 76 ms（F2 9 列 4181 行，走 ix_weekly_ticket_summary，filesort 落盘可接受）。历史参考（10:40Z 12 列证据，旧 12 列基线中位 1398.60 ms → 新 12 列 428.89 ms，3.26×）：本轮绝对值受共享主机负载影响偏高，但同窗口旧/新加速比一致；最终口径以本 10 列证据为准。结论：无阻断瓶颈，无需新增索引/改 schema/改视图；保留新基线，latest 残余单次全视图物化（约 9× weekly 行读）记为后续可选优化。",
+    "verdict": "DEF-06 整改 + DEF-05 最终列验证通过：新 S1（单 base + 显式周下推 + 10 列）latest 中位数 663 ms（旧 12 列基线 1876 ms，约 2.83×，目标 <1000 ms 达成）；显式完整周 06-08 中位数 28 ms（旧基线 1860 ms，约 66.02×，目标 <100 ms 达成）；两周 7 行结果的公共 10 列与旧 12 列基线逐行一致（公共列 SHA-256 一致；全列哈希因去 计算期末/差异 而不同），守恒公式（是否通过 = 期初+新增-解决+重开==期末）与首响达标率复算均成立；Q2 保持中位数 106 ms（F2 9 列 4181 行，走 ix_weekly_ticket_summary，filesort 落盘可接受）。历史参考（10:40Z 12 列证据，旧 12 列基线中位 1398.60 ms → 新 12 列 428.89 ms，3.26×）；三轮趋势：review01 整改前旧 S1 基线 latest 中位 1845.49 ms / Q2 97.54 ms → review02 10 列首轮 572.14 / 24.58 / 75.97 ms → 本轮 663 / 28 / 106 ms（较 review02 +16.0% / +14.6% / +40.0%；绝对值受共享主机负载/并发/缓存状态影响，同轮旧/新加速比 2.83× / 66.02× 与 review02 的 3.12× / 84.47× 同一量级，目标达成与结果校验不变；最终口径以本轮同窗口对照与 10 列证据为准）。结论：无阻断瓶颈，无需新增索引/改 schema/改视图；保留新基线，latest 残余单次全视图物化（约 9× weekly 行读）记为后续可选优化。",
     "historical_12col_reference": {
       "source": "<runtime-home>/tmp/perf_12col_1840.json（本轮覆盖前备份）",
       "run_id": "m10-perf-review02-20261228T104009Z",
@@ -9141,19 +9141,178 @@
         "latest_sha256": "77e2cccce49154a372004f474208d544d04e093364618e3a3f3b818cba431366",
         "full_week_sha256": "4f6f8b78cd41bb0f5d2a5c19b544673a6751a12a5a91ba7983cf64965f6ebfd9"
       },
-      "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。本轮为 DEF-05 10 列复测：同窗口重测的旧 12 列基线与新 10 列耗时见 old_baseline / def06.comparison；绝对值受共享主机负载/可用内存影响，可能高于或低于 10:40Z 一轮，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。"
+      "note": "DEF-06 优化后、DEF-05 精简列前的旧 12 列基线/新 12 列计时（同一实例、同参数、同一 big v3 快照；18:48 服务中断前采集）。该轮（review02，10:40:09Z）为 DEF-05 10 列之前的历史参考；review02 10 列首轮与 review03 R2 复采见 HISTORICAL_ROUNDS_REFERENCE / 本轮 old_baseline 与 def06.comparison。绝对值受共享主机负载/可用内存影响，但 10 列仅少输出 2 列、SQL 执行计划不变，旧/新加速比应与 10:40Z 的 3.26× / 77.14× 同一量级；以同轮旧/新对照为主。"
+    },
+    "historical_rounds_reference": {
+      "review01_old_baseline": {
+        "run_id": "m10-perf-review01-20261228T064414Z",
+        "generated_at_utc": "2026-12-28T06:44:14Z",
+        "instance": "review01",
+        "meaning": "DEF-06 整改前旧 S1 基线（旧 12 列 SQL，3 次计时中位）；原始证据已被后续轮次覆盖，仅保留汇总。",
+        "q1_latest": {
+          "median_ms": 1845.49
+        },
+        "q2": {
+          "median_ms": 97.54
+        }
+      },
+      "review02_10col": {
+        "source": "<runtime-home>/tmp/perf_review02_10col_1933.json/.md（review03 覆盖前备份）",
+        "run_id": "m10-perf-review02-20261228T113336Z",
+        "generated_at_utc": "2026-12-28T19:33:36Z",
+        "instance": "review02（同一 big v3 快照；与 browser/M09 并发的共享主机窗口）",
+        "columns": {
+          "S1": 10,
+          "F2": 9
+        },
+        "q1_latest": {
+          "warmup_ms": 684.92,
+          "timings_ms": [
+            621.75,
+            501.37,
+            572.14,
+            553.63,
+            698.32
+          ],
+          "median_ms": 572.14,
+          "stats": {
+            "runs": 5,
+            "avg": 589.44,
+            "median": 572.14,
+            "min": 501.37,
+            "max": 698.32,
+            "stdev": 74.56
+          }
+        },
+        "q1_full_week": {
+          "warmup_ms": 28.81,
+          "timings_ms": [
+            29.59,
+            22.29,
+            24.58,
+            23.65,
+            29.09
+          ],
+          "median_ms": 24.58,
+          "stats": {
+            "runs": 5,
+            "avg": 25.84,
+            "median": 24.58,
+            "min": 22.29,
+            "max": 29.59,
+            "stdev": 3.3
+          }
+        },
+        "q2": {
+          "warmup_ms": 84.27,
+          "timings_ms": [
+            108.12,
+            75.97,
+            78.64,
+            72.15,
+            71.0
+          ],
+          "median_ms": 75.97,
+          "stats": {
+            "runs": 5,
+            "avg": 81.17,
+            "median": 75.97,
+            "min": 71.0,
+            "max": 108.12,
+            "stdev": 15.36
+          }
+        },
+        "old_12col_baseline": {
+          "latest": {
+            "warmup_ms": 1894.63,
+            "timings_ms": [
+              1784.66,
+              1635.67,
+              1838.57
+            ],
+            "median_ms": 1784.66,
+            "stats": {
+              "runs": 3,
+              "avg": 1752.97,
+              "median": 1784.66,
+              "min": 1635.67,
+              "max": 1838.57
+            }
+          },
+          "full_week": {
+            "warmup_ms": 2178.01,
+            "timings_ms": [
+              2076.16,
+              1741.24,
+              2160.62
+            ],
+            "median_ms": 2076.16,
+            "stats": {
+              "runs": 3,
+              "avg": 1992.68,
+              "median": 2076.16,
+              "min": 1741.24,
+              "max": 2160.62
+            }
+          }
+        },
+        "speedup_median": {
+          "latest": 3.12,
+          "full_week": 84.47
+        },
+        "verification": {
+          "q1": "36/36 pass",
+          "q1b": "36/36 pass",
+          "q2": "14/14 pass",
+          "row_equal_common_10col": true
+        },
+        "q2_rows": 4181
+      },
+      "note": "三轮绝对值受共享主机负载、并发（review02 与 M09 并发、本轮 R2 复采）与实例缓存状态影响，仅作趋势参考；以本轮同窗口旧/新对照、目标达成（<1s / <100ms / <500ms）与结果校验为准。"
+    },
+    "cross_round_trend": {
+      "q1_latest_median_ms": {
+        "review01_old_baseline": 1845.49,
+        "review02_10col": 572.14,
+        "current": 663.41,
+        "change_vs_review02_pct": 16.0,
+        "speedup_vs_review01_old": 2.78
+      },
+      "q1_full_week_median_ms": {
+        "review02_10col": 24.58,
+        "current": 28.17,
+        "change_vs_review02_pct": 14.6
+      },
+      "q2_median_ms": {
+        "review01_old_baseline": 97.54,
+        "review02_10col": 75.97,
+        "current": 106.37,
+        "change_vs_review02_pct": 40.0,
+        "change_vs_review01_old_pct": 9.1
+      },
+      "old_12col_same_window_median_ms": {
+        "review02_10col": {
+          "latest": 1784.66,
+          "full_week": 2076.16
+        },
+        "current": {
+          "latest": 1876.4,
+          "full_week": 1859.78
+        }
+      },
+      "note": "跨轮绝对值受共享主机负载、并发（review02 与 M09 并发、本轮 R2 复采）与实例缓存状态影响，仅作趋势参考；以本轮同窗口旧/新对照、目标达成与结果校验为准。"
     },
     "def06": {
       "status": "fixed",
       "targets": {
         "q1_latest_median_lt_1000ms": {
           "target_ms": 1000,
-          "measured_median_ms": 572.14,
+          "measured_median_ms": 663.41,
           "met": true
         },
         "q1_explicit_week_median_lt_100ms": {
           "target_ms": 100,
-          "measured_median_ms": 24.58,
+          "measured_median_ms": 28.17,
           "met": true
         }
       },
@@ -9163,77 +9322,78 @@
         "all_equal": true
       },
       "speedup_median": {
-        "latest": 3.12,
-        "full_week": 84.47
+        "latest": 2.83,
+        "full_week": 66.02
       },
       "old_baseline_median_ms": {
-        "latest": 1784.66,
-        "full_week": 2076.16
+        "latest": 1876.4,
+        "full_week": 1859.78
       }
     },
     "queries": {
       "Q1-S1-weekly-summary": {
         "row_count": 7,
-        "median_ms": 572.14,
-        "avg_ms": 589.44,
-        "min_ms": 501.37,
-        "max_ms": 698.32,
-        "warmup_ms": 684.92,
+        "median_ms": 663.41,
+        "avg_ms": 656.31,
+        "min_ms": 573.61,
+        "max_ms": 693.32,
+        "warmup_ms": 711.56,
         "verification": "pass",
         "verification_passed": "36/36",
         "target_lt_ms": 1000,
         "target_met": true,
         "bottleneck": false,
         "bottleneck_level": "none（已整改；latest 单次全视图物化为可选后续优化）",
-        "indexes_used": "wt: PRIMARY key_len=11, ref, rows_est=3002（单次视图评估）"
+        "indexes_used": "wt: PRIMARY key_len=11, ref, rows_est=3789（单次视图评估）"
       },
       "Q1b-S1-weekly-summary-full-week": {
         "row_count": 7,
-        "median_ms": 24.58,
-        "avg_ms": 25.84,
-        "min_ms": 22.29,
-        "max_ms": 29.59,
-        "warmup_ms": 28.81,
+        "median_ms": 28.17,
+        "avg_ms": 28.76,
+        "min_ms": 25.68,
+        "max_ms": 32.17,
+        "warmup_ms": 28.9,
         "verification": "pass",
         "verification_passed": "36/36",
         "target_lt_ms": 100,
         "target_met": true,
         "bottleneck": false,
         "bottleneck_level": "none",
-        "indexes_used": "wt: PRIMARY key_len=11, ref, rows_est=3002（显式周下推）"
+        "indexes_used": "wt: PRIMARY key_len=11, ref, rows_est=3789（显式周下推）"
       },
       "Q2-F2-followup-list": {
         "row_count": 4181,
-        "median_ms": 75.97,
-        "avg_ms": 81.17,
-        "min_ms": 71.0,
-        "max_ms": 108.12,
-        "warmup_ms": 84.27,
+        "median_ms": 106.37,
+        "avg_ms": 103.48,
+        "min_ms": 84.24,
+        "max_ms": 114.01,
+        "warmup_ms": 112.39,
         "verification": "pass",
         "verification_passed": "14/14",
         "target_lt_ms": 500,
         "target_met": true,
         "bottleneck": false,
         "bottleneck_level": "none",
-        "indexes_used": "wt: ix_weekly_ticket_summary key_len=77, ref, rows_est=1077；顶层 Using temporary; Using filesort（4181 行）"
+        "indexes_used": "wt: ix_weekly_ticket_summary key_len=77, ref, rows_est=1360；顶层 Using temporary; Using filesort（4181 行）"
       }
     },
     "bottleneck": {
-      "Q1": "已消除 3× 冗余：单次视图评估（旧 3× → 新 1×），latest 中位 572.1 ms；会话级 Handler_read_next≈425331（旧≈1275273）、Created_tmp_tables=11（旧=14）。残余：latest 分支单次全视图 81 桶物化（标量子查询非常量、无法下推；81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217，wt 走 PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤；聚合 81 行后外层过滤），约 572 ms 已满足 <1s 目标，非阻断；可选优化见 recommendation。",
-      "Q1b": "显式周下推生效：中位 24.6 ms；Handler_read_next≈15967（旧≈1275183）、Created_tmp_tables=8（旧=13）；目标 <100 ms 达成。",
-      "Q2": "无明确瓶颈：ix_weekly_ticket_summary 过滤单周，Handler_read_next≈10691；4181 行 filesort 有落盘归并（Sort_merge_passes≈4）但中位 76.0 ms，可接受。",
+      "Q1": "已消除 3× 冗余：单次视图评估（旧 3× → 新 1×），latest 中位 663.4 ms；会话级 Handler_read_next≈425331（旧≈1275273）、Created_tmp_tables=11（旧=14）。残余：latest 分支单次全视图 81 桶物化（标量子查询非常量、无法下推；81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217，wt 走 PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤；聚合 81 行后外层过滤），约 663 ms 已满足 <1s 目标，非阻断；可选优化见 recommendation。",
+      "Q1b": "显式周下推生效：中位 28.2 ms；Handler_read_next≈15967（旧≈1275183）、Created_tmp_tables=8（旧=13）；目标 <100 ms 达成。",
+      "Q2": "无明确瓶颈：ix_weekly_ticket_summary 过滤单周，Handler_read_next≈10691；4181 行 filesort 有落盘归并（Sort_merge_passes≈4）但中位 106.4 ms，可接受。",
       "threshold_note": "目标：Q1 latest <1000 ms、Q1b 显式周 06-08 <100 ms、Q2 <500 ms；全部达成；未新增索引/未改 schema/视图/服务配置。"
     },
     "findings": [
-      "Q1 latest: 1785 ms → 572 ms（约 3.12×）；3× 视图评估 → 1 次；Handler_read_next≈1275273 → 425331；7 行与旧基线公共 10 列逐行一致（公共列 SHA-256 相同；旧 12 列→新 10 列去 计算期末/差异）。",
-      "Q1b 显式周 06-08: 2076 ms → 25 ms（约 84.47×）；显式周下推生效（wt 走 PRIMARY，key_len=11，rows_est=3002）；7 行与旧基线公共 10 列逐行一致。",
-      "Q1 残余: latest 分支仍单次全视图（81 桶）物化（约 572 ms vs 显式周 25 ms）；EA 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217（wt PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤）；目标 <1s 已达成，本轮不做两段式/视图/索引改造（两候选见 recommendation）。",
+      "Q1 latest: 1876 ms → 663 ms（约 2.83×）；3× 视图评估 → 1 次；Handler_read_next≈1275273 → 425331；7 行与旧基线公共 10 列逐行一致（公共列 SHA-256 相同；旧 12 列→新 10 列去 计算期末/差异）。",
+      "Q1b 显式周 06-08: 1860 ms → 28 ms（约 66.02×）；显式周下推生效（wt 走 PRIMARY，key_len=11，rows_est=3789）；7 行与旧基线公共 10 列逐行一致。",
+      "Q1 残余: latest 分支仍单次全视图（81 桶）物化（约 663 ms vs 显式周 28 ms）；EA 81 loops × 约 5246 行 ≈ 42.5 万次索引读取 ≈ 9 × 47,217（wt PRIMARY 仅用 snapshot_version,week_start，site/team 后置过滤）；目标 <1s 已达成，本轮不做两段式/视图/索引改造（两候选见 recommendation）。",
       "Q1 临时表: Created_tmp_tables=11（旧=14），无落盘临时文件；7 行排序开销可忽略。",
-      "Q2: DEF-05 仅精简输出列为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未变；中位数 76 ms，走 ix_weekly_ticket_summary，顶层 Using temporary; Using filesort（4181 行，多轮归并落盘但可接受）。",
+      "Q2: DEF-05 仅精简输出列为 9 列（去 团队/到期时间/首响时间），索引/过滤/排序未变；中位数 106 ms，走 ix_weekly_ticket_summary，顶层 Using temporary; Using filesort（4181 行，多轮归并落盘但可接受）。",
+      "跨轮趋势（参考）: review01 旧 S1 基线 latest/Q2 中位 1845.49 / 97.54 ms → review02 10 列 572.14 / 24.58 / 75.97 ms → 本轮 663 / 28 / 106 ms（较 review02 +16.0% / +14.6% / +40.0%；共享主机负载/并发/实例缓存状态波动，同轮旧/新加速比 2.83× / 66.02× 与 review02 的 3.12× / 84.47× 同一量级；详见 historical_rounds_reference / cross_round_trend）。",
       "总体：未新增索引/未改 schema/视图/服务配置；DEF-06 在 S1 卡片 SQL 与本探针脚本内完成，DEF-05 最终列（S1 10 列/F2 9 列）由 lead 落盘 SQL/看板/config；需 lead 回归 S1/F2 卡片同步/校验/夹具并核对 SHA256SUMS 与文档。"
     ],
-    "recommendation": "保留新 S1 与 Q2 基线；不新增索引、不改视图/schema；Q2 不改；latest 残余全视图物化（9× weekly 行读）不作为本轮阻断项，按需另行立项：(1) 两段式 latest→显式周（约 572 → 25 ms，约 23.3×；改调用约定+回归）；(2) 视图/JOIN 层验证命中 ix_weekly_ticket_summary（9× → 1× 行读，约 42.5 万 → 4.7 万；需改视图/迁移+回归、10 汇总列需回表，收益待实测）。",
-    "historical_finding": "历史参考（10:40Z 12 列证据，备份 <runtime-home>/tmp/perf_12col_1840.json）：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 S1 12 列 428.89 / 17.95 ms（3.26× / 77.14×），Q2 12 列 77.13 ms；本轮同窗口重测旧基线 1784.66 / 2076.16 ms（较 10:40Z 基线 +27.6% / +49.9%），新 10 列 latest/full-week 中位 572.14 / 24.58 ms（较新 12 列 +33.4% / +36.9%），Q2 75.97 ms（较 77.13 ms -1.5%）；同窗口加速比 3.12× / 84.47× 与 10:40Z 的 3.26× / 77.14× 同一量级（差异与共享主机负载/恢复后缓存状态一致）；10 列仅少输出 2 列、执行计划不变，最终口径以 10 列为准。",
+    "recommendation": "保留新 S1 与 Q2 基线；不新增索引、不改视图/schema；Q2 不改；latest 残余全视图物化（9× weekly 行读）不作为本轮阻断项，按需另行立项：(1) 两段式 latest→显式周（约 663 → 28 ms，约 23.6×；改调用约定+回归）；(2) 视图/JOIN 层验证命中 ix_weekly_ticket_summary（9× → 1× 行读，约 42.5 万 → 4.7 万；需改视图/迁移+回归、10 汇总列需回表，收益待实测）。",
+    "historical_finding": "历史参考（10:40Z 12 列证据，备份 <runtime-home>/tmp/perf_12col_1840.json）：旧 12 列基线 latest 中位 1398.60 ms / full-week 1384.73 ms，新 S1 12 列 428.89 / 17.95 ms（3.26× / 77.14×），Q2 12 列 77.13 ms；本轮同窗口重测旧基线 1876.40 / 1859.78 ms（较 10:40Z 基线 +34.2% / +34.3%），新 10 列 latest/full-week 中位 663.41 / 28.17 ms（较新 12 列 +54.7% / +56.9%），Q2 106.37 ms（较 77.13 ms +37.9%）；同窗口加速比 2.83× / 66.02× 与 10:40Z 的 3.26× / 77.14× 同一量级（差异与共享主机负载/并发/实例缓存状态一致）；三轮趋势：review01 旧 S1 基线 latest/Q2 中位 1845.49/97.54 ms → review02 10 列 572.14/24.58/75.97 ms → 本轮 663.41/28.17/106.37 ms（较 review02 +16.0% / +14.6% / +40.0%；参考 historical_rounds_reference / cross_round_trend）；10 列仅少输出 2 列、执行计划不变，最终口径以本轮 10 列为准。",
     "schema_or_index_changes": "none",
     "verification": "pass",
     "target_week": {
@@ -9257,7 +9417,7 @@
     }
   },
   "notes": [
-    "只读采集：未写库、未改 schema/索引/视图/服务配置、未启动/重启实例、未写 git；本轮由 lead 落盘 DEF-05 最终列（sql/cards/S1_conservation.sql 10 列、F2_open_at_end_list.sql 9 列、config/cards.json 与看板同步），本探针仅更新 src/perf_probe.py（列断言/公式复算/公共列对照/文案）并重新生成 evidence/M10/perf.json、perf.md。",
+    "只读采集：未写库、未改 schema/索引/视图/服务配置、未启动/重启实例、未写 git；本轮为 R2 复采（review03 实例，big v3；M03/M06 4 个不发布批次后发布指针仍 v3），DEF-06 新 S1（单 base + 显式周下推）与 DEF-05 最终列（S1 10 列/F2 9 列）保持不变，探针更新跨轮趋势参考/文案后重采 evidence/M10/perf.json、perf.md；未改其他仓库文件。",
     "计时口径：单客户端 bi_reader 顺序执行；新 S1（Q1/Q1b）与 Q2 各 1 次 warm-up（记录、不计入 stats）+ 5 次计时（perf_counter；含 execute + fetchall；毫秒）；会话计数增量单独执行 1 次（不计入 timings_ms）。",
     "旧基线对照口径：同一实例、同一 bi_reader 连接、同参数（site/team=全部；latest 与 2026-06-08）；先测旧 S1 SQL（warm-up 1 次 + 3 次计时 + 会话计数 1 次 + EXPLAIN/EXPLAIN ANALYZE/FORMAT=JSON），再测新 S1（warm-up 1 次 + 5 次计时 + 会话计数 1 次 + EXPLAIN/EA/FORMAT=JSON）；新旧均已有 warm-up 预热缓存；旧 SQL 计时 3 次、新 SQL 5 次；耗时为共享实例同窗口参考值。",
     "EXPLAIN 角色：bi_reader 对视图底层表无 EXPLAIN 权限（ERROR 1345: EXPLAIN/SHOW can not be issued; lacking privileges for underlying table），EXPLAIN / EXPLAIN ANALYZE / EXPLAIN FORMAT=JSON 以 ops_migrate 执行（同 SQL/实例/快照）；实际计时与结果校验以 bi_reader 执行。EXPLAIN ANALYZE 的耗时含 instrumentation 且会预热缓存，不用于耗时统计。",
@@ -9266,13 +9426,13 @@
     "Q1 目标周为 latest（2026-07-20 部分周，按 task 约定）；Q1b 使用 2026-06-08（big 最大完整周）；site=全部、team=全部。",
     "新旧 S1 差异：旧 S1 的 f（v_weekly_summary 单周筛选）被 grp 的 3 路 UNION ALL 各评估一次，且 sel JOIN 使周过滤无法下推；新 S1 单次引用 f、按站点×团队聚合一次，显式周用 DATE_SUB(DATE({week}), INTERVAL WEEKDAY(DATE({week})) DAY) 字面量下推；latest 分支用标量子查询 MAX(week_start)（非常量，仍单次全视图物化）。DEF-06 保持原 12 列列名/顺序/格式、ORDER BY、零分母文案、模板变量与 site/team 过滤；DEF-05 最终列在此基础上将 S1 精简为 10 列（去 计算期末/差异），公共 10 列与旧 12 列基线逐行一致，守恒由“是否通过”表达且公式成立，首响达标率按 达标分子/到期分母 复算成立。",
     "旧基线备份：<runtime-home>/tmp/S1_conservation.old.sql（整改前仓库文件全文备份）；旧 S1 全文亦记录在 def06.old_sql.sql。",
-    "SHA256SUMS.txt 中 sql/cards/S1_conservation.sql 与 F2_open_at_end_list.sql 的旧哈希已过期；本轮按要求未改 SHA256SUMS.txt、docs、REVIEW.md 等文件，需 lead 重跑 setup_metabase/verify_metabase/fixtures QA 后更新（详见 recommendation.verification_required）。",
+    "SHA256SUMS.txt 与 docs/REVIEW 的最终哈希/数值由 lead 在本轮证据落盘并完成复核后统一更新（本探针只读采集、不写其他仓库文件）；若后续重跑 setup_metabase/verify_metabase/fixtures QA，以最终仓库记录与 evidence/INDEX.json 为准（详见 recommendation.verification_required）。",
     "Q2 选择 F2（期末开放工单明细，4181 行，DEF-05 最终 9 列）作为跟进清单核心读路径；F1（超时未响应清单，1473 行）是同一视图加 is_overdue_unreplied=1 的子集，Q2 已校验该 1473 行计数，未单独计时。",
     "脱敏：落盘前递归替换绝对路径（runtime home/仓库/用户目录/TEMP/盘符路径）为 <runtime-home>/<repo>/<user-home>/<temp>/<path>；未写密码、凭据、token、连接串。",
     "Innodb_rows_read 口径：MySQL 8.4 的 Innodb_rows_read 为 InnoDB 全局计数（实测另一会话执行 47241 行查询会使本会话差值增加），含实例其他会话并发，仅作量级参考；会话级行读证据以 Handler_read_next 为准。",
     "环境噪声：开发机与 Metabase 共享；采样非受控空闲窗口；耗时仅代表本实例本次运行，用于前后对照与基线，不作为 SLA。",
-    "历史参考：① 整改前旧证据（run m10-perf-review01-20261228T064414Z，2026-12-28T06:44:14Z 采集）Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms，已被后续证据覆盖；② DEF-06 整改后 / DEF-05 列精简前 12 列旧证据（run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z 采集，18:48 服务中断前；备份 <runtime-home>/tmp/perf_12col_1840.json 与 .md）：旧 12 列基线 latest 3 次 [1398.60, 1386.60, 1582.62] 中位 1398.60 ms、full-week 3 次 [1473.45, 1384.73, 1325.76] 中位 1384.73 ms；新 S1 12 列 latest 5 次中位 428.89 ms、full-week 中位 17.95 ms（3.26× / 77.14×）；Q2 12 列中位 77.13 ms；见 def06.historical_12col_reference 与 perf.md 第 2 节历史参考；本轮为 DEF-05 10 列最终证据。",
-    "环境噪声与跨轮对照：19:18 review02 恢复后与 10:40Z 一轮相比，本轮同窗口重测旧 12 列基线 latest 中位 1784.7 ms（较 1398.60 ms +27.6%）、full-week 2076.2 ms（较 1384.73 ms +49.9%）；新 10 列 latest 572.1 ms（较 428.89 ms +33.4%）、06-08 24.6 ms（较 17.95 ms +36.9%）、Q2 76.0 ms（较 77.13 ms -1.5%）；差异与共享主机负载/恢复后缓存状态一致；同窗口旧/新加速比 3.12× / 84.47× 与 10:40Z 的 3.26× / 77.14× 同一量级，且 10 列仅少输出 2 列、执行计划不变；以同轮旧/新对照和 10 列最终口径为准。",
+    "历史参考：① 整改前旧证据（run m10-perf-review01-20261228T064414Z，2026-12-28T06:44:14Z 采集）Q1 latest 中位 1845.49 ms、Q2 中位 97.54 ms，已被后续证据覆盖；② DEF-06 整改后 / DEF-05 列精简前 12 列旧证据（run m10-perf-review02-20261228T104009Z，2026-12-28T10:40:09Z 采集，18:48 服务中断前；备份 <runtime-home>/tmp/perf_12col_1840.json 与 .md）：旧 12 列基线 latest 3 次 [1398.60, 1386.60, 1582.62] 中位 1398.60 ms、full-week 3 次 [1473.45, 1384.73, 1325.76] 中位 1384.73 ms；新 S1 12 列 latest 5 次中位 428.89 ms、full-week 中位 17.95 ms（3.26× / 77.14×）；Q2 12 列中位 77.13 ms；见 def06.historical_12col_reference 与 perf.md 第 2 节历史参考；③ DEF-05 最终 10 列首轮证据（run m10-perf-review02-20261228T113336Z，2026-12-28T19:33:36Z，与 M09 并发窗口；备份 <runtime-home>/tmp/perf_review02_10col_1933.json 与 .md）：Q1 latest 5 次 [621.75, 501.37, 572.14, 553.63, 698.32] 中位 572.14 ms、Q1b 06-08 5 次 [29.59, 22.29, 24.58, 23.65, 29.09] 中位 24.58 ms、Q2 5 次 [108.12, 75.97, 78.64, 72.15, 71.00] 中位 75.97 ms（同轮旧 12 列基线 1784.66 / 2076.16 ms，3.12× / 84.47×；S1 10 列/F2 9 列、Q2 4181 行、36/36/36/36/14/14 pass）；见 summary.historical_rounds_reference 与 perf.md 第 2 节三轮趋势；本轮 review03 为 R2 复采。",
+    "跨轮对照与负载说明：采集窗口——review03 于 2026-12-29 11:09（UTC+8）重启完成后、M07 与浏览器验收均未运行的空窗采集（AC 供电、无并发压测、无活跃浏览器会话；review03 Metabase 在线）；主机单次采样可用内存 0.74 GiB。三轮中位（Q1 latest / Q1b 06-08 / Q2）为 review01 旧 S1 基线 1845.49 / — / 97.54 ms（整改前）→ review02 10 列首轮 572.14 / 24.58 / 75.97 ms（与 M09 并发窗口；同轮旧 12 列基线 1784.66 / 2076.16 ms，3.12× / 84.47×）→ 本轮 663.41 / 28.17 / 106.37 ms（R2 复采；较 review02 +16.0% / +14.6% / +40.0%；同窗口重测旧 12 列基线 1876.40 / 1859.78 ms，较 review02 的 1784.66 / 2076.16 ms +5.1% / -10.4%）；同窗口旧/新加速比 2.83× / 66.02× 与 review02 的 3.12× / 84.47× 同一量级，10 列仅少输出 2 列、执行计划不变；绝对值受共享主机负载/并发（review02 与 M09 并发；本轮 R2 复采在 review03 重启后的空窗采集，无 M07/浏览器并发，review03 仍服务 Metabase、可能有其他只读会话）与实例缓存状态影响，以同轮旧/新对照与目标达成为准。",
     "DEF-05 最终列说明：当前 S1 为 10 列（去 计算期末/差异，守恒由“是否通过”表达），F2 为 9 列（去 团队/到期时间/首响时间）；探针以 S1_EXPECTED_COLUMNS / F2_EXPECTED_COLUMNS 断言列名与顺序；旧 12 列基线仅用于公共 10 列逐行一致对照（全列 SHA 不同、列名相等为 False）；若后续再调整列，需同步更新常量并重跑本探针、刷新证据。"
   ]
 }

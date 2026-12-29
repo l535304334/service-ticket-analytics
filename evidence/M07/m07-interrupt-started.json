@@ -41,12 +41,12 @@
     "crash_stage": "started",
     "recovered_stale_batches": [],
     "batch_id": 1,
-    "started_at_utc": "2026-12-28T12:46:06Z",
+    "started_at_utc": "2026-12-29T03:44:53Z",
     "before_version": null,
     "outcome": "interrupted",
     "interrupted_stage": "started",
     "message": "process exited right after the started batch row committed; candidate never built",
-    "elapsed_ms": 109
+    "elapsed_ms": 77
   },
   "state_after_crash": {
     "published_version": null,
@@ -68,7 +68,7 @@
         "after_version": null,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:06.447197",
+        "started_at_utc": "2026-12-29 03:44:53.454887",
         "finished_at_utc": null
       }
     ],
@@ -90,12 +90,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase_ok": true,
@@ -112,38 +112,77 @@
       "mb_app_tables": 224,
       "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"
     },
     "health": {
       "ok": true,
+      "attempts": 1,
+      "timeout": 5.0,
+      "delay": 1.5,
+      "elapsed_seconds": 0.024,
       "status": 200,
-      "body": "{\"status\":\"ok\"}"
+      "body": "{\"status\":\"ok\"}",
+      "history": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "seconds": 0.024
+        }
+      ]
     }
   },
   "backup_refusal": {
     "label": "started",
     "rc": 1,
-    "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:06.447197\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.",
+    "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:44:53.454887\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.",
     "response": {
       "command": "backup",
       "ok": false,
-      "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:06.447197\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
+      "error": "RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:44:53.454887\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry."
     },
-    "stderr_tail": "ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-28 12:46:06.447197\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.\r\n",
+    "stderr_tail": "ERROR: RuntimeError: backup refused: 1 import batch(es) still in status='started': [{\"batch_id\": 1, \"fixture_name\": \"golden\", \"actor\": \"service-ops-bi-import\", \"started_at_utc\": \"2026-12-29 03:44:53.454887\"}]. Wait for the import to finish (or resolve the interrupted batch per M07), then retry.\r\n",
     "backup_dirs_before": [],
     "backup_dirs_after": [],
     "metabase_health_before": {
       "ok": true,
+      "attempts": 1,
+      "timeout": 5.0,
+      "delay": 1.5,
+      "elapsed_seconds": 0.021,
       "status": 200,
-      "body": "{\"status\":\"ok\"}"
+      "body": "{\"status\":\"ok\"}",
+      "history": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "seconds": 0.021
+        }
+      ]
     },
     "metabase_health_after": {
       "ok": true,
+      "attempts": 1,
+      "timeout": 5.0,
+      "delay": 1.5,
+      "elapsed_seconds": 0.003,
       "status": 200,
-      "body": "{\"status\":\"ok\"}"
+      "body": "{\"status\":\"ok\"}",
+      "history": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "seconds": 0.003
+        }
+      ]
     },
     "instance_status_after": "running"
   },
@@ -203,7 +242,7 @@
       }
     ],
     "batch_id": 2,
-    "started_at_utc": "2026-12-28T12:46:13Z",
+    "started_at_utc": "2026-12-29T03:45:00Z",
     "before_version": null,
     "outcome": "committed",
     "input_rows": 11,
@@ -226,7 +265,7 @@
     "status": "committed",
     "after_version": 1,
     "published": true,
-    "finished_at_utc": "2026-12-28T12:46:13Z",
+    "finished_at_utc": "2026-12-29T03:45:00Z",
     "publish": {
       "action": "PUBLISH",
       "from_version": null,
@@ -236,7 +275,7 @@
       "ticket_count": 6,
       "event_count": 11
     },
-    "elapsed_ms": 147
+    "elapsed_ms": 100
   },
   "state_after_recovery": {
     "published_version": 1,
@@ -258,8 +297,8 @@
         "after_version": null,
         "error_code": "INTERRUPTED_BEFORE_COMMIT",
         "error_message": "batch 1 was interrupted before commit (stale started batch); no events or snapshot version were published; published_snapshot remains at none; batch marked failed for replay",
-        "started_at_utc": "2026-12-28 12:46:06.447197",
-        "finished_at_utc": "2026-12-28 12:46:13.323065"
+        "started_at_utc": "2026-12-29 03:44:53.454887",
+        "finished_at_utc": "2026-12-29 03:45:00.509960"
       },
       {
         "batch_id": 2,
@@ -278,8 +317,8 @@
         "after_version": 1,
         "error_code": null,
         "error_message": null,
-        "started_at_utc": "2026-12-28 12:46:13.338063",
-        "finished_at_utc": "2026-12-28 12:46:13.344293"
+        "started_at_utc": "2026-12-29 03:45:00.519925",
+        "finished_at_utc": "2026-12-29 03:45:00.524706"
       }
     ],
     "snapshot_versions": [
@@ -291,7 +330,7 @@
         "ticket_count": 6,
         "week_count": 3,
         "status": "published",
-        "created_at_utc": "2026-12-28 12:46:13.344293",
+        "created_at_utc": "2026-12-29 03:45:00.524706",
         "superseded_at_utc": null
       }
     ],
@@ -305,7 +344,7 @@
         "actor": "service-ops-bi-import",
         "reason": "import batch #2 (golden)",
         "batch_id": 2,
-        "created_at_utc": "2026-12-28 12:46:13.344293"
+        "created_at_utc": "2026-12-29 03:45:00.524706"
       }
     ],
     "ticket_event_count": 11,
@@ -466,12 +505,12 @@
       "db_port_listening": true,
       "web_port_listening": true,
       "pids": {
-        "mysqld": 18276,
-        "metabase": 25160,
+        "mysqld": 26652,
+        "metabase": 18408,
         "recorded": {
-          "mysqld": 18276,
-          "metabase": 25160,
-          "mysqld_launcher": 26652
+          "mysqld": 26652,
+          "metabase": 18408,
+          "mysqld_launcher": 3996
         }
       },
       "metabase_ok": true,
@@ -488,7 +527,7 @@
       "mb_app_tables": 224,
       "schema_migrations": 6,
       "metabase_stopped_for_backup": false,
-      "started_at_utc": "2026-12-28T12:45:53Z",
+      "started_at_utc": "2026-12-29T03:44:39Z",
       "stopped_at_utc": null,
       "last_backup": null,
       "instance_json": "<SERVICE_OPS_HOME>\\instances\\m07\\instance.json"

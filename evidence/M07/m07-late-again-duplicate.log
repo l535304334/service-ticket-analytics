@@ -1,6 +1,6 @@
 argv: "C:\Program Files\PowerShell\7\pwsh.EXE" -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\scripts\import.ps1" -RunId m07 -Fixture late -ReportPath "<SERVICE_OPS_HOME>\evidence\m07-late-again-duplicate.json"
 rc: 0
-seconds: 1.11
+seconds: 1.49
 ----- STDOUT -----
 import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
 {
@@ -14,7 +14,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "crash_stage": null,
   "recovered_stale_batches": [],
   "batch_id": 8,
-  "started_at_utc": "2026-12-28T12:49:02Z",
+  "started_at_utc": "2026-12-29T03:49:09Z",
   "before_version": 3,
   "outcome": "duplicate",
   "input_rows": 1,
@@ -26,9 +26,9 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "error_message": "all rows are duplicates of committed events; no new version published",
   "status": "duplicate",
   "after_version": 3,
-  "finished_at_utc": "2026-12-28T12:49:02Z",
+  "finished_at_utc": "2026-12-29T03:49:09Z",
   "published": false,
-  "elapsed_ms": 423
+  "elapsed_ms": 581
 }
 
 ===== SUMMARY: import =====
@@ -58,7 +58,7 @@ import: run_id=m07 fixture=late db_port=13329 crash_stage=none csv_mode=official
   "error_message": "all rows are duplicates of committed events; no new version published",
   "interrupt_stage": null,
   "reject_rows_count": 1,
-  "elapsed_ms": 423,
+  "elapsed_ms": 581,
   "report": "<SERVICE_OPS_HOME>\\evidence\\m07-late-again-duplicate.json",
   "report_read_from_file": false
 }

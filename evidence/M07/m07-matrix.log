@@ -1,6 +1,6 @@
 argv: "<USERPROFILE>\Programs\Python\Python313\python.exe" -X utf8 "<REPO_ROOT>\src\qa_fixture_matrix.py" --run-id m07-matrix --port 13329 --out "<SERVICE_OPS_HOME>\evidence\qa\fixture-matrix.json"
 rc: 0
-seconds: 63.42
+seconds: 77.57
 ----- STDOUT -----
 === golden ===
   load golden: committed new=11 dup=0 rej=0 blk=0 v=1

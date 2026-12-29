@@ -1,0 +1,49 @@
+{
+  "note": "Secret values are injected at launch from <home>/secrets/credentials.json and are redacted here.",
+  "run_id": "m07",
+  "home": "<SERVICE_OPS_HOME>",
+  "cwd": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase",
+  "cmd": [
+    "<SERVICE_OPS_HOME>\\tools\\jdk-25.0.5.1+2\\bin\\java.exe",
+    "-Xms256m",
+    "-Xmx1400m",
+    "-Djdk.net.hosts.file=<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\hosts-java",
+    "-jar",
+    "<SERVICE_OPS_HOME>\\metabase\\metabase.jar"
+  ],
+  "env": {
+    "MB_ANON_TRACKING_ENABLED": "false",
+    "MB_CHECK_FOR_UPDATES": "false",
+    "MB_DB_CONNECTION_TIMEOUT_MS": "10000",
+    "MB_DB_CONNECTION_URI": "jdbc:mysql://127.0.0.1:13329/mb_app?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+    "MB_DB_DBNAME": "mb_app",
+    "MB_DB_HOST": "127.0.0.1",
+    "MB_DB_PASS": "***REDACTED***",
+    "MB_DB_PORT": "13329",
+    "MB_DB_TYPE": "mysql",
+    "MB_DB_USER": "mb_runtime",
+    "MB_ENCRYPTION_SECRET_KEY": "***REDACTED***",
+    "MB_JETTY_HOST": "127.0.0.1",
+    "MB_JETTY_PORT": "13003",
+    "MB_SITE_URL": "http://127.0.0.1:13003"
+  },
+  "redacted_keys": [
+    "MB_DB_PASS",
+    "MB_ENCRYPTION_SECRET_KEY"
+  ],
+  "pid": 18408,
+  "started_at_utc": "2026-12-29T03:41:06Z",
+  "log_paths": {
+    "stdout": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.out.log",
+    "stderr": "<SERVICE_OPS_HOME>\\instances\\m07\\metabase\\logs\\metabase.err.log"
+  },
+  "launch": {
+    "creationflags": 520,
+    "creationflags_hex": "0x00000208",
+    "breakaway_from_job": false,
+    "fallback": true,
+    "fallback_reason": "PermissionError: [WinError 5] 拒绝访问。",
+    "tool": "metabase",
+    "pid": 18408
+  }
+}
